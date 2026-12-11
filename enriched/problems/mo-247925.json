@@ -1,0 +1,37 @@
+{
+  "id": "mo-247925",
+  "title": "Calculation of Cartier-Manin matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/247925",
+  "module": "OMAStatements.S_mo_247925",
+  "file": "statements/mo-247925.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247925.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{F}_q$ be a finite field of characteristic $p$ and let $C$ be a plane projective nonsingular curve over $\\mathbb{F}_q$ ,\nwith function field $K = \\mathbb{F}_q(C)$. Let $K^p$ denote the subfield of $p$-th powers and choose a separable generating transcendental element $x \\in K \\setminus K^p$.\n\nDenote with $\\Omega(K)$ the $K$-vector space of differentials, then every\ndifferential $\\omega \\in \\Omega(K)$ can be written uniquely as $\\omega = d \\lambda + a^px^{p-1}dx$ with $\\lambda, a \\in K$.\n\nThe Cartier operator $\\mathcal{C}: \\Omega(K) \\to \\Omega(K)$ is defined as $\\mathcal{C}(x) = a dx$.\n\nLet $(\\omega_1 , \\ldots , \\omega_g)$\nbe a basis of $\\Omega^0(K)$, then there exists a $g × g$ matrix $A = (a_{i,j} )$ with coefficients in $\\mathbb{F}_q$ such that \n$$\\mathcal{C} \\begin{pmatrix}\n\\omega_1 \\\\\n\\vdots \\\\\n\\omega_g \\\\\n\\end{pmatrix} = A^{(\\frac{1}{p})}\\begin{pmatrix}\n\\omega_1 \\\\\n\\vdots \\\\\n\\omega_g \\\\\n\\end{pmatrix}, \\text{ where } A^{(\\frac{1}{p})} \\text{ denotes } (a_{i,j}^{\\frac{1}{p}} ),$$ \nsee Yu. I. Manin, 1961.\n\nThe matrix $A$ is called the Cartier–Manin matrix. My question is about a calculation of this matrix (for some $\\omega_1, \\ldots, \\omega_g$). If $C$ is a …",
+  "lean": "theorem main :\n    ∀ (K : PerfectCharPField) (d : Nat) (_hd : 3 ≤ d) (C : PlaneCurveCartier K d),\n      (ListNoDup (regIdxList d) ∧\n       (∀ r : Nat × Nat, r ∈ regIdxList d ↔ r.1 + r.2 + 3 ≤ d) ∧\n       (regIdxList d).length = (d - 1) * (d - 2) / 2) ∧\n      (∀ (h : Poly2 K), HasDeg K h (d - 3) →\n        HasDeg K (nabla K (polyMul K (polyPow K C.f (K.p - 1)) h)) (d - 3) ∧\n        C.cartier (C.resF (C.divF h)) =\n          C.resF (C.divF (nabla K (polyMul K (polyPow K C.f (K.p - 1)) h)))) ∧\n      (∀ r : Nat × Nat, r ∈ regIdxList d →\n        C.cartier (C.resF (C.divF (polyMonomial K r.1 r.2))) =\n          listSum C.dZero C.dAdd\n            (fun i => C.dSmul (K.frobInv (cartierManinEntry K C.f r i))\n              (C.resF (C.divF (polyMonomial K i.1 i.2))))\n            (regIdxList d))",
+  "solution": {
+    "problem_id": "mo-247925",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255215",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:23:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:09Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-304233",
+  "title": "How rich the group of unitary elements in a von Neumann algebra to get \"Murray-von Neumann\" equivalence?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/304233",
+  "module": "OMAStatements.S_mo_304233",
+  "file": "statements/mo-304233.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304233.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote by $\\sim$ the \"Murray-von Neumann\" equivalence in the projection lattice of a von Neumann algebra. It is well known that in a finite von Neumann algebra the equivalence of projections can be obtained by unitary elements, i.e. if $e\\sim f$ in a finite von Neumann algebra then there exists an unitary element $u$ such that $u^*eu=f$. What can we say in general cases; let $e\\sim f$, if there exists projections $e_i,f_i$ with $e_1e_2=0=f_1f_2$, $e=e_1+e_2$, $f=f_1+f_2$ along with unitaries $u_i$ such that $u_i^*e_iu_i=f_i$?",
+  "lean": "theorem main :\n    ∀ (M : VonNeumannAlgebra H) (e f : ↥(M.toStarSubalgebra)),\n      IsStarProjection e → IsStarProjection f →\n      (∃ v : ↥(M.toStarSubalgebra), star v * v = e ∧ v * star v = f) →\n      ∃ (e₁ e₂ f₁ f₂ : ↥(M.toStarSubalgebra))\n        (u₁ u₂ : unitary (↥(M.toStarSubalgebra))),\n        IsStarProjection e₁ ∧ IsStarProjection e₂ ∧\n        IsStarProjection f₁ ∧ IsStarProjection f₂ ∧\n        e₁ * e₂ = 0 ∧ f₁ * f₂ = 0 ∧\n        e = e₁ + e₂ ∧ f = f₁ + f₂ ∧\n        star (u₁ : ↥(M.toStarSubalgebra)) * e₁ * (u₁ : ↥(M.toStarSubalgebra)) = f₁ ∧\n        star (u₂ : ↥(M.toStarSubalgebra)) * e₂ * (u₂ : ↥(M.toStarSubalgebra)) = f₂",
+  "solution": {
+    "problem_id": "mo-304233",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188794#proofs/mo-304233.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:13:08.481106+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:29:47Z"
+}

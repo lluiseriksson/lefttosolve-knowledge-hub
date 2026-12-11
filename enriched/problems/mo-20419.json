@@ -1,0 +1,36 @@
+{
+  "id": "mo-20419",
+  "title": "What is the abstract relationship between an indecomposable representation and a sum of irreducible representations with the same character?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/20419",
+  "module": "OMAStatements.S_mo_20419",
+  "file": "statements/mo-20419.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-20419.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\mathbb{Z}$ is the simplest example of a group with indecomposable representations which are not irreducible. Over $\\mathbb{C}$, the isomorphism classes of $n$-dimensional representations of $\\mathbb{Z}$ are precisely the conjugacy classes of elements of $GL_n(\\mathbb{C})$; in particular the indecomposable ones are given by Jordan blocks. The representation corresponding to a Jordan block of size $n$ with diagonal entries $\\lambda$ has the same character as, but is not isomorphic to, the representation corresponding to a diagonal matrix with entries $\\lambda$. What is an abstract way to describe this relationship that does not refer to characters? (I am mostly interested in how to describe the relationship between an indecomposable representation and a sum of one-dimensional representations with the same character.)\n\nMotivation\n\nA natural way to study an (associative, unital) algebra $A$ over $\\mathbb{C}$ (to fix ideas) is to study the category $\\text{Rep}(A)$ of, say, finite-dimensional representations of $A$. However, if $A$ happens to be commutative and Noetherian, then we do something different: we privilege the one-dimensional representations and call them points, and then …",
+  "lean": "theorem main :\n    -- Part 1: Semisimplification via a complete 1-dimensional filtration preserves the character.\n    (∀ (K A : Type) [Field K] [Ring A] [Algebra K A] (n : ℕ)\n      (ρ : A →ₐ[K] Matrix (Fin n) (Fin n) K) (χ : Fin n → (A →ₐ[K] K)),\n      HasOneDimFiltration ρ χ →\n      ∀ a : A, (ρ a).trace = ∑ i : Fin n, χ i a) ∧\n    -- Part 2: In characteristic 0, equality of characters is equivalent to equality of the\n    -- multiset of 1-dimensional Jordan-Holder composition factors (isomorphic semisimplifications).\n    (∀ (K A : Type) [Field K] [CharZero K] [Ring A] [Algebra K A] (n : ℕ)\n      (ρ₁ ρ₂ : A →ₐ[K] Matrix (Fin n) (Fin n) K) (χ₁ χ₂ : Fin n → (A →ₐ[K] K)),\n      HasOneDimFiltration ρ₁ χ₁ →\n      HasOneDimFiltration ρ₂ χ₂ →\n      ((∀ a : A, (ρ₁ a).trace = (ρ₂ a).trace) ↔\n        Multiset.ofList (List.ofFn χ₁) = Multiset.ofList (List.ofFn χ₂))) ∧\n    -- Part 3: For n ≥ 2, the Jordan block J_n(lam) has 1-dimensional composition factors all\n    -- equal to aeval lam (hence the same character as lam • 1), is indecomposable, and is not\n    -- conjugate to lam • 1.\n    (∀ (K : Type) [Field K] (n : ℕ) (_ : 2 ≤ n) (lam : K),\n      HasOneDimFiltration (Polynomial.aeval (jordanBlock n lam)) (fun _ => Polynomial.aeval lam) ∧\n      (∀ p : Polynomial K,\n        (Polynomial.aeval (jordanBlock n lam) p).trace =\n          (Polynomial.aeval (lam • (1 : Matrix (Fin n) (Fin n) K)) p).trace) ∧\n      (∀ U W : Submodule K (Fin n → K),\n        (∀ v ∈ U, (jordanBlock n lam).mulVec v ∈ U) →\n        (∀ v ∈ W, (jordanBlock n lam).mulVec v ∈ W) →\n        U ⊔ W = ⊤ → U ⊓ W = ⊥ → U = ⊥ ∨ W = ⊥) ∧\n      (¬ ∃ P : Matrix (Fin n) (Fin n) K,\n        IsUnit P ∧ P * jordanBlock n lam = (lam • (1 : Matrix (Fin n) (Fin n) K)) * P))",
+  "solution": {
+    "problem_id": "mo-20419",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255199",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:16:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:31:09Z"
+}

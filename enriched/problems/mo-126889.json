@@ -1,0 +1,37 @@
+{
+  "id": "mo-126889",
+  "title": "What does the tensor product of two central simple algebras correspond to geometrically?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/126889",
+  "module": "OMAStatements.S_mo_126889",
+  "file": "statements/mo-126889.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-126889.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field, assumed to have characteristic $0$ for simplicity (though this probably isn't necessary). \n\nLet $A$ be a central simple algebra over $k$ of dimension $n^2$. Then the collection of left ideals of rank $n$ in $A$ may be given the structure of a variety $B(A)$, which turns out to be a Brauer-Severi variety (i.e. a form of projective space) of dimension $n-1$. Moreover a classical theorem states that every Brauer-Severi variety of dimension $n-1$ arises in this way.\n\nNext recall that given two central simple algebras $A_1$ and $A_2$ over $k$, their tensor product $A_1 \\otimes_k A_2$ is also a central simple algebra over $k$. My question concerns how the corresponding Brauer-Severi varieties are related.\n\n How may one visualise $B(A_1 \\otimes_k A_2)$ in terms of $B(A_1)$ and $B(A_2)$? In particular, is there a geometrical operation that one may perform on $B(A_1)$ and $B(A_2)$ to obtain $B(A_1 \\otimes_k A_2)$?\n\nThis question is slightly vague; so let me give you an example of the kind of thing I want, but which unfortunately does not work. Namely, the only natural construction which I can think of here is the fibre product. But $B(A_1) \\times B(A_2)$ is not …",
+  "lean": "theorem main :\n    ∀ (F : GaloisField) (m n : Nat), 0 < m → 0 < n →\n      ∃ (kronCocycle : PGLCocycle F (Fin m) → PGLCocycle F (Fin n) → PGLCocycle F (Fin m × Fin n))\n        (act1 : PGLCocycle F (Fin m) → F.G → ProjSpace F (Fin m) → ProjSpace F (Fin m))\n        (act2 : PGLCocycle F (Fin n) → F.G → ProjSpace F (Fin n) → ProjSpace F (Fin n))\n        (act12 : PGLCocycle F (Fin m × Fin n) → F.G →\n          ProjSpace F (Fin m × Fin n) → ProjSpace F (Fin m × Fin n))\n        (segre : ProjSpace F (Fin m) → ProjSpace F (Fin n) → ProjSpace F (Fin m × Fin n)),\n        (∀ c1 c1' c2 c2',\n          Cohomologous F c1 c1' → Cohomologous F c2 c2' →\n          Cohomologous F (kronCocycle c1 c2) (kronCocycle c1' c2')) ∧\n        (∀ c g h x,\n          act1 c F.gOne x = x ∧ act1 c (F.gMul g h) x = act1 c g (act1 c h x)) ∧\n        (∀ c g h y,\n          act2 c F.gOne y = y ∧ act2 c (F.gMul g h) y = act2 c g (act2 c h y)) ∧\n        (∀ c g h p,\n          act12 c F.gOne p = p ∧ act12 c (F.gMul g h) p = act12 c g (act12 c h p)) ∧\n        (∀ c1 c2 g x y,\n          segre (act1 c1 g x) (act2 c2 g y) = act12 (kronCocycle c1 c2) g (segre x y)) ∧\n        (∀ x1 y1 x2 y2, segre x1 y1 = segre x2 y2 → x1 = x2 ∧ y1 = y2) ∧\n        (∀ p, (∃ x y, segre x y = p) ↔ IsSegreLocus F p) ∧\n        (∀ L : Fin m × Fin n → F.El,\n          (∀ (v : Fin m → F.El) (w : Fin n → F.El),\n            finSumProd F (fun p => F.mul (L p) (kronVec F v w p)) = F.zero) →\n          ∀ p, L p = F.zero) ∧\n        (∀ c1 c2 (c : PGLCocycle F (Fin m × Fin n)),\n          (∀ g x y, segre (act1 c1 g x) (act2 c2 g y) = act12 c g (segre x y)) →\n          ∀ g, PGLRel F (c.val g) ((kronCocycle c1 c2).val g)) ∧\n        (∀ (v : NZVec F (Fin m)) (w : NZVec F (Fin n))\n           (X : Mat F (Fin m)) (Y : Mat F (Fin n)),\n          LeftIdealOfVec F v X → LeftIdealOfVec F w Y →\n          ∃ u : Fin m × Fin n → F.El,\n            ∀ p q, kronMat F X Y p q = F.mul (u p) (kronVec F v.val w.val q))",
+  "solution": {
+    "problem_id": "mo-126889",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255206",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:23:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:04Z"
+}

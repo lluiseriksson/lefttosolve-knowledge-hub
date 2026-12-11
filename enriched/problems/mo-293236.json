@@ -1,0 +1,37 @@
+{
+  "id": "mo-293236",
+  "title": "A particular embedding of a Lie group in Euclidean space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/293236",
+  "module": "OMAStatements.S_mo_293236",
+  "file": "statements/mo-293236.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293236.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I apologize in advance if my question is elementary.\nBefore I present my question I mention my motivation:\n\nMotivation:\n\nA Lie group is a manifold. At the same time it is a Riemannian manifold equipped with an invariant metric. Moreover its tangent space at the neutral element is a Lie algebra.\n\nOn the other hand every manifold can be embedded in some Euclidean space. Furthermore this embedding can be chosen to be an isometric embedding. Moreover every lie algebra can be embedded in an inner Lie algebra, an algebra with an inner Lie bracket $[a,b]=ab-ba$.\n\nIn our question, for a given Lie group, we would like to combine all (or parts of) these properties.\n\nQuestion:\n\nLet $G$ be a Lie group with neutral element $e$. Is there an algebra structure on some $\\mathbb{R}^n$ and a smooth embedding $f:G \\to \\mathbb{R}^n$ with $f(e)=0$ such that $Df_e$ carries $T_e G$ to a sub Lie algebra of $\\mathbb{R}^n$ with the inner Lie structure $[a,b]=ab-ba$?Can we choose such $f:G \\to \\mathbb{R}^n$ an isometric embedding where $G$ is equipped with an invariant metric and $\\mathbb{R}^n$ with its standard metric? Can we choose such an $f$ such that $Df_g$ carry all tangent spaces $T_g G,\\;g\\in G $ to …",
+  "lean": "theorem main :\n    ∀ {d : ℕ} {G : Type*} [Group G] [TopologicalSpace G]\n      [ChartedSpace (EuclideanSpace ℝ (Fin d)) G] [T2Space G]\n      [SecondCountableTopology G] [LieGroup (𝓡 d) ∞ G]\n      (q : Bundle.ContMDiffRiemannianMetric (𝓡 d) ∞ (EuclideanSpace ℝ (Fin d))\n        (fun x : G => TangentSpace (𝓡 d) x)),\n      (∀ (a x : G) (u v : TangentSpace (𝓡 d) x),\n        let L := mfderiv (𝓡 d) (𝓡 d) (fun y : G => a * y) x\n        q.inner (a * x) (L u) (L v) = q.inner x u v) →\n      ∃ (n : ℕ)\n        (mul : EuclideanSpace ℝ (Fin n) →ₗ[ℝ]\n          EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n))\n        (f : G → EuclideanSpace ℝ (Fin n)),\n        (∀ a b c, mul (mul a b) c = mul a (mul b c)) ∧\n        Manifold.IsSmoothEmbedding (𝓡 d) (𝓡 n) ∞ f ∧\n        f 1 = 0 ∧\n        ∀ g : G,\n          let D : TangentSpace (𝓡 d) g → EuclideanSpace ℝ (Fin n) :=\n            fun u => mfderiv (𝓡 d) (𝓡 n) f g u\n          (∀ u v, inner ℝ (D u) (D v) = q.inner g u v) ∧\n          Function.Injective D ∧\n          (∀ u v, D (tangentBracket (d := d) g u v) =\n            mul (D u) (D v) - mul (D v) (D u))",
+  "solution": {
+    "problem_id": "mo-293236",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188794#proofs/mo-293236.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:12:57.155169+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:29:49Z"
+}

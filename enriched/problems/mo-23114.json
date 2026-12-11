@@ -1,0 +1,36 @@
+{
+  "id": "mo-23114",
+  "title": "Embedding Solvable Groups into M-Groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/23114",
+  "module": "OMAStatements.S_mo_23114",
+  "file": "statements/mo-23114.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-23114.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group.\n\nIt is well-known that if $G$ is an $M$-group, then $G$ is solvable, due to Taketa. The converse is not necessarily true: $SL(2,3)$ is solvable, but not an $M$-group.However, Dade proved that every solvable group embeds into an $M$-group. \n\nThe proof uses induction and the wreath product to show that for any solvable group $G$ there exists an $M$-group $G'$ such that $G$ is a subgroup of $G'$. \n\nI think that results about the structure of $G'$ are probably too difficult, so I am curious about the index of $G$ in $G'$. The use of the wreath product in the existence proof suggests that $G'$ could be very large. Is someone aware of results in this direction? Or perhaps a more constructive proof than Dade's?",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K], IsAlgClosedChar0 K →\n      -- Part 1: General M-group structure, closure properties, and wreath product theorem\n      (∀ {G H : Type} {n m : Nat} (grpG : FinGrp G n) (grpH : FinGrp H m)\n         (f : GrpHom grpG grpH),\n         IsGrpSurj f → IsMGroup K grpG → IsMGroup K grpH) ∧\n      (∀ {G H : Type} {n m : Nat} (grpG : FinGrp G n) (grpH : FinGrp H m),\n         IsMGroup K grpG → IsMGroup K grpH → IsMGroup K (prodGrp grpG grpH)) ∧\n      (∀ {G : Type} {n : Nat} (grpG : FinGrp G n),\n         IsAbelian grpG → IsMGroup K grpG) ∧\n      (∀ {G : Type} {n p : Nat} (grpG : FinGrp G n) (A : Subgroup grpG),\n         IsPrimeNat p → IsNormal A →\n         (∀ a b : G, A.mem a → A.mem b → grpG.mul a b = grpG.mul b a) →\n         Nonempty (Transversal A p) → IsMGroup K grpG) ∧\n      (∀ {N : Type} {n p : Nat} (grpN : FinGrp N n) (hp : IsPrimeNat p),\n         IsMGroup K grpN →\n         IsMGroup K (wreathGrp grpN (cyclicGrp p (Nat.le_trans (by decide) hp.1)))) ∧\n      (∀ {G : Type} {n d : Nat} (grpG : FinGrp G n) (ρ : MatRep K grpG d),\n         IsMGroup K grpG → IsIrred ρ → ∃ H : Subgroup grpG, Nonempty (Transversal H d)) ∧\n      -- Part 2: Kaloujnine-Krasner and Constructive Dade Embedding with Explicit Index Bounds\n      (∀ {N G Q : Type} {n g q : Nat}\n         (grpN : FinGrp N n) (grpG : FinGrp G g) (grpQ : FinGrp Q q)\n         (ι : GrpHom grpN grpG) (π : GrpHom grpG grpQ),\n         IsShortExact grpN grpG grpQ ι π →\n         ∃ f : GrpHom grpG (wreathGrp grpN grpQ), IsGrpEmbed f) ∧\n      (∀ {N G : Type} {n g : Nat} (grpN : FinGrp N n) (grpG : FinGrp G g) (ps : List Nat),\n         IsMGroup K grpN → HasPrimeSeriesOver grpN grpG ps →\n         ∃ (M : Type) (grpM : FinGrp M (dadeOrder n ps)) (f : GrpHom grpG grpM),\n           IsMGroup K grpM ∧ IsGrpEmbed f) ∧\n      (∀ {G : Type} {g : Nat} (grpG : FinGrp G g) (ps : List Nat),\n         HasPrimeSeries grpG ps →\n         ∃ (M : Type) (grpM : FinGrp M (dadeOrder 1 ps)) (f : GrpHom grpG grpM),\n           IsMGroup K grpM ∧ IsGrpEmbed f) ∧\n      -- Part 3: Concrete SL(2,3) Analysis — Non-M Solvable Group, Lower Bound ≥ 4, Upper Bound 16\n      HasPrimeSeries sl23Grp [2, 2, 2, 3] ∧\n      (∀ H : Subgroup sl23Grp, ¬ Nonempty (Transversal H 2)) ∧\n      ¬ IsMGroup K sl23Grp ∧\n      (∀ {M : Type} {m : Nat} (grpM : FinGrp M m) (f : GrpHom sl23Grp grpM),\n         IsMGroup K grpM → IsGrpEmbed f → 4 * 24 ≤ m) ∧\n      (∃ (M : Type) (grpM : FinGrp M (16 * 24)) (f : GrpHom sl23Grp grpM),\n         IsMGroup K grpM ∧ IsGrpEmbed f)",
+  "solution": {
+    "problem_id": "mo-23114",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255245",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:23:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:56Z"
+}

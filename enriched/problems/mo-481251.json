@@ -1,0 +1,37 @@
+{
+  "id": "mo-481251",
+  "title": "Punctured neighbourhood of quotient singularity is not simply connected?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/481251",
+  "module": "OMAStatements.S_mo_481251",
+  "file": "statements/mo-481251.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481251.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a variety (irreducible, normal) over a field $k$ which is algebraically closed with characteristic $0$. Suppose that $X$ has only one singular point $p\\in X$, so $Y:=X\\setminus p$ is smooth.\n\nIf $p$ is a quotient singularity, then is $Y$ not simply connected?\n\nTo be clear, by quotient singularity I mean that $p$ has an étale neighbourhood of the form $W/F$ where $W$ is a smooth variety and $F$ is a finite group (I think we can just assume that $W$ is affine space over $k$ and $F$ acts linearly, so the singularity is coming from the origin in $W$).\n\nFor example, if $X$ is the affine variety $\\{xy=z^2\\}$, then the origin is a quotient singularity, and $\\pi_1(Y)=\\mathbb{Z}/2\\mathbb{Z}$, so the answer to my question is yes in this simple example.\n\nThe answer to another question I asked seems to imply that if $p$ is a quotient singularity then there is some punctured étale neighbourhood of $p$ which is not simply connected. But I want to be able to say that $Y$ specifically is not simply connected.\n\n(if it helps, in the situation I care about $X$ is affine with an action by a connected reductive $G$, and $Y$ can be written as $G/H$ for a connected $H$, but I will avoid …",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]\n    (X : Scheme.{u}) (s : X ⟶ Spec (CommRingCat.of k))\n    [IsIntegral X] [IsSeparated s] [LocallyOfFiniteType s] [QuasiCompact s]\n    (normal : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x))\n    (p : X) (uniqueSingularity : (s.smoothLocus : Set X) = ({p} : Set X)ᶜ)\n    (quotientSingularity : HasQuotientNeighbourhood s p),\n    ¬ EtaleSimplyConnected (s.smoothLocus : Scheme.{u})",
+  "solution": {
+    "problem_id": "mo-481251",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255201",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:17:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:31:06Z"
+}

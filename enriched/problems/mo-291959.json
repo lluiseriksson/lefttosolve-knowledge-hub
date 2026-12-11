@@ -1,0 +1,36 @@
+{
+  "id": "mo-291959",
+  "title": "Solve Huber's M-Estimation using quadratic programming",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/291959",
+  "module": "OMAStatements.S_mo_291959",
+  "file": "statements/mo-291959.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291959.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Huber's M-estimate is to solve the problem\n\n$$\\underset{\\mathbf x}{\\rm{minimize}} \\rho(\\mathbf b-\\mathbf A\\mathbf x) + \\alpha|\\mathbf x|$$\nwhere\n$$ \\rho(t) = \\left\\{\\begin{array}{c}\\frac{t^2}{2\\gamma}\\quad\\;\\;\\;\\;\\; \\text{if } |t|<\\gamma\\\\ |t|-\\frac{\\gamma}{2}\\quad \\text{if } |t|\\geq \\gamma\\end{array}\\right.$$\n\nFirst, we ignore the term $\\alpha |\\mathbf x|$ in the objective function.\n\nLet $\\mathbf r=\\mathbf b-\\mathbf A\\mathbf x$ and $\\mathbf p$ contain elements of $|\\mathbf r|$ which are larger than $\\gamma$, otherwise the elements are set to 0. On the other hand, let $\\mathbf q$ contain elements of $|\\mathbf r|$ which are smaller than $\\gamma$, otherwise the elements are set to 0. Then, $|\\mathbf r| = \\mathbf p + \\mathbf q$. Then, we have:\n$$|\\mathbf b-\\mathbf A\\mathbf x| = |\\mathbf r| = \\mathbf p + \\mathbf q$$\nIt implies:\n$$-\\mathbf p - \\mathbf q \\leq \\mathbf b-\\mathbf A\\mathbf x \\leq \\mathbf p + \\mathbf q$$\nThe objective function becomes:\n$$\\frac{1}{2\\gamma}\\mathbf p^T\\mathbf p + \\mathbf e^T(\\mathbf q-\\frac{\\gamma}{2}\\mathbf e)$$\nwhere\n$$\\mathbf 0 \\leq \\mathbf p \\leq \\gamma\\mathbf e$$\n$$\\mathbf q \\geq \\gamma\\mathbf e \\geq \\mathbf 0$$\n\nAs some of the elements of $\\mathbf q$ …",
+  "lean": "theorem main :\n    ∀ (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ)\n      (γ α : ℝ), 0 < γ → 0 ≤ α → ∀ x : Fin n → ℝ,\n      let r : Fin m → ℝ := fun i => b i - (Matrix.mulVec A x) i\n      let p₀ : Fin m → ℝ := fun i => min (|r i|) γ\n      let q₀ : Fin m → ℝ := fun i => max (|r i| - γ) 0\n      let u₀ : Fin n → ℝ := fun j => |x j|\n      slackFeasible γ r x p₀ q₀ u₀ ∧\n        quadraticObjective γ α p₀ q₀ u₀ = huberObjective γ α r x ∧\n        (∀ (p q : Fin m → ℝ) (u : Fin n → ℝ),\n          slackFeasible γ r x p q u →\n            huberObjective γ α r x ≤ quadraticObjective γ α p q u)",
+  "solution": {
+    "problem_id": "mo-291959",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188794#proofs/mo-291959.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:12:54.709718+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:36Z"
+}

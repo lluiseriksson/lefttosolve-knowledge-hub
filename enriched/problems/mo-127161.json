@@ -1,0 +1,37 @@
+{
+  "id": "mo-127161",
+  "title": "How is Kolmogorov forward equation derived from the theory of semigroup of operators?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/127161",
+  "module": "OMAStatements.S_mo_127161",
+  "file": "statements/mo-127161.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-127161.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Lamperti's Stochastic Processes, given \n\n• a time-homogeneous Markov process $X(t), t\\geq 0$ with Markov transition kernel $p_t(x,E)$ and state space being a measurable space $(S, \\mathcal{F})$, \n\n• a Banach space $M(S)$ of finite signed measures on $(S, \\mathcal{F})$ with total-variation norm, \n\nhe defines an operator $U_t$ on $M(S)$ as, $\\forall \\nu \\in M(S), $\n$$\n(U_t \\nu)(E) = \\int_S \\nu(dx) p_t(x,E).\n$$\nThen $\\{U_t, t \\geq 0\\}$ forms a contraction semigroup of operators on $M(S)$.\n\nThe general theory of a contraction semigroup of operators implies that we can\n\n• first find the generator $A: [0, \\infty) \\to L(M(S))$ of $\\{U_t, t \\geq 0\\}$, \n\n• then $u(t) = U_t\\nu$ is the solution to the abstract Cauchy problem:\n$$u'(t)=Au(t),$$\n$$u(0)=\\nu, $$\nfor $\\nu \\in M(S)$.\nLamperti said that this abstract Cauchy problem is the Kolmogorov forward equation of $X(t)$.\n\nMy questions are for a time-homogeneous Ito diffusion process $X(t), t\\geq 0$ evolving according to the stochastic differential equation\n$$\n dX(t) = \\mu(X(t))dt + \\sigma(X(t))dW(t) $$\n\n• I was wondering how to derive the generator $A$ of its semigroup $\\{U_t, t\\geq0\\}$ of operators, and its Kolmogorov forward equation …",
+  "lean": "theorem main :\n    (∀ (μ σ f φ : ℝ → ℝ),\n      ContDiff ℝ 1 μ → ContDiff ℝ 2 σ → ContDiff ℝ 2 f →\n      ContDiff ℝ 2 φ → HasCompactSupport φ →\n      ∫ x, itoBackwardGen μ σ φ x * f x = ∫ x, φ x * fokkerPlanckOp μ σ f x) ∧\n    (∀ (μ σ : ℝ → ℝ) (f : ℝ → ℝ → ℝ) (t : ℝ),\n      ContDiff ℝ 1 μ → ContDiff ℝ 2 σ → ContDiff ℝ 2 (fun x => f x t) →\n      Continuous (fun x => deriv (fun s => f x s) t) →\n      (∀ φ : ℝ → ℝ, ContDiff ℝ 2 φ → HasCompactSupport φ →\n        HasDerivAt (fun s => ∫ x, φ x * f x s) (∫ x, φ x * deriv (fun s => f x s) t) t) →\n      ((∀ φ : ℝ → ℝ, ContDiff ℝ 2 φ → HasCompactSupport φ →\n          HasDerivAt (fun s => ∫ x, φ x * f x s) (∫ x, itoBackwardGen μ σ φ x * f x t) t) ↔\n        ∀ x : ℝ, deriv (fun s => f x s) t = fokkerPlanckOp μ σ (fun y => f y t) x)) ∧\n    (∀ (μ₀ σ₀ x t : ℝ), 0 < σ₀ → 0 < t →\n      deriv (fun s => gaussianDiffusionDensity μ₀ σ₀ x s) t =\n        fokkerPlanckOp (fun _ => μ₀) (fun _ => σ₀)\n          (fun y => gaussianDiffusionDensity μ₀ σ₀ y t) x) ∧\n    (∀ (x₀ : ℝ) (ν : MeasureTheory.Measure ℝ),\n      MeasureTheory.IsProbabilityMeasure ν →\n      MeasureTheory.Measure.AbsolutelyContinuous ν MeasureTheory.volume →\n      tvDist ν (MeasureTheory.Measure.dirac x₀) = 2)",
+  "solution": {
+    "problem_id": "mo-127161",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255197",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:17:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:29:53Z"
+}

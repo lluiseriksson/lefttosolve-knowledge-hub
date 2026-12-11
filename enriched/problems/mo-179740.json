@@ -1,0 +1,37 @@
+{
+  "id": "mo-179740",
+  "title": "Uniqueness of the tensor product decomposition of subfactors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/179740",
+  "module": "OMAStatements.S_mo_179740",
+  "file": "statements/mo-179740.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-179740.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A subfactor $(N \\subset M)$ is indecomposable if (for $N_i \\subset M_i)$: $$(N \\subset M) = (N_1 \\otimes N_2 \\subset M_1 \\otimes M_2) \\Rightarrow \\exists i \\ N_i = M_i$$ \nThen, a subfactor $(N \\subset M)$ decomposes into a tensor product of indecomposable subfactors:$$(N \\subset M) = (\\bigotimes_i N_i \\subset \\bigotimes_i M_i)$$with $(N_i \\subset M_i)$ indecomposable.\n\nQuestion: Is this decomposition unique for the finite index finite depth irreducible subfactors (up to permutation and isomorphism)? \n\nRemark: The finite group subfactor case comes from the Krull–Schmidt theorem. It generalizes into the Kurosh-Ore theorem in the general theory of modular lattices, with a specific relevant additional result if the lattice is distributive. Perhaps we can use this theorem for answering the question (at least when the lattice of intermediate subfactors $\\mathcal{L}(N\\subset M)$ is distributive).",
+  "lean": "theorem main :\n    -- 1. Distributive factor-splitting isomorphism for any orthogonal decomposition of ⊤.\n    (∀ (L : Type) [DistribLattice L] [BoundedOrder L] {k : ℕ} (c : Fin k → L),\n      IsOrthogonalDecomp c →\n      (∀ x : L, Finset.univ.sup (fun i => x ⊓ c i) = x) ∧\n      (∀ y : Fin k → L, (∀ i, y i ≤ c i) →\n        ∀ j, (Finset.univ.sup y) ⊓ c j = y j)) ∧\n    -- 2. Existence and exact permutation-uniqueness of orthogonal factor-indecomposable\n    --    decompositions of ⊤ in any finite bounded distributive lattice.\n    (∀ (L : Type) [DistribLattice L] [BoundedOrder L] [Fintype L] [DecidableEq L],\n      (∃ (k : ℕ) (a : Fin k → L),\n        IsOrthogonalDecomp a ∧\n        ∀ i, IsComplemented (a i) ∧ IsFactorIndecomposable (a i)) ∧\n      (∀ {k m : ℕ} (a : Fin k → L) (b : Fin m → L),\n        IsOrthogonalDecomp a → (∀ i, IsFactorIndecomposable (a i)) →\n        IsOrthogonalDecomp b → (∀ j, IsFactorIndecomposable (b j)) →\n        ∃ e : Fin k ≃ Fin m, ∀ i, b (e i) = a i)) ∧\n    -- 3. Birkhoff uniqueness of irredundant join-irreducible decompositions in any finite\n    --    bounded distributive lattice.\n    (∀ (L : Type) [DistribLattice L] [BoundedOrder L] [Fintype L] [DecidableEq L] (x : L),\n      (∃ S : Finset L, IsIrredJoinDecomp x S) ∧\n      (∀ S T : Finset L, IsIrredJoinDecomp x S → IsIrredJoinDecomp x T → S = T)) ∧\n    -- 4. Modular non-distributive counterexample M_3: modular, non-distributive, and admitting\n    --    distinct orthogonal factor-indecomposable decompositions of ⊤.\n    (IsModularLattice DiamondM3 ∧\n      (DiamondM3.e1 ⊓ (DiamondM3.e2 ⊔ DiamondM3.e3) ≠\n        (DiamondM3.e1 ⊓ DiamondM3.e2) ⊔ (DiamondM3.e1 ⊓ DiamondM3.e3)) ∧\n      ∃ a b : Fin 2 → DiamondM3,\n        IsOrthogonalDecomp a ∧ (∀ i, IsComplemented (a i) ∧ IsFactorIndecomposable (a i)) ∧\n        IsOrthogonalDecomp b ∧ (∀ j, IsComplemented (b j) ∧ IsFactorIndecomposable (b j)) ∧\n        ¬ ∃ e : Fin 2 ≃ Fin 2, ∀ i, b (e i) = a i)",
+  "solution": {
+    "problem_id": "mo-179740",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255200",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:17:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:18Z"
+}

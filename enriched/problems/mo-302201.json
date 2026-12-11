@@ -1,0 +1,37 @@
+{
+  "id": "mo-302201",
+  "title": "\"Adding\" a projection to a von Neumann algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/302201",
+  "module": "OMAStatements.S_mo_302201",
+  "file": "statements/mo-302201.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302201.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a question about what happens when you \"add\" a new projection $p$ to a von Neumann algebra $\\mathcal{R}$ to generate a larger v.N. algebra $(\\mathcal{R} \\cup \\{p\\})''$.\n\nSuppose that $\\mathcal{R}$ is a non-type-I factor acting on Hilbert space $H$. When $p \\not \\in \\mathcal{R}$ is any (bounded) projection operator on $H$, call $p$ \"$\\mathcal{R}$-finite\" if it is the join of finitely many minimal projections in $(\\mathcal{R} \\cup \\{p\\})''$.\n\nIf $p$ and $q$ are $\\mathcal{R}$-finite, must their join $p \\vee q$ also be $\\mathcal{R}$-finite? ($p \\vee q$ meaning the projection onto the closed span of $p$ and $q$.)\n\n$p \\vee q$ will be trivially $\\mathcal{R}$-finite if the ranges of $p, q$ are finite-dimensional subspaces of $H$, so assume this is not the case. (For example $p$ could be a minimal projection in some type I algebra $\\mathcal{S} \\supseteq \\mathcal{R}$ that is not the whole algebra $B(H)$ of all bounded operators on $H$, and $q$ could be a minimal projection in another such algebra.)\n\n[this is reposted from https://math.stackexchange.com/questions/2711943/adding-a-projection-to-von-neumann-algebra -- the issue keeps coming up in a project I'm working on and I've had …",
+  "lean": "theorem main :\n    ∃ (H : Type*) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)\n      (_ : CompleteSpace H) (R : VonNeumannAlgebra H) (p q : Operator H),\n      IsNonTypeIFactor R ∧ RFinite R p ∧ RFinite R q ∧\n      ¬ (FiniteDimensional ℂ ↥(p.toLinearMap.range) ∧\n        FiniteDimensional ℂ ↥(q.toLinearMap.range)) ∧\n      ¬ RFinite R (projectionJoin p q)",
+  "solution": {
+    "problem_id": "mo-302201",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188794#proofs/mo-302201.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:13:03.151232+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:34Z"
+}

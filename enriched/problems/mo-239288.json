@@ -1,0 +1,37 @@
+{
+  "id": "mo-239288",
+  "title": "Computing the order of elements in a non abelian exterior square of a finite group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/239288",
+  "module": "OMAStatements.S_mo_239288",
+  "file": "statements/mo-239288.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239288.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If we have an explicit group $G$, and we pick two elements $g,h \\in G$, could we find the order of the element $g \\wedge h \\in G \\wedge G$?\n\nThe best thing I could find is Theorem 1.1 in Ellis' Book (http://link.springer.com/article/10.1023%2FA%3A1008652316165), which tells us that for any finite group $G$, $H_2(G)$ is a finite abelian group with exponent $e$ dividing the order of $G$.",
+  "lean": "theorem main :\n    -- 1. Lower bound: ord([g, h]) divides ord(g ∧ h).\n    (∀ (G : Type) [Group G] (g h : G),\n      orderOf (g * h * g⁻¹ * h⁻¹) ∣ orderOf (wedge g h)) ∧\n    -- 2. Centrality of ker(κ) and exponent upper bound via ker(κ).\n    (∀ (G : Type) [Group G],\n      (∀ z : NonAbelianExteriorSquare G, kappa G z = 1 →\n        ∀ w : NonAbelianExteriorSquare G, z * w = w * z) ∧\n      (∀ (e : ℕ), (∀ z : NonAbelianExteriorSquare G, kappa G z = 1 → z ^ e = 1) →\n        ∀ g h : G, orderOf (wedge g h) ∣ orderOf (g * h * g⁻¹ * h⁻¹) * e)) ∧\n    -- 3. Commuting pairs: power bilinearity and gcd upper bound.\n    (∀ (G : Type) [Group G] (g h : G), g * h = h * g →\n      (∀ m : ℕ, wedge (g ^ m) h = (wedge g h) ^ m) ∧\n      (∀ n : ℕ, wedge g (h ^ n) = (wedge g h) ^ n) ∧\n      orderOf (wedge g h) ∣ Nat.gcd (orderOf g) (orderOf h)) ∧\n    -- 4. Vanishing on cyclic subgroups.\n    (∀ (G : Type) [Group G] (x : G) (a b : ℤ),\n      wedge (x ^ a) (x ^ b) = 1 ∧ orderOf (wedge (x ^ a) (x ^ b)) = 1) ∧\n    -- 5. Exact sharpness on Z/mZ × Z/nZ.\n    (∀ (m n : ℕ), 1 ≤ m → 1 ≤ n →\n      orderOf (wedge (G := Multiplicative (ZMod m × ZMod n))\n        (Multiplicative.ofAdd ((1 : ZMod m), (0 : ZMod n)))\n        (Multiplicative.ofAdd ((0 : ZMod m), (1 : ZMod n)))) = Nat.gcd m n)",
+  "solution": {
+    "problem_id": "mo-239288",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255203",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:17:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:29:56Z"
+}

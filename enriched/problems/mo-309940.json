@@ -1,0 +1,36 @@
+{
+  "id": "mo-309940",
+  "title": "Sharpness of the $1/6$-constant in the Cancellation Theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/309940",
+  "module": "OMAStatements.S_mo_309940",
+  "file": "statements/mo-309940.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309940.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I originally posted this question over at Stackexchange, before realising it is much better suited for Overflow: \n\nLet $\\langle \\; S \\; | \\; R \\; \\rangle$ be a presentation of a group $G$ with a set $R = R^{-1}$ of freely and cyclically reduced relators, and let $\\Lambda$ be the girth of $\\langle \\; S \\; | \\; R \\; \\rangle$. Suppose that\n\n1) the set $R$ of relators contains no proper power, and\n\n2) for any triple $x,y,z \\in F(S)$ of reduced words, such that $yx$ and $zx$ are two distinct (reduced) cyclic conjugates of elements of $R$, we have $$|x| \\leq 1/6 \\Lambda,$$ where $|x|$ denotes the length of $x$. \n\nThen, the famous Cancellation Theorem says that the corresponding presentation complex $P(S,R)$ is aspherical.\n\nDoes anybody know if (and why) the constant $1/6$ in the statement is sharp ?\n\nTo be more precise, I am not looking for an aspherical presentation that fails to meet condition $2$ (such are easy to construct). I am looking for a group with a non-aspherical presentation (in the above sense) that satisfies both conditions, but with constant $c > 1/6$. \n\nIdeally, I am looking for an answer to the following question: For every $\\epsilon > 0$, does there exist a …",
+  "lean": "theorem main :\n    (∀ (S : Type) (R : List (List (S × Bool))) (Λ p q : ℕ),\n      0 < Λ → 0 < q → 5 * p < q →\n      (∀ r ∈ R, Λ ≤ r.length) →\n      (∀ x : List (S × Bool), IsPiece R x → q * x.length ≤ p * Λ) →\n      (∀ r ∈ R, ∀ x : List (S × Bool), IsPiece R x → 5 * x.length < r.length) ∧\n      (∀ r ∈ R, ∀ ps : List (List (S × Bool)),\n        (∀ x ∈ ps, IsPiece R x) → ps.flatten = r → 6 ≤ ps.length)) ∧\n    (∀ (ι : Type) (F : Finset ι) (V E : ℕ) (deg : ι → ℕ),\n      (V : ℤ) - (E : ℤ) + (F.card : ℤ) = 2 →\n      3 * V ≤ 2 * E →\n      ∑ f ∈ F, deg f = 2 * E →\n      (12 : ℤ) ≤ ∑ f ∈ F, ((6 : ℤ) - (deg f : ℤ)) ∧\n      ∃ f ∈ F, deg f ≤ 5) ∧\n    (dodecaRelators.length = 12 ∧\n      (∀ r ∈ dodecaRelators, r.length = 5 ∧ IsCyclicallyReduced r ∧ ¬ IsProperPower r) ∧\n      (∀ x : List (Fin 30 × Bool), IsPiece dodecaRelators x → 5 * x.length ≤ 5) ∧\n      (∃ x : List (Fin 30 × Bool), IsPiece dodecaRelators x ∧ x.length = 1) ∧\n      (cellularBoundary₂ dodecaRelators (fun _ => 1) = fun _ => 0) ∧\n      (∀ r ∈ dodecaRelators, IsClosedDodecaCycle r))",
+  "solution": {
+    "problem_id": "mo-309940",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255260",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:23:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:31:02Z"
+}

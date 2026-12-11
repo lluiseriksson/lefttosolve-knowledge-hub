@@ -1,0 +1,37 @@
+{
+  "id": "mo-267347",
+  "title": "Random spherical caps cover a spherical cap",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/267347",
+  "module": "OMAStatements.S_mo_267347",
+  "file": "statements/mo-267347.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267347.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S^{n-1}$ be the unit sphere in $n$ dimensional Euclidean space. Define the spherical cap at $x \\in S^{n-1}$ with angle $\\theta$ to be $C(x,\\theta) = \\{z \\in S^{n-1} \\mid z^\\top x \\geq \\cos(\\theta)\\}$. \n\nLet $x,y \\in S^{n-1}$ be two unit vectors with angle $\\alpha \\in (\\frac{\\pi}{2}, \\frac{3\\pi}{4})$. Choose $m$ unit vectors $\\{a_i\\}_{i=1}^m$ independent and uniform over $C(x,\\frac{\\pi}{2})$, what is the probability that $C(y,\\beta) \\subseteq \\bigcup_{i=1}^{m}C(a_i, \\frac{\\pi}{2})$ for some $\\beta \\in (0, \\frac{\\pi}{4})$?\n\nThis is similar to the classical sphere covering problem in geometric probability. The two differences here are that: first the vectors are chosen from $C(x,\\frac{\\pi}{2})$ rather than the whole sphere, second, it only need to cover a small spherical cap rather than the whole sphere.",
+  "lean": "theorem main : ∀ (n m : ℕ) (x y : Sphere n) (α : ℝ),\n    Real.pi / 2 < α → α < 3 * Real.pi / 4 →\n    inner ℝ (x : Space n) (y : Space n) = Real.cos α →\n    (Measure.pi (fun _ : Fin m => hemisLaw x)).real (covered (m := m) y) =\n      1 - (α / Real.pi)^m",
+  "solution": {
+    "problem_id": "mo-267347",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gemini-4-hydrogen-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255178",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:20:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:31:04Z"
+}

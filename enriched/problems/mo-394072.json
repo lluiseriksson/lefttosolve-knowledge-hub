@@ -1,0 +1,36 @@
+{
+  "id": "mo-394072",
+  "title": "Does a field extension define an effective descent morphism for locally ringed spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/394072",
+  "module": "OMAStatements.S_mo_394072",
+  "file": "statements/mo-394072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K'/K$ be an extension of fields and set $X=\\operatorname{Spec}(K)$ and $X'=\\operatorname{Spec}(K')$. As the category of locally ringed spaces has fibre products (see arXiv:1103.2139 or here) we have a base change functor $F$ from the category of locally ringed spaces over $X$ to the category of locally ringed spaces over $X'$. As usual, a descent datum on a locally ringed space $Y'$ over $X'$ is an isomorphism $Y'\\times_X X'\\to X'\\times_X Y'$ over $X'\\times_X X'$ satisfying a cocycle condition. Then $F$ can be considered as a functor from the category of locally ringed spaces over $X$ to the category of locally ringed spaces over $X'$ equipped with a descent datum.\n\nMy question is, is this functor an equivalence of categories?\n\nIf we replace the category of locally ringed spaces with the category of schemes the answer is no. There the problem is that there might not be an open affine cover of $Y'$ that is stable under the descent datum. So if we get rid of the \"cover with open affines\" condition, i.e., replacing schemes with locally ringed spaces, there might still be hope for a positive answer.\n\nIf we replace the category of locally ringed spaces with ringed spaces the …",
+  "lean": "theorem main : FieldExtensionEffectiveDescent",
+  "solution": {
+    "problem_id": "mo-394072",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188857#proofs/mo-394072.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:14:02.664227+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:28Z"
+}

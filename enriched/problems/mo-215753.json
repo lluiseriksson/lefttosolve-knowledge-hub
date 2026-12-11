@@ -1,0 +1,37 @@
+{
+  "id": "mo-215753",
+  "title": "Indecomposable representations of a wreath product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/215753",
+  "module": "OMAStatements.S_mo_215753",
+  "file": "statements/mo-215753.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215753.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $G$ is a finite group, we know the irreducible representations of $G ≀ S_n$ (over $\\mathbb Q$) are classified by partitions of $n$ 'decorated' by an irrep of $G$.\n\nI'm wondering to what extent the same classification holds if $G$ is infinite: what are the indecomposable representations of $G ≀ S_n$ over $\\mathbb Q$? Is there ever any kind of similar classification, or is it totally hopeless?\n\nI'm willing to impose as many conditions on $G$ as necessary: for example, what if $G = \\mathbb{Z}^n$?",
+  "lean": "theorem main :\n    ∀ (d m : ℕ), 1 ≤ d → 2 ≤ m →\n      ∃ Φ : TwoEndMod → GroupRep (WreathProd (Multiplicative (Fin d → ℤ)) m),\n        (∀ M : TwoEndMod, Module.Finite ℚ M.carrier → Module.Finite ℚ (Φ M).carrier) ∧\n        (∀ M : TwoEndMod, IsIndecomposableTwoEnd M → IsIndecomposableRep (Φ M)) ∧\n        (∀ M₁ M₂ : TwoEndMod, Nonempty (RepIso (Φ M₁) (Φ M₂)) ↔ Nonempty (TwoEndIso M₁ M₂))",
+  "solution": {
+    "problem_id": "mo-215753",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255243",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:23:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:54Z"
+}

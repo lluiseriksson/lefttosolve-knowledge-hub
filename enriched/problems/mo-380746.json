@@ -1,0 +1,37 @@
+{
+  "id": "mo-380746",
+  "title": "When does a subgroup of $\\operatorname{GL}(n, \\mathbb Q)$ have a bounded fundamental domain on $\\mathbb R^n$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/380746",
+  "module": "OMAStatements.S_mo_380746",
+  "file": "statements/mo-380746.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380746.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\GL{GL}$Let $G \\subset M_{n\\times n~}(\\mathbb Z)$ be a finitely generated subgroup of $\\GL(n,\\mathbb Q)$ (i.e. $g\\in G$ is an invertible matrix with entries in $\\mathbb Z$). Then $G$ acts on $\\mathbb R^n = \\mathbb Z^n \\otimes_{\\mathbb Z} \\mathbb R$ through $\\GL(n,\\mathbb Q)$.\n\nSuppose that there is a rational affine subspace $V \\subset \\mathbb R^n$ (by this, I mean that there is a sub-lattice $L \\subset \\mathbb Z^n$ and $a \\in \\mathbb Z^n$ such that $V = a + (L \\otimes_{\\mathbb Z} \\mathbb R)$), and $V$ is invariant under the action of $G$ (i.e. for any $v\\in V, g\\in G$, we have $g\\cdot v \\in V$). Moreover, there exists $v \\in L$ (in fact, we can take $v=a$) such that\n$$G \\cdot v = L.$$\n\nQuestion: is there a bounded subset $P \\subset V$ such that $$\\bigcup_{g \\in G}\\ g\\cdot P = V \\quad ? $$\n\nAny suggestion on relevant questions/references is very welcome! Particularly, I don't know which field studies such problems ….\n\nEdit:\n\nExample. Consider $(0,1)+L:=(\\mathbb Z,1) \\subset \\mathbb Z^2$, and $$G=\\{\\begin{pmatrix} 1&k\\\\0&1\\end{pmatrix}\\mid k\\in\\mathbb Z\\}.$$ For $v=(0,1)$, we have $G \\cdot v =(0,1)+L$. In this case, we can take $P$ to be the interval from …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (G : Subgroup (Matrix.GeneralLinearGroup (Fin n) ℚ))\n      (hfg : G.FG)\n      (hInt : ∀ (g : G) (i j : Fin n), ∃ z : ℤ, g.val.val i j = (z : ℚ))\n      (L : AddSubgroup (Fin n → ℤ)) (a : Fin n → ℤ) (V : Set (Fin n → ℝ)),\n      let lattice : Set (Fin n → ℝ) := intToReal '' (L : Set (Fin n → ℤ))\n      letI : MulAction G (Fin n → ℝ) := realAction G\n      (V = intToReal a +ᵥ (Submodule.span ℝ lattice : Set (Fin n → ℝ))) →\n      (∀ x ∈ V, ∀ g : G, g • x ∈ V) →\n      (MulAction.orbit G (intToReal a) = intToReal a +ᵥ lattice) →\n      ∃ P : Set (Fin n → ℝ), P ⊆ V ∧ Bornology.IsBounded P ∧\n        (⋃ g : G, g • P) = V",
+  "solution": {
+    "problem_id": "mo-380746",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188857#proofs/mo-380746.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:13:55.644248+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:30Z"
+}

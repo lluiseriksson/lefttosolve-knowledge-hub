@@ -1,0 +1,37 @@
+{
+  "id": "mo-207739",
+  "title": "Obstruction to get a galois invariant cycle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/207739",
+  "module": "OMAStatements.S_mo_207739",
+  "file": "statements/mo-207739.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207739.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth projective variety over a finite field $k$, $G=Gal(\\bar{k}/k)$ and $\\Gamma\\in CH^i(\\bar{X})$ such that: \n\n• $cl(\\Gamma) \\in H_{et}^{2i}(\\bar{X},\\mathbb{Z}_l(i))^G$ and \n\n• $\\exists$ $N$ positive integer such that $N\\Gamma \\in CH^i(\\bar{X})^G$ \n\nDo we necessary have $\\Gamma \\in CH^i(\\bar{X})^G$? What might be the obstructions?",
+  "lean": "theorem main :\n    -- Part 1: General Exact Two-Layer Obstruction Theory\n    (∀ (G : Type) (grp : Grp G) (N CH H : Type) (ses : CycleSES grp N CH H),\n      (∀ Γ : CH, IsQuasiInvariant ses Γ →\n        ∃ c : G → N, IsCocycle ses.modN c ∧ IsConnectingCocycle ses Γ c ∧\n          (∃ k : Nat, 1 ≤ k ∧ ∀ g, nsmul ses.modN.ab k (c g) = ses.modN.ab.zero) ∧\n          (IsCoboundary ses.modN c ↔\n            ∃ Γ' : CH, IsGInv ses.modCH Γ' ∧ ses.cl.toFun Γ' = ses.cl.toFun Γ) ∧\n          (IsCoboundary ses.modN c →\n            ∃ (Γ' : CH) (Δ : N), IsGInv ses.modCH Γ' ∧ InDivisibleKernel ses Δ ∧\n              Γ = ses.modCH.ab.add Γ' (ses.ι.toFun Δ) ∧\n              (IsGInv ses.modCH Γ ↔ IsGInv ses.modN Δ))) ∧\n      (∀ Δ : N, InDivisibleKernel ses Δ →\n        IsQuasiInvariant ses (ses.ι.toFun Δ) ∧\n        (∀ c, IsConnectingCocycle ses (ses.ι.toFun Δ) c → IsCoboundary ses.modN c) ∧\n        (IsGInv ses.modCH (ses.ι.toFun Δ) ↔ IsGInv ses.modN Δ)) ∧\n      ((∀ Γ : CH, IsQuasiInvariant ses Γ → IsGInv ses.modCH Γ) ↔\n        (∀ Δ : N, InDivisibleKernel ses Δ → IsGInv ses.modN Δ) ∧\n        (∀ Γ c, IsQuasiInvariant ses Γ → IsConnectingCocycle ses Γ c →\n          IsCoboundary ses.modN c))) ∧\n    -- Part 2: Torsion-Free Rigidity & Vanishing Criteria\n    (∀ (G : Type) (grp : Grp G) (N CH H : Type) (ses : CycleSES grp N CH H),\n      (IsTorsionFree ses.modCH.ab →\n        ∀ Γ : CH, IsQuasiInvariant ses Γ → IsGInv ses.modCH Γ) ∧\n      (IsTorsionFree ses.modN.ab →\n        (∀ Δ : N, InDivisibleKernel ses Δ → IsGInv ses.modN Δ) ∧\n        ((∀ c : G → N, IsCocycle ses.modN c →\n            (∃ k : Nat, 1 ≤ k ∧ ∀ g, nsmul ses.modN.ab k (c g) = ses.modN.ab.zero) →\n            IsCoboundary ses.modN c) →\n          ∀ Γ : CH, IsQuasiInvariant ses Γ → IsGInv ses.modCH Γ))) ∧\n    -- Part 3: Concrete Elliptic Curve Counterexample E : y² = x³ - x over 𝔽_3 / 𝔽_9\n    (∃ ses : CycleSES z2Grp EPoint (EPoint × Int) Int,\n      ses.modN.ab.zero = EPoint.inf ∧\n      ses.modN.ab.add = eAdd ∧\n      ses.modN.ab.neg = eNeg ∧\n      ses.modN.act true = eFrob ∧\n      ses.ι.toFun = (fun P => (P, 0)) ∧\n      ses.cl.toFun = Prod.snd ∧\n      (∀ d : Int, IsGInv ses.modH d →\n        ∃ Γ' : EPoint × Int, IsGInv ses.modCH Γ' ∧ ses.cl.toFun Γ' = d) ∧\n      IsQuasiInvariant ses (ptP, 0) ∧\n      IsGInv ses.modCH (nsmul ses.modCH.ab 2 (ptP, 0)) ∧\n      nsmul ses.modCH.ab 4 (ptP, 0) = ses.modCH.ab.zero ∧\n      ¬ IsGInv ses.modCH (ptP, 0)) ∧\n    -- Part 4: Concrete Pure-First-Obstruction Counterexample (0 → ℤ/2ℤ → ℤ × ℤ/2ℤ → ℤ → 0)\n    (∃ ses : CycleSES z2Grp Bool (Int × Bool) Int,\n      ses.modCH.act = twistedAct ∧\n      ses.ι.toFun = (fun b => (0, b)) ∧\n      ses.cl.toFun = Prod.fst ∧\n      (∀ Δ : Bool, InDivisibleKernel ses Δ → IsGInv ses.modN Δ) ∧\n      IsQuasiInvariant ses (1, false) ∧\n      IsGInv ses.modCH (nsmul ses.modCH.ab 2 (1, false)) ∧\n      ¬ IsGInv ses.modCH (1, false) ∧\n      ∃ c : Bool → Bool, IsCocycle ses.modN c ∧\n        IsConnectingCocycle ses (1, false) c ∧ ¬ IsCoboundary ses.modN c)",
+  "solution": {
+    "problem_id": "mo-207739",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255207",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:23:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:07Z"
+}

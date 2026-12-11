@@ -1,0 +1,36 @@
+{
+  "id": "mo-200038",
+  "title": "Euler-Lagrange Equation and \"Eigen Value \"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/200038",
+  "module": "OMAStatements.S_mo_200038",
+  "file": "statements/mo-200038.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200038.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I posted this question on Math.SE, but I could not get any help. \n\nThe eigenvalue $\\lambda(t)$ is characterised as the minimum of the Rayleigh quotient (where $t$ is a scalar variable) \n$$R(u,\\Omega_t)= \\frac{\\int_{\\Omega_t} |\\nabla u|^2 dy }{\\int_{\\Omega_t} u^2 dy}$$ \ni.e. $\\lambda(\\Omega_t) = \\mathbf{min} \\{R(v, \\Omega_t) : v \\in H^{1,2}(\\Omega_t)\\}$ \nThe minimiser $u^*$ of the Rayleigh quotient satisfies :\n$$\\left. \\frac{d}{ds} R(u^* + s\\varphi) \\right \\vert_{s=0} =0 $$\nSolving it, the conditions I get are \n\n$$\\Delta u^* + \\lambda (\\Omega_t) u^* =0 \\quad \\textrm{in} \\quad \\Omega_t $$\n\n$$\\partial_{\\nu} u^* = 0 \\quad \\textrm{in} \\quad \\partial \\Omega_t$$\n\nSimilarly, I want to find the conditions that are\nfulfilled by the minimizer $u^*$ for the Rayleigh quotient defined as follows.\n\n$$R(u,\\Omega_t)= \\frac{\\int_{\\Omega_t} |\\nabla u|^2 dy + \\alpha \\oint_{\\partial \\Omega_t} u^2 dS}{\\left(\\int_{\\Omega_t} u^q dy \\right)^{2/q}}$$ \n\nMy attempt: we have $$\\lambda(x, \\Omega_t) = \\frac{\\int_{\\Omega_t} {\\mid \\nabla u(x) \\mid }^2 \\, dx + \\alpha \\oint_{\\partial \\Omega_t} u^2\\, ds} { \\left( \\int_{\\Omega_t} u^q \\, dx\\right )^{2/q}} $$ \n\nThe corresponding eigenvalue equation is given by the …",
+  "lean": "theorem main :\n    -- (1) Exact first variation HasDerivAt of the L^q-normalized Rayleigh quotient at s = 0.\n    (∀ (q : ℝ) (E N : ℝ → ℝ) (E' N' : ℝ),\n      0 < q → 0 < N 0 → HasDerivAt E E' 0 → HasDerivAt N N' 0 →\n      let lam := E 0 / (N 0) ^ (2 / q)\n      HasDerivAt (rayleighQuotient q E N)\n        ((E' - (2 / q) * lam * (N 0) ^ ((2 - q) / q) * N') / (N 0) ^ (2 / q)) 0 ∧\n      ((E' - (2 / q) * lam * (N 0) ^ ((2 - q) / q) * N') / (N 0) ^ (2 / q) = 0 ↔\n        E' = (2 / q) * lam * (N 0) ^ ((2 - q) / q) * N')) ∧\n    -- (2) Weak-to-strong equivalence: stationarity iff interior nonlinear PDE + Robin BC.\n    (∀ (Ω B V : Type) (D : RobinVariationalData Ω B V),\n      let lam := D.E0 / D.N0 ^ (2 / D.q)\n      D.IsStationary ↔\n        (∀ x : Ω, D.lapU x + lam * D.N0 ^ ((2 - D.q) / D.q) * D.uPow x = 0) ∧\n        (∀ y : B, D.dnuU y + D.α * D.trU y = 0)) ∧\n    -- (3) Exact 0-homogeneity, PDE scale-covariance, unit-norm/q=2 reduction, and necessity of N0 = 1.\n    (∀ (q c E0 N0 : ℝ), 0 < q → 0 < c → 0 < N0 →\n      (c ^ 2 * E0) / (c ^ q * N0) ^ (2 / q) = E0 / N0 ^ (2 / q) ∧\n      (c ^ q * N0) ^ ((2 - q) / q) * c ^ (q - 1) = c * N0 ^ ((2 - q) / q) ∧\n      ((N0 = 1 ∨ q = 2) → N0 ^ ((2 - q) / q) = 1) ∧\n      (E0 / N0 ^ (2 / q) ≠ 0 → q ≠ 2 → E0 = (E0 / N0 ^ (2 / q)) * N0 → N0 = 1)) ∧\n    -- (4) Explicit 1D Robin eigenfunction u(x) = cos(ω x) on [0, 1] with ω sin ω = α cos ω.\n    (∀ (ω α : ℝ), 0 < ω → ω * Real.sin ω = α * Real.cos ω →\n      let u : ℝ → ℝ := fun x => Real.cos (ω * x)\n      let du : ℝ → ℝ := fun x => -ω * Real.sin (ω * x)\n      let d2u : ℝ → ℝ := fun x => -(ω ^ 2) * Real.cos (ω * x)\n      let intU2 : ℝ := (1 + Real.sin (2 * ω) / (2 * ω)) / 2\n      let intDU2 : ℝ := ω ^ 2 * (1 - Real.sin (2 * ω) / (2 * ω)) / 2\n      (∀ x : ℝ, HasDerivAt u (du x) x ∧ HasDerivAt du (d2u x) x ∧ d2u x + ω ^ 2 * u x = 0) ∧\n      -du 0 = 0 ∧\n      du 1 + α * u 1 = 0 ∧\n      intDU2 + α * (u 1) ^ 2 = ω ^ 2 * intU2)",
+  "solution": {
+    "problem_id": "mo-200038",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255191",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:23:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-224155",
+  "title": "Centerless finite groups with exactly three prime divisors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/224155",
+  "module": "OMAStatements.S_mo_224155",
+  "file": "statements/mo-224155.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224155.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a centerless finitee group and $\\pi(G)=\\{p,q,r\\}$ be the set of prime divisors of $|G|$. I have some questions about these groups.\n\n• Is there any classification of such groups?\n\n• In what conditions, we can say that $G$ is solvable?\n\n• In what conditions, we can say that $G$ has a non-trivial normal abelian subgroup?\n\nMy main question is about arbitrary primes p,q and r. If the answer of the above questions are not known in general, one can answer my questions for centerless\n$\\{2,3,5\\}$-groups.",
+  "lean": "theorem main :\n    -- Part 1: General criteria for solvable and centerless finite groups\n    ((∀ (G : Type) [Group G] [Fintype G],\n        1 < Fintype.card G → Group.IsSolvable G → HasNontrivialNormalAbelianSubgroup G) ∧\n     (∀ (G : Type) [Group G] [Fintype G],\n        1 < Fintype.card G → IsCenterless G → 2 ≤ (primeDivisors G).card))\n    ∧\n    -- Part 2: Sufficient conditions for arbitrary `{p, q, r}`-groups\n    ((∀ (G : Type) [Group G] [Fintype G] (r : ℕ),\n        r ∈ primeDivisors G → HasNormalSylow r G → HasNontrivialNormalAbelianSubgroup G) ∧\n     (∀ (G : Type) [Group G] [Fintype G] (p q r : ℕ),\n        p.Prime → q.Prime → r.Prime → p ≠ q → p ≠ r → q ≠ r →\n        primeDivisors G = {p, q, r} →\n        ∀ (R : Sylow r G) [(R : Subgroup G).Normal],\n          HasNormalSylow q (G ⧸ (R : Subgroup G)) →\n          Group.IsSolvable G ∧ HasNontrivialNormalAbelianSubgroup G) ∧\n     (∀ (G : Type) [Group G] [Fintype G] (p q r : ℕ),\n        p.Prime → q.Prime → r.Prime → p < q → q < r →\n        Fintype.card G = p * q * r →\n        HasNormalSylow r G ∧ HasNontrivialNormalAbelianSubgroup G ∧ Group.IsSolvable G))\n    ∧\n    -- Part 3: Unboundedness and complete trichotomy for centerless `{2, 3, 5}`-groups\n    (∀ k : ℕ, 1 ≤ k →\n      (∃ (G : Type) (_ : Group G) (_ : Fintype G),\n          Fintype.card G = 30 ^ k ∧\n          primeDivisors G = {2, 3, 5} ∧\n          IsCenterless G ∧\n          Group.IsSolvable G ∧\n          HasNontrivialNormalAbelianSubgroup G) ∧\n      (∃ (G : Type) (_ : Group G) (_ : Fintype G),\n          Fintype.card G = 60 ^ k ∧\n          primeDivisors G = {2, 3, 5} ∧\n          IsCenterless G ∧\n          ¬ Group.IsSolvable G ∧\n          ¬ HasNontrivialNormalAbelianSubgroup G) ∧\n      (∃ (G : Type) (_ : Group G) (_ : Fintype G),\n          Fintype.card G = 30 * 60 ^ k ∧\n          primeDivisors G = {2, 3, 5} ∧\n          IsCenterless G ∧\n          ¬ Group.IsSolvable G ∧\n          HasNontrivialNormalAbelianSubgroup G))",
+  "solution": {
+    "problem_id": "mo-224155",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255189",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:23:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:29:51Z"
+}

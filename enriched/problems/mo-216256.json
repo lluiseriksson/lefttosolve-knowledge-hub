@@ -1,0 +1,36 @@
+{
+  "id": "mo-216256",
+  "title": "What's the relation between half-twists, star structures and bar involutions on Hopf algebras?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/216256",
+  "module": "OMAStatements.S_mo_216256",
+  "file": "statements/mo-216256.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-216256.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A star structure on a Hopf algebra is an antilinear antiautomorphism squaring to 1 and satisfying some further axioms. A Hopf algebra with a star structure is then a star algebra and a Hopf algebra in a compatible way.\n\nRecently, there's been research into half-twists on Hopf algebra. See for example the question 180˚ vs 360˚ Twists in String Diagrams for Ribbon Categories. Half-twists, or half-ribbon elements are implemented by an element $X$ such that $X^{-2}$ is a twist, or ribbon element and $(X^{-1} \\otimes X^{-1}) \\Delta X$ is the $R$-matrix.\n\nLooking at the example of $U_qsl(2)_\\mathbb{C}$ as the complexification of $U_qsu(1,1)$ with generators $K,E,F$ and real $q$, there is a star structure that satisfies $\\Delta \\circ * = (* \\otimes *) \\circ \\Delta$.\nIt has $K^* = K$, $E^* = -F$ and $F^* = -E$ (see e.g. Majid's book, pages 90 and 91, with different conventions). But also if we define $C_X(h) := X^{-1}hX$, then $C_X(K) = K^{-1}$, $C_X(E) = -F$ and $C_X(F) = -E$ according to Snyder and Tingley - The half-twist for $U_q(\\mathfrak g)$ representations.\n\nSurely this is no coincidence? But yet I can't find a mention of star structures in their article. It can't be that $C_X$ is …",
+  "lean": "theorem main :\n    -- Part 1: Naive 2-fold composition without the antipode forces commutativity.\n    (∀ (R : Type) (H : Type) [CommRing R] [StarRing R] [Ring H] [HopfAlgebra R H]\n        (qt : QuasitriangularStruct R H) (X : HalfTwist R H qt)\n        (s : HopfStarStructure R H) (b : BarInvolution R H),\n        ((∀ h : H, s.toFun h = halfTwistConj R H X (b.toFun h)) ∨\n         (∀ h : H, s.toFun h = b.toFun (halfTwistConj R H X h))) →\n        ∀ x y : H, x * y = y * x) ∧\n    -- Part 2: Structural properties of C_X and automatic bijectivity of S.\n    (∀ (R : Type) (H : Type) [CommRing R] [StarRing R] [Ring H] [HopfAlgebra R H]\n        (qt : QuasitriangularStruct R H) (X : HalfTwist R H qt),\n        (∀ h : H, halfTwistConj R H X h = (X.val : H) * h * ((X.val⁻¹ : Hˣ) : H)) ∧\n        (∀ h : H, halfTwistConj R H X (halfTwistConj R H X h) = h) ∧\n        (∀ x y : H, halfTwistConj R H X (x * y) =\n          halfTwistConj R H X x * halfTwistConj R H X y) ∧\n        (∀ h : H, comul (R := R) (halfTwistConj R H X h) =\n          TensorProduct.map (halfTwistConj R H X) (halfTwistConj R H X)\n            (TensorProduct.comm R H H (comul (R := R) h))) ∧\n        (∀ h : H, counit (R := R) (halfTwistConj R H X h) = counit (R := R) h) ∧\n        (∀ h : H, antipode R (halfTwistConj R H X (antipode R (halfTwistConj R H X h))) = h) ∧\n        (∀ h : H, halfTwistConj R H X (antipode R (halfTwistConj R H X (antipode R h))) = h)) ∧\n    -- Part 3: Exact general law β = C_X ∘ S ∘ *, centrality criterion for involutivity,\n    -- and symmetric bijection between X-compatible Type I star structures and bar involutions.\n    (∀ (R : Type) (H : Type) [CommRing R] [StarRing R] [Ring H] [HopfAlgebra R H]\n        (qt : QuasitriangularStruct R H) (X : HalfTwist R H qt),\n        (∀ s : HopfStarStructure R H,\n          (∃ β : AntilinearHopfEnd R H,\n            ∀ h : H, β.toFun h = halfTwistConj R H X (antipode R (s.toFun h))) ∧\n          ((∀ h : H,\n              halfTwistConj R H X\n                (antipode R (s.toFun (halfTwistConj R H X (antipode R (s.toFun h))))) = h) ↔\n            ∀ z : H,\n              ((X.val : H) * antipode R (s.toFun ((X.val⁻¹ : Hˣ) : H))) * z =\n                z * ((X.val : H) * antipode R (s.toFun ((X.val⁻¹ : Hˣ) : H)))) ∧\n          (∀ h : H, antipode R (s.toFun (antipode R (s.toFun h))) = h)) ∧\n        (∃ e : CompatibleStar R H qt X ≃ CompatibleBar R H qt X,\n          (∀ (s : CompatibleStar R H qt X) (h : H),\n            (e s).1.toFun h = halfTwistConj R H X (antipode R (s.1.toFun h))) ∧\n          (∀ (b : CompatibleBar R H qt X) (h : H),\n            (e.symm b).1.toFun h = halfTwistConj R H X (antipode R (b.1.toFun h))))) ∧\n    -- Part 4: Contrast with Type II Hopf *-structures (Δ ∘ * = (* ⊗ *) ∘ Δᵒᵖ).\n    (∀ (R : Type) (H : Type) [CommRing R] [StarRing R] [Ring H] [HopfAlgebra R H]\n        (qt : QuasitriangularStruct R H) (X : HalfTwist R H qt)\n        (s₂ : HopfStarStructureTypeII R H),\n        (∃ φ : AntilinearHopfEnd R H, ∀ h : H, φ.toFun h = antipode R (s₂.toFun",
+  "solution": {
+    "problem_id": "mo-216256",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255246",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:23:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:31:00Z"
+}

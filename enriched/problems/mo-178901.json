@@ -1,0 +1,36 @@
+{
+  "id": "mo-178901",
+  "title": "What is the abutment filtration of the second spectral sequence of hypercohomology?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/178901",
+  "module": "OMAStatements.S_mo_178901",
+  "file": "statements/mo-178901.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178901.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been recently learning about spectral sequences, following mainly Illusie's notes and EGA, and I am about to write some expository notes, but there are still some points that I was not able to justify. One of them is the following: let $\\mathcal{A},\\mathcal{B}$ be two abelian categories and let $T:\\mathcal{A} \\to \\mathcal{B}$ be an additive functor. Assume that $\\mathcal{A}$ has enough injectives and that $\\mathbf{D}^+(\\mathcal{B})$ exists. Therefore $T$ has a right derived functor $\\mathbf{R}T : \\mathbf{D}^+(\\mathcal{A}) \\to \\mathbf{D}^+(\\mathcal{B})$ and we will denote by $\\mathbf{R}^i T$ the composition of $\\mathbf{R}T$ and the cohomology functor $H^i : \\mathbf{D}^+(\\mathcal{B}) \\to \\mathcal{B}$.\n\nGiven $K \\in \\mathbf{D}^+(\\mathcal{A})$, it is possible to construct two biregular spectral sequences abutting to the hypercohomology $\\mathbf{R}^*T(K)$. The first one has $E_1$ term $R^qT(K^p)$ and its abutment filtration is given by \n$$ 'F^p(\\mathbf{R}^nT(K)) = \\text{Im}(\\mathbf{R}^nT(\\sigma_{\\geq p}K) \\to \\mathbf{R}^nT(K)), $$\nwhere $\\sigma_{\\geq p}K$ denotes the naive truncation of $K$.\n\nThe second one has $E_2$ term $R^pT(H^qK)$ and Illusie claims (p.189 of the …",
+  "lean": "theorem main :\n    (∀ (C : CochainComplex.{u}) (F : CochainFiltration C) (p : ℤ) (n : ℕ) (c : Cohomology C n),\n      abutmentFiltration C (decFiltration C F) p n c ↔\n        abutmentFiltration C F (p + (n : ℤ)) n c) ∧\n    (∀ (C : CochainComplex.{u}) (F : CochainFiltration C) (r : ℕ) (hr : 1 ≤ r) (p : ℤ) (n : ℕ),\n      Function.Bijective (decSpectralPageMap C F r hr p n)) ∧\n    (∀ (A : Bicomplex.{u}) (k : ℤ) (n : ℕ) (x : (totalComplex A).obj n),\n      (decFiltration (totalComplex A) (secondFiltration A)).mem (-k) n x ↔\n        ∃ y : (totalComplex (canonTruncBicomplex A k)).obj n,\n          (totalComplexMap (canonTruncIncl A k)).f n y = x) ∧\n    (∀ (A : Bicomplex.{u}) (p : ℤ) (n : ℕ) (c : Cohomology (totalComplex A) n),\n      abutmentFiltration (totalComplex A) (secondFiltration A) p n c ↔\n        ∃ c' : Cohomology (totalComplex (canonTruncBicomplex A ((n : ℤ) - p))) n,\n          cohomologyMap (totalComplexMap (canonTruncIncl A ((n : ℤ) - p))) n c' = c) ∧\n    (∀ (K : CochainComplex.{u}) (CE : CartanEilenbergResolution K) (T : AdditiveFunctor.{u})\n        (p : ℤ) (n : ℕ) (c : Cohomology (totalComplex (mapBicomplex T CE.L)) n),\n      abutmentFiltration (totalComplex (mapBicomplex T CE.L))\n        (firstFiltration (mapBicomplex T CE.L)) p n c ↔\n        ∃ c' : Cohomology (totalComplex (mapBicomplex T (naiveTruncBicomplex CE.L p))) n,\n          cohomologyMap (totalComplexMap (mapBicomplexMap T (naiveTruncIncl CE.L p))) n c' = c) ∧\n    (∀ (K : CochainComplex.{u}) (CE : CartanEilenbergResolution K) (T : AdditiveFunctor.{u})\n        (p : ℤ) (n : ℕ) (c : Cohomology (totalComplex (mapBicomplex T CE.L)) n),\n      abutmentFiltration (totalComplex (mapBicomplex T CE.L))\n        (secondFiltration (mapBicomplex T CE.L)) p n c ↔\n        ∃ c' : Cohomology (totalComplex (mapBicomplex T (canonTruncBicomplex CE.L ((n : ℤ) - p)))) n,\n          cohomologyMap (totalComplexMap (mapBicomplexMap T (canonTruncIncl CE.L ((n : ℤ) - p)))) n c' = c) ∧\n    (∀ (A : Bicomplex.{u}) (p q : ℕ),\n      Function.Bijective (secondSpectralE2Map A p q)) ∧\n    (∀ (K : CochainComplex.{u}) (CE : CartanEilenbergResolution K) (T : AdditiveFunctor.{u})\n        (p q : ℕ),\n      Function.Bijective (cohomologyMap (ceHorizCohomMap CE T q) p))",
+  "solution": {
+    "problem_id": "mo-178901",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255220",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:23:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:12Z"
+}

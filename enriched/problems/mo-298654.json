@@ -1,0 +1,37 @@
+{
+  "id": "mo-298654",
+  "title": "How to write down the connection morphism in the long exact sequence in Čech cohomology explicitly in this specific case?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/298654",
+  "module": "OMAStatements.S_mo_298654",
+  "file": "statements/mo-298654.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298654.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix an integer $k$. Let $X=G/P$ be a complex rational homogeneous variety. I assume here $G$ is a simply connected semi simple complex Lie group and $P=P_k$ is a maximal parabolic subgroup defined by dropping the $k$-th simple root (Assume we have chosen and fixed a Borel subgroup to avoid ambiguity, and we use Bourbaki convention about the order of simple roots).\n\nI want to compute the cohomology of the homogeneous bundle $T_X\\otimes L^{-\\lambda_k}$ over $X$. Here, $T_X$ is the tangent bundle while $L^{-\\lambda_k}$ is the line bundle corresponding to the 1-dimensional $P$-representation with character induced by $\\lambda_k$. For example, if $X$ is a Grassmannian variety embedded into a projective space using Plücker embedding, then $L^{-\\lambda_k}$ is just $\\mathcal O(-1)$.\n\nMy strategy is to use Borel Weil Bott theorem. But $T_X$ is not irreducible in general (i.e. The $P$-representation $\\mathfrak{g/p}$ is not irreducible), so is not $T_X\\otimes L^{-\\lambda_k}$. Hence, I have to find a $P$-representation filtration of $\\mathfrak{g/p}$, say $0\\subset s_1\\subset s_2\\subset\\ldots\\subset s_r=\\mathfrak{g/p}$ with quotients $T_i$ irreducible $P$-representations. We shall use the same …",
+  "lean": "theorem main :\n    (∀ (K : Type*) [Field K] (I : Type*) (A B C : CoverPresheaf K I)\n      (ι : CoverMap A B) (π : CoverMap B C),\n      ShortExactCover ι π →\n      ∃ δ : KLin (CechH0 C) (CechH1 A),\n        IsCechConnecting ι π δ ∧\n        (∀ δ' : KLin (CechH0 C) (CechH1 A), IsCechConnecting ι π δ' →\n          ∀ c, δ'.toFun c = δ.toFun c) ∧\n        Function.Injective (cechH0Map ι).toFun ∧\n        (∀ b, (cechH0Map π).toFun b = 0 ↔ ∃ a, (cechH0Map ι).toFun a = b) ∧\n        (∀ c, δ.toFun c = 0 ↔ ∃ b, (cechH0Map π).toFun b = c) ∧\n        (∀ a, (cechH1Map ι).toFun a = 0 ↔ ∃ c, δ.toFun c = a) ∧\n        (∀ b, (cechH1Map π).toFun b = 0 ↔ ∃ a, (cechH1Map ι).toFun a = b)) ∧\n    (∀ (K : Type*) [Field K] (I : Type*) (A B C : CoverPresheaf K I)\n      (ι : CoverMap A B) (π : CoverMap B C) (δ : KLin (CechH0 C) (CechH1 A))\n      (c₀ : (CechH0 C).carrier) (a₀ : (CechH1 A).carrier),\n      ShortExactCover ι π →\n      IsCechConnecting ι π δ →\n      (∀ a : (CechH0 A).carrier, a = 0) →\n      (∀ c : (CechH1 C).carrier, c = 0) →\n      IsOneDim (CechH0 C) c₀ →\n      IsOneDim (CechH1 A) a₀ →\n      (δ.toFun c₀ = 0 ↔ ∃ b : (CechH0 B).carrier, (cechH0Map π).toFun b = c₀) ∧\n      (δ.toFun c₀ ≠ 0 ↔ Function.Bijective δ.toFun) ∧\n      (Function.Bijective δ.toFun ↔\n        (∀ b : (CechH0 B).carrier, b = 0) ∧ (∀ b : (CechH1 B).carrier, b = 0))) ∧\n    (∀ (K : Type*) [Field K] (l : ℕ) (hl : 2 ≤ l), (2 : K) ≠ 0 →\n      HasGrade (-2) (lowestRootVec K l hl) ∧\n      (∀ Z : SoOdd K l, HasGrade (-2) Z →\n        ∃ c : K, ∀ a b, Z.1 a b = c * (lowestRootVec K l hl).1 a b) ∧\n      (¬ ∃ Z : SoOdd K l, IsParabolicInvariantLift hl Z)) ∧\n    (∀ (K : Type*) [Field K] (l : ℕ) (hl : 2 ≤ l), (2 : K) ≠ 0 →\n      ∀ (I : Type*) (A B C : CoverPresheaf K I)\n        (ι : CoverMap A B) (π : CoverMap B C) (δ : KLin (CechH0 C) (CechH1 A))\n        (c₀ : (CechH0 C).carrier) (a₀ : (CechH1 A).carrier),\n        ShortExactCover ι π →\n        IsCechConnecting ι π δ →\n        (∀ a : (CechH0 A).carrier, a = 0) →\n        (∀ c : (CechH1 C).carrier, c = 0) →\n        IsOneDim (CechH0 C) c₀ →\n        IsOneDim (CechH1 A) a₀ →\n        ((∃ b : (CechH0 B).carrier, (cechH0Map π).toFun b = c₀) →\n          ∃ Z : SoOdd K l, IsParabolicInvariantLift hl Z) →\n        Function.Bijective δ.toFun ∧\n        (∀ b : (CechH0 B).carrier, b = 0) ∧\n        (∀ b : (CechH1 B).carrier, b = 0))",
+  "solution": {
+    "problem_id": "mo-298654",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255256",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:23:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:40Z"
+}

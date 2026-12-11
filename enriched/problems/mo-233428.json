@@ -1,0 +1,37 @@
+{
+  "id": "mo-233428",
+  "title": "Enumerating the number of degree d curves tangent to a planar conic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/233428",
+  "module": "OMAStatements.S_mo_233428",
+  "file": "statements/mo-233428.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233428.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is based on a special case of the Coparaso Harris formula, as described in Counting curves on rational surfaces - R. Vakil.\n\nLet $E$ be a non-singular planar conic.\n\nThen every degree $d$ curve intersects it in $2d$ points (with mult.). Let us focus only on rational irreducible curves that have only simple tangencies with $E$ - these intersect $E$ at exactly $d$ points, each with multiplicity 2. If we fix $d-r$ of the intersection points-$\\{p_i\\}$ then it turns out that (using stable map terminology) the dimension of the moduli space of stable maps in $\\overline{\\mathcal{M}}_{0,d-r}(\\mathbb{P}^2,dL)$ that map to curves satisfying our conditions (with the $k$-th marked point going to $p_k$) is $d+r-1$.\n\nFixing $d+r-1$ generic points on the plane for the curves to pass through, we are left with a finite set of points - $(d-r)!N^d(r)$ points to be exact. \n\n$N^d(r)$ is the enumerative constant that counts the number of rational curves of degree $d$ which intersect $E$ only at simple tangencies, $d-r$ of them are fixed. \n\nI'm looking for an asympotic upper bound for the sequence $N^d(r)$, $0\\leq r\\leq d$ as $d\\to\\infty$.\n\nIt turns out that there is a recursive formula …",
+  "lean": "theorem main :\n    (∀ b : ℕ → ℝ, (∀ d, 0 ≤ b d) →\n      ∃! N : ℕ → ℕ → ℝ,\n        SatisfiesCHRecurrence N ∧\n        (∀ d, 1 ≤ d → N d 0 = b d) ∧\n        (∀ d r, d = 0 ∨ d < r → N d r = 0)) ∧\n    (∀ N : ℕ → ℕ → ℝ,\n      SatisfiesCHRecurrence N →\n      (∃ M0 B0 : ℝ, 0 < M0 ∧ 0 < B0 ∧\n        ∀ d, 1 ≤ d → N d 0 ≤ M0 * B0 ^ d * ((d - 1).factorial : ℝ)) →\n      (∃ C : ℝ, 1 ≤ C ∧\n        ∀ d r, 1 ≤ d → r ≤ d → N d r ≤ C ^ d * ((d + r - 1).factorial : ℝ)) ∧\n      (∃ K : ℝ, 0 ≤ K ∧\n        ∀ d r, 1 ≤ d → r ≤ d →\n          Real.log (N d r) ≤ 2 * (d : ℝ) * Real.log (d : ℝ) + K * (d : ℝ)) ∧\n      (∀ ε : ℝ, 0 < ε →\n        ∃ D : ℕ, 2 ≤ D ∧\n          ∀ d r, D ≤ d → r ≤ d →\n            Real.log (N d r) / (2 * (d : ℝ) * Real.log (d : ℝ)) ≤ 1 + ε))",
+  "solution": {
+    "problem_id": "mo-233428",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255218",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:23:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-294361",
+  "title": "What do I know about a group if its representations are filtered?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/294361",
+  "module": "OMAStatements.S_mo_294361",
+  "file": "statements/mo-294361.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294361.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be an affine group scheme over a field.\n\nSay that, for every finite-dimensional representation of $G$, I have a $\\mathbb{Z}$-grading on the underlying vector space, compatible with tensor products, with the property that every $G$-equivariant map is graded. Then by abstract Tannaka duality I have a map of group schemes $\\mathbb{G}_m\\to G$.\n\nNow instead of a grading, say I have a $\\mathbb{Z}$-indexed filtration, compatible with tensor products, such that every $G$-equivariant map $f:V\\to W$ strictly preserves the filtration, meaning for all $n\\in\\mathbb{Z}$,\n$$\nf\\big(\\mathrm{Fil}^n V\\big)=f(V)\\cap\\mathrm{Fil}^n W.\n$$\nWhat does this tell me about $G$?",
+  "lean": "theorem main :\n    (∀ (k V W : Type) [CommRing k] [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]\n      (FV : BoundedFiltration k V) (FW : BoundedFiltration k W) (f : V →ₗ[k] W),\n      (∀ n : ℤ, (FV.fil n).map f ≤ FW.fil n) →\n      ((∀ n : ℤ, (FV.fil n).map f = LinearMap.range f ⊓ FW.fil n) ↔\n        (∀ (n : ℤ) (v : V), v ∈ FV.fil n → f v ∈ FW.fil (n + 1) →\n          ∃ z : V, f z = 0 ∧ z ∈ FV.fil n ∧ v - z ∈ FV.fil (n + 1)))) ∧\n    (∀ (k V : Type) [CommRing k] [AddCommGroup V] [Module k V]\n      (F : BoundedFiltration k V) (S : Splitting F),\n      ∃ lam : kˣ →* (V ≃ₗ[k] V),\n        (∀ t : kˣ, (lam t).toLinearMap = cocharacterMap S t) ∧\n        (∀ (t : kˣ) (m : ℤ) (v : V), lam t (S.proj m v) = ((t ^ m : kˣ) : k) • S.proj m v) ∧\n        (∀ t : kˣ, InLevi S (lam t)) ∧\n        (∀ (g : V ≃ₗ[k] V) (t : kˣ), InLevi S g → g * lam t = lam t * g)) ∧\n    (∀ (k V : Type) [CommRing k] [AddCommGroup V] [Module k V]\n      (F : BoundedFiltration k V) (S : Splitting F),\n      InParabolic F 1 ∧\n      (∀ g h, InParabolic F g → InParabolic F h → InParabolic F (g * h)) ∧\n      (∀ g, InParabolic F g → InParabolic F g⁻¹) ∧\n      InUnipotent F 1 ∧\n      (∀ g h, InUnipotent F g → InUnipotent F h → InUnipotent F (g * h)) ∧\n      (∀ g, InUnipotent F g → InUnipotent F g⁻¹) ∧\n      (∀ p u, InParabolic F p → InUnipotent F u → InUnipotent F (p * u * p⁻¹)) ∧\n      (∀ u, InUnipotent F u → (u.toLinearMap - LinearMap.id) ^ (F.hi - F.lo).toNat = 0) ∧\n      InLevi S 1 ∧\n      (∀ g h, InLevi S g → InLevi S h → InLevi S (g * h)) ∧\n      (∀ g, InLevi S g → InLevi S g⁻¹) ∧\n      (∀ g, InLevi S g → InParabolic F g) ∧\n      (∀ p, InParabolic F p →\n        ∃! lu : (V ≃ₗ[k] V) × (V ≃ₗ[k] V),\n          InLevi S lu.1 ∧ InUnipotent F lu.2 ∧ p = lu.1 * lu.2)) ∧\n    (∀ (k V : Type) [CommRing k] [AddCommGroup V] [Module k V]\n      (F : BoundedFiltration k V) (S S' : Splitting F),\n      ∃! u : V ≃ₗ[k] V,\n        InUnipotent F u ∧\n        (∀ m : ℤ, u.toLinearMap.comp (S.proj m) = (S'.proj m).comp u.toLinearMap) ∧\n        (∀ t : kˣ, cocharacterMap S' t =\n          u.toLinearMap.comp ((cocharacterMap S t).comp u.symm.toLinearMap)))",
+  "solution": {
+    "problem_id": "mo-294361",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255261",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:26:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:30:38Z"
+}
