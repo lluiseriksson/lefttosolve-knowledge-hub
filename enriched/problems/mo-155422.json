@@ -1,0 +1,36 @@
+{
+  "id": "mo-155422",
+  "title": "Homotopy category of groupoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/155422",
+  "module": "OMAStatements.S_mo_155422",
+  "file": "statements/mo-155422.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-155422.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The nlab Ho(Cat) page says: morphisms in the homotopy category of groupoids $Ho(Gpd)$, have two equivalent description: \n\n• iso-classes of functors.\n\n• formally invert equivalence functors (i.e. localization).\n\nMy naive question I: what if we do (1.) and (2.) at the same time? \n\nBasically, we do (1.) at first step, yielding $ho(Gpd)$. Then do (2.), localizing at equivalence (notice: iso-class preserve equivalences). \n\nAs Fernando Muro remarked, we obtain nothing new. Since any equivalence functor is a invertible up to natural transformation. This is only true for Sets-theoretic groupoids. \n\nIf we consider topological groupoids or Lie groupoids, an equivalent functor (modified internally) may not be invertible up to natural transformation. Therefore, we do get something new. \n\nFor topological groupoids or Lie groupoids, perform (1) and (2) we obtain a category which can equally given by calculus of fractions, so the localization functor $ho(Gpd)\\to ho(Gpd)(W^{-1})$ preserves limit. Where $ho(Gpd)$ is the category obtained by applying (1). If I am not wrong, the comma groupoid gives a pullback in $ho(Gpd)$.\n\nIf we keep natural transformation, only formally invert equivalence …",
+  "lean": "theorem main :\n    (∀ (G H : SmallGroupoid) (F : G.obj ⥤ H.obj),\n      F.IsEquivalence ↔ IsIso (hoQuotient.map F)) ∧\n    (∀ (C : Type 1) [Category.{0, 1} C] (Φ : SmallGroupoid ⥤ C),\n      (∀ (G H : SmallGroupoid) (F : G.obj ⥤ H.obj), F.IsEquivalence → IsIso (Φ.map F)) →\n        (∀ (G H : SmallGroupoid) (F₁ F₂ : G.obj ⥤ H.obj),\n          Nonempty (F₁ ≅ F₂) → Φ.map F₁ = Φ.map F₂) ∧\n        ∃! (Ψ : HoGpd ⥤ C), hoQuotient ⋙ Ψ = Φ) ∧\n    (∃ (G₁ G₂ H : SmallGroupoid) (F₁ : G₁.obj ⥤ H.obj) (F₂ : G₂.obj ⥤ H.obj),\n      ¬ IsPullbackSquare\n          (hoQuotient.map F₁) (hoQuotient.map F₂)\n          (hoQuotient.map (isoCommaFst F₁ F₂)) (hoQuotient.map (isoCommaSnd F₁ F₂))) ∧\n    (∃ (A B D : HoGpd) (f : A ⟶ D) (g : B ⟶ D),\n      ¬ ∃ (P : HoGpd) (p₁ : P ⟶ A) (p₂ : P ⟶ B), IsPullbackSquare f g p₁ p₂)",
+  "solution": {
+    "problem_id": "mo-155422",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252036",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:24:14.905875+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:29Z"
+}

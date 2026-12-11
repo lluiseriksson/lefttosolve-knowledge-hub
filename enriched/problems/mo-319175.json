@@ -1,0 +1,26 @@
+{
+  "id": "mo-319175",
+  "title": "Gaussian square-free moat",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/319175",
+  "module": "OMAStatements.S_mo_319175",
+  "file": "statements/mo-319175.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319175.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a sequence $\\{z_n\\}_{n=1}^\\infty$ of distinct square-free\n Gaussian integers with $$\\sup_{n \\geq 1} |z_{n+1} - z_n| < \\infty ?$$\n\nFor the analogous problem with Gaussian primes instead, click here.",
+  "lean": "theorem main : ∃ z : ℕ → GaussianInt, Function.Injective z ∧ (∀ n, Squarefree (z n)) ∧\n    ∃ C : ℕ, ∀ n, sqMod (z (n + 1) - z n) ≤ (C : ℤ)",
+  "solution": null,
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:40:25Z"
+}

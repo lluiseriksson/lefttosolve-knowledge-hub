@@ -1,0 +1,36 @@
+{
+  "id": "mo-127980",
+  "title": "Relationship of additive and triangulated structures in the triangulated cateogry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/127980",
+  "module": "OMAStatements.S_mo_127980",
+  "file": "statements/mo-127980.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-127980.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the triangulated category $T$, say we have two distinguished triangles: $$X \\xrightarrow{f} Y \\rightarrow C_f \\rightarrow X[1], $$ $$ X \\xrightarrow{g} Y \\rightarrow C_g \\rightarrow X[1]$$ Of course these data uniquely determines the triangele $$X \\xrightarrow{f+g} Y \\rightarrow C_{f+g} \\rightarrow X[1]$$ The natural question is if one can write down some kind of \"reasonable\" relationship between $C_{f+g}$ and $C_{f}$ and $C_{g}$? (seems like natural approach $f+g=\\triangledown \\circ (f\\oplus g) \\circ \\triangle$ does not lead to anything reasonable. Maybe the fact that cone construction is not functorial, does not allow the nice interplay between additive and triangulated structures)",
+  "lean": "theorem main :\n ∀ (T : Type u) [Category.{v} T] [Preadditive T] [HasZeroObject T]\n [HasBinaryBiproducts T] [HasShift T ℤ] [∀ n : ℤ, (shiftFunctor T n).Additive]\n [Pretriangulated T] [IsTriangulated T]\n (X Y : T) (f g : X ⟶ Y)\n (C : Fin 3 → T) (v : ∀ i, Y ⟶ C i)\n (w : ∀ i, C i ⟶ (shiftFunctor T 1).obj X),\n (∀ i, Triangle.mk (C := T) (![f, g, f + g] i) (v i) (w i) ∈ distinguishedTriangles (C := T)) →\n ∃ (D : T) (a : (Y ⊞ Y) ⟶ D) (b : D ⟶ (shiftFunctor T 1).obj X),\n Triangle.mk (biprod.lift f g) a b ∈ distinguishedTriangles (C := T) ∧\n ∀ i : Fin 3, ∃ (u : D ⟶ C i) (z : C i ⟶ (shiftFunctor T 1).obj Y),\n let p : (Y ⊞ Y) ⟶ Y := ![biprod.fst, biprod.snd, biprod.desc (𝟙 Y) (𝟙 Y)] i\n let k : Y ⟶ (Y ⊞ Y) := ![biprod.inr, biprod.inl, biprod.lift (𝟙 Y) (-𝟙 Y)] i\n let t := -(shiftFunctor T 1).map k\n Triangle.mk u z (t ≫ (shiftFunctor T 1).map a) ∈ distinguishedTriangles (C := T) ∧\n a ≫ u = p ≫ v i ∧ u ≫ w i = b ∧ v i ≫ z = 0 ∧\n w i ≫ (shiftFunctor T 1).map (biprod.lift f g) = z ≫ t",
+  "solution": {
+    "problem_id": "mo-127980",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251990",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:24:15.039165+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:27Z"
+}

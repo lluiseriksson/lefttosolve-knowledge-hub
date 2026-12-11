@@ -1,0 +1,36 @@
+{
+  "id": "mo-150945",
+  "title": "Strength of claims about extensions of partial preorders and orders to linear ones",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/150945",
+  "module": "OMAStatements.S_mo_150945",
+  "file": "statements/mo-150945.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-150945.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider these two axioms:\n\n• Every partial order extends to a linear order.\n\n• Every partial preorder (reflexive and transitive relation) extends to a linear preorder while preserving strict orderings: i.e., whenever $x<y$ (namely: $x\\lesssim y$ but not $y\\lesssim x$) holds in the original order, it holds in the extended order.\n\nQuestion: Does 2 imply 1 in ZF?\n\nNotes:\n\nA. In ZF, Boolean Prime Ideal implies 1 (but not conversely if ZF is consistent), and 1 implies 2 (take the quotient of the preordered set under $\\sim$, where $x\\sim y$ iff $x\\lesssim y$ and $y\\lesssim x$, and apply 1).\n\nB. Also, 2+(every set has a linear order) implies 1. (Use 2 to extend the partial order $\\le$ to a total preorder $\\lesssim$ preserving strict orderings. We now need to turn $\\lesssim$ into a linear order. To do that, we just need to linearly order within each equivalence class under $\\sim$. Do that by taking a linear order on the whole set and using that to induce the order in each equivalence class---though not between them.)\n\nC. Claim 2 implies Banach-Tarski and thus the existence of nonmeasurable sets (Pawlikowski's proof of Banach-Tarski from Hahn-Banach can be adapted), and hence 2 is not …",
+  "lean": "theorem main :\n    (OrderExtensionPrinciple → PreorderExtensionPrinciple) ∧\n    (PreorderExtensionPrinciple → OrderingPrinciple → OrderExtensionPrinciple) ∧\n    (PreorderExtensionPrinciple ↔ PreorderExtensionOnPartialOrders) ∧\n    (∀ (α : Type) (r s t : α → α → Prop),\n      IsPartialOrderRel r →\n      IsTotalPreorderRel s →\n      ExtendsStrict r s →\n      (∀ x, t x x) →\n      (∀ x y z, s x y → s y z → s z x → t x y → t y z → t x z) →\n      (∀ x y, s x y → s y x → t x y → t y x → x = y) →\n      (∀ x y, s x y → s y x → t x y ∨ t y x) →\n      ∃ L : α → α → Prop, IsLinearOrderRel L ∧ ∀ x y, r x y → L x y)",
+  "solution": {
+    "problem_id": "mo-150945",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252044",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:27:16.268297+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:14Z"
+}

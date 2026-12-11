@@ -1,0 +1,36 @@
+{
+  "id": "mo-315890",
+  "title": "Uniform homeomorphism of Frechet nuclear spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/315890",
+  "module": "OMAStatements.S_mo_315890",
+  "file": "statements/mo-315890.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a Frechet space X which is uniformly homeomorphic with a nuclear (Frechet) space, does it follow that X is also nuclear?",
+  "lean": "theorem main :\n    ∀ {𝕜 : Type u} [RCLike 𝕜] {X : Type v} {Y : Type w},\n    ∀ [AddCommGroup X] [Module 𝕜 X] [UniformSpace X] [IsUniformAddGroup X]\n      [TopologicalSpace.MetrizableSpace X] [CompleteSpace X] [PolynormableSpace 𝕜 X],\n    ∀ [AddCommGroup Y] [Module 𝕜 Y] [UniformSpace Y] [IsUniformAddGroup Y]\n      [TopologicalSpace.MetrizableSpace Y] [CompleteSpace Y] [PolynormableSpace 𝕜 Y],\n    X ≃ᵤ Y → IsNuclear (𝕜 := 𝕜) (E := Y) → IsNuclear (𝕜 := 𝕜) (E := X)",
+  "solution": {
+    "problem_id": "mo-315890",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251977",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:24:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:31Z"
+}

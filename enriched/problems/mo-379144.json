@@ -1,0 +1,36 @@
+{
+  "id": "mo-379144",
+  "title": "Is the secondary Euler characteristic a categorical trace?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/379144",
+  "module": "OMAStatements.S_mo_379144",
+  "file": "statements/mo-379144.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379144.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Context: The ordinary Euler characteristic of a complex (satisfying appropriate finiteness conditions so that all cohomology groups are finite-dimensional over some field ''k'', say, and only finitely many are nonzero) is defined as\n$$\\chi(X) = \\sum (-1)^n \\dim H^n(X)$$\nIn fact, this is an example of a categorical trace, namely $\\chi(X)$ is the dimension of $X$, where dimension refers to the trace of the identity, and trace refers to the trace of an endomorphism of a dualizable object (see e.g. this survey by Ponto and Shulman. Indeed, a complex as above, i.e., a perfect complex, is precisely a dualizable object in the derived category of $k$-vector spaces:\n$$\\chi(X) = \\mathrm{tr} (X \\stackrel{id} \\to X).$$\n\nThe secondary (and similarly, higher) Euler characteristic is defined as\n$$\\chi_2(X) := \\sum (-1)^n n \\dim H^n(X).$$\nIt appears in many places, surveyed e.g. by Ramachandran in Higher Euler Characteristics.\n\nQuestion: Is the secondary (and higher) Euler characteristic also an example of a categorical trace?",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] (S : Finset ℤ) (b : ℤ → ℕ) (w : ℤ → ℤ) (x : K),\n  let I := (n : ↥S) × Fin (b n)\n  let deg : I → ℤ := fun i => i.1.val\n  cap K I (braid K I deg (weighted K I deg w (cup K I x))) =\n    ((∑ n ∈ S, sign n * w n * (b n : ℤ) : ℤ) : K) * x",
+  "solution": {
+    "problem_id": "mo-379144",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251860",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:16:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:35:44Z"
+}

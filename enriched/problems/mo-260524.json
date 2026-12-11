@@ -1,0 +1,37 @@
+{
+  "id": "mo-260524",
+  "title": "Is the limit of classical Laver tables connected anywhere?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/260524",
+  "module": "OMAStatements.S_mo_260524",
+  "file": "statements/mo-260524.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260524.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_{n}=(\\{1,\\dots,2^{n}\\},*_{n})$ be the $n$-th classical Laver table. Then $*_{n}$ is the unique operation on $\\{1,\\dots,2^{n}\\}$ where $x*_{n}(y*_{n}z)=(x*_{n}y)*_{n}(x*_{n}z)$ and\n$x*_{n}1=x+1\\mod 2^{n}$ whenever $x,y,z\\in A_{n}$.\n\nLet $L_{n}:\\{0,\\dots,2^{n}-1\\}\\rightarrow\\{0,\\dots,2^{n}-1\\}$ be the mapping that reverses the ordering of the digits in the binary expansion of the number in $\\{0,\\dots,2^{n}-1\\}$. More explicitly,\n$$L_{n}(\\sum_{k=0}^{n-1}2^{k}a_{k})=\\sum_{k=0}^{n-1}2^{n-1-k}a_{k}$$\nwhenever $a_{0},\\dots,a_{n-1}\\in\\{0,1\\}$.\n\nLet $L_{n}^{\\sharp}:\\{1,\\dots,2^{n}\\}\\rightarrow\\{1,\\dots,2^{n}\\}$ be the mapping where $L_{n}^{\\sharp}(x)=L_{n}(x-1)+1$. Define a binary operation $\\#_{n}$ on $\\{1,...,2^{n}\\}$ by $$x\\#_{n}y=L_{n}^{\\sharp}(L_{n}^{\\sharp}(x)*_{n}L_{n}^{\\sharp}(y)).$$\n\nLet $$C_{n}=\\{(2^{-n}\\cdot x,2^{-n}\\cdot(x\\#_{n}y))\\mid x,y\\in\\{1,\\dots,2^{n}\\}\\}.$$ Then $C_{n}\\subseteq[0,1]\\times[0,1]$ for all $n$. Furthermore, if we give the hyperspace $H([0,1]^{2})$ (where $H(X)$ is the collection of all closed subsets of $X$) the Hausdorff distance metric, then $C_{n}\\rightarrow C$ for some compact space $C$. The following 512x512 image is an image of the compact space …",
+  "lean": "theorem main :\n    ∀ op : (n : ℕ) → Entry n → Entry n → Entry n,\n      (∀ n, IsLaverTable (op n)) →\n      ∀ C : Set Plane, IsCompact C →\n        Tendsto (fun n => Metric.hausdorffEDist (tablePlot (op n)) C) atTop (𝓝 0) →\n        (∀ U : Set C, IsOpen U → ¬ IsConnected U ∧ ¬ IsPathConnected U) ∧\n        (∀ x : C, interior (connectedComponent x) = ∅ ∧ interior (pathComponent x) = ∅) ∧\n        (∀ x : C, connectedComponent x ≠ {x} ∧ pathComponent x ≠ {x})",
+  "solution": {
+    "problem_id": "mo-260524",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252009",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:24:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:45Z"
+}

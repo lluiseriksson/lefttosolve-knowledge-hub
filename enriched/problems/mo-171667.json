@@ -1,0 +1,37 @@
+{
+  "id": "mo-171667",
+  "title": "C*-algebras and bounded relations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/171667",
+  "module": "OMAStatements.S_mo_171667",
+  "file": "statements/mo-171667.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-171667.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to get used to the language of generators and relations for C*-algebras through Loring's \"Lifting Solutions to Perturbing Problems in C*-Algebras\". So far this is what I got from the first few pages.\n\nLet $\\mathbf{C}^*$ be the category of C*-algebras, and let $U:\\mathbf{C}^*\\to\\mathbf{Set}$ be the forgetful functor. Given a set of generators $G$ and relations $R$, a representation of $(G,R)$ on a C*-algebra $B$ is an inclusion $b:G\\to B$ such that the elements in the image of $b$ satisfy the same relations $R$ as the generators in $G$.\n\nFor a fixed set of generators $G$ and relations $R$, define the comma-like category $(G\\downarrow U)_R$ to be the category with objects given by pairs $(B,b)$, comprising of a C*-algebra $B$ and a representation $b$ of $(G,R)$ into $B$, and arrows given by $*$-homomorphisms $\\pi:B\\to B'$ between C*-algebras $B,B'$ such that $b' = \\pi\\circ b$ is a commuting cone, where $(B,b)$ and $(B',b')$ are representations of $(G,R)$ in the sense above.\n\nDefinition (Bounded relation) A set of relations $R$ among a set of generators $G$ is bounded if the category $(G\\downarrow U)_R$ makes sense and admits an initial object.\n\nIf $R$ is a bounded set of …",
+  "lean": "theorem main :\n    ∃ h₀ : C₀(Set.Ioc (0 : ℝ) 1, ℂ),\n      (∀ t : Set.Ioc (0 : ℝ) 1, h₀ t = (t : ℂ)) ∧\n      (∃ g : C₀(Set.Ioc (0 : ℝ) 1, ℂ), h₀ = star g * g) ∧\n      ‖h₀‖ = 1 ∧\n      (∀ t ∈ Set.Icc (0 : ℝ) 1, IsPosContraction (t : ℂ)) ∧\n      (∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ π : C₀(Set.Ioc (0 : ℝ) 1, ℂ) →⋆ₙₐ[ℂ] ℂ,\n        π h₀ = (t : ℂ) →\n          (t = 0 → ∀ f, π f = 0) ∧\n          (∀ ht : t ∈ Set.Ioc (0 : ℝ) 1, ∀ f, π f = f ⟨t, ht⟩)) ∧\n      (∀ f : C₀(Set.Ioc (0 : ℝ) 1, ℂ), ‖f‖ = ⨆ t : Set.Ioc (0 : ℝ) 1, ‖f t‖) ∧\n      (∀ (B : Type u) [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]\n        (b : B), IsPosContraction b →\n          ∃! π : C₀(Set.Ioc (0 : ℝ) 1, ℂ) →⋆ₙₐ[ℂ] B,\n            π h₀ = b ∧ ∀ f, ‖π f‖ ≤ ‖f‖)",
+  "solution": {
+    "problem_id": "mo-171667",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252045",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:27:15.671461+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:21Z"
+}

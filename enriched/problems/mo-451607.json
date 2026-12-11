@@ -1,0 +1,37 @@
+{
+  "id": "mo-451607",
+  "title": "What is the state of the art for rough path regularity on coefficients?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/451607",
+  "module": "OMAStatements.S_mo_451607",
+  "file": "statements/mo-451607.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451607.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the rough differential equation\n\n$$dY_t=b(Y_t,t) \\, dt+\\sigma(Y_t,t) \\, d\\mathbf X_t,$$\n\nwhere $\\mathbf X$ is a $p$-rough path with $1\\leq p<3$. If $b$ and $\\sigma$ are $C^3_b$ then we have existence, uniqueness, stability, etc. I know $b$ can be reduced to just Lipschitz. What about further? What if $b$ is discontinuous, merely continuous, etc.?",
+  "lean": "theorem main :\n    ∃ b : ℝ → ℝ, Continuous b ∧\n      (∀ y : ℝ, 0 ≤ b y ∧ b y ≤ 2) ∧\n      ∃ y₁ y₂ : ℝ → ℝ,\n        y₁ 0 = y₂ 0 ∧ y₁ 1 ≠ y₂ 1 ∧\n        (∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt y₁ (b (y₁ t)) t) ∧\n        (∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt y₂ (b (y₂ t)) t)",
+  "solution": {
+    "problem_id": "mo-451607",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251950",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:20:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2605.20383",
+  "title": "Dual Affine Robinson-Schensted Correspondence",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2605.20383",
+  "module": "OMAStatements.S_arxiv_2605_20383",
+  "file": "statements/arxiv-2605.20383.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2605.20383.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the growth diagrams we construct admit a natural geometric realization in terms of relative positions of affine flags, similar to the interpretation given by Steinberg and van Leeuwen in the classical case.\n\nWe introduce the dual affine Robinson-Schensted correspondence that gives a bijection between the extended affine symmetric group and tuples $(\\bar{P},\\bar{Q},λ,N)$, where $\\bar{P}$ and $\\bar{Q}$ are tabloids, $λ$ is a partition, and $N$ is an integer, subject to compatibility conditions. The construction generalizes Fomin's growth diagrams and Viennot's shadow lines for the classical Robinson-Schensted correspondence on the symmetric group, and is dual to the affine matrix ball construction as well as Shi's correspondence, in the sense that the $P$-tabloids are the same, and the $Q$-tabloids are related by affine evacuation. As a consequence, our construction also parametrizes Kazhdan-Lusztig cells in affine type $A$. We conjecture that the growth diagrams we construct admit a natural geometric realization in terms of relative positions of affine flags, similar to the interpretation given by Steinberg and van Leeuwen in the classical case.",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (w : AffinePermutation n),\n    ∃ U : Set (CommonRadical w), U.Nonempty ∧ @IsOpen _ (coefficientZariski w) U ∧\n      ∀ η ∈ U, ∀ i j : ℤ, ∀ d : ℕ,\n        ((quotientMatrix η i j) ^ d).rank =\n          ((growthPartition w i j).map (fun row => row - d)).sum",
+  "solution": {
+    "problem_id": "arxiv-2605.20383",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252019",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-11T08:24:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:04Z"
+}

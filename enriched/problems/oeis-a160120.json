@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a160120",
+  "title": "A160120: Y-toothpick sequence (see Comments lines for definition).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 23,
+  "points": 30,
+  "ref": "https://oeis.org/A160120",
+  "module": "OMAStatements.S_oeis_a160120",
+  "file": "statements/oeis-a160120.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a160120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: It appears that if n = 2^k, k>0, then, between the other polygons, there appears a new centered hexagon formed by three rhombuses with side length = 2^k/2 = n/2. · Conjecture: Consider the perimeter of the structure. It appears that if n = 2^k, k>0, then the structure is a triangle-shaped polygon with A000225(k)*6 sides and a half toothpick in each vertice of the \"triangle\". · Conjecture: It appears that if n = 2^k, k>0, then the ratio of areas between the Y-toothpick structure and the unitary triangle is equal to A006516(k)*6.",
+  "lean": "theorem main : ∀ k : ℕ, dyadicGeometry k",
+  "solution": {
+    "problem_id": "oeis-a160120",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251901",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-11T08:20:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:49Z"
+}

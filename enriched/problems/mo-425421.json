@@ -1,0 +1,36 @@
+{
+  "id": "mo-425421",
+  "title": "$2$-fiber products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/425421",
+  "module": "OMAStatements.S_mo_425421",
+  "file": "statements/mo-425421.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425421.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\cal{C}$ be a $2$-category. Then there is a notion of a $2$-fiber product (see ncatlab or Stacksproject). This notion is quite elaborate and lengthy to define. However, one can try to give a more concise definition.\n\nNamely, if $\\cal{C}=\\cal{C}at$ is the $2$-category of categories, we define $\\mathcal{C}_1\\times_{\\mathcal{D}}\\mathcal{C}_2$ of a diagram $\\mathcal{C}_1\\xrightarrow{f}\\mathcal{D} \\xleftarrow{g}\\mathcal{C}_2$ to be the category of triples $(c_1, c_2, \\phi)$, where $c_1\\in \\cal{C}_1$, $c_2\\in \\cal{C}_2$ and $\\phi\\colon f(c_1)\\simeq g(c_2)$ is an isomorphism of their images in $\\cal{D}$.\n\nNow, for a general $2$-category $\\cal{C}$, we say that a $2$-fiber product $X\\times_S Y$ of a diagram $X\\xrightarrow{f} S\\xleftarrow{g} Y$ is a quadruple $(P, p, q, \\phi)$ of an object $P\\in \\cal{C}$, $1$-morphisms $p\\colon P\\to X$, $q\\colon P\\to Y$, and a $2$-isomorphism $\\phi\\colon f\\circ p\\simeq g\\circ q$ such that, for any object $Z\\in\\cal{C}$, the natural functor\n$$\n\\mathrm{Hom}_{\\mathcal{C}}(Z, P) \\to \\mathrm{Hom}_{\\mathcal{C}}(Z, X)\\times_{\\mathrm{Hom}_{\\mathcal{C}}(Z, S)}\\mathrm{Hom}_{\\mathcal{C}}(Z, Y)\n$$\nis an equivalence of categories.\n\nIs this definition wrong? If it is …",
+  "lean": "theorem main :\n    (∀ {C : Type} [Bicategory.{0, 0} C] {X Y S : C} {f : X ⟶ S} {g : Y ⟶ S}\n      (c : TwoFiberCone f g),\n      IsConciseTwoFiberProduct c ↔ IsStacksTwoFiberProduct c) ∧\n    (∀ {X Y S : Cat.{0, 0}} (f : X ⟶ S) (g : Y ⟶ S),\n      IsConciseTwoFiberProduct (catIsoCommaCone f g)) ∧\n    (∀ {C : Type} [Bicategory.{0, 0} C] {X Y S : C} {f : X ⟶ S} {g : Y ⟶ S}\n      (c₁ c₂ : TwoFiberCone f g),\n      IsConciseTwoFiberProduct c₁ → IsConciseTwoFiberProduct c₂ →\n      Nonempty (BicategoryEquiv c₁.pt c₂.pt)) ∧\n    ((∀ {C : Type} [Bicategory.{0, 0} C] {X Y S : C} {f : X ⟶ S} {g : Y ⟶ S}\n      (c : TwoFiberCone f g),\n      IsStrictIsoCommaObject c → IsConciseTwoFiberProduct c) ∧\n     (∃ (X Y S : Cat.{0, 0}) (f : X ⟶ S) (g : Y ⟶ S) (c : TwoFiberCone f g),\n      IsConciseTwoFiberProduct c ∧ ¬ IsStrictIsoCommaObject c))",
+  "solution": {
+    "problem_id": "mo-425421",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252060",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:27:16.421337+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:12Z"
+}

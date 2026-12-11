@@ -1,0 +1,37 @@
+{
+  "id": "mo-181221",
+  "title": "How do small changes in a filtered complex affect the associated spectral sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/181221",
+  "module": "OMAStatements.S_mo_181221",
+  "file": "statements/mo-181221.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181221.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have recently been learning about spectral sequences, not in the context of any problem, but mostly out of curiosity. There are two questions that have occurred to me which I've been unable to answer, even after computing a few examples. \n\nFor the purposes of both questions, suppose I have two filtered chain complexes: $0=C_{0}\\subset C_{1}\\subset\\ldots\\subset C_{n}$ and $0=K_{0}\\subset K_{1}\\subset\\ldots\\subset K_{m}$. For the sake of these questions one can assume that the modules making up the complexes are finite dimensional vector spaces. \n\n• If $n=m$ and there exists $q$, such that $0<q<n$, and for all $p\\neq q$ $K_{p}=C_{p}$, then what is the relationship between the spectral sequences associated to each filtration? To put it another way, if I change a filtration at one level, how does the associated spectral sequence change?\n\n• If $m<n$ and there exist $m$ integers $0\\leq i_{0}<i_{1}<\\ldots<i_{m} \\leq n$ such that $K_{k}=C_{i_{k}}$, then how are the spectral sequences of the two complexes related. That if I forget certain $C_{i}$ to form a new (shorter ) filtration for the same complex, how does the spectral sequence change?",
+  "lean": "theorem main :\n    (∀ (R : Type) [CommRing R] (C : Type) [AddCommGroup C] [Module R C]\n      (fc₁ fc₂ : FilteredComplex R C) (q : ℤ),\n      fc₁.d = fc₂.d →\n      (∀ p : ℤ, p ≠ q → fc₁.F p = fc₂.F p) →\n      (∀ (r : ℕ) (p : ℤ),\n        p ≠ q → p ≠ q + 1 → p ≠ q + r → p ≠ q - r + 1 →\n        ZPage fc₁ r p = ZPage fc₂ r p ∧\n        BPage fc₁ r p = BPage fc₂ r p ∧\n        Nonempty (EPage fc₁ r p ≃ₗ[R] EPage fc₂ r p)) ∧\n      (∀ p : ℤ, p ≠ q → p ≠ q + 1 →\n        ZInf fc₁ p = ZInf fc₂ p ∧\n        BInf fc₁ p = BInf fc₂ p ∧\n        Nonempty (EInf fc₁ p ≃ₗ[R] EInf fc₂ p)) ∧\n      Nonempty (HStep fc₁ (q - 1) (q + 1) ≃ₗ[R] HStep fc₂ (q - 1) (q + 1)) ∧\n      (∃ (i₁ : EInf fc₁ q →ₗ[R] HStep fc₁ (q - 1) (q + 1))\n         (π₁ : HStep fc₁ (q - 1) (q + 1) →ₗ[R] EInf fc₁ (q + 1)),\n        IsShortExact i₁ π₁) ∧\n      (∃ (i₂ : EInf fc₂ q →ₗ[R] HStep fc₂ (q - 1) (q + 1))\n         (π₂ : HStep fc₂ (q - 1) (q + 1) →ₗ[R] EInf fc₂ (q + 1)),\n        IsShortExact i₂ π₂)) ∧\n    (∃ (fc₁ fc₂ : FilteredComplex ℤ (ℤ × ℤ)),\n      fc₁.d = fc₂.d ∧\n      (∀ p : ℤ, p ≠ 1 → fc₁.F p = fc₂.F p) ∧\n      (∃ x : EPage fc₁ 1 1, x ≠ 0) ∧\n      (∀ x : EPage fc₂ 1 1, x = 0)) ∧\n    (∀ (R : Type) [CommRing R] (C : Type) [AddCommGroup C] [Module R C]\n      (fc : FilteredComplex R C) (q : ℤ),\n      (∀ k : ℤ, k < q - 1 → Nonempty (EPage (coarsenAt fc q) 1 k ≃ₗ[R] EPage fc 1 k)) ∧\n      (∀ k : ℤ, q + 1 < k → Nonempty (EPage (coarsenAt fc q) 1 k ≃ₗ[R] EPage fc 1 (k + 1))) ∧\n      ∃ (i : CoarsenE1Sub fc q →ₗ[R] EPage (coarsenAt fc q) 1 q)\n        (π : EPage (coarsenAt fc q) 1 q →ₗ[R] CoarsenE1Quot fc q),\n        IsShortExact i π) ∧\n    (∀ (R : Type) [CommRing R] (C : Type) [AddCommGroup C] [Module R C]\n      (fc K : FilteredComplex R C) (idx : ℤ → ℤ),\n      K.d = fc.d →\n      StrictMono idx →\n      (∀ k : ℤ, K.F k = fc.F (idx k)) →\n      ∀ (r : ℕ) (k : ℤ), 1 ≤ r →\n        ZPage K r k ≤ ZPage fc r (idx k) ∧\n        BPage fc r (idx k) ≤ BPage K r k) ∧\n    (∀ (R : Type) [CommRing R] (C : Type) [AddCommGroup C] [Module R C]\n      (fc : FilteredComplex R C) (q : ℤ),\n      (∀ k : ℤ, k < q → Nonempty (EInf (coarsenAt fc q) k ≃ₗ[R] EInf fc k)) ∧\n      (∀ k : ℤ, q < k → Nonempty (EInf (coarsenAt fc q) k ≃ₗ[R] EInf fc (k + 1))) ∧\n      ∃ (i : EInf fc q →ₗ[R] EInf (coarsenAt fc q) q)\n        (π : EInf (coarsenAt fc q) q →ₗ[R] EInf fc (q + 1)),\n        IsShortExact i π)",
+  "solution": {
+    "problem_id": "mo-181221",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252034",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T08:24:15.013909+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:35:52Z"
+}

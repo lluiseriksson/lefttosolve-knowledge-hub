@@ -1,0 +1,36 @@
+{
+  "id": "mo-129686",
+  "title": "log étale topology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/129686",
+  "module": "OMAStatements.S_mo_129686",
+  "file": "statements/mo-129686.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-129686.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it known whether the log étale topology is subcanonical on all, not necessarily fine and saturated, log schemes?\n\nI am interested in the following two possible definitions of log étale between general (i.e. not necessarily fine and saturated) log schemes:\n\n• Kato's 3.2 and 3.3 (in http://www.math.brown.edu/~abrmovic/LOGGEOM/Kato-log.pdf) with no f.s. conditions;\n\n• locally of finite presentation and with vanishing Gabber relative cotangent complex.",
+  "lean": "theorem main :\n    ∀ {ι : Type v} {Y Z : LogScheme.{u}} {X : ι → LogScheme.{u}}\n      (f : ∀ j, LogHom (X j) Y),\n      (∀ j, IsKatoLogEtale (f j)) →\n      (∀ y : Y.scheme, ∃ (j : ι) (x : (X j).scheme), (f j).base x = y) →\n      ∀ s : ∀ j, LogHom (X j) Z, IsMatching f s →\n        ∃! g : LogHom Y Z, ∀ j, CompEq (f j) g (s j)",
+  "solution": {
+    "problem_id": "mo-129686",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251947",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:20:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:37:05Z"
+}

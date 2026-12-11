@@ -1,0 +1,36 @@
+{
+  "id": "mo-317422",
+  "title": "Rings that fail to satisfy the strong rank condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/317422",
+  "module": "OMAStatements.S_mo_317422",
+  "file": "statements/mo-317422.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317422.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In T.Y. Lam's book Lectures on Modules and Rings, a ring $R$ is said to satisfy the strong rank condition if, for every natural number $n$, there is no right $R$-module monomorphism $R^{n+1}\\to R^n$. Is there any known example of a ring that fails to satisfy this condition such that the smallest $n$ witnessing the failure of the condition is larger than $1$? \n\nIn other words, can anyone provide an example of ring $R$ such that there is no right $R$-module monomorphism $R^2\\to R$ but there is a right $R$-module monomorphism $R^{n+1}\\to R^n$ for some $n>1$?",
+  "lean": "theorem main : ∃ (R : Type) (_ : Ring R),\n    ¬ RightMonoSucc R 1 ∧ ∃ n : ℕ, 1 < n ∧ RightMonoSucc R n",
+  "solution": {
+    "problem_id": "mo-317422",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251895",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T08:20:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:35:55Z"
+}

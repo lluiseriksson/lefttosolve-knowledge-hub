@@ -1,0 +1,37 @@
+{
+  "id": "mo-342444",
+  "title": "When is $\\{s_2-s_1,s_3-s_2,s_1-s_3\\}\\cap S$ non-empty for any $s_1,s_2,s_3\\in S$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/342444",
+  "module": "OMAStatements.S_mo_342444",
+  "file": "statements/mo-342444.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342444.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A subset $S$ of an abelian group is a subgroup if and only if it is closed under taking differences; that is, the difference of any two elements of $S$ is in $S$. Suppose, however, that we only know that among any three elements of $S$, there are two the difference of which is in $S$; what can $S$ be in this case?\n\nWith a specific application in mind, I assume that $S$ is finite, symmetric, and contains $0$:\n $$ 0\\in S=-S,\\ |S|<\\infty. $$ \n\nAs an example, $S$ can be a symmetric coset progression, which is a set of the form\n $$ -ng+K,\\dotsc,-g+K,K,g+K,\\dotsc,ng+K, $$\nwhere $K$ is a subgroup, and $g$ is a group element of order $2n+1$ at least.\n\nA slightly different construction (suggested by Thomas Bloom's comment below):\n $$ S = \\{0,g_1,g_2\\}+H, $$\nwhere $\\mathrm{ord}(g_1)=\\mathrm{ord}(g_2)=2$, $g_1\\ne g_2$, and $H$ is a finite subgroup with $g_1,g_2,g_1+g_2\\notin H$.\n\nAs an easy exercise, if in this case the underlying group is torsion-free, then $S$ is a symmetric arithmetic progression; hence, a coset progression.\n\nThe general problem is: What can the structure of $S$ be given that among any $N$ elements of $S$, there are two elements the difference of which is in $S$? (A …",
+  "lean": "theorem main : ∀ S : Finset ℤ, 0 ∈ S → (∀ x ∈ S, -x ∈ S) →\n    (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, b - a ∈ S ∨ c - b ∈ S ∨ a - c ∈ S) →\n      ∃ g n : ℤ, ∀ x : ℤ, x ∈ S ↔ ∃ k : ℤ, |k| ≤ n ∧ x = k * g",
+  "solution": {
+    "problem_id": "mo-342444",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252067",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:27:16.861261+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:10Z"
+}

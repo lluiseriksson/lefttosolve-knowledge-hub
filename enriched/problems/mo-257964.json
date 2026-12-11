@@ -1,0 +1,37 @@
+{
+  "id": "mo-257964",
+  "title": "The Steenrod Algebra of the Dihedral Group $D_{2n}$, $n=0 \\pmod{4}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/257964",
+  "module": "OMAStatements.S_mo_257964",
+  "file": "statements/mo-257964.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-257964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As the tile suggests, I'm interested in computing the action of the Steenrod Algebra on $H^*(D_{2n};\\mathbb{Z}_2)$, for $n=0 \\pmod{4}$. Let us start with some definitions/facts:\n$$D_{2n} = \\langle x,y \\mid x^n=y^2=1, xyx=y \\rangle$$\n\n$$ H^*(D_{2n};\\mathbb{Z}_2)\\cong \\mathbb{Z}_2[x,y,w]/(xy+x^2)$$\nwhere $|x|=|y|=1$ and $|w|=2$. $w \\in H^2(D_{2n};\\mathbb{Z}_2)$ is the class represented by the standard representation of $D_{2n}\\to O(2)$ as the group of symmetries of the regular $n$-gon.\n\nI need to determine $Sq^1(w)$.\n\nUsing the Bockstein l.e.s. for $Z \\to Z \\to Z_2$ and $Z_2 \\to Z_4 \\to Z_2$ I have the following commutative diagram:\n\nSince on the paper I'm reading it's claimed that $H_2(D_{2n};\\mathbb{Z})\\cong \\mathbb{Z}_2\\langle w_* \\rangle$ and that $H^3(D_{2n};\\mathbb{Z}_2)\\cong \\mathbb{Z}_2\\langle x^3,y^3,wx,wy\\rangle$, my intuition tells me that $Sq^1(w)=wx+wy$. This is just an intuition and I have no idea how to prove it. I think much could be said if one knows the generators of $H_3(D_{2n};\\mathbb{Z})\\cong \\mathbb{Z}_2\\oplus \\mathbb{Z}_2 \\oplus \\mathbb{Z}_n$. I tried looking on the reference given by the paper. It's mentioned to look at pages 38–39 for a proof of all the …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (hn : 0 < n), 4 ∣ n →\n    (∀ g₁ g₂ g₃ : Dihedral n, mulD (mulD g₁ g₂) g₃ = mulD g₁ (mulD g₂ g₃)) ∧\n    (∀ g : Dihedral n, mulD (oneD hn) g = g ∧ mulD g (oneD hn) = g ∧\n      mulD (invD g) g = oneD hn ∧ mulD g (invD g) = oneD hn) ∧\n    (powD hn (genR hn) n = oneD hn ∧\n      mulD (genS hn) (genS hn) = oneD hn ∧\n      mulD (mulD (genR hn) (genS hn)) (genR hn) = genS hn) ∧\n    (∀ g₁ g₂ : Dihedral (2 * n), projD hn (mulD g₁ g₂) = mulD (projD hn g₁) (projD hn g₂)) ∧\n    (∀ a : ZMod 2, ∀ g : Dihedral (2 * n),\n      mulD (inclD hn a) g = mulD g (inclD hn a) ∧ projD hn (inclD hn a) = oneD hn) ∧\n    (∀ g : Dihedral n, projD hn (secD g) = g) ∧\n    (∀ g₁ g₂ : Dihedral n,\n      mulD (secD g₁) (secD g₂) = mulD (inclD hn (wClass g₁ g₂)) (secD (mulD g₁ g₂))) ∧\n    (IsCocycle1 (@mulD n) xClass ∧ xClass (genR hn) = 1 ∧ xClass (genS hn) = 0) ∧\n    (IsCocycle1 (@mulD n) yClass ∧ yClass (genR hn) = 0 ∧ yClass (genS hn) = 1) ∧\n    (IsCocycle2 (@mulD n) wClass ∧ IsCocycle3 (@mulD n) (sq1 (@mulD n) wClass)) ∧\n    (∀ g₁ g₂ g₃ : Dihedral n, 2 ∣ d2Int (@mulD n) wClass g₁ g₂ g₃) ∧\n    Cohom2 (@mulD n) (fun g₁ g₂ => cup11 xClass yClass g₁ g₂ + cup11 xClass xClass g₁ g₂)\n      (fun _ _ => 0) ∧\n    Cohom3 (@mulD n) (sq1 (@mulD n) wClass) (cup21 wClass yClass) ∧\n    Cohom3 (@mulD n) (sq1 (@mulD n) wClass) (cup12 yClass wClass) ∧\n    ¬ Cohom3 (@mulD n) (sq1 (@mulD n) wClass) (fun _ _ _ => 0) ∧\n    ¬ Cohom3 (@mulD n) (sq1 (@mulD n) wClass)\n      (fun g₁ g₂ g₃ => cup21 wClass xClass g₁ g₂ g₃ + cup21 wClass yClass g₁ g₂ g₃)",
+  "solution": {
+    "problem_id": "mo-257964",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252039",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:24:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:40Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mse-2886597",
+  "title": "Question about a result on odd perfect numbers",
+  "source": "Mathematics Stack Exchange (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 26,
+  "points": 41,
+  "ref": "https://math.stackexchange.com/questions/2886597/question-about-a-result-on-odd-perfect-numbers",
+  "module": "OMAStatements.S_mse_2886597",
+  "file": "statements/mse-2886597.lean",
+  "line": 0,
+  "proofFile": "proofs/mse-2886597.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    ∀ q k n : ℕ, q.Prime → q.Coprime n → q ≡ 1 [MOD 4] → k ≡ 1 [MOD 4] →\n      Odd (q ^ k * n ^ 2) → (q ^ k * n ^ 2).Perfect →\n      IsSquare (deficiency (n ^ 2)) → k = 1",
+  "solution": {
+    "problem_id": "mse-2886597",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251899",
+    "points": 41,
+    "contributors": null,
+    "created_at": "2026-12-11T08:20:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:57Z"
+}

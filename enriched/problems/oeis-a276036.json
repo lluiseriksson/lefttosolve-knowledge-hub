@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a276036",
+  "title": "A276036: Numbers on the North-South axis of A274640 in order of appearance.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A276036",
+  "module": "OMAStatements.S_oeis_a276036",
+  "file": "statements/oeis-a276036.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a276036.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured to be a permutation of the natural numbers.",
+  "lean": "theorem main : ∀ m : ℕ, 0 < m → ∃! i : ℕ, (pos i).1 = 0 ∧ a i = m",
+  "solution": {
+    "problem_id": "oeis-a276036",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251905",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-11T08:20:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-427297",
+  "title": "Dual of axiomatic cohesion for polynomial functors over sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/427297",
+  "module": "OMAStatements.S_mo_427297",
+  "file": "statements/mo-427297.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427297.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Write $\\mathsf{Poly}$ for the category of polynomial functors (sums of representables) and natural transformations between them (a full subcategory of $[\\mathsf{Set},\\mathsf{Set}]$).\n\nWe have functors $\\mathsf{Poly}\\underset{\\mathrm{ev}_1}{\\overset{\\mathrm{ev}_0}{\\rightrightarrows}} \\mathsf{Set}$ given by evaluating the \"polynomial\" at zero and at one.\n\nIn the other direction, we have two fully faithful functors $\\mathsf{Poly}\\underset{Ay}{\\overset{A}{\\leftleftarrows}} \\mathsf{Set}$ (defined by their action on a set $A$).\n\nThe functors above form an adjoint quadruple $Ay\\dashv \\mathrm{ev}_1\\dashv A\\dashv \\mathrm{ev}_0$.\n\nQuestion. What is the geometry underlying this adjoint quadruple, and how to interpret the dual cohesion?",
+  "lean": "theorem main :\n    -- (1) Yoneda equivalence: PolyHom P Q ≃ PolyNatTrans P Q, and eval P PUnit ≃ ev1 P\n    (∀ P Q : Poly,\n      (∀ f : PolyHom P Q, natToPolyHom (polyHomToNat f) = f) ∧\n      (∀ α : PolyNatTrans P Q, polyHomToNat (natToPolyHom α) = α)) ∧\n    (∀ P : Poly,\n      Function.Bijective (fun x : eval P PUnit => (x.1 : ev1 P))) ∧\n    -- (2) The adjoint quadruple lin ⊣ ev1 ⊣ constPoly ⊣ ev0 with naturality\n    (∀ (A : Type) (P : Poly),\n      (∀ f : PolyHom (lin A) P, adjLinEv1Inv (adjLinEv1To f) = f) ∧\n      (∀ g : A → ev1 P, adjLinEv1To (adjLinEv1Inv g) = g)) ∧\n    (∀ {A B : Type} {P Q : Poly} (h : B → A) (k : PolyHom P Q) (f : PolyHom (lin A) P),\n      adjLinEv1To (polyComp k (polyComp f (linMap h))) =\n        fun b => ev1Map k (adjLinEv1To f (h b))) ∧\n    (∀ (P : Poly) (A : Type),\n      (∀ f : PolyHom P (constPoly A), adjEv1ConstInv (adjEv1ConstTo f) = f) ∧\n      (∀ g : ev1 P → A, adjEv1ConstTo (adjEv1ConstInv g) = g)) ∧\n    (∀ {P Q : Poly} {A B : Type} (k : PolyHom Q P) (h : A → B) (f : PolyHom P (constPoly A)),\n      adjEv1ConstTo (polyComp (constPolyMap h) (polyComp f k)) =\n        fun q => h (adjEv1ConstTo f (ev1Map k q))) ∧\n    (∀ (A : Type) (P : Poly),\n      (∀ f : PolyHom (constPoly A) P, adjConstEv0Inv (adjConstEv0To f) = f) ∧\n      (∀ g : A → ev0 P, adjConstEv0To (adjConstEv0Inv g) = g)) ∧\n    (∀ {A B : Type} {P Q : Poly} (h : B → A) (k : PolyHom P Q) (f : PolyHom (constPoly A) P),\n      adjConstEv0To (polyComp k (polyComp f (constPolyMap h))) =\n        fun b => ev0Map k (adjConstEv0To f (h b))) ∧\n    -- (3) Full faithfulness of lin and constPoly\n    (∀ A B : Type, Function.Bijective (linMap (A := A) (B := B))) ∧\n    (∀ A B : Type, Function.Bijective (constPolyMap (A := A) (B := B))) ∧\n    -- (4) Exactness (coproducts for ev0; coproducts and products for ev1)\n    (IsEmpty (ev0 zeroPoly)) ∧\n    (∀ P Q : Poly,\n      ∃ (toSum : ev0 (sumPoly P Q) → ev0 P ⊕ ev0 Q) (fromSum : ev0 P ⊕ ev0 Q → ev0 (sumPoly P Q)),\n        (∀ x, fromSum (toSum x) = x) ∧ (∀ y, toSum (fromSum y) = y)) ∧\n    (IsEmpty (ev1 zeroPoly)) ∧\n    (∀ P Q : Poly, ev1 (sumPoly P Q) = (ev1 P ⊕ ev1 Q) ∧ ev1 (prodPoly P Q) = (ev1 P × ev1 Q)) ∧\n    -- (5) Dual Nullstellensatz & canonical monomorphism ev0 P ↪ ev1 P\n    (∀ A : Type, IsEmpty (ev0 (lin A))) ∧\n    (∀ A : Type,\n      Function.Bijective (ev0ToEv1 (constPoly A)) ∧\n      ev1 (constPoly A) = A ∧ ev1 (lin A) = A) ∧\n    (∀ P : Poly, Function.Injective (ev0ToEv1 P)) ∧\n    (∀ {P Q : Poly} (f : PolyHom P Q) (x : ev0 P),\n      ev0ToEv1 Q (ev0Map f x) = ev1Map f (ev0ToEv1 P x)) ∧\n    (∀ P : Poly, Function.Bijective (ev0ToEv1 P) ↔ ∀ i : P.Pos, IsEmpty (P.Dir i)) ∧\n    -- (6) Induced adjoint triple of idempotent modalities L ⊣ R ⊣ S, modal fixed points,\n    --     and canonical constant / non-constant decomposition P ≅ S(P) + P_{>0}\n    (∀ P Q : Poly,\n      ∃ (toLR : PolyHom (modL P) Q → PolyHom P (modR Q))\n        (invLR : PolyHom P (modR Q) → PolyHom (modL P) Q),\n        (∀ f, invLR (toLR f) = f) ∧ (∀ g, toLR (invLR g) = g",
+  "solution": {
+    "problem_id": "mo-427297",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252033",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:24:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:35:54Z"
+}

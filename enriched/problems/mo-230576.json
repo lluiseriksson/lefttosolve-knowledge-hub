@@ -1,0 +1,36 @@
+{
+  "id": "mo-230576",
+  "title": "Relative local compactness for locales?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/230576",
+  "module": "OMAStatements.S_mo_230576",
+  "file": "statements/mo-230576.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230576.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for informations on the relative version of local compactness for locales:\n\nIf $f:X \\rightarrow Y$ is a morphism of locales I want to say that $f$ is relatively locally compact if internally in the topos $Sh(Y)$, $X$ is a locally compact locale.\n\nIt is equivalent to the fact that $X$ is exponentiable in the category $Locale/Y$ of locales over $Y$. This shows that it is an interesting notion and that it has some stability properties (at least stability under composition and pullback). But I haven't been able to find a simple characterization of this notion not involving internal logic.\n\nIn fact, I am mostly after an explicit characterization of those maps:\n\nFor example I have not been able to understand when a map between two finite locale satisfies this condition ? (by finite locale, I mean corresponding to a finite frame)\n\nAlso, what does it means for a locale $X$ that the map $X \\rightarrow X \\times X$ satisfies this condition ?\n\nI have been able to get an answer for open maps:\n\nif $f$ is an open map, then $f$ is relatively locally compact if for every $b \\in \\mathcal{O}(X)$ one has:\n\n$$ b = \\bigcup_{a <<_Y B} a $$\n\nWhere $a <<_Y b$ is a relative way beow relation …",
+  "lean": "theorem main :\n    (∀ {M L : Type} {FM : Frame M} {FL : Frame L} (f : FrameHom FM FL),\n      (∀ a b, RelWayBelow f a b → FL.le a b) ∧\n      (∀ a' a b b', FL.le a' a → RelWayBelow f a b → FL.le b b' → RelWayBelow f a' b') ∧\n      (∀ b, RelWayBelow f FL.bot b) ∧\n      (∀ a₁ a₂ b, RelWayBelow f a₁ b → RelWayBelow f a₂ b → RelWayBelow f (FL.sup a₁ a₂) b) ∧\n      (∀ (x b : L) (S : M → Prop),\n        (∀ u, S u → RelWayBelow f (FL.inf x (f.toFun u)) b) →\n        RelWayBelow f (FL.inf x (f.toFun (FM.sSup S))) b)) ∧\n    (∀ {M L : Type} {FM : Frame M} {FL : Frame L} (f : FrameHom FM FL) (a b : L),\n      WayBelow FL a b → RelWayBelow f a b) ∧\n    (∀ {L : Type} (FL : Frame L),\n      (∀ a b, RelWayBelow (terminalHom FL) a b ↔ WayBelow FL a b) ∧\n      (IsRelLocallyCompact (terminalHom FL) ↔ IsLocallyCompact FL)) ∧\n    (∀ {N M L : Type} {FN : Frame N} {FM : Frame M} {FL : Frame L}\n      (f : FrameHom FM FL) (g : FrameHom FN FM) (a b : L),\n      RelWayBelow (compHom f g) a b → RelWayBelow f a b) ∧\n    (∀ {M L : Type} {FM : Frame M} {FL : Frame L} (f : FrameHom FM FL),\n      (∀ y : L, ∃ u : M, f.toFun u = y) →\n      (∀ x : L, RelWayBelow f x x) ∧ IsRelLocallyCompact f) ∧\n    (∀ {M L : Type} {FM : Frame M} {FL : Frame L} (f : FrameHom FM FL),\n      IsFiniteType L →\n      (∀ x : L, WayBelow FL x x) ∧ IsLocallyCompact FL ∧ IsRelLocallyCompact f)",
+  "solution": {
+    "problem_id": "mo-230576",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252084",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T08:27:15.522581+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:23Z"
+}

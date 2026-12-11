@@ -1,0 +1,36 @@
+{
+  "id": "mo-419491",
+  "title": "Minimal dimension for $ \\mathrm{PSU}_n $ as a matrix group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/419491",
+  "module": "OMAStatements.S_mo_419491",
+  "file": "statements/mo-419491.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419491.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\PSU{PSU}\\DeclareMathOperator\\SU{SU}\\DeclareMathOperator\\U{U}\\DeclareMathOperator\\GL{GL}\\DeclareMathOperator\\SO{SO}$\nHere's the new question:\n\n$ \\SU_2 $ is a subgroup of $ \\GL_2(\\mathbb{C}) $. $ \\PSU_2 $ is not. However $ \\PSU_2 \\cong \\SO_3(\\mathbb{R}) $ is a subgroup of $ \\GL_3(\\mathbb{C}) $.\n\n$ \\SU_3 $ is a subgroup of $ \\GL_3(\\mathbb{C}) $. The smallest $ k $ such that $ \\PSU_3 $ is a subgroup of $ \\GL_k(\\mathbb{C}) $ is $ k=8 $ see the answer by Ycor\n\nhttps://math.stackexchange.com/questions/4394590/minimal-dimension-for-psu-3-as-a-matrix-group/4418592#4418592\n\nIn general, I would like to know what is the smallest dimension of a faithful complex representation of $ \\PSU_n $?\n\nFor any $ n $, $ \\SU_n $ has dimension $ n^2-1 $ so the adjoint representation realizes $ \\PSU_n $ as a subgroup of $ \\SO_{n^2-1}(\\mathbb{R}) $ which in turn is contained inside of $ \\GL_{n^2-1}(\\mathbb{C}) $.\n\nMy intuition is that the adjoint representation $ n^2-1 $ should always be the smallest dimension containing $ \\PSU_n $ as a matrix subgroup. However I know this is not true for all simple groups. For example the exceptional group $ G_2 $ has dimension $ 14 $ but already has a …",
+  "lean": "theorem main : ∀ (n : ℕ), 2 ≤ n →\n    (∃ φ : PSU n →* Matrix.specialUnitaryGroup (Fin (n ^ 2 - 1)) ℂ, Function.Injective φ) ∧\n    (∀ (k : ℕ)\n      [LieRingModule (LieAlgebra.SpecialLinear.sl (Fin n) ℂ) (Fin k → ℂ)]\n      [LieModule ℂ (LieAlgebra.SpecialLinear.sl (Fin n) ℂ) (Fin k → ℂ)],\n      IsRootLatticeRep n k →\n      (∃ (X : LieAlgebra.SpecialLinear.sl (Fin n) ℂ) (v : Fin k → ℂ), ⁅X, v⁆ ≠ 0) →\n      n ^ 2 - 1 ≤ k) ∧\n    (Nat.Prime n → ∀ (k : ℕ) (φ : PSU n →* Matrix.GeneralLinearGroup (Fin k) ℂ),\n      Function.Injective φ → n ^ 2 - 1 ≤ k)",
+  "solution": {
+    "problem_id": "mo-419491",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252059",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:27:15.632617+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:35:42Z"
+}

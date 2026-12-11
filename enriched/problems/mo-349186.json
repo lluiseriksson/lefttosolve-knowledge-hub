@@ -1,0 +1,36 @@
+{
+  "id": "mo-349186",
+  "title": "Large \"computably un-simplifiable\" computable well-orderings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/349186",
+  "module": "OMAStatements.S_mo_349186",
+  "file": "statements/mo-349186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question\n\nSuppose $A,X$ are computable well-orderings. Say that $A$ is $X$-unsimplifiable if there is no computable well-ordering $B$ whose ordertype is strictly less than that of $A$ but such that Duplicator has a computable winning strategy in the Ehrenfeucht-Fraisse game on $A$ and $B$ of length $X$.\n\n(See below for the definition of these games.)\n\nMy question is:\n\nIs there any computable well-ordering $X$ such that there are $X$-unsimplifiable computable well-orderings of ordertype arbitrarily large below $\\omega_1^{CK}$?\n\nIf we drop the requirement that the winning strategies for Duplicator be computable, the answer is of course negative (this is an easy generalization about the usual results on elementary equivalence of ordinals). But that argument is extremely non-effective - basically, we have to guess at which intervals in $A$ are \"large,\" and that can't be done computably.\n\nI suspect that the answer is yes, and indeed that $X$-unsimplifiable $A$s exist for every $X$ of sufficiently large ordertype (say, $\\ge\\omega^2$). However, I don't see how to prove it; in particular, when I try to build such an $A$ for a given $X$ I keep winding up with an ill-founded linear …",
+  "lean": "theorem main :\n    ∃ X : ComputableWellOrder, ∀ bound : Ordinal.{0},\n      (bound < churchKleene →\n        ∃ A : ComputableWellOrder,\n          bound < A.orderType ∧ A.orderType < churchKleene ∧ unsimplifiable X A)",
+  "solution": {
+    "problem_id": "mo-349186",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252076",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:27:15.680899+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:02Z"
+}

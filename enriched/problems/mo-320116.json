@@ -1,0 +1,37 @@
+{
+  "id": "mo-320116",
+  "title": "$E_\\infty$-algebras and Tor-unital rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/320116",
+  "module": "OMAStatements.S_mo_320116",
+  "file": "statements/mo-320116.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320116.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a non-unital ring $R$ is called Tor-unital if $Tor^1_{R_+}(\\mathbb Z,\\mathbb Z) \\cong 0$ where $R_+$ is the unitalization of $R$. See e.g. https://arxiv.org/pdf/1610.04998.pdf. If $R$ is Tor-unital, does $\\bigsqcup_n BGL_n(R)$ have a natral $E_\\infty$-algebra structure?",
+  "lean": "theorem main :\n    ∃ symmetry : ∀ (R : Type u) [NonUnitalRing R], TorOneVanishes R → BlockSumSymmetry R,\n      ∀ (R S : Type u) [NonUnitalRing R] [NonUnitalRing S]\n        (hR : TorOneVanishes R) (hS : TorOneVanishes S) (f : R →ₙ+* S) (m n : ℕ),\n        mapEntries f (matrixOf ((symmetry R hR).swap m n)) =\n          matrixOf ((symmetry S hS).swap m n)",
+  "solution": {
+    "problem_id": "mo-320116",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251946",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:20:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:37:03Z"
+}

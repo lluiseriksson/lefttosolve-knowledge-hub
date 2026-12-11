@@ -1,0 +1,37 @@
+{
+  "id": "mo-446869",
+  "title": "One-point compactification of a condensed set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/446869",
+  "module": "OMAStatements.S_mo_446869",
+  "file": "statements/mo-446869.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446869.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a notion of a 'one-point compactification of a condensed set'?\n\n$\\textbf{Motivation:}$ For a locally compact space $X$, there is a notion of maps that vanish at infinity. A continuous function $f: X \\to \\mathbb{C}$ vanishes at infinity if, for every $\\varepsilon > 0$, there exists a compact $K \\subseteq X$ such that $|f(x)| < \\varepsilon$ for all $x \\in X \\setminus K$. The set of all continuous maps that vanish at infinity is naturally a Banach algebra. By letting $X^*$ be the one-point compactification of $X$, we can think of $C_0(X)$ as the continuous maps from $X^*$ to $\\mathbb{C}$ with $f(\\infty) = 0$.\n\nI am trying to define what $C_0(X)$ would be for a condensed set $X$ using the definition of one-point compactification.",
+  "lean": "theorem main :\n    (∀ (X : Type) [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X],\n      (∀ (S : Type) [TopologicalSpace S] [CompactSpace S] [T2Space S] [TotallyDisconnectedSpace S],\n        Nonempty ({f : S → OnePoint X // Continuous f} ≃ ProperPartialMap S X)) ∧\n      (∃ (Φ : PointedCondHom (pointedCondOfTop (OnePoint X) ∞) (pointedCondOfTop ℂ 0) →\n          {g : X → ℂ // VanishesAtInfty X g}),\n        IsC0AlgEquiv X Φ) ∧\n      (∃ (Ψ : {f : OnePoint X → ℂ // Continuous f ∧ f ∞ = 0} →\n          {g : X → ℂ // VanishesAtInfty X g}),\n        Function.Bijective Ψ ∧\n        ∀ f (x : X), (Ψ f).1 x = f.1 (x : OnePoint X))) ∧\n    (¬ ∃ F : OnePoint ℕ → OnePoint Unit,\n      Continuous F ∧ F ∞ = ∞ ∧ ∀ n : ℕ, F (n : OnePoint ℕ) = ((() : Unit) : OnePoint Unit))",
+  "solution": {
+    "problem_id": "mo-446869",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252035",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:24:15.085895+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:25Z"
+}

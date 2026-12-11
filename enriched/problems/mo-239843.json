@@ -1,0 +1,36 @@
+{
+  "id": "mo-239843",
+  "title": "When does effective descent of modules hold?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/239843",
+  "module": "OMAStatements.S_mo_239843",
+  "file": "statements/mo-239843.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a commutative ring with identity. I denote by $\\Delta_{\\leq 1}$ the full subcategory of the simplex category $\\Delta$ with objects $[0]$ and $[1]$. Let $B_{\\cdot} : \\Delta_{\\leq 1}^{\\mathrm{opp}} \\longrightarrow \\mathrm{Alg}_A$ be a $1$-truncated cosimplicial $A$-algebra.\n\nI'm interested in the descent of $B_{\\cdot}$-modules to $A$. More precisely, let $\\mathrm{Mod}_{B_{\\cdot}}^{c}$ be the category of cosimplicial $B_{\\cdot}$-modules $M_{\\cdot}$ such that for any morphism $f : [n] \\rightarrow [m]$ in $\\Delta_{\\leq 1}$, the map\n$$\nM_n \\otimes_{B_n,B(f)} B_m \\longrightarrow M_m\n$$\ninduced by $M(f)$ is an isomorphism. There is an adjunction \n$$\na^* \\ : \\ \\mathrm{Mod}_A \\leftrightarrows \\mathrm{Mod}_{B_{\\cdot}}^{c} : a_*\n$$\ngiven by $(a^* M)_n = M \\otimes_A B_n$ and $a_* M_{\\cdot} = \\lim ( M_0 \\rightrightarrows M_1) $.\n\n When are $a_*$ and $a^*$ equivalences of categories ? In other words, when are the unit $1 \\rightarrow a_* a^*$ and the counit $a^* a_* \\rightarrow 1$ isomorphisms ?\n\nWhen $B_{\\cdot}$ is the $0$-coskeleton of its $0$-skeleton, i.e. when it has the form $B_1 = B_0 \\otimes_A B_0$, with the usual morphisms, then there is a nice answer to this question : $a_*$ …",
+  "lean": "theorem main :\n    (∀ (A : Type) [CommRing A]\n      (B₀ B₁ : Type) [CommRing B₀] [Algebra A B₀] [CommRing B₁] [Algebra A B₁]\n      (B : TruncatedCosimplicialAlg A B₀ B₁)\n      (M : Type) [AddCommGroup M] [Module A M],\n      Function.Bijective (unitMap B M) ↔\n      (Function.Injective (baseChangeMap A B₀ M) ∧\n        LinearMap.range (baseChangeMap A B₀ M) = LinearMap.ker (cosimplicialDiff B M))) ∧\n    (∀ (A : Type) [CommRing A]\n      (B₀ B₁ : Type) [CommRing B₀] [Algebra A B₀] [CommRing B₁] [Algebra A B₁]\n      (B : TruncatedCosimplicialAlg A B₀ B₁),\n      (∀ (M : Type) [AddCommGroup M] [Module A M], Function.Injective (unitMap B M)) →\n      IsUniversallyInjective A B₀) ∧\n    (∀ (A : Type) [CommRing A]\n      (B₀ B₁ : Type) [CommRing B₀] [Algebra A B₀] [CommRing B₁] [Algebra A B₁]\n      (B : TruncatedCosimplicialAlg A B₀ B₁)\n      (r : B₀ →ₗ[A] A)\n      (h : B₁ →ₗ[A] B₀),\n      (∀ a : A, r (algebraMap A B₀ a) = a) →\n      (∀ b : B₀, h (B.d₁ b) = b) →\n      (∀ b : B₀, h (B.d₀ b) = algebraMap A B₀ (r b)) →\n      IsUniversallyInjective A B₀ ∧\n      ∀ (M : Type) [AddCommGroup M] [Module A M], Function.Bijective (unitMap B M)) ∧\n    (∀ (A B₀ M₀ : Type) [CommRing A] [CommRing B₀] [Algebra A B₀]\n      [AddCommGroup M₀] [Module A M₀] [Module B₀ M₀] [IsScalarTower A B₀ M₀]\n      (D : DescentDatum0Cusk A B₀ M₀)\n      (r : B₀ →ₗ[A] A),\n      r 1 = 1 →\n      Function.Bijective (descentComparison D))",
+  "solution": {
+    "problem_id": "mo-239843",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252032",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:24:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:36:38Z"
+}
