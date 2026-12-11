@@ -1,0 +1,36 @@
+{
+  "id": "mo-301569",
+  "title": "How to represent the even signed permutations by Young tableaux?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/301569",
+  "module": "OMAStatements.S_mo_301569",
+  "file": "statements/mo-301569.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301569.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The well-known RSK correspondence established the connection between table pair (P,Q) and the permutations in symmetry group Sn(Coxeter group of type A). Also, there is a similar correspondence for the hyperoctahedral group Bn (Coxeter group of type B)(see e.g. Stanley\nSome aspects of groups acting on finite posets.\nJ. Combin. Theory Ser. A 32 (1982) 132–161.). My question is: Is there a similar correspondence for Coxeter group of type D, i.e., How to represent the even signed permutations by Young tableaux?",
+  "lean": "theorem main :\n    (∀ n : ℕ,\n      Nonempty (Equiv.Perm (Fin n) ≃\n        Σ sh : { sh : List ℕ // IsYoungShape sh ∧ sh.sum = n },\n          SYT sh.1 × SYT sh.1)) ∧\n    (∀ n : ℕ,\n      Nonempty (SignedPerm n ≃\n        Σ p : { p : List ℕ × List ℕ //\n            IsYoungShape p.1 ∧ IsYoungShape p.2 ∧ p.1.sum + p.2.sum = n },\n          SYBT n p.1.1 p.1.2 × SYBT n p.1.1 p.1.2) ∧\n      Nat.card (SignedPerm n) = 2 ^ n * n.factorial) ∧\n    (∀ n : ℕ,\n      (∀ a b : EvenSignedPerm n, Even (negCount (signedPermMul a.1 b.1))) ∧\n      (∀ a : EvenSignedPerm n, Even (negCount (signedPermInv a.1))) ∧\n      (1 ≤ n → Nat.card (EvenSignedPerm n) = 2 ^ (n - 1) * n.factorial) ∧\n      Nonempty (EvenSignedPerm n ≃\n        Σ p : { p : List ℕ × List ℕ //\n            IsYoungShape p.1 ∧ IsYoungShape p.2 ∧\n            p.1.sum + p.2.sum = n ∧ Even p.2.sum },\n          SYBT n p.1.1 p.1.2 × SYBT n p.1.1 p.1.2)) ∧\n    (∀ n : ℕ, 1 ≤ n →\n      (∀ sh : List ℕ, IsYoungShape sh → 2 * sh.sum = n →\n        2 * Nat.card (SYBTPlus n sh) = Nat.card (SYBT n sh sh)) ∧\n      Nonempty (EvenSignedPerm n ≃ CliffordPairs n))",
+  "solution": {
+    "problem_id": "mo-301569",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250542",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:07:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:17Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-435414",
+  "title": "Invariants of objects in $\\operatorname{Ch}(\\mathrm{Ab})$ up to chain homotopy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/435414",
+  "module": "OMAStatements.S_mo_435414",
+  "file": "statements/mo-435414.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435414.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand\\Ab{\\mathrm{Ab}}\\newcommand\\ab{\\mathrm{ab}}\\DeclareMathOperator\\Ch{Ch}\\DeclareMathOperator\\Kom{Kom}\\newcommand\\ho{\\mathrm{ho}}$Let $\\Ab$ be the category of finitely generated abelian groups, $\\ab$ be the subcategory with objects being the free ones, and $\\Ch(\\Ab)$ be the category of chain complexes over $\\Ab$.\n\nFinally, define $\\Kom(\\Ab) := \\Ch(\\Ab)/\\ho$ to be the category whose objects are the same as those of $\\Ch(\\Ab)$, with morphisms space:\n\n$$\\Kom(\\Ab)[X,Y] := \\Ch(\\Ab)[X,Y] \\,/\\, \\{\\text{chain-homotopy}\\}.$$\n\nI aim to tell if any two objects $X$ and $Y$ are isomorphic in $\\Kom(\\Ab)$.\n\nOne naïve invariant is the homology $H(-)$. Namely, if $H(X) \\not \\simeq H(Y)$ then $X \\not\\simeq Y$ in $\\Kom(\\Ab)$. However, this invariant is known to be \"too weak\" by algebraic topologists and algebraic geometers. In the context of algebraic topology, $X$ and $Y$ often are simplicial cochain complexes of some actual topological space $\\tilde{X}$ and $\\tilde{Y}$. There, one can study extra structures (e.g. cup products, Steenrod operations) on the homology $X$ and $Y$ to have a better chance to tell $X$ and $Y$ apart.\n\nQuestion\n\nNevertheless, not all $X$ and $Y$ comes from an …",
+  "lean": "theorem main :\n    (∀ (X Y : ChainComplex), ChainHomotopyEquiv X Y ->\n      ∀ n : Int, Nonempty (HomologyIso X Y n)) ∧\n    (∀ (F : AddFunctor) (X Y : ChainComplex), ChainHomotopyEquiv X Y ->\n      ChainHomotopyEquiv (applyFunctor F X) (applyFunctor F Y) ∧\n      ∀ n : Int, Nonempty (HomologyIso (applyFunctor F X) (applyFunctor F Y) n)) ∧\n    ((∀ n : Int, Nonempty (HomologyIso resZ2Complex concZ2Complex n)) ∧\n      ¬ ChainHomotopyEquiv resZ2Complex concZ2Complex ∧\n      ¬ Nonempty (HomologyIso (applyFunctor torsion2Functor resZ2Complex)\n        (applyFunctor torsion2Functor concZ2Complex) 0)) ∧\n    ((∀ (P Q : ChainComplex) (f : ChainMap P Q),\n        IsBoundedBelowProjective P -> IsAcyclic Q ->\n        ChainHomotopy f (ChainMap.zero P Q)) ∧\n      (∀ P : ChainComplex,\n        IsBoundedBelowProjective P -> IsAcyclic P ->\n        ChainHomotopyEquiv P zeroComplex) ∧\n      IsProjective intAbGroup ∧ ¬ IsProjective zmod2AbGroup)",
+  "solution": {
+    "problem_id": "mo-435414",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250544",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:07:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:30Z"
+}

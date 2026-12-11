@@ -1,0 +1,36 @@
+{
+  "id": "mo-406742",
+  "title": "For which representations of a Lie algebra is the induced trace form basic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/406742",
+  "module": "OMAStatements.S_mo_406742",
+  "file": "statements/mo-406742.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406742.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a simple Lie algebra. Let $\\rho$ be a representation of $\\mathfrak{g}$ on a finite-dimensional vector space $E$.\nConsider now the bilinear form on $\\mathfrak{g}$:\n\\begin{equation}\n\\langle X, Y \\rangle_{\\rho} = -\\frac{1}{2} \\mathrm{trace} (\\rho(X) \\rho(Y)).\n\\end{equation}\n\nWhat is a sufficient condition on $\\rho$ to guarantee that $\\langle \\cdot, \\cdot \\rangle_{\\rho}$ is the basic inner product?\n\nRecall that the basic inner product is the smallest inner product $\\langle \\cdot, \\cdot \\rangle$ such that $\\langle h, h \\rangle \\in 2 \\mathbb{Z}$ for every coroot $h$.\n\nIf $\\mathfrak{g} = \\mathfrak{so}_{2n}$, then the basic inner product is $\\langle X, Y \\rangle = - \\mathrm{trace}(XY)/2$.\nSo, in this case the defining representation of $\\mathfrak{so}_{2n}$ on $\\mathbb{R}^{2n}$ does the trick.\nBased on this, I thought that perhaps a nice condition would be that $\\rho$ is a fundamental representation, but I am not sure how to prove this in general.",
+  "lean": "theorem main :\n    -- Part 1: Exact `sl_2` binomial formula and multiplicity criterion for basic trace form\n    (∀ m : ℕ, (1 / 2 : ℚ) * sl2WeightSqSum m = (Nat.choose (m + 2) 3 : ℚ)) ∧\n    (∀ (N : ℕ) (hN : 2 ≤ N) (c : Fin N → ℕ),\n      sl2TraceFormVal c = 2 ↔\n        c ⟨1, by omega⟩ = 2 ∧ ∀ m : Fin N, 2 ≤ m.1 → c m = 0) ∧\n    -- Part 2: Defining representation of `so_m` (`m >= 4`) yields the basic inner product\n    (∀ (m : ℕ) (hm : 4 ≤ m),\n      (∀ X Y : Matrix (Fin m) (Fin m) ℚ, soTraceForm X Y = soTraceForm Y X) ∧\n      (∀ X Y Z : Matrix (Fin m) (Fin m) ℚ,\n        soTraceForm (lieBracket Z X) Y + soTraceForm X (lieBracket Z Y) = 0) ∧\n      (∀ X : Matrix (Fin m) (Fin m) ℚ, isSkew X → X ≠ 0 → 0 < soTraceForm X X) ∧\n      isSkew (soCoroot m hm) ∧\n      soTraceForm (soCoroot m hm) (soCoroot m hm) = 2 ∧\n      (∀ (α : ℚ), 0 < α → (∃ k : ℤ, α * soTraceForm (soCoroot m hm) (soCoroot m hm) = 2 * k) →\n        1 ≤ α)) ∧\n    -- Part 3: Adjoint trace form on `so_m` equals `(m - 2)` times the defining trace form,\n    -- refuting sufficiency of fundamental representations (e.g. `Lambda^2 R^(2n) = so_{2n}`)\n    (∀ (m : ℕ) (X Y : Matrix (Fin m) (Fin m) ℚ),\n      isSkew X → isSkew Y → soAdTraceForm X Y = ((m : ℚ) - 2) * soTraceForm X Y) ∧\n    (∀ (m : ℕ) (hm : 4 ≤ m),\n      soAdTraceForm (soCoroot m hm) (soCoroot m hm) = 2 * ((m : ℚ) - 2) ∧\n      soAdTraceForm (soCoroot m hm) (soCoroot m hm) ≠ 2) ∧\n    -- Part 4: `sl_n` (`n >= 2`) defining fundamental rep gives `1 != 2`, while `rho + rho` gives `2`\n    (∀ (n : ℕ) (hn : 2 ≤ n),\n      (slCoroot n hn).trace = 0 ∧\n      slTraceForm (slCoroot n hn) (slCoroot n hn) = 1 ∧\n      (1 / 2 : ℚ) *\n        (Matrix.fromBlocks (slCoroot n hn) 0 0 (slCoroot n hn) *\n          Matrix.fromBlocks (slCoroot n hn) 0 0 (slCoroot n hn)).trace = 2)",
+  "solution": {
+    "problem_id": "mo-406742",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250533",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:03:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:14:59Z"
+}

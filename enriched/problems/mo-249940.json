@@ -1,0 +1,36 @@
+{
+  "id": "mo-249940",
+  "title": "Kazhdan-Lusztig basis of the symmetric group algebra $\\mathbb{K}S_n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/249940",
+  "module": "OMAStatements.S_mo_249940",
+  "file": "statements/mo-249940.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249940.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S_n$ be the symmetric group on the set $\\{1,2,\\ldots,n\\}$ and $\\mathbb{K}$ a field. Denote by $\\mathbb{K}S_n$ the symmetric group algebra. \n\nWhat's Kazhdan-Lusztig basis of $\\mathbb{K}S_n$? I think that the basis is a $\\mathbb{K}$-linear combination of the elements in $S_n$. But I don't know the specific form.",
+  "lean": "theorem main :\n    -- (1) Unitriangularity in Bruhat order for every n, every field K, and every KL family\n    (∀ (n : Nat) (K : Type) [Field K] (P : Perm n -> Perm n -> Poly), IsKLFamily n P ->\n      ∀ w : Perm n,\n        klBasisC' n (K := K) P w w = 1 ∧\n        klBasisC n (K := K) P w w = 1 ∧\n        ∀ y : Perm n, bruhatLe y w = false ->\n          klBasisC' n (K := K) P w y = 0 ∧ klBasisC n (K := K) P w y = 0) ∧\n    -- (2) Basis theorem: both {C'_w} and {C_w} are K-bases of K[S_n]\n    (∀ (n : Nat) (K : Type) [Field K] (P : Perm n -> Perm n -> Poly), IsKLFamily n P ->\n      ∀ f : GroupAlg n K,\n        (∃ c : Perm n -> K,\n          algLinComb c (klBasisC' n (K := K) P) = f ∧\n          ∀ c' : Perm n -> K, algLinComb c' (klBasisC' n (K := K) P) = f -> c' = c) ∧\n        (∃ c : Perm n -> K,\n          algLinComb c (klBasisC n (K := K) P) = f ∧\n          ∀ c' : Perm n -> K, algLinComb c' (klBasisC n (K := K) P) = f -> c' = c)) ∧\n    -- (3) Sign-involution duality: iota(C'_w) = (-1)^l(w) * C_w\n    (∀ (n : Nat) (K : Type) [Field K] (P : Perm n -> Perm n -> Poly), IsKLFamily n P ->\n      ∀ w : Perm n,\n        signAut (klBasisC' n (K := K) P w) =\n          algSmul (signPow (invLen w) : K) (klBasisC n (K := K) P w)) ∧\n    -- (4) Simple reflections: C'_{s_i} = e + s_i, C_{s_i} = s_i - e, and quadratic relations\n    (∀ (n : Nat) (K : Type) [Field K] (P : Perm n -> Perm n -> Poly), IsKLFamily n P ->\n      ∀ (i : Nat) (hi : i + 1 < n),\n        let e : Perm n := Perm.one n\n        let s : Perm n := Perm.simpleRefl n i hi\n        klBasisC' n (K := K) P s = algAdd (algBasis e) (algBasis s) ∧\n        klBasisC n (K := K) P s = algSub (algBasis s) (algBasis e) ∧\n        algMul (klBasisC' n (K := K) P s) (klBasisC' n (K := K) P s) =\n          algSmul (2 : K) (klBasisC' n (K := K) P s) ∧\n        algMul (klBasisC n (K := K) P s) (klBasisC n (K := K) P s) =\n          algSmul (-2 : K) (klBasisC n (K := K) P s)) ∧\n    -- (5) Explicit S_3 and S_4 realizations, including the first non-{0,1} coefficient 2 in S_4\n    ((∃ P3 : Perm 3 -> Perm 3 -> Poly, IsKLFamily 3 P3) ∧\n     (∀ (K : Type) [Field K] (P3 : Perm 3 -> Perm 3 -> Poly), IsKLFamily 3 P3 ->\n       ∀ y w : Perm 3, bruhatLe y w = true -> klBasisC' 3 (K := K) P3 w y = 1) ∧\n     (∃ P4 : Perm 4 -> Perm 4 -> Poly, IsKLFamily 4 P4) ∧\n     (∀ (K : Type) [Field K] (P4 : Perm 4 -> Perm 4 -> Poly), IsKLFamily 4 P4 ->\n       klBasisC' 4 (K := K) P4 perm3412 perm1234 = (2 : K) ∧\n       klBasisC' 4 (K := K) P4 perm3412 perm1324 = (2 : K) ∧\n       klBasisC' 4 (K := K) P4 perm4231 perm1234 = (2 : K) ∧\n       klBasisC' 4 (K := K) P4 perm4231 perm1243 = (2 : K) ∧\n       klBasisC' 4 (K := K) P4 perm4231 perm2134 = (2 : K) ∧\n       klBasisC' 4 (K := K) P4 perm4231 perm2143 = (2 : K)))",
+  "solution": {
+    "problem_id": "mo-249940",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250540",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:07:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:32Z"
+}

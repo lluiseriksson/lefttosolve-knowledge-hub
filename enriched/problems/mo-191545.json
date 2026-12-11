@@ -1,0 +1,36 @@
+{
+  "id": "mo-191545",
+  "title": "Cardinal characteristics without choice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/191545",
+  "module": "OMAStatements.S_mo_191545",
+  "file": "statements/mo-191545.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(I'm taking my definition of a cardinal characteristic from Blass' excellent article http://www.math.lsa.umich.edu/~ablass/need.pdf, which cites Vojtas/Fremlin/Miller; theirs is more general, but I'm already interested in this more restrictive context.) \n\nFix a binary relation $S$ on $\\omega^\\omega$. A set $X\\subseteq \\omega^\\omega$ is $S$-adequate if for any $x\\in \\omega^\\omega$ there is a $y\\in X$ such that $xSy$. Assuming the reals are well-ordered, the cardinal characteristic associated to $S$ is then the minimum cardinality of any $S$-adequate set. For example, taking $S$ to be domination, $\\le^*$, yields the dominating number $\\mathfrak{d}$.\n\nMy question, roughly, is: to what extent is there a meaningful theory of cardinal characteristics in contexts where choice fails, perhaps very badly?\n\nOne approach that seems interesting to me is via \"theta-like\" cardinals. Recall that $\\Theta$ is defined to be the smallest ordinal onto which $\\mathbb{R}$ does not surject; see value of Theta in ZF+AD for some facts about $\\Theta$ in the context of $AD$, which is where it is usually studied. We can define analogues of $\\Theta$ for cardinal characterstics, as follows: for $S$ a binary …",
+  "lean": "theorem main :\n    (∀ (S T : Baire → Baire → Prop), TukeyReduction S T →\n      (∀ α : Type, SurjOnAdequate S α → SurjOnAdequate T α) ∧\n      ((∃ Y, IsAdequate T Y) → thetaSurj S ≤ thetaSurj T)) ∧\n    (∀ (S : Baire → Baire → Prop), (∃ X, IsAdequate S X) →\n      thetaSurj S = charNum S ∧ thetaInj S = charNum S) ∧\n    (thetaSurj (fun _ _ => True) = 1 ∧\n      thetaSurj Eq = Cardinal.continuum ∧\n      TukeyReduction unboundedRel domRel ∧\n      TukeyReduction domRel Eq ∧\n      (∀ X : Set Baire, IsAdequate unboundedRel X → ¬ X.Countable) ∧\n      Cardinal.aleph 1 ≤ thetaSurj unboundedRel ∧\n      thetaSurj unboundedRel ≤ thetaSurj domRel ∧\n      thetaSurj domRel ≤ Cardinal.continuum)",
+  "solution": {
+    "problem_id": "mo-191545",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250502",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:03:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:16:04Z"
+}

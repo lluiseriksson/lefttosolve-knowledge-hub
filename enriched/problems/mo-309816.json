@@ -1,0 +1,36 @@
+{
+  "id": "mo-309816",
+  "title": "Confusion over dentability and denting points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/309816",
+  "module": "OMAStatements.S_mo_309816",
+  "file": "statements/mo-309816.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to learn about dentable sets and denting points in Banach spaces, but I'm running into some trouble. Part of the issue is that I've attacked this topic in a really sloppy, disorganised manner, and so I'm left with some loose ends that I need to tie up.\n\nAs I understand it, a closed, bounded, non-empty, convex set $C$ is dentable if it contains a slice of arbitrarily small diameter, and a point $x \\in C$ is a denting point if it is contained in slices of arbitrarily small diameter.\n\nThen, equivalent to the set having Radon-Nikodym property, there's the property that every closed, non-empty subset of $C$ is dentable. From previous reading, I seem to remember that this should imply that $C$ is the closed convex hull of its denting points.\n\nFirstly, is this true? I was thinking that, as a way to prove it, you'd take an arbitrary slice $S_0$ of $C$, and show it has a denting point. Because all closed, convex, non-empty subsets of $C$ have aribtrarily small slices, you could find a slice $S_1$ of $S_0$ with diameter less than $1$, a slice of $S_1$ with diameter less than $\\frac{1}{2}$, and recursively take further slices $S_n$ of $S_{n-1}$ with diameter less than …",
+  "lean": "theorem main :\n    ∀ [CompleteSpace E], ∀ C : Set E,\n      IsClosed C → Bornology.IsBounded C → C.Nonempty → Convex ℝ C →\n      (∀ A : Set E, A ⊆ C → IsClosed A → A.Nonempty → Dentable A) →\n      C = closedConvexHull ℝ (dentingPoints C)",
+  "solution": {
+    "problem_id": "mo-309816",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250596",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:10:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:52Z"
+}

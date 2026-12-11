@@ -1,0 +1,36 @@
+{
+  "id": "mo-311925",
+  "title": "Volume of critical points decreases under symmetric decreasing rearrangement",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/311925",
+  "module": "OMAStatements.S_mo_311925",
+  "file": "statements/mo-311925.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311925.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the lecture note http://www.math.utoronto.ca/almut/rearrange.pdf, it was stated that the volume of the set of critical points decreases under symmetric decreasing rearrangement. It seems so obvious however I cannot prove it. There is also deleted topic in mathoverflow which stated exactly the same question as mine. \nCan someone help me? Thanks in advance!",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (p : ENNReal), 1 ≤ p →\n    ∀ (f : Space n → ℝ), SobolevRepresentative p f →\n    (∀ x, 0 ≤ f x) →\n    (∀ t : ℝ, 0 < t → volume {x | t < f x} < ⊤) →\n    volume {x | 0 < rearranged f x ∧\n      HasFDerivAt (rearranged f) (0 : Space n →L[ℝ] ℝ) x} ≤\n      volume {x | 0 < f x ∧ ∀ i : Fin n, partialDerivative f i x = 0}",
+  "solution": {
+    "problem_id": "mo-311925",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250595",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:10:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:19Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-304004",
+  "title": "How many non-isomorphic groups share the same character table?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/304004",
+  "module": "OMAStatements.S_mo_304004",
+  "file": "statements/mo-304004.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304004.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been thinking for a while about how to enumerate all finite groups. The classical way e.g. here would be to go via latin squares and then try to calculate how many of those obey associativity. That turns out to be a major problem, and there are only estimations (an asymptotic approximation in the oder) known to date. \n\nAn idea would be to construct the groups from their representations in the hope that things will turn out easier there. A possible program would be first to generate all permissible irreducible representations, then character tables, and then see how many groups share one character table.\n\nThis is of course a monstrous program (as also the enumeration of groups is), but I just recently became aware of this work about Finite groups with the same character tables, Drinfel’d algebras and Galois algebras from A. A. Davydov. Unfortunately I am not able to understand it with my current knowlegde, so I wanted to ask if anyone who might understand could estimate if this work can lead to an answer to the question of \n\n For finite groups, how many non-isomorphic groups share the same character table?",
+  "lean": "theorem main :\n    (SameCharacterTable (DihedralGroup 4) (QuaternionGroup 2) ∧\n      IsEmpty (DihedralGroup 4 ≃* QuaternionGroup 2)) ∧\n    (∀ n : ℕ,\n      (∀ a : Fin (n + 1), Fintype.card (GroupFamily n a) = 8 ^ n) ∧\n      (∀ a b : Fin (n + 1), a ≠ b → IsEmpty (GroupFamily n a ≃* GroupFamily n b)) ∧\n      (∀ a b : Fin (n + 1), SameCharacterTable (GroupFamily n a) (GroupFamily n b))) ∧\n    (∀ (G : Type) [Group G] [Fintype G],\n      (∀ (H : Type) [Group H] [Fintype H],\n        SameCharacterTable G H → Fintype.card H = Fintype.card G) ∧\n      (∀ (k : ℕ) (H : Fin k → Type) [∀ r, Group (H r)] [∀ r, Fintype (H r)],\n        (∀ r, SameCharacterTable G (H r)) →\n        (∀ r s, r ≠ s → IsEmpty (H r ≃* H s)) →\n        k ≤ Fintype.card G ^ (Fintype.card G * Fintype.card G)))",
+  "solution": {
+    "problem_id": "mo-304004",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250537",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:03:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:05Z"
+}

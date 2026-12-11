@@ -1,0 +1,36 @@
+{
+  "id": "mo-503509",
+  "title": "Coefficients of Kazhdan-Lusztig polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503509",
+  "module": "OMAStatements.S_mo_503509",
+  "file": "statements/mo-503509.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503509.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For KL-polynomials of Schubert varieties: $$P_{\\omega,y}=\\sum_iq^i\\dim IH^{2i}_{X_y}(\\overline{X_\\omega})$$\n\nIt is known that $P_{\\omega,y}$ is zero unless $y\\le w$ in Bruhat order. When $y=\\omega$, $P_{\\omega,y}=1$, and when $y\\lt \\omega$, $\\dim P_{\\omega,y}\\le\\frac{l(\\omega)-l(y)-1}{2}$, coefficients of Kazhdan-Lusztig polynomials are nonnegative (I am not sure this property is generally true or it is only proved for special cases.)\n\nSo my question is that if $y\\lt \\omega$ are fixed and $0\\lt i\\le \\frac{l(\\omega)-l(y)-1}{2}$, when is $\\dim IH^{2i}_{X_y}(\\overline{X_\\omega})\\neq 0?$ Or maybe when is $\\dim IH^{2i}_{X_y}(\\overline{X_\\omega})=0$ is a better question? Has there been any study on what conditions $y,\\omega,i$ need to satisfy such that $IH^{2i}_{X_y}(\\overline{X_\\omega})\\neq 0?$ Are there any paper that study these problems? I understand that (dimension of) IC are in general difficult to calculate, but maybe the 0 situation is easier?",
+  "lean": "theorem main :\n    (∀ (n : Nat) (P1 P2 : Perm n -> Perm n -> Poly),\n      IsKLFamily n P1 -> IsKLFamily n P2 ->\n      ∀ (y w : Perm n), bruhatLt y w = true -> ∀ k : Nat, P1 y w k = P2 y w k) ∧\n    (∀ (n : Nat) (P : Perm n -> Perm n -> Poly),\n      IsKLFamily n P ->\n      ∀ (y w : Perm n), bruhatLt y w = true ->\n      (∀ k : Nat, 2 * k < invLen w - invLen y -> P y w k = - klRhs n P y w k) ∧\n      (invLen w - invLen y ≤ 2 -> ∀ i : Nat, 0 < i -> P y w i = 0)) ∧\n    (∃ P : Perm 3 -> Perm 3 -> Poly,\n      IsKLFamily 3 P ∧\n      ∀ y w : Perm 3, bruhatLe y w = true ->\n        P y w 0 = 1 ∧ ∀ i : Nat, 0 < i -> P y w i = 0) ∧\n    (∃ P : Perm 4 -> Perm 4 -> Poly,\n      IsKLFamily 4 P ∧\n      (∀ w : Perm 4,\n        (∀ y : Perm 4, bruhatLe y w = true -> ∀ i : Nat, 0 < i -> P y w i = 0) ↔\n        avoids3412and4231 w) ∧\n      (∀ y w : Perm 4, bruhatLt y w = true -> ∀ i : Nat, 0 < i ->\n        (P y w i ≠ 0 ↔\n          i = 1 ∧\n            ((y = perm1324 ∧ w = perm3412) ∨\n             (y = perm2143 ∧ w = perm4231) ∨\n             (y = perm1234 ∧ w = perm3412) ∨\n             (y = perm1243 ∧ w = perm4231) ∨\n             (y = perm2134 ∧ w = perm4231) ∨\n             (y = perm1234 ∧ w = perm4231)))) ∧\n      (∀ y w : Perm 4, bruhatLe y w = true -> P y w 0 = 1)) ∧\n    (∀ P : Perm 4 -> Perm 4 -> Poly,\n      IsKLFamily 4 P ->\n        bruhatLt perm1234 perm4231 = true ∧\n        2 * 2 < invLen perm4231 - invLen perm1234 ∧\n        P perm1234 perm4231 2 = 0 ∧\n        P perm1234 perm4231 1 = 1)",
+  "solution": {
+    "problem_id": "mo-503509",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250535",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:03:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:36Z"
+}

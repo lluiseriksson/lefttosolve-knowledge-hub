@@ -1,0 +1,36 @@
+{
+  "id": "mo-253709",
+  "title": "a variation on Hanson-Wright inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/253709",
+  "module": "OMAStatements.S_mo_253709",
+  "file": "statements/mo-253709.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253709.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The classic Hanson-Wright inequality states that for a Gaussian random vector $\\mathbf{x}\\in\\mathbb{R}^n$ distributed as $\\mathcal{N}(\\mathbf{0},\\mathbf{I})$ and $\\mathbf{A}\\in\\mathbb{R}^{n\\times n}$ we have\n\\begin{align*}\n\\mathbb{P}\\bigg\\{\\big|\\mathbf{x}^T\\mathbf{A}\\mathbf{x}-\\mathbb{E}[\\mathbf{x}^T\\mathbf{A}\\mathbf{x}]\\big|>t\\bigg\\}\\le 2 e^{-c\\min\\left(\\frac{t^2}{||\\mathbf{A}||_F^2},\\frac{t}{\\|\\mathbf{A}\\|}\\right)}\n\\end{align*}\nNow assume $f:\\mathbb{R}^n\\rightarrow\\mathbb{R}^m$ (I'm ok with assuming $m\\le n$). Also assume $\\mathbf{A}\\in\\mathbb{R}^{n\\times m}$. Then I'm interested in upper bounding the following failure probability\n\\begin{align*}\n\\mathbb{P}\\bigg\\{\\big|\\mathbf{x}^T\\mathbf{A}f(\\mathbf{x})-\\mathbb{E}[\\mathbf{x}^T\\mathbf{A}f(\\mathbf{x})]\\big|>t\\bigg\\}\\le ???\n\\end{align*}\nObviously this depends on assumptions on $f$. I'm particularly interested in the case where the entries of $f$ are lipschitz that is\n\\begin{align*}\n|f_i(\\mathbf{x})-f_i(\\mathbf{y})|\\le L||\\mathbf{x}-\\mathbf{y}||_{\\ell_2}\\quad\\text{for}\\quad i=1,2,\\ldots,m\n\\end{align*}\nIn general I'm interested in the case where\n\n$f(\\mathbf{x})=g(\\mathbf{B}\\mathbf{x})$ where $\\mathbf{B}\\in\\mathbb{R}^{m\\times n}$ and …",
+  "lean": "theorem main : forall (n m : Nat) (A : Fin n -> Fin m -> Real)\n    (f : Vec n -> Vec m) (K L : Real), 0 <= K -> 0 <= L ->\n    (forall y : Vec m, euclid n (mul n m A y) <= K * euclid m y) ->\n    (forall x y : Vec n, euclid m (fun i => f x i-f y i) <=\n      L * euclid n (fun i => x i-y i)) ->\n    let h := hval n m A f\n    let mu := law n\n    let mean := integral mu h\n    Integrable h mu /\\\n    forall q : Nat, 0 < q ->\n      Integrable (fun x => (abs (h x-mean))^(2*q)) mu /\\\n      integral mu (fun x => (abs (h x-mean))^(2*q)) <= (bound n m f K L (2*q))^(2*q) /\\\n      forall t : Real, 0 < t ->\n        (mu (fun x => t < abs (h x-mean))).toReal <= (bound n m f K L (2*q)/t)^(2*q)",
+  "solution": {
+    "problem_id": "mo-253709",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250554",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:07:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:58Z"
+}

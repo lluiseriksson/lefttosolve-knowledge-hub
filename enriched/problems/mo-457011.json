@@ -1,0 +1,37 @@
+{
+  "id": "mo-457011",
+  "title": "Spectral sequence construction of Euler class of group extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/457011",
+  "module": "OMAStatements.S_mo_457011",
+  "file": "statements/mo-457011.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457011.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an abelian group equipped with an action of a group $G$ and let\n$$1 \\longrightarrow A \\longrightarrow \\Gamma \\longrightarrow G \\longrightarrow 1$$\nbe an extension of group inducing the given action of $G$ on $A$. This extension is classified by its Euler class $e \\in H^2(G;A)$ (as defined in, say, Brown's book on group cohomology using a choice of a section $G \\rightarrow \\Gamma$ to define a 2-cocycle).\n\nHere's another way to construct a natural element of $H^2(G;A)$. Consider the Hochschild-Serre spectral sequence of the extension with coefficients in $A$:\n$$E_2^{pq} = H^p(G;H^q(A;A)) \\Rightarrow H^{p+q}(\\Gamma;A).$$\nIn\n$$E_2^{01} = H^0(G;H^1(A;A)) = \\text{Hom}(A,A)^G,$$\nwe have the identity $\\text{id}\\colon A \\rightarrow A$. Let\n$$d\\colon E_2^{01} \\rightarrow E_2^{20} = H^2(G;H^0(A;A)) = H^2(G;A)$$\nbe the differential, and define $e' = d(\\text{id})$.\n\nQuestion: Is it the case that $e = e'$? Either a proof or a reference would be fine.",
+  "lean": "theorem main :\n    (∀ (G A : Type) [Group G] [AddCommGroup A] [DistribMulAction G A]\n      (E : GroupExtension G A),\n      (∃ s c, IsEulerCocycle E s c) ∧\n      (∀ s₁ c₁ s₂ c₂, IsEulerCocycle E s₁ c₁ → IsEulerCocycle E s₂ c₂ →\n        Cohomologous c₁ c₂) ∧\n      (∀ φ : GEquivEnd G A,\n        (∃ τ, Transgresses E φ τ) ∧\n        (∀ τ₁ τ₂, Transgresses E φ τ₁ → Transgresses E φ τ₂ → Cohomologous τ₁ τ₂) ∧\n        (∀ s c τ, IsEulerCocycle E s c → Transgresses E φ τ →\n          Cohomologous τ (negTwoCocycle (pushforwardTwoCocycle φ c)))) ∧\n      (∀ s c τ, IsEulerCocycle E s c → Transgresses E (idGEquivEnd G A) τ →\n        Cohomologous τ (negTwoCocycle c) ∧\n        (letI := E.instGroup\n         ∃ f : E.Γ → A, ∀ γ₁ γ₂ : E.Γ,\n           E.π γ₁ • f γ₂ - f (γ₁ * γ₂) + f γ₁ = c.toFun (E.π γ₁) (E.π γ₂)) ∧\n        (Splits E ↔ Cohomologous c (zeroTwoCocycle G A)) ∧\n        (Splits E ↔ Cohomologous τ (zeroTwoCocycle G A)))) ∧\n    (∃ (E : GroupExtension (Multiplicative (ZMod 3)) (ZMod 3)) (s : Multiplicative (ZMod 3) → E.Γ)\n      (c τ : TwoCocycle (Multiplicative (ZMod 3)) (ZMod 3)),\n      IsEulerCocycle E s c ∧\n      Transgresses E (idGEquivEnd (Multiplicative (ZMod 3)) (ZMod 3)) τ ∧\n      Cohomologous τ (negTwoCocycle c) ∧\n      ¬ Cohomologous τ c)",
+  "solution": {
+    "problem_id": "mo-457011",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250543",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:07:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:14:57Z"
+}

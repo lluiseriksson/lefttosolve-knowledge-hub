@@ -1,0 +1,37 @@
+{
+  "id": "mo-275808",
+  "title": "Interchanging limit and infinite product in Euler product for Dedekind function s=1",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/275808",
+  "module": "OMAStatements.S_mo_275808",
+  "file": "statements/mo-275808.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275808.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For an quartic (non-Galois) CM-field $K$ I have factors $v_p$ and for every prime $p$ found the following relation\n$$v_p={\\frac {\\prod_{\\mathfrak{p}|p;\\mathfrak{p}\\subset\\mathcal0_{K}}(1-N_{{K/{\\mathbf {Q}}}}(P))^{{-1}})}{\\prod_{\\mathfrak{p}|p;\\mathfrak{p}\\subset\\mathcal0_{K_+}}(1-N_{{K_+/{\\mathbf {Q}}}}(P)^{{-1}})}}$$\n\nI want to relate these factors to the relative class number of $K$ over its maximal totally real subfield $K_+$, using the analytic class number formula.\n\nJet to do this I have to change a infinite product and a limit. So my question is, can I do the following?\n\n$$\\prod_{p\\text{ prime}} v_p=\\prod_{p\\text{ prime}}{\\lim_{s\\to 1}\\frac {\\prod_{\\mathfrak{p}|p;\\mathfrak{p}\\subset\\mathcal0_{K}}(1-(N_{{K/{\\mathbf {Q}}}}(P))^{{-s}})}{\\prod_{\\mathfrak{p}|p;\\mathfrak{p}\\subset\\mathcal0_{K_+}}(1-(N_{{K_+/{\\mathbf {Q}}}}(P))^{{-s}})}}\\\\\\phantom{=\\lim_{s\\to1}\\frac{\\zeta_K(s)}{\\zeta_{K_+}(s)}\\prod_{p\\text{ prime}} v_p}\\overset?=\\lim_{s\\to 1}{\\prod_{p\\text{ prime}}{\\frac {\\prod_{\\mathfrak{p}|p;\\mathfrak{p}\\subset\\mathcal0_{K}}(1-(N_{{K/{\\mathbf {Q}}}}(P))^{{-s}})}{\\prod_{\\mathfrak{p}|p;\\mathfrak{p}\\subset\\mathcal0_{K_+}}(1-(N_{{K_+/{\\mathbf …",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] [NumberField K] [IsCMField K],\n      Module.finrank ℚ K = 4 → ¬ IsGalois ℚ K →\n      ∃ (E : ℂ → ℂ) (L : ℂ),\n        Tendsto (partialEulerProduct K 1) atTop (𝓝 L) ∧\n        (∀ s : ℂ, 1 < s.re → Tendsto (partialEulerProduct K s) atTop (𝓝 (E s))) ∧\n        Tendsto E (𝓝[{s : ℂ | 1 < s.re}] 1) (𝓝 L)",
+  "solution": {
+    "problem_id": "mo-275808",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250587",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:10:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:08Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-280618",
+  "title": "Uniqueness of a SDE with non-negativity constraint",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/280618",
+  "module": "OMAStatements.S_mo_280618",
+  "file": "statements/mo-280618.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280618.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on the following SDE (but we will dealing only with deterministic object: $\\omega\\in\\Omega$ is fixed):\n\\begin{equation}\\label{sde}%sde\nx_t=\\underbrace{\\xi_0+\\int_0^tb(s,x_s)\\,ds+\\int_0^t\\sigma(s,x_s)\\,dW_s}_{=:z_t}+y_t\n\\end{equation}\nwhere $y_t=\\sup_{0\\le s\\le t}(z_s)^{-}$ is the regulator term which ensures that the positivity constraint is respected and the stochastic integral is a Young integral.\n\nLet us suppose everything real valued.\n\nThe following hypothesis are considered: $\\xi_0>0$ is fixed,\n\\begin{align*}\n&b:[0,L]\\times\\Bbb R\\to\\Bbb R\\;\\;\\;\\;,\\\\\n&\\sigma:[0,L]\\times\\Bbb R\\to\\Bbb R\n\\end{align*}\nare measurable and bounded functions which satisfy\n\\begin{equation}\\label{hyp1}%hyp1\n|b(t,x)-b(t,y)|\\le K_0|x-y|\\;\\;\\forall x,y\\in\\Bbb R,\\;\\forall t\\in[0,L]\n\\end{equation}\n\\begin{equation}\\label{hyp2}%hyp2\n|\\sigma(t,x)-\\sigma(t,y)|\\le K_0|x-y|\\;\\;\\forall x,y\\in\\Bbb R,\\;\\forall t\\in[0,L]\n\\end{equation}\n\\begin{equation}\\label{hyp3}%hyp3\n|\\sigma(t,x)-\\sigma(s,x)|\\le K_0|t-s|^{\\nu}\\;\\;\\forall x\\in\\Bbb R,\\;\\forall s,t\\in[0,L]\n\\end{equation}\nwhere $\\nu\\in]\\frac12,1]$ and $K_0>0$.\n\nHence, both $b$ and $\\sigma$ are Lipschitz in space, moreover $\\sigma$ is $\\nu$-Holder continous …",
+  "lean": "theorem main :\n    ∀ (L ξ₀ K₀ ν H lam : ℝ) (b σ : ℝ → ℝ → ℝ) (W : ℝ → ℝ),\n      0 ≤ L → 0 < ξ₀ → 0 < K₀ →\n      1 / 2 < lam → lam < H → H ≤ ν → ν ≤ 1 →\n      IsCoefficient L b → IsCoefficient L σ →\n      (∀ t ∈ Set.Icc 0 L, ∀ u v : ℝ, |b t u - b t v| ≤ K₀ * |u - v|) →\n      (∀ t ∈ Set.Icc 0 L, ∀ u v : ℝ, |σ t u - σ t v| ≤ K₀ * |u - v|) →\n      (∀ s ∈ Set.Icc 0 L, ∀ t ∈ Set.Icc 0 L, ∀ u : ℝ,\n        |σ t u - σ s u| ≤ K₀ * |t - s| ^ ν) →\n      W 0 = 0 →\n      (∀ α : ℝ, 0 < α → α < H →\n        ∃ C : NNReal, HolderOnWith C (Real.toNNReal α) W (Set.Icc 0 L)) →\n      ∀ x₁ x₂ : ℝ → ℝ, IsSolution L ξ₀ lam b σ W x₁ → IsSolution L ξ₀ lam b σ W x₂ →\n        Set.EqOn x₁ x₂ (Set.Icc 0 L)",
+  "solution": {
+    "problem_id": "mo-280618",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250593",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:10:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:23Z"
+}

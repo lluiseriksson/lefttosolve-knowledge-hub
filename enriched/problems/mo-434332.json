@@ -1,0 +1,36 @@
+{
+  "id": "mo-434332",
+  "title": "Explicit formula for the inverse of Harish-Chandra map in case $\\mathfrak{g}=\\mathfrak{gl}_n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/434332",
+  "module": "OMAStatements.S_mo_434332",
+  "file": "statements/mo-434332.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434332.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a complex reductive Lie algebra (however, we are mainly interested in the case $\\mathfrak{g}=\\mathfrak{gl}_n$) and let $\\mathfrak{h}$ be a Cartan subalgebra of $\\mathfrak{g}$.\n\nIt is known that the Harish-Chandra map $\\gamma\\colon Z(U(\\mathfrak{g}))\\to S(\\mathfrak{h})^{\\widetilde{W}}$ is an isomorphism. Here $\\widetilde{W}$ is the Weyl group \"twisted\" by $\\rho\\in\\mathfrak{h}^*$ (half-sum of all positive roots) and $\\gamma$ is basically the projection of $U(\\mathfrak{g})= U(\\mathfrak{h})\\oplus (\\mathfrak{n}^{-}U(\\mathfrak{g}) + U(\\mathfrak{g})\\mathfrak{n}^{+})$ onto $U(\\mathfrak{h})\\simeq S(\\mathfrak{h})$.\n\nQuestion. Is there any known explicit description of the inverse map $\\gamma^{-1}$? In other words, how one would construct for a given $\\widetilde{W}$-invariant polynomial in $p\\in S(\\mathfrak{h})$ the corresponding element $\\gamma^{-1}(p)$ in the center of the universal enveloping algebra?\n\nAny comments or references would be appreciated.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (k : Type*) [CommRing k] (r : ℕ),\n      capelliCoeff n k r ∈ Subalgebra.center k (Ugl n k)) ∧\n    (∀ (n : ℕ) (k : Type*) [CommRing k] (p : MvPolynomial (Fin n) k)\n      (hp : (rhoShift n k p).IsSymmetric),\n      harishChandraInv n k p hp ∈ Subalgebra.center k (Ugl n k) ∧\n      harishChandraInv n k p hp - cartanEmbed n k p ∈ hcKernel n k) ∧\n    (∀ (n : ℕ) (k : Type*) [CommRing k] [IsDomain k] [CharZero k]\n      (p₁ p₂ : MvPolynomial (Fin n) k),\n      cartanEmbed n k p₁ - cartanEmbed n k p₂ ∈ hcKernel n k → p₁ = p₂) ∧\n    (∀ (k : Type*) [CommRing k],\n      let p2 : MvPolynomial (Fin 2) k :=\n        (MvPolynomial.X 0 + MvPolynomial.C 1) * MvPolynomial.X 1\n      ∃ (hp2 : (rhoShift 2 k p2).IsSymmetric),\n        harishChandraInv 2 k p2 hp2 =\n          (glE 2 k 0 0 + 1) * glE 2 k 1 1 - glE 2 k 1 0 * glE 2 k 0 1)",
+  "solution": {
+    "problem_id": "mo-434332",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250548",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:07:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:57Z"
+}

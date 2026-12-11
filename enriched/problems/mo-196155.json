@@ -1,0 +1,36 @@
+{
+  "id": "mo-196155",
+  "title": "A question on metric characterization of approximation property",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/196155",
+  "module": "OMAStatements.S_mo_196155",
+  "file": "statements/mo-196155.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196155.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is: a Banach space $X$ has the approximation property if and only if for every $\\epsilon>0$ and every compact subset $K\\subset X$, there exists a Lipschitz map $T: X\\rightarrow X$ with relatively compact image $T(X)$ such that $\\|Tx-x\\|<\\epsilon$, for all $x\\in K$. The purpose of my question is to know about metric characterizations of approximation property. Is there any reference on metric characterizations of approximation property?",
+  "lean": "theorem main :\n    ∀ (𝕜 : Type u) [RCLike 𝕜] (X : Type v)\n      [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X],\n    HasApproximationProperty 𝕜 X ↔\n      ∀ (ε : ℝ), 0 < ε → ∀ K : Set X, IsCompact K →\n        ∃ (T : X → X) (C : NNReal), LipschitzWith C T ∧\n          IsCompact (closure (Set.range T)) ∧ ∀ x ∈ K, ‖T x - x‖ < ε",
+  "solution": {
+    "problem_id": "mo-196155",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250433",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:00:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:42Z"
+}

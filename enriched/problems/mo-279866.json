@@ -1,0 +1,36 @@
+{
+  "id": "mo-279866",
+  "title": "Random sets and invariant extensions of Lebesgue measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/279866",
+  "module": "OMAStatements.S_mo_279866",
+  "file": "statements/mo-279866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "• Given AC, is there a probability measure $\\mu$ on $2^{[0,1]}$ and a translation-invariant extension $\\lambda$ of Lebesgue measure on $[0,1]$ such that: for all permutations $\\pi$ of $[0,1]$ and all Lebesgue measurable $B\\subseteq[0,1]$, for $\\mu$-almost all $A\\subseteq [0,1]$, we have $\\pi[A]$ $\\lambda$-measurable and $\\lambda(\\pi[A]\\cap B)=(1/2)\\lambda(B)$?\n\n• If not, what if we drop \"translation-invariant\" and/or \"$\\lambda(\\pi[A]\\cap B)=(1/2)\\lambda(B)$\"? (OK, that's three questions, then.)",
+  "lean": "theorem main :\n    ∃ (mSample : MeasurableSpace (Set UnitInterval))\n      (mu : @Measure (Set UnitInterval) mSample)\n      (mInterval : MeasurableSpace UnitInterval)\n      (lam : @Measure UnitInterval mInterval),\n      mu Set.univ = 1 ∧\n      IsLebesgueExtension mInterval lam ∧\n      IsTranslationInvariant mInterval lam ∧\n      ∀ (pi : Equiv.Perm UnitInterval) (B : Set UnitInterval),\n        NullMeasurableSet (Subtype.val '' B) (volume : Measure ℝ) →\n          ∀ᵐ A ∂mu, @MeasurableSet UnitInterval mInterval (pi '' A) ∧\n            lam (pi '' A ∩ B) = (1 / 2 : ENNReal) * lam B",
+  "solution": {
+    "problem_id": "mo-279866",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250586",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:10:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:26Z"
+}

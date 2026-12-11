@@ -1,0 +1,36 @@
+{
+  "id": "mo-157268",
+  "title": "Iwahori-Hecke algebras as endomorphism (or convolution) algebra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/157268",
+  "module": "OMAStatements.S_mo_157268",
+  "file": "statements/mo-157268.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-157268.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H_n(q,k)$ be the Iwahori Hecke algebra of symmetric group $S_n$ over an algebraically closed field $k$ of characteristic $p>0$, where $q$ is an invertable element in $k$. Assume that $q$ is a primitive $e$-th root of unity. \n\nIn the case $q$=power of some prime $l$ (mod p) with $l\\neq p$,\nthere is an isomorphism between $H_n(q,k)$ and $\\operatorname{End}_{kG}(1_B^G)$,\nwhere $G$ is finite linear group over finite field $\\mathbb{F}_q$，$B$ is Borel subgroup of $G$,\n$1_B^G$ is induction of trivial $B$-module to $G$.\n\nMy question is: Can $H_n(q,k)$ be realized as an endomorphism algebra as above (or convolution algebra) in the general case (i.e. for any $q\\in k$, an $e$-th primitive root of unity and $\\operatorname{gcd}(e,p)=1$ )?\n\nI don't know much about Hecke algebras, expecting your reply, thank you.",
+  "lean": "theorem main :\n    (∀ (k : Type*) [CommRing k],\n      Nonempty (HeckeAlgebra 3 k 1 ≃ₐ[k] MonoidAlgebra k (Equiv.Perm (Fin 3)))) ∧\n    (∀ (F : Type*) [Field F] [Fintype F] (k : Type*) [CommRing k],\n      Nonempty (HeckeAlgebra 2 k (Fintype.card F : k) ≃ₐ[k] inducedBorelEnd F k)) ∧\n    (∀ (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [CharP k p] (n : ℕ) (a : ℕ),\n      a.Coprime p →\n      ∃ ℓ : ℕ, ℓ.Prime ∧ ℓ ≠ p ∧ (ℓ : k) = (a : k) ∧\n        Nonempty (HeckeAlgebra n k (a : k) ≃ₐ[k] HeckeAlgebra n k (ℓ : k))) ∧\n    (∀ (k : Type*) [Field k] [CharP k 2] (q : k),\n      q ^ 2 + q + 1 = 0 → q ≠ 1 →\n      (∃ χ₁ χ₂ : HeckeAlgebra 3 k q →ₐ[k] k, χ₁ ≠ χ₂) ∧\n      (∀ χ₁ χ₂ : MonoidAlgebra k (Equiv.Perm (Fin 3)) →ₐ[k] k, χ₁ = χ₂) ∧\n      (∀ (ℓ m : ℕ), ℓ.Prime → ℓ ≠ 2 →\n        ¬ Nonempty (HeckeAlgebra 3 k q ≃ₐ[k] HeckeAlgebra 3 k ((ℓ ^ m : ℕ) : k))) ∧\n      ¬ Nonempty (HeckeAlgebra 3 k q ≃ₐ[k] MonoidAlgebra k (Equiv.Perm (Fin 3)))) ∧\n    (∃ (k : Type) (_ : Field k) (_ : CharP k 2) (q : k),\n      q ^ 2 + q + 1 = 0 ∧ q ≠ 1 ∧ q ^ 3 = 1)",
+  "solution": {
+    "problem_id": "mo-157268",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250501",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:03:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:38Z"
+}

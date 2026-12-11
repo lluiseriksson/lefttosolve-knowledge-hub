@@ -1,0 +1,36 @@
+{
+  "id": "mo-167606",
+  "title": "Simple sheaves are smooth points in the Quot scheme",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/167606",
+  "module": "OMAStatements.S_mo_167606",
+  "file": "statements/mo-167606.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-167606.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let we consider the Quot scheme $Q(X,N,P)$ of coherent sheaves on an algebraic variety with given Hilbert polinomial $P$ and quotient of $\\mathcal{O}_X^N$, i.e. all $\\mathcal{F}$ of the form $\\mathcal{O}_X^N\\longrightarrow\\mathcal{F}\\longrightarrow 0$. \nRecall that a simple sheaves $\\mathcal{F}$ is a coherent sheaves such that $End(\\mathcal{F})$ is trivial. Then, why is the Quot scheme smooth in the point represented by $\\mathcal{F}$, where $\\mathcal{F}$ is simple? \n\nI know that the tangent space of the Quot scheme in the point\n$$q=[\\mathcal{O}_X^N\\stackrel{q}{\\longrightarrow}\\mathcal{F}\\longrightarrow 0]$$\nis $$T_qQuot\\cong Hom(\\mathcal{G},\\mathcal{F}),$$ where $\\mathcal{G}:=\\ker q$, but I am not able to answer the above question only from this.",
+  "lean": "theorem main : ∀ (k : Type*) [Field k],\n    (fourLinesIdeal k).IsRadical ∧\n    (∀ m : ℕ, Module.finrank k (gradedPart k m) = 4 * m + 1) ∧\n    (∀ i : Fin 5, (MvPolynomial.X i : MvPolynomial (Fin 5) k) ^ 2 ∈\n      Ideal.span\n        { MvPolynomial.X (4 : Fin 5),\n          MvPolynomial.X 0 + MvPolynomial.X 1 + MvPolynomial.X 2 + MvPolynomial.X 3 } ⊔\n        fourLinesIdeal k) ∧\n    (∀ (z₁ : Localization.Away (wBar k)) (z₂ : Localization.Away (uBar k)),\n      z₁ ∈ degZeroLoc k (wBar k) → z₂ ∈ degZeroLoc k (uBar k) →\n      resW k z₁ = resU k z₂ →\n      ∃ c : k,\n        z₁ = algebraMap (FourLinesRing k) (Localization.Away (wBar k))\n          (algebraMap k (FourLinesRing k) c) ∧\n        z₂ = algebraMap (FourLinesRing k) (Localization.Away (uBar k))\n          (algebraMap k (FourLinesRing k) c)) ∧\n    Function.Injective\n      ((algebraMap (FourLinesRing k) (Localization.Away (wBar k))).comp\n        (algebraMap k (FourLinesRing k))) ∧\n    Module.finrank k (QuotTangentSpace k) = 24 ∧\n    Ideal.map (pi21 k) (obstructedFirstOrderIdeal k) = fourLinesIdeal k ∧\n    Module.Flat (DualNumbers k)\n      (MvPolynomial (Fin 5) (DualNumbers k) ⧸ obstructedFirstOrderIdeal k) ∧\n    ¬ ∃ J₂ : Ideal (MvPolynomial (Fin 5) (SecondOrderRing k)),\n      Ideal.map (pi32 k) J₂ = obstructedFirstOrderIdeal k ∧\n      Module.Flat (SecondOrderRing k) (MvPolynomial (Fin 5) (SecondOrderRing k) ⧸ J₂)",
+  "solution": {
+    "problem_id": "mo-167606",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250511",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T06:03:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:35Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-252356",
+  "title": "If a subgroup H of a finite group G acts freely on a variety, can the G-Hilbert scheme be computed by iteration?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/252356",
+  "module": "OMAStatements.S_mo_252356",
+  "file": "statements/mo-252356.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-252356.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth quasi projective variety over $\\mathbb{C}$. Let $G$ be a finite abelian group acting via automorphisms on $X$.\n\nDenote by $G$-$\\text{Hilb}(X)$ the subscheme of the Hilbert scheme of $X$ which parametrises $G$-invariant length $\\#G$ subschemes $P$ of $X$ such that $O_P$ is isomorphic to $\\mathbb{C}[G]$ as a $G$-module.\n\nAssume there is a subgroup $H\\subset G$ with the property that $H$ acts freely on $X$, then do we have the following isomorphism:\n\n$G$-$\\text{Hilb}(X)\\cong$ $G/H$-$\\text{Hilb}(H$-$\\text{Hilb}(X))$?\n\nSince $H$ acts freely we just have $\\text{Hilb}(H$-$\\text{Hilb}(X))\\cong X/H$. So the question of describing $G$-$\\text{Hilb}(X)$ reduces to describing $G/H$-$\\text{Hilb}(X/H)$.\n\nOr is this not true? Do we need some more assumptions for this to be true?",
+  "lean": "theorem main :\n    (∀ (k : Type) [Field k] [CharZero k]\n       (G : Type) [CommGroup G] [Fintype G]\n       (A : Type) [CommRing A] [Algebra k A]\n       (α : AlgAction k G A) (H : Subgroup G) [Fintype H],\n       IsFreeAction α H →\n         (∀ I : Ideal A, IsGInvIdeal α I →\n           IsQInvIdeal α H (contractIdeal α H I) ∧\n           extendIdeal α H (contractIdeal α H I) = I) ∧\n         (∀ J : Ideal (invSubalg α H), IsQInvIdeal α H J →\n           IsGInvIdeal α (extendIdeal α H J) ∧\n           contractIdeal α H (extendIdeal α H J) = J) ∧\n         (∀ (I : Ideal A) (hI : IsGInvIdeal α I),\n           Function.Bijective (quotInvMap α H I hI) ∧\n           IsFreeQuotient α H I hI) ∧\n         (∀ I : Ideal A, IsGCluster α I → IsQCluster α H (contractIdeal α H I))) ∧\n    (∀ (k : Type) [Field k] [CharZero k]\n       (H Q : Type) [CommGroup H] [Fintype H] [CommGroup Q] [Fintype Q]\n       (B : Type) [CommRing B] [Algebra k B]\n       (β : AlgAction k Q B),\n       let α := splitTorsorAction (H := H) β\n       let LH := leftSubgroup H Q\n       IsFreeAction α LH ∧\n       (∀ I : Ideal (H → B), IsGInvIdeal α I →\n         (IsGCluster α I ↔ IsQCluster α LH (contractIdeal α LH I))))",
+  "solution": {
+    "problem_id": "mo-252356",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250527",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:03:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:03Z"
+}

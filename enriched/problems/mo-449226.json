@@ -1,0 +1,36 @@
+{
+  "id": "mo-449226",
+  "title": "Explicit construction for Cohen’s $p$-ring with imperfect residual field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/449226",
+  "module": "OMAStatements.S_mo_449226",
+  "file": "statements/mo-449226.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449226.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Apologize if this is a below-research-level question. Asked in stack exchange but no response yet.\n\nLet $p>0$ be a prime. Recall that a $p$-ring is a complete DVR $A$ with residual filed $k$ of characteristic $p$ such that $p$ is a uniformizer.\n\nIt is known (e.g. Ch 29. of Matsumura’s Commutative Ring Theory) that for any field $k$ of characteristic $p$ there is a unique (up to isomorphism) $p$-ring with residual field $k$.\n\nThe ring of Witt vectors $A=W(k)$ offers an explicit construction for perfect $k$, e.g. Serre’s Local Fields.\n\nIs there a similar description when $k$ is imperfect? If so, what is it? Any reference(s)?",
+  "lean": "theorem main :\n    (∀ (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [CharP k p],\n      (Ideal.span {(p : WittVector p k)} =\n        RingHom.ker (WittVector.constantCoeff (p := p) (R := k))) ↔\n      (∀ y : k, ∃ x : k, x ^ p = y)) ∧\n    (∀ (p : ℕ) [Fact p.Prime] (I : Type*),\n      ∃ (_ : IsDomain (CohenRing p I)) (_ : IsDiscreteValuationRing (CohenRing p I)),\n        IsLocalRing.maximalIdeal (CohenRing p I) = Ideal.span {(p : CohenRing p I)} ∧\n        IsAdicComplete (Ideal.span {(p : CohenRing p I)}) (CohenRing p I) ∧\n        Nonempty ((CohenRing p I ⧸ Ideal.span {(p : CohenRing p I)}) ≃+*\n          FractionRing (MvPolynomial I (ZMod p)))) ∧\n    (∀ (p : ℕ) [Fact p.Prime] (I : Type*) [Nonempty I],\n      (∃ t : FractionRing (MvPolynomial I (ZMod p)),\n        ∀ x : FractionRing (MvPolynomial I (ZMod p)), x ^ p ≠ t) ∧\n      Ideal.span {(p : WittVector p (FractionRing (MvPolynomial I (ZMod p))))} ≠\n        RingHom.ker (WittVector.constantCoeff (p := p)\n          (R := FractionRing (MvPolynomial I (ZMod p)))))",
+  "solution": {
+    "problem_id": "mo-449226",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250546",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:07:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:15Z"
+}

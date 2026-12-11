@@ -1,0 +1,36 @@
+{
+  "id": "mo-238955",
+  "title": "Computing intersection of Weyl algebra ideal with certain subring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/238955",
+  "module": "OMAStatements.S_mo_238955",
+  "file": "statements/mo-238955.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238955.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D=k [x_1,\\ldots, x_n, \\partial_1,\\ldots, \\partial_n] $ be the nth Weyl algebra over the characteristic zero field $k $. Set $\\theta_i=x_i\\partial_i $. Let $I $ be a left ideal in $D $. Is there a known algorithm to compute (a generating set of) the intersection $I\\cap k [\\theta_1,\\ldots,\\theta_n] $?",
+  "lean": "theorem main :\n    -- Part 1: Weyl & Euler commutation relations and faithfulness of `Q[theta_1, ..., theta_n]`\n    (∀ (n : ℕ) (i j : Fin n),\n      wD i * wX j - wX j * wD i = (if i = j then 1 else 0) ∧\n      wX i * wX j = wX j * wX i ∧\n      wD i * wD j = wD j * wD i ∧\n      wTheta i * wTheta j = wTheta j * wTheta i ∧\n      wTheta i * wX j = wX j * (wTheta i + if i = j then 1 else 0) ∧\n      wTheta i * wD j = wD j * (wTheta i - if i = j then 1 else 0)) ∧\n    (∀ (n : ℕ), Function.Injective (evalEuler (n := n))) ∧\n    -- Part 2: Ore-shift relations and universal elimination theorem for ANY left ideal `I` of `D_n`\n    (∀ (n : ℕ) (i j : Fin n),\n      elimS i * elimS j = elimS j * elimS i ∧\n      elimS i * elimIncl (wX j) =\n        elimIncl (wX j) * (elimS i + if i = j then 1 else 0) ∧\n      elimS i * elimIncl (wD j) =\n        elimIncl (wD j) * (elimS i - if i = j then 1 else 0) ∧\n      (∀ R : ElimAlg n,\n        (elimS i - elimIncl (wTheta i)) * R = R * (elimS i - elimIncl (wTheta i)))) ∧\n    (∀ (n : ℕ) (I : Submodule (WeylAlg n) (WeylAlg n)) (f : MvPolynomial (Fin n) ℚ),\n      evalEuler f ∈ I ↔ evalElimS f ∈ elimIdeal I) ∧\n    -- Part 3: Exact `n = 1` falling/rising factorial identities and principal homogeneous ideal formula\n    (∀ m : ℕ,\n      wX (0 : Fin 1) ^ m * wD (0 : Fin 1) ^ m =\n        ((List.range m).map fun j => wTheta (0 : Fin 1) - (j : WeylAlg 1)).prod ∧\n      wD (0 : Fin 1) ^ m * wX (0 : Fin 1) ^ m =\n        ((List.range m).map fun j => wTheta (0 : Fin 1) + ((j + 1 : ℕ) : WeylAlg 1)).prod) ∧\n    (∀ (m : ℕ) (f g : MvPolynomial (Fin 1) ℚ),\n      evalEuler g ∈ Submodule.span (WeylAlg 1) ({wX (0 : Fin 1) ^ m * evalEuler f} : Set (WeylAlg 1)) ↔\n        (∏ j ∈ Finset.range m, (MvPolynomial.X (0 : Fin 1) + MvPolynomial.C ((j + 1 : ℕ) : ℚ))) *\n          f ∣ g)",
+  "solution": {
+    "problem_id": "mo-238955",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250513",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:03:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:10Z"
+}

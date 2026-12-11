@@ -1,0 +1,36 @@
+{
+  "id": "mo-375002",
+  "title": "An interesting sequence of numbers arising from the Riemann hypothesis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375002",
+  "module": "OMAStatements.S_mo_375002",
+  "file": "statements/mo-375002.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375002.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A very good coincidence occurred today with me. While just plotting random functions in Mathematica, I entered this command:\n\nPlot[(1/(8Pi))Sqrt[x]Log[x]-Abs[PrimePi[x]-LogIntegral[x]], {x, 1, 100}]\n\nIt gave the following output:\n\nI increased the plotting limit (if it is called so) to 5000:\n\nNow I increased it to 10000:\n\nI increased the plotting limit even more, and it seems like that for all numbers bigger than a specific number (which is near 2000) the function I plotted is always greater than zero. I mentioned that a coincidence occurred. It was that I found the exact inequality on this article (see the \"Consequences\" section) and that's its connection with the Riemann hypothesis. The \"specific number\" that I mentioned was 2657. The inequality $\\frac{1}{8\\pi}\\sqrt{x}\\log(x)-|\\pi(x)-\\mathrm{li}(x)|>0$ (this is the function I plotted) holds for all $x\\geq2657$ if the Riemann Hypothesis is true.\n\nNow, I tried to generalize this. I plotted $\\frac{1}{8\\pi}\\sqrt{x}\\log^2(x)-|\\pi(x)-\\mathrm{li}(x)|$ from 1 to 5000. Here's the plot:\n\nIt goes greater than zero before 2657. So I decreased the limits to see the number. I plotted it from 1 to 50, and it seems like that the number $a$ such …",
+  "lean": "theorem main : ∀ a : ℕ → ℝ,\n    (∀ n : ℕ, 0 < n → IsGLB (cutoffs n) (a n)) →\n    Filter.Tendsto a Filter.atTop (𝓝 (Real.exp 1))",
+  "solution": {
+    "problem_id": "mo-375002",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250617",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:10:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:28Z"
+}

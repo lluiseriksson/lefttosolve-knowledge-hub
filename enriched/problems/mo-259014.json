@@ -1,0 +1,36 @@
+{
+  "id": "mo-259014",
+  "title": "Gagliardo-Nirenberg inequality with a BMO term",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/259014",
+  "module": "OMAStatements.S_mo_259014",
+  "file": "statements/mo-259014.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259014.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to prove the Gagliardo--Nirenberg type inequality:\n$$\n\\Vert\\nabla u\\Vert_{L^{2p}(\\mathbb{R}^{N})}\\leq c|u|_{\\operatorname*{BMO}%\n(\\mathbb{R}^{N})}\\Vert\\nabla^{2}u\\Vert_{L^{p}(\\mathbb{R}^{N})}%\n$$\nfor every $u\\in\\operatorname*{BMO}(\\mathbb{R}^{N})$ with $\\nabla^{2}u\\in\nL^{p}(\\mathbb{R}^{N};\\mathbb{R}^{N\\times M})$ , where $N\\geq2$ and\n$1<p<\\infty$. This inequality has been proved for $u\\in W^{2,p}(\\mathbb{R}%\n^{N})$ in the paper of P. Strzelecki \"Gagliardo--Nirenberg inequalities with a\nBMO term\", Bull. London Math. Soc. 38 (2006) 294--300. The file is here\n\nhttps://www.mimuw.edu.pl/~pawelst/papers/Strzelecki-GNinequalitiesBMO-BullLMS2006.pdf\nThe first step of the proof is to prove the inequality for $u\\in C_{c}%\n^{\\infty}(\\mathbb{R}^{N})$. Then one has to use density of $C_{c}^{\\infty\n}(\\mathbb{R}^{N})$ in $\\operatorname*{BMO}(\\mathbb{R}^{N})\\cap W^{2,p}%\n(\\mathbb{R}^{N})$. The idea is the following. Let's assume for the time being\nthat $u\\in C^{\\infty}(\\mathbb{R}^{N})\\cap W^{2,p}(\\mathbb{R}^{N})$. Let\n$Q_{n}:=(-n,n)^{N}$, let $\\varphi\\in C_{c}^{\\infty}(\\mathbb{R}^{N})$ be a\nsmooth mollifier with support in $Q_{1}$ and let $\\phi\\in C_{c}^{\\infty\n}(\\mathbb{R}^{N})$ be …",
+  "lean": "theorem main :\n    ∀ (n m : ℕ), 2 ≤ n → 0 < m → ∀ p : ℝ, 1 < p →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (u : Space n → Space m) (h : Space n → Hessian n m),\n        LocallyIntegrable u volume →\n        bmoSeminorm u < ⊤ →\n        MemLp h (ENNReal.ofReal p) volume →\n        IsWeakHessian u h →\n        ∃ g : Space n → Gradient n m,\n          MemLp g (ENNReal.ofReal (2 * p)) volume ∧\n          IsWeakGradient u g ∧\n          (eLpNorm g (ENNReal.ofReal (2 * p)) volume).toReal ^ 2 ≤\n            C * (bmoSeminorm u).toReal * (eLpNorm h (ENNReal.ofReal p) volume).toReal",
+  "solution": {
+    "problem_id": "mo-259014",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250576",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:10:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:15:50Z"
+}
