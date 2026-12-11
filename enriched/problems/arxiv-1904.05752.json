@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1904.05752",
+  "title": "Geometric description of C-vectors and real Lösungen",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1904.05752",
+  "module": "OMAStatements.S_arxiv_1904_05752",
+  "file": "statements/arxiv-1904.05752.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1904.05752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Then we conjecture that the L-matrix depends (up to signs of row vectors) only on the seed, and that the curves can be drawn without self-intersections, providing a new combinatorial/geometric description of c-vectors.\n\nWe introduce real Loesungen as an analogue of real roots. For each mutation sequence of an arbitrary skew-symmetrizable matrix, we define a family of reflections along with associated vectors which are real Loesungen and a set of curves on a Riemann surface. The matrix consisting of these vectors is called L-matrix. We explain how the L-matrix naturally arises in connection with the C-matrix. Then we conjecture that the L-matrix depends (up to signs of row vectors) only on the seed, and that the curves can be drawn without self-intersections, providing a new combinatorial/geometric description of c-vectors.",
+  "lean": "theorem main : SeedDeterminesReflections ∧ ReflectionsHaveSimpleCurves",
+  "solution": {
+    "problem_id": "arxiv-1904.05752",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247518",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T23:23:39.235369+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:52:09Z"
+}

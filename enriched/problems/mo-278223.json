@@ -1,0 +1,36 @@
+{
+  "id": "mo-278223",
+  "title": "Nonabelian versions of \"Eudoxus reals\" construction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/278223",
+  "module": "OMAStatements.S_mo_278223",
+  "file": "statements/mo-278223.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278223.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Eudoxus reals is a \"non-conventional\" construction of reals, that bypasses any construction of the rationals, instead progressing directly from $\\mathbb{Z}$ to $\\mathbb{R}$ (or in some versions, from $\\mathbb{N}$ to $\\mathbb{R}$, adding negatives only later). A good explanation can be found in The Eudoxus Real Numbers by Arthan. To accomplish this, it uses the notion of \"almost homomorphisms\" from $f : \\mathbb{Z} \\to \\mathbb{Z}$, that is $f$ such that $\\{f(x+y) - f(x) - f(y)\\}$ is bounded, or equivalently, finite. These $f$ and $g$ correspond to reals where addition of reals is pointwise addition of functions, and multiplication of reals is composition.\n\nOnly at the very end does of the linked paper does Arthan mention the generalization of this construction to alternate Abelian groups, as a functor $\\mathbb{E}(G,H)$. I am somewhat suspicious of this notation, as this will not in general allow a notion of composition (and thus a notion of 'multiplication') unless $G = H$, so I will write simply $\\mathbb{E}(G)$ so that we get both operations.\n\nI am curious if there are any studies to the behavior when $G$ is no longer Abelian. At least for a few simple, small cases (e.g. the …",
+  "lean": "theorem main : ∀ (G : Type*) [Group G],\n    (∀ f g : G → G, Almost f → Almost g → Almost (f ∘ g)) ∧\n    ((∀ f g : G → G, Almost f → Almost g → Almost (fun x => f x * g x)) ↔\n      (Set.range fun p : G × G => p.1 * p.2 * p.1⁻¹ * p.2⁻¹).Finite)",
+  "solution": {
+    "problem_id": "mo-278223",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252933",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T11:41:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:52:18Z"
+}

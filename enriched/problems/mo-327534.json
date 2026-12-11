@@ -1,0 +1,36 @@
+{
+  "id": "mo-327534",
+  "title": "Types of triangles admitting periodic billiard orbits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/327534",
+  "module": "OMAStatements.S_mo_327534",
+  "file": "statements/mo-327534.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327534.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is an open problem in dynamical systems if every triangle has a periodic billiard orbit. So far it has been proven that equilateral triangles, isosceles triangles, right triangles, and obtuse triangles with no angle greater than 100 degrees have periodic billiard orbits. \n\nI am wondering if there are any other broad or specific cases I am missing? For example, in this paper, it is shown that any triangle with angles $\\alpha$, $\\beta$ satisfying $k\\alpha=l\\beta$ have a perpendicular periodic trajectory, where $k, l \\in \\mathbb{N}$ (page 13). There is a similar finding in this paper stating that every triangle with angles $\\alpha$, $\\beta$ satisfying $k\\alpha + n\\beta = \\pi$, where $k, n \\in \\mathbb{N}$ admits a perpendicular periodic trajectory.\n\nDoes anyone know of any other general cases? I am particularly interested in the existence of cases where triangles have periodic trajectories when its angles are given by some function, that is if $\\alpha$ is an angle in triangle $T$, then the second angle used to define $T$ is $\\beta = f(\\alpha)$ for example. My department doesn't have people specializing in this area, so I apologize in advance if my question does not belong here or …",
+  "lean": "theorem main : ∀ x y : ℝ, 0 < x → x < 1 → 0 < y → x < x^2+y^2 →\n  ∃ a b c : ℝ, 0<a ∧ a<1 ∧ 0<b ∧ b<1 ∧ 0<c ∧ c<1 ∧\n  let p : V := (a,0)\n  let q : V := (b*x,b*y)\n  let r : V := (1+c*(x-1),c*y)\n  ∃ u v w : V, ∃ t₁ t₂ t₃ : ℝ, 0<t₁ ∧ 0<t₂ ∧ 0<t₃ ∧\n    travel r p u t₁ ∧ travel p q v t₂ ∧ travel q r w t₃ ∧\n    bounce u v (1,0) ∧ bounce v w (x,y) ∧ bounce w u (x-1,y)",
+  "solution": {
+    "problem_id": "mo-327534",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252895",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T11:41:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:52:24Z"
+}

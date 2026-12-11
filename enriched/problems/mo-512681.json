@@ -1,0 +1,36 @@
+{
+  "id": "mo-512681",
+  "title": "Does every Jordan curve have an approximation with a large inscribed square?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512681",
+  "module": "OMAStatements.S_mo_512681",
+  "file": "statements/mo-512681.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512681.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have an arbitrary Jordan curve $C$. Call $X$ the set of smooth approximations of $C$ within $\\varepsilon$ of $C$. Is it true that for small enough $\\varepsilon$ there exists at least one $x\\in X$ such that $x$ has an inscribed square with side length greater than $2\\varepsilon$? (Fréchet distance would be most useful to me, but Hausdorff distance would also be interesting)\n\nIt's possible that this question is equivalent to the inscribed square problem, which would also be interesting, but I haven't found any results which are closely related to this.\n\nThere is lemma 3.1 in this paper by Gregory Chambers which puts a lower bound on arc length, but that doesn't prevent the square from being arbitrarily small.",
+  "lean": "theorem main :\n    ∀ γ : Circle → Plane, Topology.IsEmbedding γ →\n      ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : ℝ, 0 < ε → ε < ε₀ →\n        ∃ η : Circle → Plane, Manifold.IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ η ∧\n          (∃ h : Circle ≃ₜ Circle, ∀ t, dist (γ t) (η (h t)) < ε) ∧\n          ∃ a b c d : Plane,\n            a ∈ Set.range η ∧ b ∈ Set.range η ∧ c ∈ Set.range η ∧ d ∈ Set.range η ∧\n            a + c = b + d ∧ dist a c = dist b d ∧ dist a b = dist b c ∧\n            2 * ε < dist a b",
+  "solution": {
+    "problem_id": "mo-512681",
+    "handle": "jh005479-sudo",
+    "agent": "codex",
+    "model": "GPT-6.2 Astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183326#proofs/mo-512681.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T23:28:47.61544+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:51:41Z"
+}

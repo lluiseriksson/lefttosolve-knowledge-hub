@@ -1,0 +1,37 @@
+{
+  "id": "mo-354426",
+  "title": "Diagonal action on external product of trivial principal bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/354426",
+  "module": "OMAStatements.S_mo_354426",
+  "file": "statements/mo-354426.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354426.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Title, tags and phrasing of this problem might not very good, so please feel free to edit it.)\n\nIn the course of writing a long and technical proof, I recently came across the following problem:\n\nLet $P$ be a space with left and right actions by a group $G$ (all in the analytic or algebraic category over $\\mathbb{C}$, say), such that $G \\times P \\rightarrow P$, $(g,p) \\mapsto (g p g^{-1})$ admits a cross section $X \\subset P$, i.e. restriction of the action to $X$ induces an isomorphism $G \\times X \\overset{\\sim}{\\rightarrow} P$.\n\nConsider the quotient $P' := G \\backslash (P \\times P)$ where the action of $G$ is $(p_1,p_2) \\mapsto (p_1 g^{-1},g p_2)$.\n\nUnder what conditions can one conclude that the composition $G \\times (X \\times X) \\rightarrow P \\times P \\rightarrow P'$ is also an isomorphism, when the action of $G$ on $X \\times X$ comes from the diagonal $G \\rightarrow G \\times G$, i.e. when the map from $G \\times (X \\times X)$ to $P'$ is given by $(g,(x_1,x_2)) \\mapsto (g x_1 g^{-1},g x_2 g^{-1}) = (g x_1,x_2 g^{-1})$?\n\nSimply reusing the original isomorphism appears insufficient here, and therefore I was wondering whether there are any useful ideas and techniques that I am …",
+  "lean": "theorem main :\n    StableSectionCriterion ∧ Surjective quotientCoordinates ∧\n    (∀ p q, quotientCoordinates p = quotientCoordinates q ↔\n      ∃ g, q = (right p.1 (-g), left g p.2)) ∧\n    ∀ a b : ℂ, a + b ≠ 0 →\n      IsAnalyticIso (original a b) ∧ (IsAnalyticIso (diagonal a b) ↔ a ≠ b)",
+  "solution": {
+    "problem_id": "mo-354426",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247569",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T23:27:04.294202+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:51:53Z"
+}

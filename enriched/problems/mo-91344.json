@@ -1,0 +1,37 @@
+{
+  "id": "mo-91344",
+  "title": "Cyclic vector theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/91344",
+  "module": "OMAStatements.S_mo_91344",
+  "file": "statements/mo-91344.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91344.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Could be proved the cyclic vector theorem for a differential module (over a differential field of characteristic zero) by using the fact that the ring of differential operators (over the same differential field) is simple? If yes, Is such a proof known? Let me also ask: Are these two statements (i.e cyclic vector theorem and simplicity of the ring of differential operators) equivalent in this context?\n\nP.S. I am only considering the one variable case. \n\nThanks in advance for your cooperation",
+  "lean": "theorem main :\n    ∀ (K : Type u) [Field K] [CharZero K] (δ : K →+ K), IsDerivation δ →\n      (∃ (D : Type u) (_ : Ring D) (ι : K →+* D) (d : D), IsDiffOpRing δ D ι d) ∧\n      (∀ (D : Type u) [Ring D] (ι : K →+* D) (d : D), IsDiffOpRing δ D ι d →\n        (IsSimpleRing D ↔ CyclicVectorProperty K δ) ∧\n        (IsSimpleRing D ↔ δ ≠ 0))",
+  "solution": {
+    "problem_id": "mo-91344",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252899",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:36:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:51:23Z"
+}

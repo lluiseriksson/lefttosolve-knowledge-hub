@@ -1,0 +1,37 @@
+{
+  "id": "mo-60793",
+  "title": "Decision problem about the existence of solution for an integer matrix equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/60793",
+  "module": "OMAStatements.S_mo_60793",
+  "file": "statements/mo-60793.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-60793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $A,B,C \\ $ integer matrices of dimensions $l \\times m$, $l \\times n$ and $l \\times m$, we want to decide (algorithmically) about the existence of $X$ (unimodular) and $Y \\ $ integer matrices such that:\n$$\nAX + B Y = C\n$$\n\nWriting the previous equation by blocks\n$$\n\\left(\n\\begin{array}{cc}\nA \\mid B\n\\end{array}\n\\right)\n\\left(\n\\frac{X}{Y}\n\\right)\n= C\n$$\nyou can use the Smith normal form on $(A\\mid B)$ to easily decide about the existence of an integer matrix $\\left( \\frac{X}{Y} \\right)$ satisfying the equation. But what about the unimodularity of $X$?",
+  "lean": "theorem main :\n    (∀ (p q : ℕ) (M : Matrix (Fin p) (Fin q) ℤ),\n      ∃ (U : Matrix (Fin p) (Fin p) ℤ) (V : Matrix (Fin q) (Fin q) ℤ) (k : ℕ),\n        IsUnimodular U ∧ IsUnimodular V ∧ IsDiagForm (U * M * V) k) ∧\n    (∀ (m d : ℕ), 0 < d →\n      ∀ (Xbar : Matrix (Fin m) (Fin m) (ZMod d)), IsUnimodular Xbar →\n        ∃ (X : Matrix (Fin m) (Fin m) ℤ),\n          IsUnimodular X ∧ X.map (Int.cast : ℤ → ZMod d) = Xbar) ∧\n    (∀ (l m n : ℕ)\n      (A : Matrix (Fin l) (Fin m) ℤ)\n      (B : Matrix (Fin l) (Fin n) ℤ)\n      (C : Matrix (Fin l) (Fin m) ℤ)\n      (U : Matrix (Fin l) (Fin l) ℤ) (V : Matrix (Fin n) (Fin n) ℤ) (k : ℕ),\n      IsUnimodular U → IsUnimodular V →\n      ∀ (hD : IsDiagForm (U * B * V) k) (d : ℕ), 0 < d →\n      (∀ (i : Fin l) (hi : i.val < k),\n        (U * B * V) i ⟨i.val, lt_of_lt_of_le hi hD.2.1⟩ ∣ (d : ℤ)) →\n      ∀ (P : Matrix (Fin (l - k)) (Fin (l - k)) ℤ) (Q : Matrix (Fin m) (Fin m) ℤ) (r : ℕ),\n      IsUnimodular P → IsUnimodular Q →\n      ∀ (hS : IsDiagForm (P * botRows k (U * A) * Q) r)\n        (U_R U_R_inv : Matrix (Fin r) (Fin r) ℤ)\n        (V_R V_R_inv : Matrix (Fin m) (Fin m) ℤ) (r' : ℕ),\n      U_R * U_R_inv = 1 → U_R_inv * U_R = 1 →\n      V_R * V_R_inv = 1 → V_R_inv * V_R = 1 →\n      IsDiagForm\n        (U_R * quotRows hS.1 hS.2.1 (P * botRows k (U * A) * Q) (P * botRows k (U * C)) * V_R)\n        r' →\n      ((∃ (X : Matrix (Fin m) (Fin m) ℤ),\n          IsUnimodular X ∧ ∃ (Y : Matrix (Fin n) (Fin m) ℤ), A * X + B * Y = C) ↔\n        (∀ (i : Fin (l - k)) (j : Fin m), r ≤ i.val → (P * botRows k (U * C)) i j = 0) ∧\n        (∀ (i : Fin r) (j : Fin m),\n          (P * botRows k (U * A) * Q)\n            ⟨i.val, lt_of_lt_of_le i.isLt hS.1⟩ ⟨i.val, lt_of_lt_of_le i.isLt hS.2.1⟩ ∣\n            (P * botRows k (U * C)) ⟨i.val, lt_of_lt_of_le i.isLt hS.1⟩ j) ∧\n        (r' = r ∧ ∀ (i : Fin r),\n          (U_R * quotRows hS.1 hS.2.1 (P * botRows k (U * A) * Q) (P * botRows k (U * C)) * V_R)\n            i ⟨i.val, lt_of_lt_of_le i.isLt hS.2.1⟩ = 1) ∧\n        (∃ (W : Matrix (Fin (m - r)) (Fin r) (ZMod d))\n           (Z : Matrix (Fin (m - r)) (Fin (m - r)) (ZMod d)),\n          IsUnimodular Z ∧\n          let Xbar : Matrix (Fin m) (Fin m) (ZMod d) :=\n            Q.map (Int.cast : ℤ → ZMod d) *\n            blockDiagId (U_R_inv.map (Int.cast : ℤ → ZMod d)) *\n            blockLower W Z *\n            V_R_inv.map (Int.cast : ℤ → ZMod d)\n          let Xlift : Matrix (Fin m) (Fin m) ℤ := Xbar.map (fun z => (z.val : ℤ))\n          ∀ (i : Fin l) (hi : i.val < k) (j : Fin m),\n            (U * B * V) i ⟨i.val, lt_of_lt_of_le hi hD.2.1⟩ ∣\n              ((U * A * Xlift) i j - (U * C) i j))))",
+  "solution": {
+    "problem_id": "mo-60793",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252898",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:36:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:51:04Z"
+}

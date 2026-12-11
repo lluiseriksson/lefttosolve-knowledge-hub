@@ -1,0 +1,37 @@
+{
+  "id": "mo-155487",
+  "title": "Is there a relative version of Artin's approximation theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/155487",
+  "module": "OMAStatements.S_mo_155487",
+  "file": "statements/mo-155487.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-155487.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've been thinking about the following situation. I have schemes $X$ and $Y$, smooth of dimension $n$ over a base scheme $S$, together with sections of the structure maps, which are closed embeddings of $S$ into $X$ and $Y$. Suppose I have an isomorphism of the formal completions of $X$ and $Y$ with respect to $S$. I would like to know if this implies that I can find a third $S$-scheme $U$, together with a section $S \\hookrightarrow U$ and morphisms $U \\to X$, $U \\to Y$ over $S$ which are etale and compatible with the closed embeddings. \n\nIn the case that $S$ is a point, this comes down to the statement that if I have an isomorphism of the completions of the local rings of points $x$ in $X$ and $y$ in $Y$, then there exists a common etale neighbourhood $(U,u)$ of $(X,x)$ and $(Y,y)$. This is a corollary of Artin's Approximation Theorem (Corollary 2.6 in \"Algebraic approximation of structures over complete local rings\"), but I am having trouble generalising his proof to the relative situation, and thought I should check if it is already known to experts.",
+  "lean": "theorem main :\n    ∀ (S X Y : Scheme.{u}) (n : ℕ) (pX : X ⟶ S) (pY : Y ⟶ S)\n      (sX : S ⟶ X) (sY : S ⟶ Y),\n      SmoothOfRelativeDimension n pX → SmoothOfRelativeDimension n pY →\n      IsClosedImmersion sX → IsClosedImmersion sY →\n      sX ≫ pX = 𝟙 S → sY ≫ pY = 𝟙 S →\n      IsomorphicCompletions pX pY sX sY →\n      ∃ (U : Scheme.{u}) (pU : U ⟶ S) (sU : S ⟶ U) (f : U ⟶ X) (g : U ⟶ Y),\n        IsClosedImmersion sU ∧ sU ≫ pU = 𝟙 S ∧\n        Etale f ∧ Etale g ∧ f ≫ pX = pU ∧ g ≫ pY = pU ∧\n        sU ≫ f = sX ∧ sU ≫ g = sY",
+  "solution": {
+    "problem_id": "mo-155487",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252892",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T11:36:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:51:08Z"
+}

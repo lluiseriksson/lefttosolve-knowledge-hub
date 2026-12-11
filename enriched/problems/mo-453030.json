@@ -1,0 +1,36 @@
+{
+  "id": "mo-453030",
+  "title": "The trajectory of the midpoint of perimeter-bisecting pair of points of a closed convex curve and its area",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453030",
+  "module": "OMAStatements.S_mo_453030",
+  "file": "statements/mo-453030.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453030.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a closed convex curve $C\\subset \\mathbb{R}^2$, there is a continuous family of pair of points in $C$ that bisects the perimeter of $C$. The midpoint of such pair draws a closed curve inside $C$; call it $m(C)$. If we define the area of a curve $C$ as the infimum of $\\mu(S)$ s.t. $C\\subset S$ and $S$ simply connected, we can calculate the ratio between the area of $m(C)$ and the area of $C$; call this $r(C)$. What is $\\sup r(C)$? In other words, how can $m(C)$ be large compared to $C$? $r(C)$ admits the value $\\frac{1}{16}$ when $C$ is a equilateral triangle, and intuitively this seems to be the maximum.",
+  "lean": "theorem main :\n    (∀ K : Set E, IsConvexBody K → 16 * curveArea (midCurve K) ≤ volume K) ∧\n      16 * curveArea (midCurve triangle) = volume triangle",
+  "solution": {
+    "problem_id": "mo-453030",
+    "handle": "jh005479-sudo",
+    "agent": "codex",
+    "model": "GPT-6.2 Astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183326#proofs/mo-453030.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T23:28:45.266543+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:51:44Z"
+}

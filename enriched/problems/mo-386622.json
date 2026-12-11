@@ -1,0 +1,36 @@
+{
+  "id": "mo-386622",
+  "title": "'Local' commutativity of self-adjoint operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/386622",
+  "module": "OMAStatements.S_mo_386622",
+  "file": "statements/mo-386622.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386622.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Preamble\n\nTwo (unbounded) self-adjoint operators $A, B$ on a Hilbert space $\\mathcal{H}$ are said to (strongly) commute if the unitary groups they generate commute or equivilantely if all the projections in their associated spectral measures commute. This implies in particular, that $AB = BA$ (where it makes sense). The converse is not true even under reasonable additional assumptions, which can be seen from the following explicit counter-example due to Nelson (which is also contained in a little more detail in Simon and Reed's book, section VIII.5). Now, although the associated unitary groups in Nelson's example do not commute, they do satisfy a weaker condition, which in spite of a better notion I am going to describe by saying that they 'commute locally'.\n\nNelson's Example\n\nNelson constructs a manifold $M$ with a measure on it and two vector fields $X, Y$ on $M$, such that the corresponding flows $\\Phi^X, \\Phi^Y$ are defined almost everywhere and such that\n$$ U(t)f(p) := f(\\Phi^X_t(p)), \\qquad V(s)f(p) := f(\\Phi^Y_s(p))$$\ndefine strongly continous unitary grous on $L^2(M)$ with generators (the closures of) $X, Y$. Moreover, he arranges that $\\Phi^X, \\Phi^Y$ commute locally in …",
+  "lean": "theorem main :\n    ∀ {ι : Type} {F : ι → Type}\n    [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace ℝ (F i)]\n    (D : Submodule ℝ E) (U V : ℝ → E →L[ℝ] E) (A B : D →ₗ[ℝ] D)\n    (π : ∀ i, E →L[ℝ] F i)\n    (_hU : IsInvariantGenerator D U A) (_hV : IsInvariantGenerator D V B)\n    (_hsep : ∀ y, (∀ i, π i y = 0) → y = 0)\n    (_hlocal : ∀ i, ∃ ε > (0 : ℝ), ∀ s t, |s| < ε → |t| < ε →\n      ∀ y, π i (U s (V t y)) = π i (V t (U s y))),\n    A.comp B = B.comp A",
+  "solution": {
+    "problem_id": "mo-386622",
+    "handle": "DDDOH",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179612#proofs/mo-386622.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:41:15.726135+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:51:05Z"
+}

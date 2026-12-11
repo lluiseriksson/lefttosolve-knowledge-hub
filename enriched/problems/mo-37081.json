@@ -1,0 +1,36 @@
+{
+  "id": "mo-37081",
+  "title": "What categorical mathematical structure(s) best describe the space of \"localized events\" in \"relational quantum mechanics\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/37081",
+  "module": "OMAStatements.S_mo_37081",
+  "file": "statements/mo-37081.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-37081.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "[code] \n\nSmerlak and Rovelli present a way of thinking about EPR which relies upon Rovelli's previously published work on relational quantum mechanics (see http://arxiv.org/abs/quant-ph/9609002 ). In relational quantum mechanics, there is no non-locality, but the definition of when an event occurs is weakened from Einstein's strict definition and instead is localized to each observer-measurement apparatus, including subsequent observers. There are (informal) coherence assumptions to ensure the consistency of reports from different subsequent observers (all possible friends of Wigner).\n\nAll of this seems very similar to various results in modern categorical mathematics. Is there a standard mathematical structure which well describes the structure of the space of localized measurements which Rovelli has envisioned? I know of Isham's work on topos theory and quantum mechanics, but I think he is aiming at something a little different.\n\nPS I first asked this on mathunderflow, but was advised to repost here.",
+  "lean": "theorem main : ∀ (P : Type u) (O : P → Type v)\n    (rule : (T : Set P) → ((p : T) → O p) → Prop),\n    (∀ (U : Set P) (r : Record O rule U), forget (Set.Subset.rfl) r = r) ∧\n    (∀ {U V W : Set P} (h : U ⊆ V) (k : V ⊆ W) (r : Record O rule W),\n      forget h (forget k r) = forget (h.trans k) r) ∧\n    (∀ (I : Type w) (U : Set P) (V : I → Set P) (h : ∀ i, V i ⊆ U),\n      (∀ p ∈ U, ∃ i, p ∈ V i) →\n      (∀ T ⊆ U, (∃ r, ¬rule T r) → ∃ i, T ⊆ V i) →\n      ∀ (r : ∀ i, Record O rule (V i)),\n        (∀ i j, forget (Set.inter_subset_left (s := V i) (t := V j)) (r i) =\n          forget Set.inter_subset_right (r j)) →\n        ∃! s : Record O rule U, ∀ i, forget (h i) s = r i)",
+  "solution": {
+    "problem_id": "mo-37081",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252934",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T11:41:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:51:11Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-157966",
+  "title": "The perturbation of non-Hamiltonian algebraic vector fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/157966",
+  "module": "OMAStatements.S_mo_157966",
+  "file": "statements/mo-157966.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-157966.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question, we are interested in the number of limit cycles which appears in the following perturbational system:\n\n\\begin{equation}\\cases{\nx'=y -x^{2}+\\epsilon P(x,y) \\\\\ny'=-x+\\epsilon Q(x,y) }\n\\end{equation}\nwhere $P$ and $Q$ are polynomials of degree $n$. The unperturbed system (i.e, $\\epsilon=0$) is not a Hamiltonian vector field, so we multiply the above vector field by the integrating factor\n\n\"$e^{-2y}$\". After this multiplication, the (new) unperturbed system is a Hamiltonian vector field with Hamiltonian \\begin{equation}\n H(x,y)=e^{-2y}(y-x^{2}+1/2)\n\\end{equation}\n\nThe unperturbed system has a unique singularity at the origin, which is of center type. The region of closed orbits surrounding the center is $\\{(x,y)|0\\leq H(x,y) \\leq 1/2\\}$.\nAccording to the theory of Abelian integrals and its relation to the second part of the Hilbert 16th problem, the number of limit cycles of the perturbed system is (equal to and ) closely related to the number of zeroes of the following integral function $I:[0,\\;1/2]\\to \\mathbb{R}$:\n\n\\begin{equation}\nI(c)=\\int_{H^{-1}(c)} e^{-2y}(Pdy-Qdx)\n\\end{equation}\n\nI have been motivated by a famous result of A. Varchenko about the finiteness of …",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∃ N : ℕ, ∀ P Q : Poly,\n      P.totalDegree ≤ n → Q.totalDegree ≤ n →\n        (∀ c ∈ Set.Icc (0 : ℝ) (1 / 2), abelianIntegral P Q c = 0) ∨\n        ((zeroLevels P Q).Finite ∧ (zeroLevels P Q).ncard ≤ N)",
+  "solution": {
+    "problem_id": "mo-157966",
+    "handle": "laurilehtinen",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/63746#proofs/mo-157966.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-10T23:42:07.551062+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:51:39Z"
+}

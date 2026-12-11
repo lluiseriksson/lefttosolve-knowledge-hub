@@ -1,0 +1,36 @@
+{
+  "id": "mo-365958",
+  "title": "An integral involving Levy process with no positive jumps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/365958",
+  "module": "OMAStatements.S_mo_365958",
+  "file": "statements/mo-365958.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365958.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L_t$ be a Levy process that has no positive jumps, but is not strictly decreasing, i.e\n$$\nL_t = \\gamma t + \\sigma B_t + J_t,\n$$\nwhere $B_t$ is a Brownian motion, $J_t$ is a pure jump process with only negative jumps.Suppose further, that either $\\sigma > 0$ or the Levy measure of $J_t$ is absolutely continuous. In such a case, it is known that the 1-dim distribution of $L_t$ is absolutely continuous.\n\nLet $p(t,x)$ be the probability density function of $L_t$:\n$$P(L_t \\in B) = \\int_B p(t,s) ds.$$\n\nFix $a > 0$.\n\nNow for $t > 0$ and $x < a$, let\n$$\nq(t,x) = \\int_0^t \\frac{a}{s} p(s,a)p(t-s,x-a)ds.\n$$\nI have reason to believe that $q(t,x) \\to p(t,a)$ as $x\\nearrow a$, but haven't been able to prove it.",
+  "lean": "theorem main :\n    ∃ p : ℝ → ℝ → ℝ,\n      (∀ t > 0, (∀ y, 0 ≤ p t y) ∧ Integrable (p t) ∧\n        ∀ B : Set ℝ, MeasurableSet B →\n          gaussianReal 0 (Real.toNNReal t) B = ENNReal.ofReal (∫ y in B, p t y)) ∧\n      ∃ a > 0, ∃ t > 0,\n        ¬ Tendsto (fun x : ℝ => ∫ s in (0 : ℝ)..t,\n          a / s * p s a * p (t - s) (x - a))\n          (nhdsWithin a (Iio a)) (nhds (p t a))",
+  "solution": {
+    "problem_id": "mo-365958",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247516",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T23:23:43.871203+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:52:01Z"
+}

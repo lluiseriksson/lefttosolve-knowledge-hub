@@ -1,0 +1,36 @@
+{
+  "id": "mo-247806",
+  "title": "Analytic continuation of \"composite\" zeta function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/247806",
+  "module": "OMAStatements.S_mo_247806",
+  "file": "statements/mo-247806.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247806.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us define the Dirichlet series $$\\mathcal C(s):=\\sum_{n\\text{ composite}}\\frac{1}{n^s},\\quad P(s):=\\sum_{p\\text{ prime}}\\frac{1}{p^s}.$$\nThey are absolutely convergent in the half-plane $\\sigma>1$, where we have also\\begin{equation}1+\\mathcal C(s)+P(s)=\\zeta(s),\\end{equation} $\\zeta$ being the Riemann zeta function. Now,\n$\\zeta(s)$ can be meromorphically continued on the whole complex plane $\\mathbb C$, with a simple pole at $s=1$; the prime zeta function $P(s)$ can be analytically continued to the half plane $\\sigma>0$, and the vertical strip $0<\\sigma\\leq 1$ is full of logarithmic singularities (at each point $s=\\frac{\\rho}{k}$ with $\\rho$ equal to 1 or a non-trivial zero of $\\zeta(s)$, and $k$ being a squarefree integer). The line $\\sigma=0$ defines a natural boundary for the function $P(s)$.\n\nWhat can be said about the maximal domain of analytic continuation of the composite zeta function $\\mathcal C(s)$? \n\nThe constraint $1+\\mathcal C+P=\\zeta$ must be valid also under analytic continuation: can we deduce that the maximal domain of $\\mathcal C(s)$ is the half-plane $\\sigma>0$ with logarithmic singularities at the same points of $P(s)$, in such a way that in the sum only a …",
+  "lean": "theorem main : ∀ s : ℂ, 1 < s.re →\n    1 + (∑' n : {n : ℕ // 1 < n ∧ ¬ n.Prime}, 1 / ((n : ℕ) : ℂ) ^ s) +\n      (∑' p : {p : ℕ // p.Prime}, 1 / ((p : ℕ) : ℂ) ^ s) = riemannZeta s",
+  "solution": {
+    "problem_id": "mo-247806",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247688",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T23:55:27.151553+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:51:26Z"
+}

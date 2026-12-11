@@ -1,0 +1,36 @@
+{
+  "id": "mo-229786",
+  "title": "Supremum of a martingale",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/229786",
+  "module": "OMAStatements.S_mo_229786",
+  "file": "statements/mo-229786.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-229786.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X_n)$ be a martingale. What can be said about the distribution of its maximum over a window of fixed length:\n$$M_n = \\max_{n-10 \\leq k \\leq n} X_k$$ or about the \"range\" over a window:\n$$R_n = \\max_{n-10 \\leq k \\leq n} X_k - \\min_{n-10 \\leq k \\leq n} X_k $$\n\nI know Doob's inequality, but can we give more precise informations about $M_n$ or $R_n$ ? At least when $X_{n+1} - X_n$ has a normal distribution?",
+  "lean": "theorem main :\n    ∀ {Ω : Type u} {m0 : MeasurableSpace Ω} (μ : Measure Ω)\n      [IsFiniteMeasure μ] (𝓕 : Filtration ℕ m0) (f : ℕ → Ω → ℝ),\n      Martingale f 𝓕 μ →\n      ∀ (n : ℕ) (ε : ℝ≥0),\n        (ε : ENNReal) * μ {ω | (ε : ℝ) ≤ windowMax f n ω} ≤\n          ENNReal.ofReal\n            (∫ ω in {ω | (ε : ℝ) ≤\n              (Finset.range (n + 1)).sup'\n                Finset.nonempty_range_add_one\n                (fun k => (f ⊔ (0 : ℕ → Ω → ℝ)) k ω)},\n              (f ⊔ (0 : ℕ → Ω → ℝ)) n ω ∂μ)",
+  "solution": {
+    "problem_id": "mo-229786",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247659",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T23:48:51.032289+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:51:35Z"
+}

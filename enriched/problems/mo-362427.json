@@ -1,0 +1,37 @@
+{
+  "id": "mo-362427",
+  "title": "Small flag triangulations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/362427",
+  "module": "OMAStatements.S_mo_362427",
+  "file": "statements/mo-362427.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362427.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In geometric group theory and low-dimensional topology, asking for a triangulation of a specific space to be flag can often be somewhat more cumbersome than just turning a CW-complex into a simplicial complex. Cheap ways to achieve this include taking successive barycentric subdivisions, which in practice makes the number of vertices and edges involved quite bloated.\n\nFor which properties of spaces (such as the properties of their fundamental group) are the smallest flag triangulations known?\nHere, 'smallest' means one of 'vertex-minimal' or 'edge-minimal' (or 'triangle-minimal').\n\nIt would be useful to have a zoo of examples, for testing conjectures and quick computations. I expect that more may be known about this than appears at a first glance; since there could be various spaces or properties that this has been answered for, which only appear as small lemmas in literature focused on the applications, rather than the complexes themselves. On the other hand, there may be triangulations that we intuitively understand to be minimal, but rigorous proof may require heavy computation.\n\nFor example, in this paper, vertex-minimal flag triangulations of several common spaces are …",
+  "lean": "theorem main :\n    (∃ (G : SimpleGraph (Fin 4)) (d : DecidableRel G.Adj),\n      letI := d; CircleFlag G ∧ G.edgeFinset.card = 4) ∧\n    (∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      CircleFlag G → 4 ≤ Fintype.card V ∧ 4 ≤ G.edgeFinset.card)",
+  "solution": {
+    "problem_id": "mo-362427",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247526",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T23:23:43.541921+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:52:04Z"
+}
