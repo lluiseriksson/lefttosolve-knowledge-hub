@@ -1,0 +1,36 @@
+{
+  "id": "mo-497566",
+  "title": "Criterion for Lebesgue density for random measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/497566",
+  "module": "OMAStatements.S_mo_497566",
+  "file": "statements/mo-497566.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497566.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a random measure $\\mu$ on $\\mathbb{R}$. I am looking for a criterion to check if $\\mu$ has a density with respect to the Lebesgue measure. (Using Radon-Nikodym “directly” doesn’t seem that appealing.) In my case, I can show that $\\mu$ has a density in expectation and I would ideally like a second moment condition. More precisely:\n\nAssume that for any Borel set A we have that $\\mathbb{E}[\\mu(A)] = \\mathbb{P}(X\\in A)$ where $X$ is a standard Gaussian random variable. Is it sufficient to check something along the lines of\n\n$$\\limsup_{\\varepsilon \\to 0} \\sup_{\\vert I\\vert = \\vert J \\vert = \\varepsilon} \\frac{\\mathbb{E}[\\mu(I) \\mu(J)]}{\\varepsilon^2} < \\infty,$$\n\nwhere $I$ and $J$ are intervals. Any thoughts or pointers would be appreciated!",
+  "lean": "theorem main :\n    ∀ (Ω : Type*) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (μ : Ω → Measure ℝ), Measurable μ →\n      (∀ s : Set ℝ, MeasurableSet s → ∫⁻ ω, μ ω s ∂P = gaussianReal 0 1 s) →\n      (∃ C : ℝ≥0, ∀ᶠ r in 𝓝[>] (0 : ℝ), ∀ x y : ℝ,\n        (∫⁻ ω, intervalRatio (μ ω) x r * intervalRatio (μ ω) y r ∂P) ≤ C) →\n      ∀ᵐ ω ∂P, ∃ f : ℝ → ℝ≥0∞, Measurable f ∧ volume.withDensity f = μ ω",
+  "solution": {
+    "problem_id": "mo-497566",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254985",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T19:48:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:54:22Z"
+}

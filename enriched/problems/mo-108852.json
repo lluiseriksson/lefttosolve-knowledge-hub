@@ -1,0 +1,37 @@
+{
+  "id": "mo-108852",
+  "title": "Chern Classes of Exterior Products of a vector bundle.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/108852",
+  "module": "OMAStatements.S_mo_108852",
+  "file": "statements/mo-108852.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-108852.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is mostly a question in combinatorics. Is there a clean way in terms of determinantal identities to write down $c(\\wedge^k V)$ i.e. the individual summands in terms of the individual summands of $c(V)$. I am aware of the fact that it involves writing new symmetric polynomials in terms of the elementary ones if one uses splitting principle formalism. But I was just wondering is there are any nice identities in symmetric function theory that allows us to do this without referring to kostka numbers and the matrix $K_{\\lambda\\mu}$",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] (n k : ℕ) (x : Fin n → R),\n      let A := additiveCompound k (companion n (chernPoly x).coeff)\n      Matrix.det (fun S T : Subsets n k =>\n        (if S = T then (1 : Polynomial R) else 0) + Polynomial.X * Polynomial.C (A S T)) =\n      ∏ S : Subsets n k, (1 + Polynomial.X * Polynomial.C (∑ i ∈ S.val, x i))",
+  "solution": {
+    "problem_id": "mo-108852",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254990",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T19:48:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:54:34Z"
+}

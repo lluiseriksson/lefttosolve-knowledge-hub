@@ -1,0 +1,36 @@
+{
+  "id": "mo-376513",
+  "title": "Is this statement of the Lévy–Khintchine formula ill-posed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/376513",
+  "module": "OMAStatements.S_mo_376513",
+  "file": "statements/mo-376513.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376513.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Please take a look at the following statement of the Lévy–Khintchine formula given in Probability Theory: A Comprehensive Course (2nd edition)$^1$:\n\nAm I missing something or is this an ill-posed statement? What I mean is the following: If $\\mu$ is infinitely divisible, we can show that the characteristic function $\\varphi_\\mu$ of $\\mu$ is $\\ne0$ on its entire domain, which in turn implies that there is a unique $f\\in C^0(\\mathbb R,\\mathbb C)$ with $f(0)=0$ and $$\\varphi_\\mu=e^f.\\tag1$$ I'm still trying to understand the purpose of the Lévy–Khintchine formula, but if I got it right, the goal is to give a characterization of $f$.\n\nNow, I guess some authors (including the one of the cited book) write $\\ln\\varphi_\\mu:=f$; which is confusing, since $f$ is clearly not the composition of $\\ln$ and $\\varphi_\\mu$.\n\nHowever, even with this possible notational hack in mind, if we are not a priori assuming that $\\mu$ is infinitely divisible, the existence of $f$ cannot be shown and hence $\\psi$ is (at best) a multivalued function.\n\nAm I missing something? Every source I was able to find states the Lévy–Khintchine formula in this way. Wouldn't it be better to state the claim for $\\int e^{{\\rm …",
+  "lean": "theorem main :\n    (∀ (μ : Measure ℝ) [IsProbabilityMeasure μ],\n      (∀ t : ℝ, charFun μ t ≠ 0) ↔\n        ∃! ψ : C(ℝ, ℂ), ψ 0 = 0 ∧ Complex.exp ∘ ψ = charFun μ) ∧\n    (∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] (ψ : C(ℝ, ℂ)), ψ 0 = 0 →\n      (Complex.exp ∘ ψ = charFun μ ↔\n        ∃! χ : C(ℝ, ℂ), (χ 0 = 0 ∧ Complex.exp ∘ χ = charFun μ) ∧ χ = ψ)) ∧\n    (∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ ∃ t : ℝ, charFun μ t = 0)",
+  "solution": {
+    "problem_id": "mo-376513",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254998",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T19:48:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:54:36Z"
+}

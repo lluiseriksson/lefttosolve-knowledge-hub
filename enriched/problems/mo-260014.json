@@ -1,0 +1,36 @@
+{
+  "id": "mo-260014",
+  "title": "Quantum Cohomology of fiber products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/260014",
+  "module": "OMAStatements.S_mo_260014",
+  "file": "statements/mo-260014.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260014.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that the (small) quantum cohomology of a product of two varieties $X$ and $Y$ is given by the tensor product \n\\begin{equation}QH^\\bullet(X)\\otimes QH^\\bullet(Y).\n\\end{equation}\nThis is a quantum analogue of the Künneth Theorem. Is it known any general result about more general fiber products? In other words, given $X\\to Y$ and $Z\\to Y$, are there any results which relate $QH^\\bullet(X\\times_Y Z)$ with $QH^\\bullet(X), QH^\\bullet(Y), QH^\\bullet(Z)$?\n\nIs there any hope for some quantum analogue of Eilenberg-Moore Spectral sequences?",
+  "lean": "theorem main :\n    ∀ {HX HY HZ HW HP : Type}\n      [CommRing HX] [CommRing HY] [CommRing HZ] [CommRing HW] [CommRing HP]\n      [Algebra ℚ HX] [Algebra ℚ HY] [Algebra ℚ HZ] [Algebra ℚ HW] [Algebra ℚ HP]\n      (D : FiberProductQuantumData HX HY HZ HW HP),\n      (∃ e : (TensorProduct ℚ HX HY) ≃ₐ[ℚ] HP,\n        (∀ x : HX, e (Algebra.TensorProduct.includeLeft (R := ℚ) (S := ℚ) (A := HX) (B := HY) x) =\n          D.pullP_X x) ∧\n        (∀ y : HY, e (Algebra.TensorProduct.includeRight (R := ℚ) (A := HX) (B := HY) y) =\n          D.pullP_Y y)) ∧\n      (∃ (F : ℕ → ModuleCat HY) (incl : ∀ p : ℕ, F (p + 1) ⟶ F p),\n        (∀ p : ℕ, Mono (incl p)) ∧\n        Nonempty (F 0 ≅ moduleW D) ∧\n        (∃ N : ℕ, IsZero (F N)) ∧\n        ∀ p : ℕ, ∃ (A : ModuleCat HY) (u : A ⟶ torObj D p) (v : A ⟶ cokernel (incl p)),\n          Mono u ∧ Epi v)",
+  "solution": {
+    "problem_id": "mo-260014",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254988",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T19:48:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:54:32Z"
+}

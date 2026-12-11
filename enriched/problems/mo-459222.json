@@ -1,0 +1,37 @@
+{
+  "id": "mo-459222",
+  "title": "Bochner theorem for (non-abelian) discrete groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/459222",
+  "module": "OMAStatements.S_mo_459222",
+  "file": "statements/mo-459222.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459222.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in Pontryagin duality-like theories for discrete groups, more particularly, whether an analogue to Bochner's theorem for abelian groups exists in the discrete non-finite and non-abelian setting.\n\nI have seen the paper \"Lubotzky - Tannaka duality for discrete groups\" and know about the Hopf-algebra generalizations of the Pontryagin dual but neither reference a Bochner's theorem, so my question is:\n\nIs there a duality theory for a discrete (amenable) group and an analogue of Bochner's theorem in such a theory?",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] (φ : G → ℂ), φ 1 = 1 →\n      (PositiveDefinite φ ↔\n        ∃! ω : MonoidAlgebra ℂ G →ₗ[ℂ] ℂ,\n          ω 1 = 1 ∧\n          (∀ b : G →₀ ℂ,\n            let a : MonoidAlgebra ℂ G := ∑ g ∈ b.support, MonoidAlgebra.single g (b g)\n            let aStar : MonoidAlgebra ℂ G := ∑ g ∈ b.support, MonoidAlgebra.single g⁻¹ (star (b g))\n            (ω (aStar * a)).im = 0 ∧ 0 ≤ (ω (aStar * a)).re) ∧\n          ∀ g, ω (MonoidAlgebra.single g 1) = φ g) ∧\n      (PositiveDefinite φ ↔ HasCyclicRepresentation φ)",
+  "solution": {
+    "problem_id": "mo-459222",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254995",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T19:48:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:54:12Z"
+}
