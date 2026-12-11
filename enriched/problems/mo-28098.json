@@ -1,0 +1,36 @@
+{
+  "id": "mo-28098",
+  "title": "estimates of exponential polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/28098",
+  "module": "OMAStatements.S_mo_28098",
+  "file": "statements/mo-28098.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-28098.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $ p(t) = \\Sigma_{k=1}^n c_k e^{i \\lambda_k t}$ be an exponential polynomial. \n\nIn the paper \"Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type\" http://www.math.msu.edu/~fedja/Published/paper.ps Nazarov proves an estimate on the maximum value attained by the polynomial $p$ in an interval $I$, in terms of the maximum of $p$ in a subset $E \\subset I$.\n\nTo be precise he obtains the following estimate:-\n\n$$ \\sup_{t \\in I} |p(t)| \\leq ( \\frac{A \\mu(I)}{\\mu(E)} )^{n-1} \\sup_{t\\in E} |p(t)|.$$\n\nAt one point he mentions that the result holds true for more general functions of the type $$p(t) = \\Sigma_{k=1}^n q_k(t) e^{i \\lambda_k t}$$ where $q_k(t)$ are algebraic polynomials of degree d_k$; by an \"obvious\" approximation argument. \n\nIt is not clear to me, what exactly is the argument he is suggesting ? \n\nOne of the method he uses to obtain an estimate as mentioned above is by using Turan's Lemma. Although in that case one gets exponent $2 n^2$ instead of $n-1$. \n\n$\\underline {Turan's Lemma}$ Let $ z_1,\\dots,z_n$ be complex numbers, $|z_j|\\geq 1, j=1,\\dots,n.$ Let $ b_1,\\dots, b_n \\in \\mathbb C $ and $$S_j:= …",
+  "lean": "theorem main : ∀ {m : ℕ} (q : Fin m → Polynomial ℂ) (a : Fin m → ℝ) (l u : ℝ),\n    (∃ c : ℕ → (k : Fin m) → Fin ((q k).natDegree + 1) → ℂ,\n      TendstoUniformlyOn\n        (fun n t => ∑ k, ∑ j : Fin ((q k).natDegree + 1),\n          c n k j * planeWave (a k + (j.val : ℝ) / ((n : ℝ) + 1)) t)\n        (amplitude q a) atTop (Set.Icc l u)) ∧\n    ∀ (E : Set ℝ), E ⊆ Set.Icc l u → ∀ A : ℝ, 0 ≤ A →\n      let D := (∑ k, ((q k).natDegree + 1)) - 1\n      (∀ (c : ((k : Fin m) × Fin ((q k).natDegree + 1)) → ℂ)\n          (b : ((k : Fin m) × Fin ((q k).natDegree + 1)) → ℝ) (B : ℝ), 0 ≤ B →\n          (∀ t ∈ E, ‖∑ i, c i * planeWave (b i) t‖ ≤ B) →\n          ∀ t ∈ Set.Icc l u, ‖∑ i, c i * planeWave (b i) t‖ ≤ A ^ D * B) →\n      ∀ B : ℝ, 0 ≤ B → (∀ t ∈ E, ‖amplitude q a t‖ ≤ B) →\n        ∀ t ∈ Set.Icc l u, ‖amplitude q a t‖ ≤ A ^ D * B",
+  "solution": {
+    "problem_id": "mo-28098",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244350",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T17:50:54.688979+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:28:58Z"
+}

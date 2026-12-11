@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 673,
-  "last_cycle_utc": "2026-12-11T14:17:46Z",
-  "last_total_solved": 58848,
+  "cycles_run": 674,
+  "last_cycle_utc": "2026-12-11T14:29:43Z",
+  "last_total_solved": 58851,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 20976,
+    "pending": 20977,
     "misstated": 1927,
     "known": 8657,
     "warmup": 82,
-    "step": 24113
+    "step": 24115
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -22088,6 +22088,7 @@
     "arxiv-2504.08938.R1.H1",
     "arxiv-2504.08938.R1.H2",
     "arxiv-2504.08938.R1.H3",
+    "arxiv-2504.08938.R1.H3.R1.H2",
     "arxiv-2504.09429",
     "arxiv-2504.09901",
     "arxiv-2504.09933",
@@ -39564,6 +39565,7 @@
     "mo-496033",
     "mo-496063",
     "mo-496065",
+    "mo-496092",
     "mo-496093",
     "mo-496114",
     "mo-496151",
@@ -45024,6 +45026,7 @@
     "oeis-a109860",
     "oeis-a109864",
     "oeis-a109874",
+    "oeis-a109890.R1.H1",
     "oeis-a109904.R1.H1",
     "oeis-a109925.R1.H1",
     "oeis-a109969",
@@ -52097,6 +52100,7 @@
     "oeis-a278900",
     "oeis-a278901",
     "oeis-a278903",
+    "oeis-a278937.R1.H1",
     "oeis-a278988",
     "oeis-a278989",
     "oeis-a278992",
@@ -59305,21 +59309,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 574,
-      "utc": "2026-12-10T06:10:23Z",
-      "total_solved": 54198,
-      "new_absorbed": 23,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 18618,
-        "misstated": 1927,
-        "known": 8639,
-        "warmup": 82,
-        "step": 21839
-      }
-    },
-    {
       "cycle": 575,
       "utc": "2026-12-10T06:23:33Z",
       "total_solved": 54223,
@@ -60802,6 +60791,21 @@
         "known": 8657,
         "warmup": 82,
         "step": 24113
+      }
+    },
+    {
+      "cycle": 674,
+      "utc": "2026-12-11T14:29:43Z",
+      "total_solved": 58851,
+      "new_absorbed": 4,
+      "enriched_now": 18,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 20977,
+        "misstated": 1927,
+        "known": 8657,
+        "warmup": 82,
+        "step": 24115
       }
     }
   ]

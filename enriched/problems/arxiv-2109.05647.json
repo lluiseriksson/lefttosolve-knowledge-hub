@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2109.05647",
+  "title": "From fractional Lane-Emden-Serrin equation -- existence, multiplicity and local behaviors via classical ODE -- to fractional Yamabe metrics with singularity of \"maximal\" dimension",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2109.05647",
+  "module": "OMAStatements.S_arxiv_2109_05647",
+  "file": "statements/arxiv-2109.05647.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2109.05647.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While such dimension is maximal in the class of distributional solutions, we conjecture the existence of complete metrics, understood in a suitably generalized sense, with prescribed singularities of strictly higher dimensions.\n\nPoint singularities of solutions to the classical Lane-Emden-Serrin equation have a polyhomogeneous asymptotic expansion whose logarithmic corrections are determined by a first order ODE. Surprisingly, we are able to discover such an ODE for the fractional Lane-Emden-Serrin equation, and therefore give a short classification for the precise local behavior of its solutions up to the second order involving a double logarithm. This seems to be the first time that a nonlocal equation is associated to a genuinely local ODE in one dimension. New non-existence, existence and multiplicity results for the corresponding Dirichlet problem are also discussed. Moreover, we construct complete $s$-fractional Yamabe metrics in $\\mathbb{R}^n$ which are singular along a smooth submanifold of dimension $(n-2s)/2$, via direct integral asymptotic analysis with global geometric weights. This covers the missing borderline case as suggested by the deep work of Schoen and Yau. While such dimension is maximal in the class of distributional solutions, we conjecture the existence of complete metrics, understood in a suitably …",
+  "lean": "theorem main : ∀ (N : ℕ) (s : ℝ), 2 ≤ N → 0 < s → s < 1 →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (M t t' : ℝ), 1 ≤ M → 8 ≤ t → t + M * Real.log t ≤ t' →\n        ∀ ω ω' : EuclideanSpace ℝ (Fin N), ‖ω‖ = 1 → ‖ω'‖ = 1 →\n          |kernel N s (t - t') (inner ℝ ω ω') - rieszConstant N s| ≤ C * t ^ (-M)",
+  "solution": {
+    "problem_id": "arxiv-2109.05647",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244298",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T17:35:28.349976+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:29:03Z"
+}

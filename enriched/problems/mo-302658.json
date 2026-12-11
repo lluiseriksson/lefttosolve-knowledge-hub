@@ -1,0 +1,36 @@
+{
+  "id": "mo-302658",
+  "title": "Using the universal property of K-theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/302658",
+  "module": "OMAStatements.S_mo_302658",
+  "file": "statements/mo-302658.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302658.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A paper of Blumberg, Gepner and Tabuada gives a universal property of K-theory: from their abstract \"connective algebraic K-theory is the universal\nadditive invariant, i.e., the universal functor with values in spectra which inverts Morita equivalences, preserves filtered colimits, and satisfies Waldhausen’s additivity theorem\".\n\nCan this characterization be used to do (elementary) computations, e.g. can one reproduce the usual definition of $K_0$ of a category and maybe $K_1$ of a ring from this characterization?",
+  "lean": "theorem main :\n    -- Clause 1: Universal additive invariant exists and reproduces usual K_0 on every WaldCat\n    ((∃ (U : AdditiveInvariant) (u₀ : (U.val PointWald).Carrier),\n        IsUniversalAdditiveInvariant U u₀) ∧\n     (∀ C : WaldCat, ∃ G : AbGroup, Nonempty (IsUsualK0 C G)) ∧\n     (∀ (U : AdditiveInvariant) (u₀ : (U.val PointWald).Carrier),\n        IsUniversalAdditiveInvariant U u₀ →\n        ∀ (C : WaldCat) (G : AbGroup) (hG : IsUsualK0 C G),\n          ∃ iso : AbIso (U.val C) G,\n            ∀ X : C.Obj, iso.fwd.toFun ((U.map (evalObj C X)).toFun u₀) = hG.cls X)) ∧\n    -- Clause 2: Waldhausen additivity on Aut(Free_f(R)) reproduces Whitehead's K_1(R)\n    (∀ R : Ring,\n      (∃ (G : AbGroup) (cls : ∀ {n}, GLMatrix R n → G.Carrier),\n        IsUsualK1 R G cls ∧ IsAdditiveK1 R G cls) ∧\n      (∀ (G₁ G₂ : AbGroup)\n         (cls₁ : ∀ {n}, GLMatrix R n → G₁.Carrier)\n         (cls₂ : ∀ {n}, GLMatrix R n → G₂.Carrier),\n        IsUsualK1 R G₁ cls₁ → IsAdditiveK1 R G₂ cls₂ →\n        ∃ iso : AbIso G₁ G₂, ∀ {n} (A : GLMatrix R n), iso.fwd.toFun (cls₁ A) = cls₂ A)) ∧\n    -- Clause 3: Non-degenerate positive witnesses (K_0(PointWald) ≅ ℤ and K_1(𝔽₃) ≠ 0)\n    ((∀ (U : AdditiveInvariant) (u₀ : (U.val PointWald).Carrier),\n        IsUniversalAdditiveInvariant U u₀ →\n        ∃ iso : AbIso (U.val PointWald) IntAbGroup, iso.fwd.toFun u₀ = (1 : Int)) ∧\n     (∀ (G : AbGroup) (cls : ∀ {n}, GLMatrix F3Ring n → G.Carrier),\n        IsUsualK1 F3Ring G cls → cls negOneMat1 ≠ G.zero)) ∧\n    -- Clause 4: Negative witness — functorial + weq-invariant does NOT imply additivity\n    (∃ (E : PreAdditiveInvariant) (C : WaldCat)\n       (F' F F'' : ExactFunctor PointWald C),\n       Nonempty (ExactSeqOfFunctors F' F F'') ∧\n       ∃ u : (E.val PointWald).Carrier,\n         (E.map F).toFun u ≠ (E.val C).add ((E.map F').toFun u) ((E.map F'').toFun u))",
+  "solution": {
+    "problem_id": "mo-302658",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244705",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:22:27.871514+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:28:30Z"
+}

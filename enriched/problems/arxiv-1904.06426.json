@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1904.06426",
+  "title": "Weights, Weyl-equivariant maps and a rank conjecture",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1904.06426",
+  "module": "OMAStatements.S_arxiv_1904_06426",
+  "file": "statements/arxiv-1904.06426.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1904.06426.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that, for any $\\mathbf{x} \\in X$, the rank of $f(\\mathbf{x})$ is at least the rank of a collinear configuration in $X$ (collinear when viewed as an ordered $r$-tuple of points in $\\mathbb{R}^3$, with $r$ being the rank of $\\mathfrak{g}$).\n\nIn this note, given a pair $(\\mathfrak{g}, λ)$, where $\\mathfrak{g}$ is a complex semisimple Lie algebra and $λ\\in \\mathfrak{h}^*$ is a dominant integral weight of $\\mathfrak{g}$, where $\\mathfrak{h} \\subset \\mathfrak{g}$ is the real span of the coroots inside a fixed Cartan subalgebra, we associate an $SU(2)$ and Weyl equivariant smooth map $f: X \\to (P^m(\\mathbb{C}))^n$, where $X \\subset \\mathfrak{h} \\otimes \\mathbb{R}^3$ is the configuration space of regular triples in $\\mathfrak{h}$, and $m$, $n$ depend on the initial data $(\\mathfrak{g}, λ)$. We conjecture that, for any $\\mathbf{x} \\in X$, the rank of $f(\\mathbf{x})$ is at least the rank of a collinear configuration in $X$ (collinear when viewed as an ordered $r$-tuple of points in $\\mathbb{R}^3$, with $r$ being the rank of $\\mathfrak{g}$). A stronger conjecture is also made using the singular values of a matrix representing $f(\\mathbf{x})$. This work is a generalization of the Atiyah-Sutcliffe problem to a Lie-theoretic setting.",
+  "lean": "theorem main :\n    ∀ (ι M N : Type) [Fintype ι] [AddCommGroup M] [Module ℝ M]\n      [AddCommGroup N] [Module ℝ N] (P : RootPairing ι ℝ M N)\n      [P.IsRootSystem] [P.IsReduced] [P.IsCrystallographic]\n      (z : N) (weight : M) (multiplicity : ι → ℕ),\n      (∀ i, P.toLinearMap (P.root i) z ≠ 0) →\n      (∀ i, 0 < P.toLinearMap (P.root i) z →\n        P.toLinearMap weight (P.coroot i) = (multiplicity i : ℝ)) →\n      ∀ (x : Fin 3 → N) (lift : ι → ℂ × ℂ),\n        (∀ i, rootCoordinates P x i ≠ 0) →\n        (∀ i, IsHopfLift (rootCoordinates P x i) (lift i)) →\n        columnRank P z multiplicity (collinearLift P z) ≤ columnRank P z multiplicity lift",
+  "solution": {
+    "problem_id": "arxiv-1904.06426",
+    "handle": "LiJiaHua1024",
+    "agent": "gemini-work-dsh",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244552",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T18:18:09.318088+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:28:38Z"
+}

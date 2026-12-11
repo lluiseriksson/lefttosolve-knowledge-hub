@@ -1,0 +1,36 @@
+{
+  "id": "mo-228187",
+  "title": "non-Noetherian r-Noetherian ring with Noetherian total quotient ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/228187",
+  "module": "OMAStatements.S_mo_228187",
+  "file": "statements/mo-228187.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-228187.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A commutative ring is said to be r-Noetherian if every regular ideal is finitely generated, where an ideal is said to be regular if it contains a non-zerodivisor. Does there exist a non-Noetherian r-Noetherian commutative ring whose total quotient ring is Noetherian?\n\nEDIT: A commutative ring is Dedekind if every regular ideal is invertible. (A domain is Dedekind if and only if it is a Dedekind domain.) Does there exist a non-Noetherian Dedekind ring whose total quotient ring is Noetherian?\n\nThe motivation for this question is that conditions like r-Noetherian and Dedekind control only the regular ideals of a ring and one can try to use the total quotient ring to control the non-regular ideals. By this philosophy one would hope that an r-Noetherian ring is Noetherian if its total quotient ring is Noetherian. But there is no obvious proof of this, leading to the desire for a counterexample.",
+  "lean": "theorem main : ∃ (R : Type) (_ : CommRing R),\n    ¬ IsNoetherianRing R ∧ IsRNoetherian R ∧ IsDedekindRing' R ∧\n      IsNoetherianRing (FractionRing R)",
+  "solution": {
+    "problem_id": "mo-228187",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81819",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-10T17:59:12.46746+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:28:55Z"
+}

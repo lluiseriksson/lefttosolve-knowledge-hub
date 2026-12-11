@@ -1,0 +1,37 @@
+{
+  "id": "mo-496092",
+  "title": "Relation between Cheeger constant of a weight function and Poincaré inequalities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/496092",
+  "module": "OMAStatements.S_mo_496092",
+  "file": "statements/mo-496092.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496092.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $w : \\mathbb R^N \\to \\mathbb R_{>0}$ be a positive smooth (weight) function. Define the Cheeger constant of $w$ as the infimum over all open sets $S$ with smooth boundary of the ratio\n$$\n\\frac{\\int_{\\partial S} w \\, dH}{\\min \\{ \\int_S w, \\int_{\\mathbb R^N \\setminus S} w \\} }.\n$$\nHere, $dH$ denotes the $N-1$-dimensional Hausdorff measure.\nI know that there is a general relation between the Cheeger constant and the Poincare constant, in the sense that knowledge of the Cheeger constant implies a certain type of upper bound on the Poincare constant (in terms of the reciprocal of the Cheeger constant). I have seen this for instance for Riemannian manifolds and in graph theory. But what is the exact inequality we obtain, if we know the Cheeger constant of the weight $w$, as defined above? I assume that one obtains a Poincare inequality in a weighted Lebesgue space, involving all functions with zero mean.\n\nI haven't seen this written down anywhere and I was wondering if there is an elementary derivation or a reference.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (w : Space n → ℝ),\n      ContDiff ℝ ⊤ w → (∀ x, 0 < w x) →\n      ∀ (h : ℝ), 0 ≤ h → ENNReal.ofReal h ≤ cheeger w →\n        ∀ (f : Space n → ℝ) (g : Space n → Space n),\n          MemLp f 1 (weightedVolume w) → MemLp f 2 (weightedVolume w) →\n          MemLp g 2 (weightedVolume w) → IsWeakGradient f g →\n          (∫ x, f x ∂weightedVolume w) = 0 →\n          h ^ 2 / 4 * (∫ x, (f x) ^ 2 ∂weightedVolume w) ≤\n            ∫ x, ‖g x‖ ^ 2 ∂weightedVolume w",
+  "solution": {
+    "problem_id": "mo-496092",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253515",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T14:13:50.680311+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:28:28Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-138111",
+  "title": "Fundamental groups of reduced subgroup lattices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/138111",
+  "module": "OMAStatements.S_mo_138111",
+  "file": "statements/mo-138111.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-138111.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group. Its subgroup lattice, denoted $\\Sigma G$, consists of all subgroups of $G$ partially ordered by inclusion. The topology of this poset is quite trivial, since it always has a maximal $(G)$ and minimal $(1)$ element. On the other hand, we can remove these offending maximal and minimal elements to get something interesting: define the reduced lattice $\\Sigma'G$ which contains all the non-trivial proper subgroups of $G$ ordered by inclusion. \n\nDefine an operator $\\mathcal{L}$ as follows\n$$\\mathcal{L}G = \\pi_1(\\Sigma'G)$$\ni.e., $\\mathcal{L}$ maps each group $G$ to the fundamental group of $\\Sigma'G$, choosing arbitrary basepoints in each connected component if necessary. Note that $\\mathcal{L}$ is not an endo-functor on the category of groups since reduced lattices need not map to reduced lattices under a group homomorphism (a non-trivial kernel might map to $1$ for instance). \n\n Which groups are fixed (up to isomorphism) by $\\mathcal{L}$, i.e., satisfy $\\mathcal{L}G \\simeq G$?\n\nThere is tons of literature on subgroup lattices (including a paper which seemed relevant but turned out to only consider intervals in the lattice) so I'm not sure where to look for helpful …",
+  "lean": "theorem main :\n    (∀ (G : Type u) [Group G], ¬ IsSimpleGroup G →\n      ∀ H₀ : ReducedSubgroupPoset G,\n        ∃ (S : Type u), Nonempty (ReducedSubgroupPi1 G H₀ ≃* FreeGroup S)) ∧\n    (∀ (S : Type u), Nonempty S →\n      ∀ H₀ : ReducedSubgroupPoset (FreeGroup S),\n        Subsingleton (ReducedSubgroupPi1 (FreeGroup S) H₀)) ∧\n    (∀ (G : Type u) [Group G],\n      (∀ x y z : G, Subgroup.closure ({x, y, z} : Set G) ≠ ⊤) →\n      ∀ H₀ : ReducedSubgroupPoset G,\n        Subsingleton (ReducedSubgroupPi1 G H₀)) ∧\n    (∀ (G : Type u) [Group G] (H₀ : ReducedSubgroupPoset G),\n      Nonempty (ReducedSubgroupPi1 G H₀ ≃* G) →\n        IsSimpleGroup G ∧\n        (∃ x y : G, x * y ≠ y * x) ∧\n        (∃ x y z : G, Subgroup.closure ({x, y, z} : Set G) = ⊤)) ∧\n    (∃ (G : Type) (_ : Group G) (_ : Fintype G) (H₀ : ReducedSubgroupPoset G),\n      Nonempty (ReducedSubgroupPi1 G H₀ ≃* FreeGroup (Fin 0))) ∧\n    (∃ (G : Type) (_ : Group G) (_ : Fintype G) (H₀ : ReducedSubgroupPoset G),\n      Nonempty (ReducedSubgroupPi1 G H₀ ≃* FreeGroup (Fin 1))) ∧\n    (∀ p : ℕ, Nat.Prime p →\n      ∃ (G : Type) (_ : Group G) (_ : Fintype G) (H₀ : ReducedSubgroupPoset G),\n        Nonempty (ReducedSubgroupPi1 G H₀ ≃* FreeGroup (Fin p)))",
+  "solution": {
+    "problem_id": "mo-138111",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244398",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T17:59:58.335321+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:28:43Z"
+}
