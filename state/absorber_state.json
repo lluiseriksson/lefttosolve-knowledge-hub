@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 687,
-  "last_cycle_utc": "2026-12-11T17:18:44Z",
-  "last_total_solved": 59147,
+  "cycles_run": 688,
+  "last_cycle_utc": "2026-12-11T17:30:42Z",
+  "last_total_solved": 59154,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 21073,
+    "pending": 21075,
     "misstated": 1927,
     "known": 8657,
     "warmup": 82,
-    "step": 24315
+    "step": 24320
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -11378,7 +11378,9 @@
     "Erdos19.erdos_19.R2.H1.R1.H1",
     "Erdos19.erdos_19.R2.H1.R1.H2",
     "Erdos19.erdos_19.R2.H1.R1.H3",
+    "Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H1",
     "Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H1.R1.H1",
+    "Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H1.R1.H2",
     "Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H1.R1.H3",
     "Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H1.R1.H4",
     "Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H2.R1.H1",
@@ -22190,6 +22192,7 @@
     "arxiv-2504.00688",
     "arxiv-2504.01151",
     "arxiv-2504.01181",
+    "arxiv-2504.01181.R1.H1",
     "arxiv-2504.01364",
     "arxiv-2504.04478",
     "arxiv-2504.04489",
@@ -35012,6 +35015,7 @@
     "mo-393014",
     "mo-393042",
     "mo-393061",
+    "mo-393070",
     "mo-393075",
     "mo-393087",
     "mo-393090",
@@ -35056,6 +35060,7 @@
     "mo-393774",
     "mo-393827",
     "mo-393843",
+    "mo-393891",
     "mo-393913",
     "mo-393914",
     "mo-393920",
@@ -58987,6 +58992,7 @@
     "opg-hamiltonian-cycles-in-line-graphs-of-infinite-graphs.R1.H2",
     "opg-hamiltonian-paths-and-cycles-in-vertex-transitive-graphs.R1.H1",
     "opg-hamiltonicity-of-cayley-graphs.R1.H1",
+    "opg-high-connectivity-no-k-n.R2.H1",
     "opg-high-girth-low-degree-4-chromatic-graphs.R1.H1",
     "opg-high-girth-low-degree-4-chromatic-graphs.R2.H2",
     "opg-highly-arc-transitive-two-ended-digraphs",
@@ -59362,6 +59368,7 @@
     "wp-in-meissner-body.R1.H1",
     "wp-is-every-finitely-presented-periodic-group-finite.R1.H1",
     "wp-is-every-group-surjunctive",
+    "wp-is-every-reversible-cellular-automaton-in-three-or-more-dimensions-locally-rever.R1.H1",
     "wp-is-the-line-graph-of-a-non-word-representable-graph-always-non-word-representabl",
     "wp-j-barwise.R1.H1",
     "wp-kissing-number-problem-for-dimensions-other-than-1-2-3-4-8-and-24.R1.H3.R1.H1",
@@ -59609,21 +59616,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 588,
-      "utc": "2026-12-10T09:21:35Z",
-      "total_solved": 54736,
-      "new_absorbed": 52,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 18855,
-        "misstated": 1927,
-        "known": 8640,
-        "warmup": 82,
-        "step": 22139
-      }
-    },
     {
       "cycle": 589,
       "utc": "2026-12-10T09:35:06Z",
@@ -61107,6 +61099,21 @@
         "known": 8657,
         "warmup": 82,
         "step": 24315
+      }
+    },
+    {
+      "cycle": 688,
+      "utc": "2026-12-11T17:30:42Z",
+      "total_solved": 59154,
+      "new_absorbed": 7,
+      "enriched_now": 7,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 21075,
+        "misstated": 1927,
+        "known": 8657,
+        "warmup": 82,
+        "step": 24320
       }
     }
   ]
