@@ -1,0 +1,37 @@
+{
+  "id": "mo-405454",
+  "title": "Is the lattice of bounded Henstock Kurzweil integrable functions countably complete?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/405454",
+  "module": "OMAStatements.S_mo_405454",
+  "file": "statements/mo-405454.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405454.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The set of HK integrable functions with an integrable upper bound $f$ forms a lattice, and satisfies the MCT and DCT. Does this mean that the lattice is countably complete?\n\nIndexing any countable set, and taking the sequence of maxima of the functions with index up to $i$, should converge to the pointwise suprema of the functions in the set. By the MCT or DCT, that suprema is integrable. And it should be independent of the indexing.\n\nThis is a relatively straightforward result, but I can't seem to see it proven or mentioned anywhere? Is there a reference for this result? Assuming I haven't made some stupid error, it looks like a fairly simple generalization of the lattice of indicator functions of measurable sets.",
+  "lean": "theorem main :\n    ∀ (I : Box (Fin 1)) (u : Line → ℝ), HK I u →\n      (∀ f g : Line → ℝ, HK I f → HK I g → f ≤ u → g ≤ u → HK I (f ⊔ g)) →\n      (∀ f : ℕ → Line → ℝ, Monotone f → (∀ n, HK I (f n) ∧ f n ≤ u) →\n        HK I (fun x => ⨆ n, f n x)) →\n      (∀ f : ℕ → Line → ℝ, (∀ n, HK I (f n) ∧ f n ≤ u) →\n        ∃ g : Line → ℝ, HK I g ∧ g ≤ u ∧ IsLUB (Set.range f) g) ∧\n      (∃ f : ℕ → Line → ℝ, (∀ n, HK I (f n) ∧ f n ≤ u) ∧\n        ¬ BddBelow (Set.range f))",
+  "solution": {
+    "problem_id": "mo-405454",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255674",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:45:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:53:22Z"
+}

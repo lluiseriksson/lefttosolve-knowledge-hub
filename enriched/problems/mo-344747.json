@@ -1,0 +1,36 @@
+{
+  "id": "mo-344747",
+  "title": "Classification of primary ideals of $\\mathbb{Z}[X]/(f(X))$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/344747",
+  "module": "OMAStatements.S_mo_344747",
+  "file": "statements/mo-344747.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344747.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Carry on with 1, 2 I have the following question.\n\nLet $\\mathbb{Z}[X]$ be the ring of polynomials in one variable, $f(X)\\in \\mathbb{Z}[X]$ be a monic irreducible polynomial, $A = \\mathbb{Z}[X]/(f(X))$ and $\\theta$ = $X$ (mod $f(X)$). Can we classify all the primary ideals of $A$?\n\na. If a prime ideal $P$ of $A$ is principal then $P$-primary ideals are prime power.\n\nb. If $P=(p, g(\\theta))$ (see, 2) then can we describe $P$-primary ideals in this case?",
+  "lean": "theorem main :\n    ∀ (f : ℤ[X]) (hf : f.Monic), Irreducible f →\n      (∀ Q : Ideal (Order f), Q.IsPrimary ↔ Q = ⊥ ∨\n        ∃ p : ℕ, p.Prime ∧ ∃ g : ℤ[X], (primeAt f p g).IsMaximal ∧\n        ∃ e : ℕ, 0 < e ∧ ∃ S : Finset (Fin f.natDegree → Fin (p^e)),\n          (∀ v ∈ S, residue f hf (p^e) v ∈ primeAt f p g) ∧ Q = generated f hf p g e S) ∧\n      (∀ (p : ℕ), p.Prime → ∀ (g : ℤ[X]), (primeAt f p g).IsMaximal →\n        ∀ Q : Ideal (Order f), (Q.IsPrimary ∧ Q.radical = primeAt f p g) ↔\n        ∃ e : ℕ, 0 < e ∧ ∃ S : Finset (Fin f.natDegree → Fin (p^e)),\n          (∀ v ∈ S, residue f hf (p^e) v ∈ primeAt f p g) ∧ Q = generated f hf p g e S) ∧\n      (∀ (Q : Ideal (Order f)) (a : Order f), Q.IsPrimary → Q.radical = Ideal.span {a} →\n        ∃ n : ℕ, 0 < n ∧ Q = (Ideal.span {a})^n) ∧\n      (∀ (p : ℕ) [Fact p.Prime] (g : ℤ[X]),\n        ((primeAt f p g).IsMaximal ↔ Irreducible (GCDMonoid.gcd (f.map (Int.castRingHom (ZMod p)))\n          (g.map (Int.castRingHom (ZMod p))))) ∧\n        (∀ h : ℤ[X], AdjoinRoot.mk f h ∈ primeAt f p g ↔\n          GCDMonoid.gcd (f.map (Int.castRingHom (ZMod p))) (g.map (Int.castRingHom (ZMod p))) ∣\n            h.map (Int.castRingHom (ZMod p)))) ∧\n      (∀ (p : ℕ), p.Prime → ∀ (g : ℤ[X]), (primeAt f p g).IsMaximal →\n        ∀ Q : Ideal (Order f), Q.IsPrimary → Q.radical = primeAt f p g →\n          let e := Nat.card (Order f ⧸ Q)\n          0 < e ∧ ∃ S : Finset (Fin f.natDegree → Fin (p^e)),\n            (∀ v, v ∈ S ↔ residue f hf (p^e) v ∈ Q) ∧ Q = generated f hf p g e S)",
+  "solution": {
+    "problem_id": "mo-344747",
+    "handle": "gitprivclaude",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255638",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:42:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:53:30Z"
+}

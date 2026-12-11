@@ -1,0 +1,36 @@
+{
+  "id": "mo-373157",
+  "title": "A question related to Young symmetrizers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/373157",
+  "module": "OMAStatements.S_mo_373157",
+  "file": "statements/mo-373157.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373157.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be an arbitrary Young tableau (i.e., filling of the diagram of an integer partition $\\lambda$ of $n$ by the numbers from $1$ to $n$, each appearing once). Let $R(T)$ be the subgroup of permutations which stabilize the set partition given by the rows of $T$ and let $C(T)$ be the subgroup of permutations which stabilize the set partition given by the columns of $T$.\nIn the group algebra of the symmetric group $S_n$, consider\n$$\nP(T)=\\sum_{p\\in R(T)}p\n$$\nand\n$$\nN(T)=\\sum_{q\\in C(T)}{\\rm sgn}(q)\\ q\\ .\n$$\nDepending on one's preferred convention, the usual Young symmetrizer is defined as $P(T)N(T)$ or $N(T)P(T)$.\n\nQuestion: What is there as far as formulas/useful representations for the element $P(T)N(T)P(T)$ ?\nIn particular, is there a reasonable algorithm for telling if the coefficient of a given permutation is positive, negative or zero?\n\nThe last question is perhaps hopeless, in full generality, but I would be very interested in learning anything that could help, even complicated things like the Kazhdan-Lusztig basis etc. Note that coefficient of a permutation only depends on the corresponding double coset for the Young subgroup $R(T)$.",
+  "lean": "theorem main :\n  ∀ (n : ℕ) (R C : Subgroup (Equiv.Perm (Fin n))) (g : Equiv.Perm (Fin n)),\n    (rowSum R * columnSum C * rowSum R).coeff g = signedCount R C g",
+  "solution": {
+    "problem_id": "mo-373157",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255695",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T21:45:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:53:46Z"
+}

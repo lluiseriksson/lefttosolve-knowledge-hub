@@ -1,0 +1,37 @@
+{
+  "id": "mo-275291",
+  "title": "Families of unbounded operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/275291",
+  "module": "OMAStatements.S_mo_275291",
+  "file": "statements/mo-275291.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275291.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a Hilbert space, $X$ a topological space, and $\\{A_t\\}_{t\\in X}$ a continuous family of bounded, invertible operators on $H$. Continuous here in the sense that the corresponding map $X\\rightarrow B(H)$ is continuous (with respect to the uniform topology on $B(H)$). Then the family of inverses $\\{A^{-1}_t\\}_{t\\in X}$ is also continuous. \n\nQuestion: what kind of generalizations are there for families of unbounded operators? \n\nTo be more specific, suppose that $\\{A_t\\}_{t\\in X}$ is a family of unbounded, self-adjoint operators on $H$ whose domains $D_t$ are (possibly) varying in $H$, but with $D:=\\bigcap_t D_t$ dense in $H$. If each $A_t$ has a bounded inverse $A_t^{-1}$, I would like to know if there are situations (i.e. conditions we have to impose) where we can conclude that $\\{A^{-1}_t\\}_{t\\in X}$ is a continuous family of operators. One of the issues (which is part of the question) is what the right notion of continuity would be in this situation. I am aware of some partial answers:\n\n• If all the $A_t$ have the same domain, i.e. $D=D_t$ for all $t$, and if the matrix coefficients $\\langle A_t u, v\\rangle$ are continuous functions of $t\\in X$, for every $u\\in D$ and …",
+  "lean": "theorem main : ∀ {X H : Type} [TopologicalSpace X] [NormedAddCommGroup H] [NormedSpace ℂ H]\n    (t₀ : X) (A : X → (H →ₗ.[ℂ] H)) (B : X → H →L[ℂ] H)\n    (hB : ∀ t (u : (A t).domain), B t (A t u) = (u : H))\n    (D : Submodule ℂ H) (hD : ∀ t, D ≤ (A t).domain),\n    let T (t : X) (u : D) : H := A t ⟨(u : H), hD t u.property⟩\n    DenseRange (T t₀) →\n    (∃ M : ℝ, 0 < M ∧ ∀ᶠ t in 𝓝 t₀, ‖B t‖ ≤ M) →\n    ((∀ u : D, ContinuousAt (fun t ↦ T t u) t₀) →\n      ∀ y : H, ContinuousAt (fun t ↦ B t y) t₀) ∧\n    ((∀ ε : ℝ, 0 < ε → ∀ᶠ t in 𝓝 t₀,\n        ∀ u : D, ‖T t u - T t₀ u‖ ≤ ε * ‖T t₀ u‖) →\n      ContinuousAt B t₀)",
+  "solution": {
+    "problem_id": "mo-275291",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255717",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:49:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:53:09Z"
+}

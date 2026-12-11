@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a363686",
+  "title": "A363686: Irregular triangle T(n, k) read by rows which represents a predecessor number system for Collatz sequences (see Comments for preci",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A363686",
+  "module": "OMAStatements.S_oeis_a363686",
+  "file": "statements/oeis-a363686.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a363686.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: With the associated residue classes, this sequence forms a complete decomposition of the odd integers. In other words: If we form the complete residue classes to each number from this sequence, then all odd numbers > 1 occur once. · Conjecture: Every odd number > 1 is congruent to a(k) mod 2^(A056792(floor(k/2))) for some k.",
+  "lean": "theorem main : ∀ n : ℕ, Odd n → 1 < n →\n    ∃ k : ℕ, 1 ≤ k ∧ n ≡ (node k).1 [MOD 2 ^ binaryCost (k / 2)]",
+  "solution": {
+    "problem_id": "oeis-a363686",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255718",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-11T21:49:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:52:59Z"
+}

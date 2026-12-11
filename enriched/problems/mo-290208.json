@@ -1,0 +1,37 @@
+{
+  "id": "mo-290208",
+  "title": "Generating $S_n$ with a fundamental transposition and a big cycle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/290208",
+  "module": "OMAStatements.S_mo_290208",
+  "file": "statements/mo-290208.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290208.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I apologize in advance if this is too amateur, this is not really my area, but I'm very curious.\n\nWe have a permutation $\\pi \\in S_n$ and we want to represent it as a product of $\\sigma = (1\\;2)$ and $\\rho = (1\\;2\\;\\ldots\\; n)$. What is the minimum number of transpositions needed to do it? For example the cost of representation of $(2\\;3) \\in S_3$ as $(1\\;2\\;3)^{-1} (1\\;2) (1\\;2\\;3)$ is $1$. \nIs this problem well-known?\n\nI've experimented with it and I have the following algorithm that works correctly for all permutations with $n \\le 10$ and for a decent amount of random bigger permutations (with $n \\le 30$) but I have no clue why it does.\n\nThis problem could be reduced to the following: represent $\\pi$ as the product of the least amount of transpositions $(1\\;2), (2\\;3), \\ldots, (n-1\\;n),(n\\;1)$ as possible. The answer to the initial problem is minimum of the lengths of shortest representations of $\\langle \\rho \\rangle \\pi \\cup \\pi \\langle \\rho \\rangle$. \n\nWithout the transposition $(n\\;1)$, it'd be trivial bubble sort problem. Each element of the set $\\{1,\\ldots,n\\}$ has a trajectory with respect to a representation as a product of these transpositions i.e. if $\\pi = \\alpha_1 …",
+  "lean": "theorem main : ∀ (n : ℕ) (π : Equiv.Perm (Fin (n+1))),\n    IsLeast {k : ℕ | ∃ w : List Move, realizes w π ∧ cost w = k} (proposed π)",
+  "solution": {
+    "problem_id": "mo-290208",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255657",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T21:42:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:53:25Z"
+}

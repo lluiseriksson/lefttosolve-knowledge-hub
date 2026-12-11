@@ -1,0 +1,36 @@
+{
+  "id": "mo-224812",
+  "title": "Which fields have no extensions of degree divisble by a fixed prime?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/224812",
+  "module": "OMAStatements.S_mo_224812",
+  "file": "statements/mo-224812.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224812.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime. What are the most general examples of a field $K$ such that for any finite extension $L/K$ the degree $[L:K]$ is prime to $p$?\n\nCertainly, there are algebraically closed examples an fields whose absolute Galois group consists of $2$ elements (if $p\\neq 2$; does there exist a classification of fields of this sort?). More generally, one may start with a $k$ whose absolute Galois group is abelian and take $K$ being the maximal ind-$p$-extension of $k$. So, can one classify fields with abelian Galois groups (my ideas: finite and quais-finite fields, $l((t))$ for $l$ being algebraically closed, and their ultraproducts)? Do there exists any fields of the sort I want with non-abelian Galois groups?",
+  "lean": "theorem main :\n    ∀ p : ℕ, p.Prime →\n      ∃ (K : Type) (_ : Field K),\n        (∀ (L : Type) [Field L] [Algebra K L], FiniteDimensional K L →\n          ¬ p ∣ Module.finrank K L) ∧\n        ∃ σ τ : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K, σ * τ ≠ τ * σ",
+  "solution": {
+    "problem_id": "mo-224812",
+    "handle": "KirAnRumyantsev1",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255632",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:42:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:53:06Z"
+}
