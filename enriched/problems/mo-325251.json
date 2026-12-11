@@ -1,0 +1,36 @@
+{
+  "id": "mo-325251",
+  "title": "Extension of Verma modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/325251",
+  "module": "OMAStatements.S_mo_325251",
+  "file": "statements/mo-325251.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325251.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The category $\\mathcal{O}$ is the category of all finitely generated, locally $\\mathfrak{b}$-finite and $\\mathfrak{h}$-semisimple\n$\\mathfrak{g}$-modules, where $\\mathfrak{g}$ is a complex semisimple Lie algebra with Cartan subalgebra $\\mathfrak{h}$ and Borel subalgebra $\\mathfrak{b}$ containing $\\mathfrak{h}$.\n\nLet $M(\\lambda)$ be the Verma module with highest weight $\\lambda$, $L(\\lambda)$ be its unique simple quotient. \n\n Does $\\text{Ext}^i_{\\mathcal{O}}(M(\\lambda),M(\\mu))=0$ imply that $\\text{Ext}^i_{\\mathcal{O}}(M(\\lambda),L(\\mu))=0$?",
+  "lean": "theorem main :\n    ∀ (G : Type u) [LieRing G] [LieAlgebra ℂ G]\n      [FiniteDimensional ℂ G] [LieAlgebra.HasTrivialRadical ℂ G]\n      (H : LieSubalgebra ℂ G) [H.IsCartanSubalgebra]\n      (d : H), DefinesBorel H d → ∀ (lam mu : H →ₗ[ℂ] ℂ)\n      (K : Submodule (UniversalEnvelopingAlgebra ℂ G) (Verma H d mu)), IsCoatom K → ∀ i : ℕ,\n    extVanishes (InCategoryO H d) (ModuleCat.of _ (Verma H d lam))\n      (ModuleCat.of _ (Verma H d mu)) i →\n    extVanishes (InCategoryO H d) (ModuleCat.of _ (Verma H d lam))\n      (ModuleCat.of _ (Verma H d mu ⧸ K)) i",
+  "solution": {
+    "problem_id": "mo-325251",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/44856#proofs/mo-325251.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T15:59:17.185134+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:17:27Z"
+}

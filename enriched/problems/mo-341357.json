@@ -1,0 +1,36 @@
+{
+  "id": "mo-341357",
+  "title": "Does weight $2$ cuspidal Bianchi modular form have infinitely many zero Fourier coefficient at prime ideals?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/341357",
+  "module": "OMAStatements.S_mo_341357",
+  "file": "statements/mo-341357.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341357.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be an imaginary quadratic field. Let $f \\in S_2(\\mathfrak{n})$ be a weight $2$ cuspidal cof level $\\Gamma_0(\\mathfrak{n})$ over $K$ (for definitions one can see http://www.lmfdb.org/knowledge/show/mf.bianchi.bianchimodularforms ), consider its $L$-function \n\n $L(f,s)=\\sum_{\\mathcal{P} \\not =0 \\in Spec(O_K)} c(\\mathcal{P}) (N\\mathcal{P})^{-s}$ \n\nhere $c(\\mathcal{P})$ are the Fourier coefficients at the cusp $\\infty$ and we assume they are all rational numbers.\n\nThe question is, do we know that $c(\\mathcal{P})=0$ for infinitely many prime ideals $\\mathcal{P}$? How about $c(\\mathcal{P})=0 \\mod N(\\mathcal{P})$?\n\nMotivation: if we are considering similar problems over $\\mathbb Q$, then we know $a_p=0$ for infinitely many $p$ because the corresponding elliptic curve over $\\mathbb Q$ must have supersingular reduction at infinitely many primes. \n\nEdit: as the answer shows, we shall expect $c(\\mathcal{P})=0 \\mod p$ happens for infinitely many times, rather than $\\mod N(\\mathcal{P})$.",
+  "lean": "theorem main :\n    (∀ c N : ℤ, 1 ≤ N → c ^ 2 ≤ 4 * N → N ∣ c → c ≠ 0 → N ≤ 4) ∧\n    (∀ (p : ℕ) (c : ℤ), p.Prime → p ≠ 2 → c ^ 2 ≤ 4 * p → c % 4 = 2 → ¬ (p : ℤ) ∣ c) ∧\n    (∀ (p : ℕ) (c : ℤ), p.Prime → p ≠ 2 → c ^ 2 ≤ 4 * (p : ℤ) ^ 2 → c % 4 = 2 → (p : ℤ) ∣ c →\n      c = 2 * p ∨ c = -2 * p)",
+  "solution": {
+    "problem_id": "mo-341357",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44190#proofs/mo-341357.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T15:58:59.560996+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:16:57Z"
+}

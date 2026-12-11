@@ -1,0 +1,37 @@
+{
+  "id": "mo-424999",
+  "title": "Are algebraic symplectic manifolds locally exact?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/424999",
+  "module": "OMAStatements.S_mo_424999",
+  "file": "statements/mo-424999.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424999.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "my guess is \"no\", even in the etale topology.\n\nAre there interesting examples of algebraic symplectic manifolds which are locally exact in Zariski or etale topology? What about Hilbert schemes of K3 surfaces, for example?\n\nA precise mathematical statement would be: Let $X$ be an algebraic symplectic manifold with symplectic form $\\omega$, then there exists an etale cover $U\\to X$, and an algebraic 1-form $\\alpha$ on $U$, such that $d\\alpha=\\omega|_U$.",
+  "lean": "theorem main :\n    ∀ (X : Scheme) (s : X ⟶ ComplexPoint) [Smooth s] [IsSeparated s] [QuasiCompact s]\n      (ω : RegularForm s 2), IsSymplectic ω →\n    ∃ (U : Scheme) (f : U ⟶ X), Etale f ∧ Surjective f ∧\n      ∃ α : RegularForm (f ≫ s) 1,\n        ∀ (V : X.Opens) (hV : IsAffineOpen V) (W : U.Opens) (hW : IsAffineOpen W)\n          (h : W ≤ f ⁻¹ᵁ V),\n          letI := sectionsAlgebra (f ≫ s) W\n          HasExteriorDerivative (α.onAffine W hW) (pullToOpen f rfl h (ω.onAffine V hV))",
+  "solution": {
+    "problem_id": "mo-424999",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/44857#proofs/mo-424999.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T15:59:18.304089+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:17:17Z"
+}

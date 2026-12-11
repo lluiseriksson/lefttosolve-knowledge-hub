@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.01870",
+  "title": "New series involving binomial coefficients (III)",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.01870",
+  "module": "OMAStatements.S_arxiv_2506_01870",
+  "file": "statements/arxiv-2506.01870.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.01870.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For example, we conjecture that \\begin{align*}&\\sum_{k=1}^\\infty\\frac{(32(91\\sqrt{33}-523))^{k}}{k^3\\binom{2k}k^2\\binom{3k}k} \\left((91\\sqrt{33}+891)k-33\\sqrt{33}-225\\right) \\\\&\\qquad=320\\left(\\frac{11}3\\sqrt{33}L_{-11}(2)-27L_{-3}(2)\\right), \\end{align*} where $ L_{d}(2)=\\sum_{k=1}^\\infty\\frac{(\\frac{d}k)}{k^2}$ for any integer $d\\equiv0,1\\pmod4$ with $(\\frac{d}k)$ the Kronecker symbol.\n\nWe evaluate some series with summands involving a single binomial coefficient $\\binom{6k}{3k}$. For example, we prove that $$\\sum_{k=0}^\\infty\\frac{(63k^2+78k+22)8^k}{(2k+1)(6k+1)(6k+5)\\binom{6k}{3k}}=\\frac{3π}2.$$ Motivated by Galois theory, we introduce the so-called Duality Principle for irrational series of Ramanujan's type or Zeilberger's type, and apply it to find 26 new irrational series identities. For example, we conjecture that \\begin{align*}&\\sum_{k=1}^\\infty\\frac{(32(91\\sqrt{33}-523))^{k}}{k^3\\binom{2k}k^2\\binom{3k}k} \\left((91\\sqrt{33}+891)k-33\\sqrt{33}-225\\right) \\\\&\\qquad=320\\left(\\frac{11}3\\sqrt{33}L_{-11}(2)-27L_{-3}(2)\\right), \\end{align*} where $ L_{d}(2)=\\sum_{k=1}^\\infty\\frac{(\\frac{d}k)}{k^2}$ for any integer $d\\equiv0,1\\pmod4$ with $(\\frac{d}k)$ the Kronecker symbol.",
+  "lean": "theorem main :\n    HasSum (fun k : ℕ => term (k + 1))\n      (320 * (11 / 3 * Real.sqrt 33 * LNeg11 - 27 * LNeg3))",
+  "solution": {
+    "problem_id": "arxiv-2506.01870",
+    "handle": "laurilehtinen",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/64375#proofs/arxiv-2506.01870.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-11T15:58:04.939768+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:17:33Z"
+}

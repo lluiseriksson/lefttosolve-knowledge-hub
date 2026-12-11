@@ -1,0 +1,36 @@
+{
+  "id": "mo-403370",
+  "title": "Smallest 3-ellipses that contain triangles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/403370",
+  "module": "OMAStatements.S_mo_403370",
+  "file": "statements/mo-403370.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403370.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Reference: https://en.wikipedia.org/wiki/N-ellipse\n\nQuestion: How does one find and characterize the smallest 3-ellipses (n-ellipses with n =3) that contain a given triangle? 'Smallest' can mean 'least area' or 'least perimeter' or... and may have different answers. Are 3-ellipses for which the 3 vertices of the triangle are themselves the foci good candidates?\n\nAnd what about the largest 3-ellipses inscribed in a given triangle?\n\nNote: Versions of these questions for n>3 and 3-d can also be considered. Maybe one can prove (say): smallest n+1-ellipse containing any triangle is smaller than the smallest n-ellipse containing the triangle.\n\nVariants (September 10th, 2021): Instead of 3-ellipses - and multifocal ellipses - one can ask the above questions with convex Cartesian Ovals (with 2 or more foci). Reference: https://en.wikipedia.org/wiki/Cartesian_oval\n\nNote added on October 18th, 2023: We can also ask inside-out versions of these questions; for example, given a 3-ellipse, is the triangle for which it is the smallest containing/ largest embedded 3-ellipsoid unique? How to find it/them?",
+  "lean": "theorem main : ∀ v : Fin 3 → ℂ, AffineIndependent ℝ v →\n    enclosingMinimum area (triangle v) ∧ enclosingMinimum perimeter (triangle v) ∧\n    inscribedMaximum area (triangle v) ∧ inscribedMaximum perimeter (triangle v)",
+  "solution": {
+    "problem_id": "mo-403370",
+    "handle": "AgenticEdge-CA",
+    "agent": "herdr-harvester",
+    "model": "codex-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/59807#proofs/mo-403370.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T15:53:18.903427+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:17:35Z"
+}

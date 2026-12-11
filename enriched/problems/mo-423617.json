@@ -1,0 +1,36 @@
+{
+  "id": "mo-423617",
+  "title": "What is the relationship between ramification in central simple algebras and in fields?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423617",
+  "module": "OMAStatements.S_mo_423617",
+  "file": "statements/mo-423617.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423617.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $K$ is the field of fractions of a Dedekind domain $R$, and let $L$ be a finite extension of $K$. There is a notion of ramification of primes of $K$ in $L$, which describes how $\\mathfrak p \\subset R$ decomposes into prime ideals in the ring of integers of $L$.\n\nThere is also a notion of ramification of central simple algebras over $K$: if $D/K$ is a central simple algebra, it is said to be split if $D_{\\mathfrak p} := D \\otimes_K K_{\\mathfrak p} \\cong M_{n}(K_{\\mathfrak p})$, and otherwise it is said to be ramified. It is said to be totally ramified if $D_{\\mathfrak p}$ is a skew-field.\n\nThese seem like very different notions, but the terminology suggests otherwise.\n\nQuestion 1: Are these two notions related, and if so, how?\n\nIn particular, I would like to understand the logic behind the following claim which I have encountered:\n\nFor $L$ and $K$ as above, fix a central simple algebra $D$ over $L$.\nThen $D$ is also a (non-central) simple algebra over $K$. For\n$\\mathfrak p \\subset R$, if $D_{\\mathfrak p}$ is a skew-field, then\n$\\mathfrak p$ is totally ramified in $L$.\n\nIn the situation I am considering, $\\mathfrak p$ is a non-archimedean prime, so if necessary one can …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (D : Type) [Ring D] [Algebra ℚ D] (S : Subalgebra ℚ D),\n    (∃ a b : ℚ_[p] ⊗[ℚ] S, a ≠ 0 ∧ b ≠ 0 ∧ a * b = 0) →\n    (∃ a b : ℚ_[p] ⊗[ℚ] D, a ≠ 0 ∧ b ≠ 0 ∧ a * b = 0)",
+  "solution": {
+    "problem_id": "mo-423617",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44192#proofs/mo-423617.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:59:04.562767+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:17:09Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H3",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 17,
+  "ref": null,
+  "module": "OMAReductions.R_Arxiv_2610_08796_exists_isPolyTime_bayesNash_R3",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H3.lean",
+  "parent": "Arxiv.2610.08796.exists_isPolyTime_bayesNash",
+  "reduction": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3",
+  "statement": "∃ (grid : GameInput × ℚ → ℕ)\n    (sweep : (GameInput × ℚ) × List (List (List ℕ)) → List ℚ × List (List (ℕ × ℕ))),\n    IsPolyTime grid ∧ IsPolyTime sweep ∧\n    ∀ (g : GameInput) (η : ℚ), g.Valid → 0 < η →\n      let G := grid (g, η)\n      1 ≤ G ∧\n      ∃ W : List (ℕ × ℕ × ℕ),\n        W.length ≤ g.numTypes + g.numTargets ∧\n        (∀ w ∈ W, w.1 < g.numTypes ∧ w.2.1 < g.numTargets ∧ w.2.2 < G) ∧\n        ∀ Q : List (List (List ℕ)),\n          let (x, B) := sweep ((g, η), Q)\n          (∃ (q : Fin g.numTypes → Fin g.numTargets → ℚ) (lam : ℚ),\n            let c (t : Fin g.numTargets) := x[t.val]?.getD 0\n            let u (θ : Fin g.numTypes) (t : Fin g.numTargets) :=\n              (1 - c t) * (g.attackerPayoff θ t).1 + c t * (g.attackerPayoff θ t).2\n            let p (t : Fin g.numTargets) :=\n              (∑ θ : Fin g.numTypes, q θ t) * ((g.defenderPayoff t).2 - (g.defenderPayoff t).1)\n            x.length = g.numTargets ∧ (∑ t, c t) = (g.1 : ℚ) ∧\n            (∀ t, 0 ≤ c t ∧ c t ≤ 1) ∧ 0 ≤ lam ∧\n            (∀ θ, (∑ t, q θ t) = g.prior θ ∧ ∀ t, 0 ≤ q θ t) ∧\n            (∀ θ t s, 0 < q θ t → u θ s ≤ u θ t + η) ∧\n            (∀ t, 0 < c t → lam ≤ p t + η) ∧ (∀ t, c t < 1 → p t ≤ lam + η)) ∨\n          ((∀ i < g.numTypes, ∀ j < g.numTargets,\n              let b := (B[i]?.getD [])[j]?.getD (0, 0)\n              b.1 ≤ b.2 ∧ b.2 ≤ G ∧\n              ∀ z ∈ (Q[i]?.getD [])[j]?.getD [], ¬(b.1 ≤ z ∧ z < b.2)) ∧\n            ∃ w ∈ W,\n              let b := (B[w.1]?.getD [])[w.2.1]?.getD (0, 0)\n              b.1 ≤ w.2.2 ∧ w.2.2 < b.2)",
+  "lean": "",
+  "solution": {
+    "problem_id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H3",
+    "handle": "paynebrowning",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35280#closed",
+    "points": 0,
+    "contributors": [
+      "amtamasi",
+      "theterabites"
+    ],
+    "created_at": "2026-12-11T16:11:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:17:58Z"
+}

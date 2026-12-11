@@ -1,0 +1,37 @@
+{
+  "id": "mo-402168",
+  "title": "Splitting of prime and order of reduction of point of infinite order in an abelian variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/402168",
+  "module": "OMAStatements.S_mo_402168",
+  "file": "statements/mo-402168.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have already asked this question on stackexchange without much luck. I apologize if the question is too trivial to be asked here.\n\nLet $A$ be an abelian variety defined over a number field $K$, $P \\in A(K)$ a point of infinite order. Let $K_{\\ell^n} = K(A[\\ell^n])$ be the field of definition of the points in $A[\\ell^n]$ and $K_{\\ell^n, P} = K_{\\ell^n}(Q)$ be the field obtained by extending $K_{\\ell^n}$ such that the point $Q \\in A(\\overline{K})$ satisfying $\\ell^nQ = P$ is defined over $K_{\\ell^n, P}$.\n\nLet $\\nu$ be a prime of $K$ that splits completely in $K_{\\ell^n}$ but not in $K_{\\ell^n, P}$. Moreover assume that $A$ has good reduction at the prime $\\nu$. Let $k_{\\nu}$ be the residue field of $K$ at the prime $\\nu$ and $A_{\\nu}$ be the reduction of the abelian variety $A$ at the prime $\\nu$. Then there is a reduction homomorphism\n$$\nA(K) \\xrightarrow{sp_{\\nu}} A_{\\nu}(k_{\\nu})\n$$\nI have read without proof the following statement :\n\norder of $sp_{\\nu}(P)$ is divisible by $\\ell$.\n\nAny reference containing a proof or complete proofs are much appreciated. Thanks!\n\nUpdate\n\nUsing the hint in the comment by Prof. Felipe Voloch, I have tried to outline an argument.\n\nAs suggested in …",
+  "lean": "theorem main : ∀ (G : Type) [AddCommGroup G] [Finite G] (x : G) (ℓ n : ℕ), ℓ.Prime →\n    ¬ ℓ ∣ addOrderOf x → ∃ y : G, ℓ ^ n • y = x",
+  "solution": {
+    "problem_id": "mo-402168",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44191#proofs/mo-402168.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:59:02.942048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:16:59Z"
+}

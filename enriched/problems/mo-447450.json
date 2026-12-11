@@ -1,0 +1,37 @@
+{
+  "id": "mo-447450",
+  "title": "Centralizers and algebraic groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447450",
+  "module": "OMAStatements.S_mo_447450",
+  "file": "statements/mo-447450.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447450.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $G$ is a linear algebraic group - I am also happy to assume $G$ is a simple algebraic group over an algebraically closed field of characteristic zero, but the question won't require this.\n\nThe centralizer dimension of a group $G$, $dim_c(G)$, (if it exists) is the largest positive integer $n$ such that every strictly descending chain of centralizers in $G$ has length at most $n$.\n\n(Edit: by a chain of centralizers, I mean a chain of subgroups in which every subgroup is the centralizer of some set of elements of the group. Again at this point there are several possible interpretations - I'd be happy to work over $\\mathbb C$ and think of points in $G( \\mathbb C )$ but more generally, when $k$ is the field of definition, it might be interesting to consider $G(k)$ or $G(k^{alg})$.)\n\nIt isn't hard to see that if $H \\leq G$ then $dim_c(H) \\leq dim_c (G)$. It also isn't hard to see that the centralizer dimension of $GL_n$ is at most $n^2+1$ (basically since centralizers are given by systems of linear equations).\n\nFor simple $G$ (or more generally) is there a way to get a better bound on $dim_c(G)$ than using the bound induced by a faithful representation of $G$?\n\nOne additional …",
+  "lean": "theorem main : ∀ (k : Type) [Field k] (n m : ℕ) (S : Fin (m + 1) → Set (GL (Fin n) k)),\n    StrictAnti (fun i => Subgroup.centralizer (S i)) → m ≤ n ^ 2",
+  "solution": {
+    "problem_id": "mo-447450",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44193#proofs/mo-447450.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:59:06.173419+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:17:02Z"
+}

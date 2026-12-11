@@ -1,0 +1,36 @@
+{
+  "id": "mo-265687",
+  "title": "Cyclotomic Extension of a Perfectoid Space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/265687",
+  "module": "OMAStatements.S_mo_265687",
+  "file": "statements/mo-265687.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265687.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Maybe, I am being stupid, but when I consider ramified extension of a perfectoid field with the characteristic $0$, I cannot find the correspondent field with characteristic $p$. Let me put it more precisely.\n\nLet $K$ be the completed field of $\\mathbb{Q}_p(p^{-\\infty})$. Consider $\\zeta_p$ be a $p$th root of unity, and let $L=K(\\zeta_p)$. According to Scholze's theorem (or Fontaine-Winterberger maybe enough), there exists a correspondent field $L^\\flat$ which is of degree $p-1$ over $K^{\\flat}$. However, I cannot find such $L^\\flat$.\n\nI tried to follow the definition to construct $L^\\flat$ which is \n\n$$L^\\flat=\\varprojlim L^{\\circ}/p$$\n\nwhere the transition map is Forbenius, and then I meet the problem that I cannot find the $p$th root of $\\zeta_p$ in $L$. Similar problem happens if I consider $K$ to be the completion of $\\mathbb{Q}_p(\\zeta_{p^{\\infty}})$ and adjoint $p$th root of $p$. However, the extension of a perfectoid field is a perfectoid field according to Scholze, so I do not think this should happen.\n\nI would like to thanks all of you for your help.",
+  "lean": "theorem main :\n    (∀ ζ v : ℂ, ζ ^ 5 = 1 → v ^ 5 = (ζ - 1) ^ 5 / (-5) →\n      v ^ 5 = (ζ - 1) + 2 * (ζ - 1) ^ 2 + 2 * (ζ - 1) ^ 3 + (ζ - 1) ^ 4) ∧\n    (∀ (R : Type) [CommRing R] (u v : R),\n      u ^ 4 + 5 * u ^ 3 + 10 * u ^ 2 + 10 * u + 5 = 0 →\n      v ^ 5 = u + 2 * u ^ 2 + 2 * u ^ 3 + u ^ 4 →\n      Cong5 (v ^ 5) (u + 2 * u ^ 2 + 2 * u ^ 3) ∧\n      Cong5 ((v ^ 2) ^ 5) (u ^ 2 + 4 * u ^ 3) ∧\n      Cong5 ((v ^ 3) ^ 5) (u ^ 3) ∧\n      Cong5 ((v - 2 * v ^ 2 + 6 * v ^ 3) ^ 5) u)",
+  "solution": {
+    "problem_id": "mo-265687",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44188#proofs/mo-265687.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T15:58:54.735447+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:17:06Z"
+}
