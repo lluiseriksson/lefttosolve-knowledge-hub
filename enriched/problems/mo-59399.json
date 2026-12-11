@@ -1,0 +1,36 @@
+{
+  "id": "mo-59399",
+  "title": "Automorphisms of Riemann surfaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/59399",
+  "module": "OMAStatements.S_mo_59399",
+  "file": "statements/mo-59399.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-59399.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that, the Hurwitz groups are quotients of the $(2,3,7)$ triangle group $\\Gamma=\\langle a,b\\colon a^2=b^3=(ab)^7=1\\rangle $ in $PSL(2,\\mathbb{R})$. If $G$ is a Hurwitz group, then there will be an epimorphism from $\\Gamma$ to $G$ with the kernel, a surface group. \n\nLet $f_1,f_2\\colon \\Gamma\\rightarrow G$ be two epimorphisms with surface kernels $\\varLambda_1$, and $\\varLambda_2$. \n\nIf $\\varLambda_1=\\varLambda_2$, then we get one Riemann surface $\\mathbb{H}/\\varLambda_1$ from these two epimorphisms having automorphism group $G$. \n\nBut, if $\\varLambda_1\\neq \\varLambda_2$, are the Riemann surface $\\mathbb{H}/\\varLambda_1$, and $\\mathbb{H}/\\varLambda_2$ necessarily non-isomorphic, with automorphism group $G$?",
+  "lean": "theorem main :\n    ∀ (Γ : TriangleRealization) {G : Type u} [Group G] [Finite G]\n    (f₁ f₂ : TriangleGroup →* G),\n    Function.Surjective f₁ → Function.Surjective f₂ →\n    ActsFreely (f₁.ker.map Γ.embedding) → ActsFreely (f₂.ker.map Γ.embedding) →\n    f₁.ker ≠ f₂.ker →\n    ¬ Nonempty (Biholomorphism (f₁.ker.map Γ.embedding) (f₂.ker.map Γ.embedding))",
+  "solution": {
+    "problem_id": "mo-59399",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245292",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:29:35.22389+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:39:00Z"
+}

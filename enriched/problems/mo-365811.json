@@ -1,0 +1,37 @@
+{
+  "id": "mo-365811",
+  "title": "Derived equivalence for two modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/365811",
+  "module": "OMAStatements.S_mo_365811",
+  "file": "statements/mo-365811.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365811.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A=K[x]/(x^n)$ and $M_1$ and $M_2$ two basic generator of mod-A and let $B_i=End_A(M_i)$.\n$B_1$ and $B_2$ are derived equivalent in case $M_1 \\cong \\Omega^1(M_2)$ in the stable category.\n\nQuestion: Can $B_1$ and $B_2$ be derived equivalent in case their non-projective parts are not in the same $\\Omega$-orbit?",
+  "lean": "theorem main :\n    (∀ K : CommRingData,\n      -- (1) Pairwise non-isomorphism of V₁, V₂, V₃, V₄\n      (¬ Nonempty (A4Iso (V1 K) (V2 K)) ∧\n       ¬ Nonempty (A4Iso (V1 K) (V3 K)) ∧\n       ¬ Nonempty (A4Iso (V1 K) (V4 K)) ∧\n       ¬ Nonempty (A4Iso (V2 K) (V3 K)) ∧\n       ¬ Nonempty (A4Iso (V2 K) (V4 K)) ∧\n       ¬ Nonempty (A4Iso (V3 K) (V4 K))) ∧\n      -- (2) Non-projective parts N₁ and N₂ are NOT in the same Ω-orbit\n      (∀ m : Nat, ¬ StablyIso (OmegaPowN1 K m) (N2Mod K)) ∧\n      -- (3) Explicit Rickard tilting equivalence between End_A(M₁) and End_A(M₂)\n      IsTiltingEquivalence K) ∧\n    -- (4) Concrete positive witness (K = 𝔽₂) and non-isomorphism contrast\n    (IsTiltingEquivalence F2Ring ∧\n      ¬ Nonempty (A4Iso (M1Mod F2Ring) (M2Mod F2Ring)) ∧\n      ¬ StablyIso (V1 F2Ring) (V2 F2Ring) ∧\n      ¬ StablyIso (V3 F2Ring) (V2 F2Ring))",
+  "solution": {
+    "problem_id": "mo-365811",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248857",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T02:33:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:39:24Z"
+}

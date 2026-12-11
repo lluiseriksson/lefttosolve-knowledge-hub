@@ -1,0 +1,36 @@
+{
+  "id": "mo-308588",
+  "title": "Numbers of distinct products obtained by permuting 3 factors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/308588",
+  "module": "OMAStatements.S_mo_308588",
+  "file": "statements/mo-308588.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308588.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group, and assume that there exist $a, b, c \\in G$ such that\n$abc$, $acb$, $bac$, $bca$, $cab$ and $cba$ are precisely 5 distinct elements\n(i.e. that precisely two of the products are equal).\n\nQuestion 1: Does it follow that there exist $d, e, f \\in G$ such that\n$def$, $dfe$, $edf$, $efd$, $fde$ and $fed$ are precisely 4 distinct elements?\nAnd if not -- does the non-existence of such $d, e, f \\in G$ at least imply\nthat $G$ is infinite?\n\nRemark: When one replaces 5 by 6, the answer is no. -- The smallest group\nwhich can be taken as an example here has order 54. It is\n$$\n G_{54,8} :=\n \\langle (1,4,7)(2,5,8)(3,6,9), (3,4,5)(6,8,7), (3,6)(4,7)(5,8) \\rangle.\n$$\n\nQuestion 2: Let $G$ be as above, and assume further that there are no\n$d, e, f \\in G$ such that $def$, $dfe$, $edf$, $efd$, $fde$ and $fed$ are\npairwise distinct. If $G$ is finite, does it follow that the order of $G$\nis a multiple of 5?\n\nRemark: The groups of order up to 625 which fulfill the conditions have orders\n20, 40, 60, 80, 100, 120, 125, 140, 160, 180, 200, 220, 240, 250, 260, 280, \n300, 320, 340, 360, 375, 380, 400, 420, 440, 460, 480, 500, 520, 540, 560,\n580, 600, 620 and 625, respectively.\n\nSide note: A …",
+  "lean": "theorem main : ∀ (G : Type*) [Group G],\n    (∃ a b c : G, (products a b c).ncard = 5) →\n      ∃ d e f : G, (products d e f).ncard = 4",
+  "solution": {
+    "problem_id": "mo-308588",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248846",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T02:33:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:39:21Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-169010",
+  "title": "Markov decision processes: action set revealed at point of decision",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/169010",
+  "module": "OMAStatements.S_mo_169010",
+  "file": "statements/mo-169010.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-169010.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a problem which looks like a finite horizon Markov decision process (MDP), except the action space at each time is revealed at the decision making point. There is no way to know before hand the action space for the $\\{0,1,\\dots,T\\}$ epochs.\n\nSo I feel that backward induction (principal of optimality) cannot be applied here as actions at those end epochs are not known.\n\nIs there any theory built for such cases? Please help me understand how I should change the existing theory of Markov decision processes to this case or a reference will do. Even a keyword to search for will go a long way. Thanks.\n\nEdit:\n\nIt is possible that the super-set $A$, of all actions is know to the decision maker at time time $0$, so that $A_t \\subset A $, where $A_t$ is the actions space at time $t$. The decision maker knows $A_0$ and $A$ at the beginning of the decision process but does not know $A_t$ for $1 \\leq t \\leq T$ till the time arrives.\n\nIn my problem it is not causal to assume a prior distributions for $A_t$s. I guess if one assumes a distribution for each $A_t$ then this problem boils down to a MDP.\n\nPS: I asked this question in MSE but didn't receive an answer yet so decided to post here.",
+  "lean": "theorem main :\n  ∀ (A : Type) [Fintype A] [DecidableEq A], 2 ≤ Fintype.card A →\n    (∀ b : A, ∃ q : A → ℝ, IsPolicy q ∧ payoff q b = 1 ∧\n      ∀ p : A → ℝ, IsPolicy p → payoff p b ≤ payoff q b) ∧\n    ¬ (∃ p : A → ℝ, IsPolicy p ∧\n      ∀ b : A, ∀ q : A → ℝ, IsPolicy q → payoff q b ≤ payoff p b)",
+  "solution": {
+    "problem_id": "mo-169010",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247485",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T23:15:41.981991+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:39:11Z"
+}

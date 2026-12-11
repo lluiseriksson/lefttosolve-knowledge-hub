@@ -1,0 +1,37 @@
+{
+  "id": "mo-163011",
+  "title": "Homology of the fixed points of the singular complex of a G-space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/163011",
+  "module": "OMAStatements.S_mo_163011",
+  "file": "statements/mo-163011.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-163011.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I posted the following to stackexchange a while ago [1], without any answers. Maybe the question is too unmotivated, but it seems very natural to me.\n\nSuppose $X$ is a topological space and $G$ a finite group acting on it. We can form the singular complex $C_\\bullet(X),$ and then taking homology gives singular homology: $H_*(X) = h_* C_\\bullet(X).$ Since $X$ comes with a $G$-action, we could look at the fixed points of this action: $H_*(X^G) = H_* C_\\bullet(X^G).$ By functoriality of the singular complex, $C_\\bullet(X)$ also affords a $G$-action, and we can take its fixed point homology: $H'_* = h_* (C_\\bullet(X)^G).$ Finally, we could also take the fixed points in homology: $H_*(X)^G.$\n\nMy question is: how does $H'_*$ (homology of the fixed points of the singular complex) relate to other more typical invariants of $X,$ such as e.g. the ones displayed above ($H_*(X),$ $H_*(X^G),$ $H_*(X)^G$)?\n\n[1] https://math.stackexchange.com/questions/743455/homology-of-the-fixed-points-of-the-singular-complex-of-a-g-space",
+  "lean": "theorem main :\n    (∀ (G : FiniteGroup) (C : GChainComplex G) (n : Nat),\n      (∀ y : Homology (fixedComplex C) n,\n        transferHomology C n (inclHomology C n y) = homologyNsmul (fixedComplex C) n G.order y) ∧\n      (∀ z : HomologyFixed C n,\n        inclHomology C n (transferHomology C n z) = homologyFixedNsmul C n G.order z) ∧\n      ((∀ k, Function.Bijective (nsmul (C.obj k) G.order)) →\n        Function.Bijective (inclHomology C n))) ∧\n    (∀ (G : FiniteGroup) (S : GSimplicialSet G), IsFreeAction S →\n      ∀ n, ∃ e : Homology (fixedComplex (simplicialGChain S)) n ≃\n          Homology (simplicialGChain (quotientSimplicialSet S)).toChainComplex n,\n        ∀ x y, e (homologyAdd (fixedComplex (simplicialGChain S)) n x y) =\n          homologyAdd (simplicialGChain (quotientSimplicialSet S)).toChainComplex n (e x) (e y)) ∧\n    (∃ (G : FiniteGroup) (S : GSimplicialSet G),\n      G.order = 2 ∧ IsFreeAction S ∧\n      (∀ a : Homology (simplicialGChain (fixedSimplicialSet S)).toChainComplex 0,\n        a = homologyZero (simplicialGChain (fixedSimplicialSet S)).toChainComplex 0) ∧\n      ∃ y : Homology (fixedComplex (simplicialGChain S)) 0,\n        y ≠ homologyZero (fixedComplex (simplicialGChain S)) 0 ∧\n        ∀ a, fixedSimplicialIncl S 0 a ≠ y) ∧\n    (∃ (G : FiniteGroup) (S : GSimplicialSet G),\n      G.order = 2 ∧ IsFreeAction S ∧\n      ∃ z : HomologyFixed (simplicialGChain S) 0,\n        (∀ y, inclHomology (simplicialGChain S) 0 y ≠ z) ∧\n        ∃ y, inclHomology (simplicialGChain S) 0 y = homologyFixedNsmul (simplicialGChain S) 0 2 z) ∧\n    (∃ (G : FiniteGroup) (S : GSimplicialSet G),\n      G.order = 2 ∧\n      (∃ w : Homology (fixedComplex (simplicialGChain S)) 0,\n        w ≠ homologyZero (fixedComplex (simplicialGChain S)) 0 ∧\n        (inclHomology (simplicialGChain S) 0 w).1 = homologyZero (simplicialGChain S).toChainComplex 0 ∧\n        homologyNsmul (fixedComplex (simplicialGChain S)) 0 2 w =\n          homologyZero (fixedComplex (simplicialGChain S)) 0) ∧\n      (∃ a : Homology (simplicialGChain (fixedSimplicialSet S)).toChainComplex 0,\n        a ≠ homologyZero (simplicialGChain (fixedSimplicialSet S)).toChainComplex 0 ∧\n        fixedSimplicialIncl S 0 a = homologyZero (fixedComplex (simplicialGChain S)) 0))",
+  "solution": {
+    "problem_id": "mo-163011",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238255",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T01:05:10.350068+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:39:08Z"
+}

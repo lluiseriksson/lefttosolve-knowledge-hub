@@ -1,0 +1,37 @@
+{
+  "id": "mo-368079",
+  "title": "A presentation of an algebraic stack is epi. in etale topology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/368079",
+  "module": "OMAStatements.S_mo_368079",
+  "file": "statements/mo-368079.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368079.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a scheme and $\\mathscr{X}$ an Artin stack over $S$.\nLet $X$ be a scheme and $P : X \\to \\mathscr{X}$ a representable morphism, which is smooth and surjective.\nThen this $P$ is an epimorphism.\n\n(i.e., for any $S$-schemes $U$ and $x \\in \\mathscr{X}(U)$, there exists an etale surjective morphism $U' \\to U$ (of schemes), such that $x|_{U'}$ comes from $X(U')$)\n\nI want to know it in order to show that $\\mathscr{X} = [X/ R]$, the quotient stack.\n($R = X \\times_\\mathscr{X} X$)\n\nIn 4.3. of Laumon, Moret-Bailly's Champs algébriques, the authors say that this is obvious.\nBut I don't understand.\n\nI've heard that every Artin stack is a stack over fppf topology.\nIf we use it, then trivially $\\mathscr{X} = [X/ R]$.\nBut in the proof of this proposition (10.7. of LMB's Champ algebriques), they use the highlighted statement, so it is circular reasoning.\n\nHow can I show the highlighted statement without using the stack-ness over fppf topology?",
+  "lean": "theorem main :\n    part1_presentation_is_etale_epi ∧\n    part2_smooth_local_slice_gives_etale_section ∧\n    part3_concrete_etale_stack_model",
+  "solution": {
+    "problem_id": "mo-368079",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248861",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T02:33:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:39:27Z"
+}

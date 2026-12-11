@@ -1,0 +1,37 @@
+{
+  "id": "mo-349136",
+  "title": "Uniform upper bound on contraction coefficient w.r.t total-variation metric, of a certain set of block-diagonal Markov kernels",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/349136",
+  "module": "OMAStatements.S_mo_349136",
+  "file": "statements/mo-349136.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349136.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Disclaimer. This is related to another question I've asked on the TCS site https://cstheory.stackexchange.com/q/46097/44644. I'm new to information theory (and other relevant fields). It's even possible that I'm not using the appropriate language / terminology to describe my problem. Please any kind of insight, clarification, solution would be very much appreciated.\n\nKeywords: data-processing inequalities; Markov kernel; ergodicity; contractive Markov kernels; Dobrushin coefficient\n\nI $-$ Setup\n\nLet $X=(X,d)$ be a Polish space equipped with the Borel sigma-algebra. Let $\\mathcal P(X)$ the the space of all probability distributions on $X$ and let $\\mathcal K(X,X)$ be the space of all Markov kernels $K:X \\rightarrow \\mathcal P(X)$ on $X$.\n\nNow, for $\\varepsilon > 0$, $\\delta \\in [0, 1)$, and some fixed $\\mu \\in \\mathcal P(X)$, define\n\n$$\n\\mathcal K_{\\varepsilon,\\delta} := \\{K \\in \\mathcal K(X,X) \\mid \\mathbb P_{\\tilde{x} \\sim K(\\cdot|x)}(d(\\tilde{x},x) > \\varepsilon) \\le \\delta\\;\\text{for }\\mu\\text{-a.e }x \\in X\\}.\n$$\nFor simplicity (and if it helps to simplify things), \"...$\\text{for }\\mu\\text{-a.e }x \\in X$\" may be replaced with \"...for all $x \\in X$\".\n\nI'm interested in obtaining …",
+  "lean": "theorem main : ∀ (X : Type*) [MetricSpace X] [MeasurableSpace X]\n    [BorelSpace X] [PolishSpace X] [Nonempty X] (ε δ : ℝ),\n    0 < ε → 0 ≤ δ → δ < 1 →\n    ∃ K : Kernel X X, IsMarkovKernel K ∧\n      (∀ x, K x {y | ε < dist y x} ≤ ENNReal.ofReal δ) ∧\n      (∀ (μ ν : Measure X) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν],\n        tv (K ∘ₘ μ) (K ∘ₘ ν) ≤ (1 - δ) * tv μ ν) ∧\n      (∀ x y, tv (K x) (K y) ≤ 1 - δ) ∧\n      (δ = 0 → ∃ f : X → X, ∃ hf : Measurable f,\n        K = Kernel.deterministic f hf ∧ ∀ x, dist (f x) x ≤ ε)",
+  "solution": {
+    "problem_id": "mo-349136",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244008",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T17:03:11.875201+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:39:15Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.16582",
+  "title": "Perverse coherent extensions on Calabi-Yau threefolds and representations of cohomological Hall algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.16582",
+  "module": "OMAStatements.S_arxiv_2309_16582",
+  "file": "statements/arxiv-2309.16582.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.16582.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $M=\\mc O_Y[1]$, $\\mf M^{\\f}(Y,M)$ is the stack of perverse coherent systems of Nagao-Nakajima, so $\\bb V_Y^ζ=H_\\bullet(\\mf M^{\\f,ζ}(Y,M),\\varphi_{W^\\f})$ is the DT/PT series of $Y$ for $ζ=ζ_{\\DT/\\PT}$ by Szendroi and \\emph{loc. cit.}, and we conjecture that $\\V_Y^{ζ_\\NCDT}$ is the vacuum module for the quiver Yangian of Li-Yamazaki. We conjecture that $H_\\bullet(\\mf M^{\\f,ζ}(Y,M),\\varphi_{W^{\\f}})$ is the vacuum module of the vertex algebra $\\V(Y,S)$ defined by the \\mbox{authors} in a companion paper, generalizing the AGT conjecture to this setting.\n\nFor $Y\\to X$ a toric Calabi-Yau threefold resolution and $M\\in \\DD^b\\Coh(Y)^T$ satisfying some hypotheses, we define a stack $\\mf M(Y,M)$ parameterizing \\emph{perverse coherent extensions} of $M$, iterated extensions of $M$ and the compactly supported perverse coherent sheaves of Bridgeland. We define framed variants $\\mf M^\\f(Y,M)$, prove that they are equivalent to stacks of representations of framed quivers with potential $(Q^\\f,W^\\f)$, and deduce natural monad presentations for these sheaves. Moreover, following Soibelman we prove that the homology $H_\\bullet(\\mf M^{\\f,ζ}(Y,M),\\varphi_{W^\\f})$ of the space of $ζ$-stable, $\\f$-framed perverse coherent extensions of $M$, with coefficients in the sheaf $\\varphi_{W^\\f}$ of vanishing cycles for $W^\\f$, is a representation of the …",
+  "lean": "theorem main :\n    ∀ {D B : Type*} [Category* D] [Category* B] [Preadditive D]\n    (F : D ⥤ B)\n    {L : D ⥤ (nullObjects F).FullSubcategory}\n    {R : D ⥤ (nullObjects F).FullSubcategory}\n    (leftAdj : L ⊣ (nullObjects F).ι) (rightAdj : (nullObjects F).ι ⊣ R)\n    [HasZeroObject (nullObjects F).FullSubcategory]\n    [HasShift (nullObjects F).FullSubcategory ℤ]\n    [∀ n : ℤ, (shiftFunctor (nullObjects F).FullSubcategory n).Additive]\n    [Pretriangulated (nullObjects F).FullSubcategory]\n    (t : TStructure (nullObjects F).FullSubcategory) (E : D) (k : ℤ),\n    (t.IsLE (L.obj E) k ↔\n      ∀ C, t.IsGE C (k + 1) → ∀ f : E ⟶ (nullObjects F).ι.obj C, f = 0) ∧\n    (t.IsGE (R.obj E) k ↔\n      ∀ C, t.IsLE C (k - 1) → ∀ f : (nullObjects F).ι.obj C ⟶ E, f = 0)",
+  "solution": {
+    "problem_id": "arxiv-2309.16582",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245496",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T19:57:28.100963+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:39:03Z"
+}

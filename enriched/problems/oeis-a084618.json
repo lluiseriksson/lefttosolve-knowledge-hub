@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a084618",
+  "title": "A084618: Maximum number of circles of area 1 that can be packed in a circle of area n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 24,
+  "points": 41,
+  "ref": "https://oeis.org/A084618",
+  "module": "OMAStatements.S_oeis_a084618",
+  "file": "statements/oeis-a084618.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a084618.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For most values of n these are only conjectures, supported by numerical results.",
+  "lean": "theorem main : a 1 = 1 ∧ a 4 = 2 ∧ a 9 = 7 ∧ a 24 = 19",
+  "solution": {
+    "problem_id": "oeis-a084618",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114402",
+    "points": 41,
+    "contributors": null,
+    "created_at": "2026-12-11T02:20:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:39:34Z"
+}
