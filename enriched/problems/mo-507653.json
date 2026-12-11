@@ -1,0 +1,36 @@
+{
+  "id": "mo-507653",
+  "title": "Are two-step iterations of Knaster forcings Knaster?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507653",
+  "module": "OMAStatements.S_mo_507653",
+  "file": "statements/mo-507653.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507653.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A poset $\\mathbb{P}$ is called $\\kappa$-Knaster if every size-$\\kappa$ subset of $\\mathbb{P}$ has a size-$\\kappa$ pairwise-compatible subset. This is therefore a strengthening of the $\\kappa$-cc. One advantage of this property over the $\\kappa$-cc is that a product of two $\\kappa$-Knaster forcings is $\\kappa$-Knaster, whereas this may fail for $\\kappa$-cc forcings (e.g. if $T$ is a Suslin tree then $T^*$ is, by definition, ccc but $T^* \\times T^*$ is not). However, I can't find anything in the literature about whether the two-step iteration of $\\kappa$-Knaster posets is $\\kappa$-Knaster. My attempt at generalizing the proof that a two-step iteration of $\\kappa$-cc posets is $\\kappa$-cc started as follows:\n\nLet $X$ be any subset of $\\mathbb{P} * \\dot{\\mathbb{Q}}$ of size $\\kappa$; write it as $\\{(p_\\alpha, \\dot{q}_\\alpha): \\alpha < \\kappa\\}$. Let $G$ be $V$-generic for $\\mathbb{P}$ and, in $V[G]$, let $B = \\{\\alpha < \\kappa: p_\\alpha \\in G\\}$. If $|B| = \\kappa$ then, since $\\Vdash_{\\mathbb{P}}$ \"$\\dot{\\mathbb{Q}}$ is $\\kappa$-Knaster\", there is some size-$\\kappa$ $A \\subseteq B$ (with a name $\\dot{A}$) s.t. $\\Vdash_{\\mathbb{P}}$ \"$\\{\\dot{q}_\\alpha: \\alpha \\in \\dot{A}\\}$ is pairwise …",
+  "lean": "theorem main :\n    ∀ (κ : Cardinal.{u}), κ.IsRegular →\n      (∀ (B : Type u) [CompleteBooleanAlgebra B] (Q : BValuedPreorder B),\n        IsKappaKnaster κ (Pos B) → ForcesKappaKnaster B κ Q →\n        IsKappaKnaster κ (TwoStepIter B Q)) ∧\n      (∀ (P : Type u) [Preorder P],\n        IsKappaKnaster κ P ↔ IsKappaKnaster κ { U : RegOpen P // U.1.Nonempty })",
+  "solution": {
+    "problem_id": "mo-507653",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255502",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:18:05.217429+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:28:38Z"
+}

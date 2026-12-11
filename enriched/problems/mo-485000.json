@@ -1,0 +1,37 @@
+{
+  "id": "mo-485000",
+  "title": "On the $(\\infty,n)$ Day convolution and monoidal Yoneda embedding",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/485000",
+  "module": "OMAStatements.S_mo_485000",
+  "file": "statements/mo-485000.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485000.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{C}$ be a monoidal category. In ordinary category theory, the Day convolution gives monoidal structure on the category of presheaves $Psh(C)=Func(C^{op},\\mathbf{Set})$ such that the Yoneda embedding $y:C\\to Psh(C)$ is a monoidal functor. This works also for ordinary enriched categories.\n\nThis should have an obvious analog in $(\\infty,n)$ categories. Now let $\\mathcal{C}$ be an $E_k$-monoidal $(\\infty,n)$-category. Then $Psh(\\mathcal{C})=Func_{(\\infty,n)}(\\mathcal{C}^{op},\\mathbf{Cat}_{(\\infty,n-1)})$ should inherit an $E_k$-monoidal structure such that the Yoneda embedding $y:\\mathcal{C}\\to Psh(\\mathcal{C})$ is an $E_k$-monoidal $(\\infty,n)$ functor.\n\nHow should one go about obtaining this result in $(\\infty,n)$-categories?\n\nLurie's Higher algebra, section 2.2.6, gives a version of this result of $(\\infty,1)$ categories. If $\\mathcal{C}$ is a (suitably small) $E_k$-monoidal $(\\infty,1)$-category, then construction 2.2.6.7 and proposition 2.2.6.16 give an $E_k$-monoidal $(\\infty,1)$ category $Fun^{E_k}(\\mathcal{C},\\textbf{Cat}_{(\\infty,0)})^{\\otimes}$ whose underlying $\\infty$-category is $Fun(\\mathcal{C},\\textbf{Cat}_{(\\infty,0)})$.\n\nFrom what I understand, the fact …",
+  "lean": "theorem main :\n    -- (1) Yoneda lemma and full faithfulness\n    (∀ (C : Cat) (a : C.Obj) (F : Psh C),\n      Nonempty (TypeIso (PshHom (yonedaObj C a) F) (F.obj a))) ∧\n    (∀ (C : Cat) (a b : C.Obj),\n      ∃ iso : TypeIso (C.Hom a b) (PshHom (yonedaObj C a) (yonedaObj C b)),\n        iso.toFun = yonedaHom C) ∧\n    -- (2) Day convolution universal property (HA 2.2.6.12) and symmetric monoidal structure\n    (∀ (M : StrictSymMonCat) (F G H : Psh M.cat),\n      Nonempty (TypeIso (PshHom (dayConv M F G) H) (DayBilin M F G H)) ∧\n      Nonempty (PshIso (dayConv M (dayUnit M) F) F) ∧\n      Nonempty (PshIso (dayConv M F (dayUnit M)) F) ∧\n      Nonempty (PshIso (dayConv M (dayConv M F G) H) (dayConv M F (dayConv M G H))) ∧\n      Nonempty (PshIso (dayConv M F G) (dayConv M G F))) ∧\n    -- (3) Strong symmetric monoidal Yoneda embedding\n    (∀ (M : StrictSymMonCat) (a b : M.cat.Obj),\n      ∃ (isoAB : PshIso (dayConv M (yonedaObj M.cat a) (yonedaObj M.cat b))\n          (yonedaObj M.cat (M.tensorObj a b)))\n        (isoBA : PshIso (dayConv M (yonedaObj M.cat b) (yonedaObj M.cat a))\n          (yonedaObj M.cat (M.tensorObj b a)))\n        (sym : PshIso (dayConv M (yonedaObj M.cat a) (yonedaObj M.cat b))\n          (dayConv M (yonedaObj M.cat b) (yonedaObj M.cat a))),\n        PshHom.comp isoBA.toHom sym.toHom =\n          PshHom.comp (yonedaHom M.cat (M.swap a b)) isoAB.toHom) ∧\n    -- (4) Fibrational / Grothendieck construction route\n    ((∀ (C : Cat) (F : Psh C) (c : C.Obj), Nonempty (TypeIso (fibOver (elFib F) c) (F.obj c))) ∧\n      (∀ (M : StrictSymMonCat) (a b : M.cat.Obj),\n        Nonempty (DiscFibIso\n          (elFib (dayConv M (yonedaObj M.cat a) (yonedaObj M.cat b)))\n          (sliceFib M.cat (M.tensorObj a b)))))",
+  "solution": {
+    "problem_id": "mo-485000",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255486",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:13:00.221521+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:28:16Z"
+}

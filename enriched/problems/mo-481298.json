@@ -1,0 +1,37 @@
+{
+  "id": "mo-481298",
+  "title": "Basis of Specht module of symmetric groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/481298",
+  "module": "OMAStatements.S_mo_481298",
+  "file": "statements/mo-481298.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481298.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the construction of the Specht module from James's book. The Specht module of a symmetric group corresponding to a partition $\\lambda$ is spanned by all polytabloids $e_{t}$ associated with a tableau $t$ of shape $\\lambda$.\n\nThere is an another description for the Specht module of symmetric group in Chapter 3, Section 2 of [A. Mathas, Iwahori–Hecke algebras and Schur algebras of the symmetric group, University Lecture Series, 15, Amer. Math. Soc., Providence, RI, 1999; MR1711316].\n\nI would like to understand how the bases are equivalent.",
+  "lean": "theorem main :\n    (∀ (R : Type) [CommRing R] (n : ℕ) (lam : Partition n),\n      (LinearIndependent R (fun s : StdTableau lam => jamesElem R lam s.1) ∧\n        Submodule.span R (Set.range (fun s : StdTableau lam => jamesElem R lam s.1)) = ⊤) ∧\n      (LinearIndependent R (fun t : StdTableau lam => mathasElem R lam t.1) ∧\n        Submodule.span R (Set.range (fun t : StdTableau lam => mathasElem R lam t.1)) = ⊤) ∧\n      (∀ (a : jamesSpecht R lam) (b : permModule R lam),\n        b.1 ∈ dominanceIdeal R lam → tabloidPairing R lam a.1 b.1 = 0) ∧\n      (∃ Φ : mathasSpecht R lam ≃ₗ[R] (jamesSpecht R lam →ₗ[R] R),\n        (∀ (b : permModule R lam) (a : jamesSpecht R lam),\n          Φ (Submodule.Quotient.mk b) a = tabloidPairing R lam a.1 b.1) ∧\n        (∀ (b : permModule R lam) (a : jamesSpecht R lam) (g : Equiv.Perm (Fin n))\n            (hb : rightMul R g b.1 ∈ permModule R lam) (ha : rightMul R g a.1 ∈ jamesSpecht R lam),\n          Φ (Submodule.Quotient.mk ⟨rightMul R g b.1, hb⟩) ⟨rightMul R g a.1, ha⟩ =\n            Φ (Submodule.Quotient.mk b) a) ∧\n        (∀ s : StdTableau lam, Φ (mathasElem R lam s.1) (jamesElem R lam s.1) = 1) ∧\n        (∀ s t : StdTableau lam, ¬ tableauDom lam t.1 s.1 →\n          Φ (mathasElem R lam t.1) (jamesElem R lam s.1) = 0))) ∧\n    (∀ (n : ℕ) (lam : Partition n),\n      ∃ Ψ : jamesSpecht ℚ lam ≃ₗ[ℚ] mathasSpecht ℚ lam,\n        (∀ (a : jamesSpecht ℚ lam) (ha : a.1 ∈ permModule ℚ lam),\n          Ψ a = Submodule.Quotient.mk ⟨a.1, ha⟩) ∧\n        (∀ (a : jamesSpecht ℚ lam) (g : Equiv.Perm (Fin n))\n            (ha : rightMul ℚ g a.1 ∈ jamesSpecht ℚ lam)\n            (hM : rightMul ℚ g a.1 ∈ permModule ℚ lam),\n          Ψ ⟨rightMul ℚ g a.1, ha⟩ = Submodule.Quotient.mk ⟨rightMul ℚ g a.1, hM⟩)) ∧\n    (¬ ∃ Ψ : jamesSpecht (ZMod 3) partition21 ≃ₗ[ZMod 3] mathasSpecht (ZMod 3) partition21,\n      ∀ (a : jamesSpecht (ZMod 3) partition21) (g : Equiv.Perm (Fin 3))\n          (ha : rightMul (ZMod 3) g a.1 ∈ jamesSpecht (ZMod 3) partition21)\n          (b : permModule (ZMod 3) partition21)\n          (hb : rightMul (ZMod 3) g b.1 ∈ permModule (ZMod 3) partition21),\n        Ψ a = Submodule.Quotient.mk b →\n          Ψ ⟨rightMul (ZMod 3) g a.1, ha⟩ = Submodule.Quotient.mk ⟨rightMul (ZMod 3) g b.1, hb⟩)",
+  "solution": {
+    "problem_id": "mo-481298",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255484",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:12:58.068782+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:28:48Z"
+}

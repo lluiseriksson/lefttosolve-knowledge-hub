@@ -1,0 +1,36 @@
+{
+  "id": "mo-507986",
+  "title": "Covariant vs. Contravariant Dieudonné Module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507986",
+  "module": "OMAStatements.S_mo_507986",
+  "file": "statements/mo-507986.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507986.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm currently reading some papers of Oort on the stratification of the moduli stack of abelian varieties over finite fields via their Newton polygons. Tracing his definitions back to their roots, it seems that Oort defines the Newton polygon of an abelian variety $A$ over a finite field as coming from the covariant Dieudonne module of its $p$-divisible group $\\mathbb{D}(A[p^\\infty])$. I know the definition of the contravariant Dieudonné module for $p$-divisible groups: it's given via breaking each factor into its unipotent and multiplicative factors, taking $\\operatorname{Hom}(-, \\widehat{\\mathbb{W}})$ with the group scheme of Witt covectors $\\widehat{\\mathbb{W}} = \\varinjlim \\mathbb{W}_n$ (where the limit is given with respect to transfer), doing the same with the dual of the multiplicative factor after some contravariance consideration, and then taking the direct sum. I also know how to extract the slope decomposition and Newton polygon from it. However, I'm realizing that I do not know the covariant version. I tried tracking down a reference that explicitly states this covariant definition, but I couldn't find one. What is the explicit definition? How analogous is it to the …",
+  "lean": "theorem main :\n    ∀ (W : WittRing),\n      ∃ (dualMod : DieudonneMod W → DieudonneMod W)\n        (toForm : ∀ M, (dualMod M).El → WLinForm W M)\n        (ofForm : ∀ M, WLinForm W M → (dualMod M).El)\n        (dualHom : ∀ {M N : DieudonneMod W},\n          DieudonneHom W M N → DieudonneHom W (dualMod N) (dualMod M)),\n        (∀ M φ, toForm M (ofForm M φ) = φ) ∧\n        (∀ M ψ, ofForm M (toForm M ψ) = ψ) ∧\n        (∀ M φ x, (toForm M ((dualMod M).F (ofForm M φ))).toFun x = W.frob (φ.toFun (M.V x))) ∧\n        (∀ M φ x, (toForm M ((dualMod M).V (ofForm M φ))).toFun x = W.frobInv (φ.toFun (M.F x))) ∧\n        (∀ M N (f : DieudonneHom W M N) φ x,\n          (toForm M ((dualHom f).toFun (ofForm N φ))).toFun x = φ.toFun (f.toFun x)) ∧\n        (∀ M1 M2 : DieudonneMod W,\n          Nonempty (DieudonneIso W (dualMod (DirectSumMod W M1 M2))\n            (DirectSumMod W (dualMod M1) (dualMod M2)))) ∧\n        (∀ (M : DieudonneMod W) (h : Nat),\n          FiniteFreeBasis W M h → Nonempty (DieudonneIso W M (dualMod (dualMod M)))) ∧\n        (∀ (M : DieudonneMod W) (r s : Nat), r ≤ s →\n          IsPTorsionFree W M → IsFIsoclinic W M r s →\n            IsVIsoclinic W M (s - r) s ∧\n            IsFIsoclinic W (dualMod M) (s - r) s ∧\n            IsVIsoclinic W (dualMod M) r s)",
+  "solution": {
+    "problem_id": "mo-507986",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255470",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:09:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:29:01Z"
+}

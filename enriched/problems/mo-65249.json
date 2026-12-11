@@ -1,0 +1,36 @@
+{
+  "id": "mo-65249",
+  "title": "Sheaf cohomology and inverse limits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/65249",
+  "module": "OMAStatements.S_mo_65249",
+  "file": "statements/mo-65249.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-65249.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In proving the formal function theorem, Grothendieck uses a rather technical lemma in EGA 0-III.13:\n\nLemma: Let $\\mathcal{F}_n$ be an inverse system of sheaves on a space $X$ with surjective transition maps such that there is a basis on which the $\\mathcal{F}_n$ all have no cohomology, and such that $H^\\bullet(X, \\mathcal{F}_n)$ satisfies the ML condition for each index. Then the natural map\n$$H^\\bullet(X, \\mathcal{F}) \\to \\varprojlim H^\\bullet(X, \\mathcal{F}_n)$$ is an isomorphism.\n\nThis is used to compare cohomology of the formal completion of a sheaf along a closed subscheme $Y$ with the limit of the pull-backs to the nilpotent thickenings $Y_n$. (The statement in EGA is actually a bit stronger, but in practice the sheaves are all quasi-coherent and at least for the application I have in mind, this suffices.)\n\nI found the proof in EGA hard to digest: it uses the Godement resolution of a sheaf, flasqueness, as well as a result on inverse limits of complexes. Is there a cleaner, more natural approach to this result (e.g. using a spectral sequence possibly involving the derived functors of the inverse limit)?\n\nEdit: OK, I just realized something: in the case where $X$ is separated …",
+  "lean": "theorem main :\n    (∀ S : InvSystem,\n      ((∀ n, Function.Surjective (S.t n)) → S.IsMittagLeffler) ∧\n      (S.IsMittagLeffler → Subsingleton S.LimOne)) ∧\n    (∀ K : InvCochainSystem, Function.Bijective (K.compareH 0)) ∧\n    (∀ K : InvCochainSystem, (∀ p : ℕ, (K.degSys p).IsMittagLeffler) →\n      ∀ q : ℕ,\n        ∃ ι : (K.cohomSys q).LimOne →+ K.limH (q + 1),\n          Function.Injective ι ∧\n          Function.Surjective (K.compareH (q + 1)) ∧\n          ι.range = (K.compareH (q + 1)).ker) ∧\n    (∀ K : InvCochainSystem, (∀ p : ℕ, (K.degSys p).IsMittagLeffler) →\n      ∀ q : ℕ, (K.cohomSys q).IsMittagLeffler →\n        Function.Bijective (K.compareH (q + 1)))",
+  "solution": {
+    "problem_id": "mo-65249",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255506",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T21:19:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:29:03Z"
+}

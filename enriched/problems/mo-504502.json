@@ -1,0 +1,36 @@
+{
+  "id": "mo-504502",
+  "title": "2-categories of functors, and equivalences of different enriched structures arising from an adjunction of closed monoidal $\\infty$-categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/504502",
+  "module": "OMAStatements.S_mo_504502",
+  "file": "statements/mo-504502.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504502.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To simplify language, I will write \"category\" instead of \"$\\infty$-category. I will also refer to this paper as [HM].\n\nLet $\\beta : \\mathcal W \\to \\mathcal V$ be a monoidal functor of monoidal categories. This induces a \"transfer of enrichment functor\" from $\\mathcal W$-enriched categories to $\\mathcal V$-enriched categories, which sends a $\\mathcal W$-enriched category $\\mathcal C$ to the $\\mathcal V$-enriched category $\\tau_\\beta \\mathcal C$ with the same objects, but where the mapping objects are given by applying $\\beta$, i.e. $(\\tau_\\beta \\mathcal C)(X,Y) = \\beta (\\mathcal C(X,Y))$. For a reference, see, for example, [HM, $\\S$C.3.3].\n\nOn the other hand, given a monoidal functor $\\alpha : \\mathcal V \\to \\mathcal W$, we can view $\\mathcal W$ as a $\\mathcal V$-linear category. If $\\mathcal W$ is closed monoidal, and $\\alpha \\dashv \\beta$, then this $\\mathcal V$-linear structure exhibits $\\mathcal W$ as a $\\mathcal V$-enriched category $\\mathcal W_\\alpha$ (see [HM, Example C.1.11]), where the mapping objects are given by $\\mathcal W_\\alpha(X,Y) = \\beta \\underline{\\mathcal W}(X,Y)$, where $\\underline{\\mathcal W}$ is the $\\mathcal W$-enriched category coming from the closed …",
+  "lean": "theorem main :\n    -- Part 1: General equivalence τ_β (W_self) ≅ W_α\n    (∀ (V W : MonoidalCat.{u}) (C : ClosedStructure W)\n      (α : Func V.toCat W.toCat) (sα : StrongMonoidalStructure V W α)\n      (β : Func W.toCat V.toCat) (adj : Adjunction α β),\n      ∃ (L : LaxMonoidalStructure W V β)\n        (Wself : EnrichedStructure W W.Obj C.ihom)\n        (Tβ : EnrichedStructure V W.Obj (fun X Y => β.obj (C.ihom X Y)))\n        (Wα : EnrichedStructure V W.Obj (fun X Y => β.obj (C.ihom X Y)))\n        (e : EnrichedIso Tβ Wα),\n        IsDoctrinalLaxMonoidal sα adj L ∧\n        IsCanonicalSelfEnrichment C Wself ∧\n        IsTransferEnrichment L Wself Tβ ∧\n        IsLinearEnrichment C sα adj Wα ∧\n        e.objEquiv = Bijection.refl W.Obj ∧\n        (∀ X Y : W.Obj, HEq (e.homIso X Y) (Iso.refl V.toCat (β.obj (C.ihom X Y))))) ∧\n    -- Part 2: Intended application for general K: τ_{lim_K} (Fun(K, Cat)_self) ≅ usualFun2Cat K\n    (∀ (K : SmallCat.{u}),\n      ∃ (CK : ClosedStructure (funCatMonoidal K))\n        (sConst : StrongMonoidalStructure catMonoidal.{u} (funCatMonoidal K) (constFunc K))\n        (adjK : Adjunction (constFunc K) (limFunc K))\n        (LK : LaxMonoidalStructure (funCatMonoidal K) catMonoidal.{u} (limFunc K))\n        (WselfK : EnrichedStructure (funCatMonoidal K) (CatDiagram K) CK.ihom)\n        (Tlim : EnrichedStructure catMonoidal.{u} (CatDiagram K)\n          (fun F G => (limFunc K).obj (CK.ihom F G)))\n        (eK : EnrichedIso Tlim (usualFun2Cat K)),\n        (∀ (C : SmallCat.{u}) (x : C.Obj) (k : K.Obj), ((adjK.unit C).obj x).val k = x) ∧\n        (∀ (F : CatDiagram K) (k : K.Obj), (adjK.counit F).app k = limProj F k) ∧\n        IsDoctrinalLaxMonoidal sConst adjK LK ∧\n        IsCanonicalSelfEnrichment CK WselfK ∧\n        IsTransferEnrichment LK WselfK Tlim ∧\n        eK.objEquiv = Bijection.refl (CatDiagram K) ∧\n        (∀ (F G : CatDiagram K) (c : ((limFunc K).obj (CK.ihom F G)).Obj),\n          HEq (((eK.homIso F G).hom).obj c)\n            ((funCatMonoidal K).comp ((funCatMonoidal K).leftUnitor F).inv\n              ((funCatMonoidal K).comp\n                ((funCatMonoidal K).tensorHom ((constFunc K).map (pointFunc c))\n                  ((funCatMonoidal K).id F))\n                (linearEv CK adjK F G))))) ∧\n    -- Part 3: Main application for K = Δ¹: τ_{d₁} (Fun(Δ¹, Cat)_self) ≅ usualFun2Cat Δ¹\n    (∃ (CD : ClosedStructure (funCatMonoidal delta1.{u}))\n      (sConst : StrongMonoidalStructure catMonoidal.{u} (funCatMonoidal delta1.{u}) (constFunc delta1.{u}))\n      (adjD : Adjunction (constFunc delta1.{u}) d1Func.{u})\n      (LD : LaxMonoidalStructure (funCatMonoidal delta1.{u}) catMonoidal.{u} d1Func.{u})\n      (WselfD : EnrichedStructure (funCatMonoidal delta1.{u}) (CatDiagram delta1.{u}) CD.ihom)\n      (Td1 : EnrichedStructure catMonoidal.{u} (CatDiagram delta1.{u})\n        (fun F G => d1Func.obj (CD.ihom F G)))\n      (eD : EnrichedIso Td1 (usualFun2Cat delta1.{u})),\n      (∀ (C : SmallCat.{u}), adjD.unit C = SmallFunc.id C) ∧\n      (∀ (F : CatDiagram",
+  "solution": {
+    "problem_id": "mo-504502",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255499",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T21:12:55.039033+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:28:19Z"
+}

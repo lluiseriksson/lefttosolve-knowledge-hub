@@ -1,0 +1,37 @@
+{
+  "id": "mo-488033",
+  "title": "About three versions of the maximal ergodic theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/488033",
+  "module": "OMAStatements.S_mo_488033",
+  "file": "statements/mo-488033.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488033.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Reading some books and papers I found three theorems regarded as \"Maximal Ergodic Theorem\". I will write the three versions below:\n\nLet $X$ be a measure space. Let say that a bounded linear operator $T:L^1(X)\\to L^1(X)$ is a Dunford-Schwartz operator iff $\\Vert Tf\\Vert \\leq \\Vert f\\Vert _{L^1}$ and $\\Vert Tf\\Vert \\leq \\Vert f\\Vert _{L^\\infty }$ for all $f\\in L^1\\cap L^\\infty $.\n\nVersion 1 of the Maximal Ergodic Theorem (see Theorem 11.11 of [1]): Let $T$ be a positive Dunford-Schwartz operator on $L^1(X)$, $X$ some measure space, let $p\\in [1,\\infty)$, and let $0\\leq f\\in L^p(X)$. Then for each $\\lambda >0$ and $n\\in\\mathbb{N}$\n\n$$\\mu (A^*_nf>\\lambda)\\leq \\frac{1}{\\lambda}\\int _{\\{A_n^*f>\\lambda\\}}fd\\mu$$\n\nwith $A_n^*f:=\\max _{1\\leq k\\leq n}\\frac{1}{n}\\Sigma _{i=0}^{n-1}T^if$.\n\nVersion 2 of the Maximal Ergodic Theorem (see Theorem 1 of [2]): Let $X$ be a measure space and $P$ a linear operator which is simultaneously defined and bounded on $L^1(X)$ to itself and $L^\\infty(X)$ to itself. Suppose that $P$ self-adjoint linear operator safying $\\Vert P\\Vert\\leq 1$. If $f^*(x):=\\sup_{n\\in\\mathbb{N} }|P^n(f)(x)|$, then $\\Vert f^*\\Vert _{L^p}\\leq A_p\\Vert f\\Vert _p$, $p\\in (1,\\infty …",
+  "lean": "theorem main :\n    (∀ (X : Type) [Fintype X] (w : X → ℝ) (_hw : ∀ x, 0 ≤ w x) (M f : X → ℝ)\n      (_hM : ∀ x, 0 ≤ M x) (c p : ℝ) (_hc : 0 < c) (_hp : 1 < p),\n      ((∀ t : ℝ, 0 < t →\n          t * ∑ x ∈ Finset.univ.filter (fun x => M x > c * t ∨ |f x| > t), w x ≤\n            ∑ x ∈ Finset.univ.filter (fun x => M x > c * t ∨ |f x| > t), w x * |f x|) →\n        ∑ x, w x * (M x) ^ p ≤\n          (2 * c ^ p * (2 ^ (p - 1) + p) / (p - 1)) * ∑ x, w x * |f x| ^ p) ∧\n      ((∀ t : ℝ, 0 < t →\n          t * ∑ x ∈ Finset.univ.filter (fun x => M x > t), w x ≤\n            ∑ x ∈ Finset.univ.filter (fun x => M x > t), w x * |f x|) →\n        ∑ x, w x * (M x) ^ p ≤ (p / (p - 1)) ^ p * ∑ x, w x * |f x| ^ p)) ∧\n    (∀ (X : Type) [Fintype X] (w : X → ℝ) (_hw : ∀ x, 0 ≤ w x) (T : (X → ℝ) →ₗ[ℝ] (X → ℝ))\n      (_hDS : IsDunfordSchwartz w T) (_hpos : IsPositiveOp T) (n : ℕ) (f : X → ℝ)\n      (_hf : ∀ x, 0 ≤ f x),\n      (∀ t : ℝ, 0 < t →\n        t * ∑ x ∈ Finset.univ.filter (fun x => cesaroMax T n f x > t), w x ≤\n          ∑ x ∈ Finset.univ.filter (fun x => cesaroMax T n f x > t), w x * f x) ∧\n      (∀ p : ℝ, 1 < p →\n        ∑ x, w x * (cesaroMax T n f x) ^ p ≤\n          (p / (p - 1)) ^ p * ∑ x, w x * (f x) ^ p)) ∧\n    (∀ (X : Type) [Fintype X] (w : X → ℝ) (_hw : ∀ x, 0 ≤ w x)\n      (T : ℕ → (X → ℝ) →ₗ[ℝ] (X → ℝ)) (n : ℕ)\n      (_hDS : ∀ j ≤ n, IsDunfordSchwartz w (T j))\n      (_h0 : T 0 = LinearMap.id)\n      (_hcomp : ∀ j < n, ∀ g, T (j + 1) (T j g) = T (j + 1) g)\n      (f : X → ℝ),\n      (∀ a : ℝ, 0 < a →\n        a * ∑ x ∈ Finset.univ.filter (fun x => seqMax T n f x > 2 * a ∨ |f x| > a), w x ≤\n          ∑ x ∈ Finset.univ.filter (fun x => seqMax T n f x > 2 * a ∨ |f x| > a),\n            w x * |f x|) ∧\n      (∀ p : ℝ, 1 < p →\n        ∑ x, w x * (seqMax T n f x) ^ p ≤\n          (2 * (2 : ℝ) ^ p * (2 ^ (p - 1) + p) / (p - 1)) * ∑ x, w x * |f x| ^ p)) ∧\n    (∀ (X : Type) [Fintype X] (w : X → ℝ) (_hw : ∀ x, 0 ≤ w x) (P : (X → ℝ) →ₗ[ℝ] (X → ℝ))\n      (_hDS : IsDunfordSchwartz w P) (_hpos : IsPositiveOp P) (_hsa : IsSelfAdjointOp w P)\n      (n : ℕ) (f : X → ℝ),\n      (∑ x, w x * (powerMax P n f x) ^ 2 ≤ 18 * ∑ x, w x * (f x) ^ 2) ∧\n      (∀ C : ℝ, 0 ≤ C → (∀ x, |f x| ≤ C) → ∀ x, powerMax P n f x ≤ C))",
+  "solution": {
+    "problem_id": "mo-488033",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255493",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:12:55.984839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:28:53Z"
+}

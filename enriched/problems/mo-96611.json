@@ -1,0 +1,36 @@
+{
+  "id": "mo-96611",
+  "title": "Pseudofunctors out of the lax Gray tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/96611",
+  "module": "OMAStatements.S_mo_96611",
+  "file": "statements/mo-96611.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-96611.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I feel like I should know the answer to this, but I don't think I do.\n\nThe Gray tensor product of 2-categories $C$ and $D$ is a \"fattening up\" of the cartesian product $C\\times D$ in which the equality $(f,1)(1,g) = (1,g)(f,1)$ is replaced by a 2-morphism. Nowadays the term \"Gray tensor product\" more often seems to refer to the pseudo version in which these 2-morphisms are invertible, but Gray's original version was \"lax\" (or colax) and had them not necessarily invertible.\n\nThe Gray tensor product has a universal property\n\n$$ \\mathrm{Fun}_{\\mathrm{strict}}(C\\otimes_w D, E) \\cong \\mathrm{Fun}_{\\mathrm{strict}}(C, \\mathrm{Fun}_w(D,E)) $$\n\nwhere $\\mathrm{Fun}_w$ denotes the 2-category of strict 2-functors and $w$-natural transformations. One can also spell out explicitly the morphisms which are represented by $C\\otimes_w D$ as a sort of \"$w$-cubical functor\"; these can be identified with a certain class of $w$-functors $C\\times D\\to E$ which are strict in certain ways.\n\nIn sum, the Gray tensor product is a beautiful thing for talking about strict 2-functors and all sorts of weak natural transformations. My question is, what happens when we move to pseudo 2-functors? I'm happy to keep …",
+  "lean": "theorem main :\n    ∃ (C D E : StrictTwoCat),\n      (∃ T : StrictTwoCat, IsLaxGrayTensor C D T) ∧\n      (∀ (T P₁ P₂ P₃ : StrictTwoCat),\n        IsLaxGrayTensor C D T →\n        PsFunPseudoSpec T E P₁ →\n        PsFunLaxSpec D E P₂ →\n        PsFunPseudoSpec C P₂ P₃ →\n        IsEmpty (Biequivalence P₁ P₃))",
+  "solution": {
+    "problem_id": "mo-96611",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255474",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-11T21:12:56.654429+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:28:09Z"
+}

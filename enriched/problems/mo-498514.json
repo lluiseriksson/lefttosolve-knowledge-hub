@@ -1,0 +1,36 @@
+{
+  "id": "mo-498514",
+  "title": "Tensor Hom adjunction in module categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/498514",
+  "module": "OMAStatements.S_mo_498514",
+  "file": "statements/mo-498514.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498514.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about this paper. I want to clear up my concept of the tensor-hom adjunction in the context of modules over $k$-linear categories, $k$ a field. Here for convenience I'm saying category to mean \"$\\infty$-category\". Let $\\mathcal{X}$ be a $k$-linear category, then left modules over $\\mathcal{X}$ is defined to be $Mod_{\\mathcal{X}}:=Fun(\\mathcal{X}, Mod_k)$, we also define bimodule category as $Bimod_{\\mathcal{X}}:=Mod_{\\mathcal{X}^e}$, we will denote $\\mathcal{X}^e=\\mathcal{X}\\otimes \\mathcal{X}^{op}$.\n\nWe have the diagonal bimodule given by the assignment $$\\mathcal{X}_\\Delta(x,y)=Map_{\\mathcal{X}}(y,x)$$\nWe also have the right dual bimodule given by the assignment $$\\mathcal{X}^\\vee(x,y)=Map_k(Map_{\\mathcal{X}}(x,y), k)=Map_{\\mathcal{X}}(x,y)^\\vee$$ and the Hochschild homology is $$HH_*(\\mathcal{X})=\\mathcal{X}_\\Delta\\otimes_{\\mathcal{X}^e}\\mathcal{X}_{\\Delta}$$\n\nThen $$HH_*(\\mathcal{X})^\\vee\\cong Map_k(\\mathcal{X}_\\Delta\\otimes_{\\mathcal{X}^e}\\mathcal{X}_{\\Delta}, k)\\cong Map_{\\mathcal{X}^e}(\\mathcal{X}_\\Delta, Map_k(\\mathcal{X}_\\Delta, k))\\cong Map_{\\mathcal{X}^e}(\\mathcal{X}_\\Delta, \\mathcal{X}^\\vee)$$\n\nNow I have a bunch of questions here :\n\n• I thought …",
+  "lean": "theorem main :\n    (∀ (k : Type 0) [Field k] (C : KLinCat k) (P : RightMod C) (Q : LeftMod C)\n      (V : Type 0) [AddCommGroup V] [Module k V],\n      Function.Bijective (tensorHomMap P Q V)) ∧\n    (∀ (k : Type 0) [Field k] (C : KLinCat k) (P : RightMod C) (Q₁ Q₂ : LeftMod C)\n      (V : Type 0) [AddCommGroup V] [Module k V]\n      (α : LeftModHom Q₁ Q₂) (ψ : BalancedTensor P Q₂ →ₗ[k] V),\n      tensorHomMap P Q₁ V (ψ.comp (btMapRight P α)) =\n        (tensorHomMap P Q₂ V ψ).comp α) ∧\n    (∀ (k : Type 0) [Field k] (C : KLinCat k) (P : RightMod C) (Q : LeftMod C)\n      (V W : Type 0) [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]\n      (u : V →ₗ[k] W) (ψ : BalancedTensor P Q →ₗ[k] V),\n      tensorHomMap P Q W (u.comp ψ) =\n        (rightModHomPostcomp P u).comp (tensorHomMap P Q V ψ)) ∧\n    (∀ (k : Type 0) [Field k] (X : KLinCat k),\n      Function.Bijective\n        (tensorHomMap (diagRight X) (diagLeft X) k :\n          (HH0 X →ₗ[k] k) →ₗ[k] LeftModHom (diagLeft X) (dualBimod X))) ∧\n    (∀ (k : Type 0) [Field k],\n      ∃ (X : KLinCat k) (x y : X.Obj),\n        Subsingleton ((diagLeft X).obj (x, y)) ∧\n        ¬ Subsingleton ((diagRight X).obj (x, y)) ∧\n        ¬ Subsingleton ((dualBimod X).obj (x, y)))",
+  "solution": {
+    "problem_id": "mo-498514",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255475",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T21:12:54.448176+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:28:14Z"
+}

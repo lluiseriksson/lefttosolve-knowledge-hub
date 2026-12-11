@@ -1,0 +1,37 @@
+{
+  "id": "mo-503410",
+  "title": "Bestvina-Brady Proposition 3.9",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503410",
+  "module": "OMAStatements.S_mo_503410",
+  "file": "statements/mo-503410.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503410.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following proposition and proof is given in Bestvina and Brady's \"Morse theory and finiteness properties of groups\".\n\nProposition 3.9. Let $H$ be a finitely presented group. Suppose that $H$ acts freely, faithfully, properly discontinuously, cocompactly, and cellularly on a connected cell complex $Y$. Then it is possible to attach to Y finitely many $H$-orbits of $2$-cells so that the resulting complex is simply connected.\n\nProof. Since $H$ is finitely presented, $H$ acts freely, faithfully, properly discontinuously, cocompactly, and cellularly on a simply connected cell complex $Z$. Construct $H$-equivariant cellular maps $\\alpha \\colon Y^2 \\to Z$ and $\\beta \\colon Z^1 \\to Y^1 \\subset Y$. By attaching finitely many orbits of $2$-cells to $Y$ (one for every orbit of $2$-cells in $Z$) we may assume that $\\beta$ extends to an equivariant cellular map $\\tilde{\\beta} \\colon Z^2 \\to Y^2$. The map $Y^1 \\times \\{0,1\\} \\to Y$ defined by $(y,0) \\mapsto y$, $(y,1) \\mapsto \\beta\\alpha(y)$ extends to an equivariant cellular map $F \\colon Y^1 \\times \\{0,1\\} \\cup Y^0 \\times [0,1] \\to Y$ by connectivity of $Y$. After attaching finitely many orbits of $2$-cells to $Y$ (one for every orbit of …",
+  "lean": "theorem main :\n    (∀ (H : Type) [Group H], IsFinitelyPresented H →\n      ∃ Z : HComplex2 H, Nonempty Z.V ∧ Z.IsCellular ∧ IsSimplyConnected Z.toComplex2) ∧\n    (∀ (H : Type) [Group H] (Y Z : HComplex2 H),\n      Nonempty Y.V → Nonempty Z.V →\n      IsConnected Y.toComplex2 → IsConnected Z.toComplex2 →\n      Nonempty (HEquivMap1 Y Z) ∧ Nonempty (HEquivMap1 Z Y)) ∧\n    (∀ (H : Type) [Group H] (Y Z : HComplex2 H),\n      Y.IsCellular → Z.IsCellular →\n      IsConnected Y.toComplex2 → IsSimplyConnected Z.toComplex2 →\n      ∀ (α : HEquivMap1 Y Z) (β : HEquivMap1 Z Y),\n        ∃ (cellsβ : List (Σ v : Y.V, Path Y.toComplex1 v v)),\n          let Y' := attachHOrbits Y cellsβ\n          Y'.IsCellular ∧\n          (∀ (v : Z.V) (p : Path Z.toComplex1 v v),\n            Homotopic Z.toComplex2 p (.nil v) →\n            Homotopic Y'.toComplex2 (β.mapPath p) (.nil (β.onV v))) ∧\n          ∃ (pV : (v : Y.V) → Path Y.toComplex1 v (β.onV (α.onV v)))\n            (cellsF : List (Σ v : Y'.V, Path Y'.toComplex1 v v)),\n            (∀ (h : H) (v : Y.V), HEq (pV (Y.actV.smul h v)) (Y.mapPath h (pV v))) ∧\n            let Y'' := attachHOrbits Y' cellsF\n            Y''.IsCellular ∧\n            (∀ (v : Y.V) (ℓ : Path Y.toComplex1 v v),\n              Homotopic Y''.toComplex2 ℓ\n                ((pV v).append ((β.mapPath (α.mapPath ℓ)).append (pV v).rev))) ∧\n            IsSimplyConnected Y''.toComplex2) ∧\n    (∀ (H : Type) [Group H], IsFinitelyPresented H →\n      ∀ (Y : HComplex2 H), Nonempty Y.V → Y.IsCellular → IsConnected Y.toComplex2 →\n        ∃ newCells : List (Σ v : Y.V, Path Y.toComplex1 v v),\n          (attachHOrbits Y newCells).IsCellular ∧\n          IsSimplyConnected (attachHOrbits Y newCells).toComplex2)",
+  "solution": {
+    "problem_id": "mo-503410",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255498",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:12:55.545901+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:29:19Z"
+}

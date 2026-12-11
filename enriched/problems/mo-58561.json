@@ -1,0 +1,36 @@
+{
+  "id": "mo-58561",
+  "title": "duality between universal enveloping and function algebra for GL(n)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/58561",
+  "module": "OMAStatements.S_mo_58561",
+  "file": "statements/mo-58561.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-58561.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivation. Few years ago I constructed a family of internal Hopf algebras in the Loday-Pirashvili tensor category of linear maps which is in a sense a generalization of the algebra of regular functions on the group $GL(n)$. A student of mine (Matija Bašić) has worked out certain internal analogue of a Weyl algebra in that context and one could conceivably make much of the story on algebraic groups and invariant differential operators in that setup. However, we did not continue for a while and this project stalled in a way. Its motivation was to find a geometric theory of integration of Leibniz algebras in characteristic zero, and more generally Lie algebras in Loday-Pirashvili tensor category. There is an Ado theorem in this setup, so it is sufficient to do integration for Lie subalgebras in a Loday-Pirashvili analogue of $gl(n)$ (here $n$ generalizes to data of a linear map between two finite dimensional vector spaces). For the latter there is an internal version (as well as another version) of a universal enveloping Hopf algebra. On the other hand, there is my analogue of the function Hopf algebra on the $GL$ in Loday-Pirashvili category. I have a picture of certain …",
+  "lean": "theorem main :\n    ∀ (R : Type*) [CommRing R] (n : ℕ),\n      ∃! B : Ugl R n →ₗ[R] CoordRingGL R n →ₗ[R] R,\n        IsHopfPairing B ∧\n          ∀ (A : Matrix (Fin n) (Fin n) R) (i j : Fin n),\n            B (UniversalEnvelopingAlgebra.ι R A) (coord R n i j) = A i j",
+  "solution": {
+    "problem_id": "mo-58561",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255504",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T21:18:04.093797+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:28:24Z"
+}

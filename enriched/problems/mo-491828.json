@@ -1,0 +1,36 @@
+{
+  "id": "mo-491828",
+  "title": "large presheaf of small presheaf",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/491828",
+  "module": "OMAStatements.S_mo_491828",
+  "file": "statements/mo-491828.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491828.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a symmetric monoidal category $A$, consider the small presheaf $P(A)=Fun(A^{op},S)$, then there is Yoneda embedding $y : A\\to P(A)$, and $y$ is symmetric monoidal with $P(A)$ equipped with the Day convolution symmetric monoidal structure.\n\nNow if we enlarge the universe by $\\kappa< \\sigma$, where $\\kappa$ corresponds to the small universe and $\\sigma$ corresponds to the large one, and we have the large presheaf $\\widehat{P}(A)= Fun(A^{op},\\widehat{Spc})$, and especially, applying large presheaf functor (which is symmetric monoidal) on the (small) Yoneda embedding $y: A\\to P(A)$, we have the following symmetric monoidal functor:\n\n\\begin{equation}\n\\widehat{P}(A)\\stackrel{\\widehat{P}(y)}{\\longrightarrow} \\widehat{P}(P(A))\n\\end{equation}\n\nAnd $\\widehat{P}(y)$ admits a right adjoint, given by the precomposition $y^*$: $\\widehat{P}(P(A))=Fun(P(A)^{op},\\widehat{Spc}) \\to \\widehat{P}(A)=Fun(A^{op},\\widehat{Spc})$.\n\nNow consider the following compositions of functors: $P(A)\\to \\widehat{P}(P(A))\\stackrel{y^*}{\\longrightarrow} \\widehat{P}(A)$, given $F\\in P(A)$, the large Yoneda embedding sends $F$ to $\\widehat{y}(F)$, and for any $a\\in A$, $y^*(\\widehat{y}(F))(a)=Map_{ …",
+  "lean": "theorem main :\n    (∀ (A : SymMonCat) (F : SmallPSh A) (a : A.Obj),\n      Function.Bijective ((precompLargeYonedaToLift A F).app a)) ∧\n    (∀ (A : SymMonCat) (a : A.Obj),\n      Function.Bijective ((precompUnitMap A).app a)) ∧\n    (∀ (A : SymMonCat) (X Y : MetaPSh A) (a : A.Obj),\n      Function.Bijective ((precompDayMap A X Y).app a)) ∧\n    (∀ (A : SymMonCat) (H : LargePSh A) (X : MetaPSh A),\n      Nonempty (MetaPShHom (lanYoneda A H) X ≃ LargePShHom H (precompYoneda A X))) ∧\n    (∀ (A : SymMonCat) (H : LargePSh A) (a : A.Obj),\n      Function.Bijective ((lanUnit A H).app a)) ∧\n    (∀ (A : SymMonCat) (X : MetaPSh A) (H : LargePSh A),\n      Nonempty (LargePShHom (precompYoneda A X) H ≃ MetaPShHom X (ranYoneda A H))) ∧\n    (∀ (A : SymMonCat) (H : LargePSh A) (a : A.Obj),\n      Function.Bijective ((ranCounit A H).app a))",
+  "solution": {
+    "problem_id": "mo-491828",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255494",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:12:55.863289+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:28:56Z"
+}

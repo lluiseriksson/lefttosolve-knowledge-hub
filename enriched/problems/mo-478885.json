@@ -1,0 +1,37 @@
+{
+  "id": "mo-478885",
+  "title": "When do we have $\\bigoplus_{i + j = n} R^i f_* \\mathbb{Q}_\\ell \\otimes_{\\mathbb{Q}_\\ell} R^j g_* \\mathbb{Q}_\\ell \\cong R^{i + j} h_* \\mathbb{Q}_\\ell$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478885",
+  "module": "OMAStatements.S_mo_478885",
+  "file": "statements/mo-478885.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478885.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Milne, Étale Cohomology, theorem 8.5 states the following version of the Künneth formula (in slightly greater generality). Let $\\Lambda$ be a finite commutative ring. Let $X, Y, S$ be schemes with $S$ quasi-compact, and let $f: X \\to S$, $g: Y \\to S$ be proper morphisms. Let $p: X \\times_S Y \\to X$, $q: X \\times_S Y \\to Y$ be the projections, and $h = f \\circ p$. Let $F$ and $G$ be sheaves of $\\Lambda$-modules on $X_{\\acute{e}t}$ and $Y_{\\acute{e} t}$, respectively, with $F$ flat. Define $F \\boxtimes G$ to be $p^* F \\otimes_\\Lambda q^* G$. Then there is a canonical quasi-isomorphism $R f_* F \\otimes_\\Lambda R g_* G \\cong R h_* (F \\boxtimes G)$. If, moreover, $R^r f_* F$ is flat for all $r \\ge 0$, then $\\bigoplus\\limits_{i + j = n} R^i f_* F \\otimes_\\Lambda R^j g_* G \\cong R^{i + j}h_*(F \\boxtimes G)$.\n\nMy question is the extent to which the latter isomorphism holds with $\\mathbb{Z}_\\ell$ or $\\mathbb{Q}_\\ell$ coefficients. Specifically, if $R^r f_* \\underline{\\mathbb{Z} / \\ell^s \\mathbb{Z}}$ is flat as a sheaf of $\\mathbb{Z} / \\ell^s \\mathbb{Z}$-modules for all $r, s \\ge 0$ (where $\\underline{\\mathbb{Z} / \\ell^s \\mathbb{Z}}$ is a constant sheaf), is there an isomorphism …",
+  "lean": "theorem main :\n    (∀ (p n : ℕ) (d : ℕ → ℕ) (N : ℕ → ModSys p) (P : ModSys p)\n      (K : LevelKunneth n d N P),\n      (∀ s : ℕ, Function.Bijective (K.κ s)) →\n      Function.Bijective (kunnethLim K).toAddHom ∧\n      Function.Bijective (locPMap (kunnethLim K)).toAddHom) ∧\n    (∀ (p : ℕ) (K P T : PadicMod p) (ι : PadicHom K P) (τ : PadicHom P T),\n      Function.Injective ι.toAddHom →\n      ExactAt ι τ →\n      IsPPowerTorsion T →\n      Function.Bijective (locPMap ι).toAddHom) ∧\n    (∀ p : ℕ, 2 ≤ p →\n      Function.Injective (zeroToPadicHom (zmodPadicMod p)).toAddHom ∧\n      ExactAt (zeroToPadicHom (zmodPadicMod p)) (idPadicHom (zmodPadicMod p)) ∧\n      IsPPowerTorsion (zmodPadicMod p) ∧\n      ¬ Function.Surjective (zeroToPadicHom (zmodPadicMod p)).toAddHom ∧\n      Function.Bijective (locPMap (zeroToPadicHom (zmodPadicMod p))).toAddHom) ∧\n    (∀ p : ℕ, Nat.Prime p →\n      ¬ ∃ L : List (InfFreeLim p × InfFreeLim p), evalTensorList p L = diagElem p)",
+  "solution": {
+    "problem_id": "mo-478885",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255483",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:12:56.212281+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:29:17Z"
+}

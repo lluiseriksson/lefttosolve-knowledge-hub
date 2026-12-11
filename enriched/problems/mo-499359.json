@@ -1,0 +1,36 @@
+{
+  "id": "mo-499359",
+  "title": "Nonabelian cohomology of adjoint simple groups under diagram automorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/499359",
+  "module": "OMAStatements.S_mo_499359",
+  "file": "statements/mo-499359.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499359.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be an adjoint simple algebraic group over $\\mathbb{C}$. Denote by $\\mathrm{Dyn}(G)$ the automorphism group of the Dynkin diagram of $G$. Then $\\mathrm{Dyn}(G)$ is a finite group, either trivial, $\\mathbb{Z}/2$, or $S_3$.\n\nThe group $\\mathrm{Dyn}(G)$ acts naturally on $G$ via outer automorphisms. For example, when $G = \\mathrm{PGL}_n$, we have $\\mathrm{Dyn}(G) = \\mathbb{Z}/2$, and the nontrivial element acts by $A \\;\\longmapsto\\; (A^t)^{-1}$.\n\nQuestion: What is the nonabelian cohomology group $H^1(\\mathrm{Dyn}(G), G)$?",
+  "lean": "theorem main :\n    (∀ (G : Type*) [Group G] (c : H1 (trivAction G)), c = h1Basepoint (trivAction G)) ∧\n    (∀ (Γ G : Type*) [Group Γ] [Group G] (act : Γ →* MulAut G),\n      Function.Bijective (h1ToSplittings act)) ∧\n    (∀ (G : Type*) [Group G] (θ : MulAut G) (hθ : ∀ g : G, θ (θ g) = g),\n      Function.Bijective (h1ToOuterInv θ hθ)) ∧\n    (∀ (G : Type*) [Group G] (θ : MulAut G) (hθ : ∀ g : G, θ (θ g) = g)\n      (g₀ : G) (hg₀ : g₀ * θ g₀ = 1),\n      Function.Bijective (h1Twist θ hθ g₀ hg₀)) ∧\n    (∀ (K : Type*) [Field K], (2 : K) ≠ 0 → (∀ c : K, ∃ r : K, r * r = c) →\n      (∀ (m : ℕ) (c : H1 (pglAction (2 * m + 1) K)),\n        c = h1Basepoint (pglAction (2 * m + 1) K)) ∧\n      (∀ (m : ℕ), 1 ≤ m →\n        pglOrthClass m K ≠ pglSympClass m K ∧\n        ∀ c : H1 (pglAction (2 * m) K),\n          c = pglOrthClass m K ∨ c = pglSympClass m K) ∧\n      (∀ (n : ℕ), 1 ≤ n →\n        Function.Bijective (psoClass n K)))",
+  "solution": {
+    "problem_id": "mo-499359",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255496",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T21:13:00.170259+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:28:11Z"
+}

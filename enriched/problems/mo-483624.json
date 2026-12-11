@@ -1,0 +1,36 @@
+{
+  "id": "mo-483624",
+  "title": "Colimits of underlying $n$-categories vs. $n$-uple categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/483624",
+  "module": "OMAStatements.S_mo_483624",
+  "file": "statements/mo-483624.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483624.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A double category is a category object in categories. There is a functor (of $1$-categories) $u : \\mathrm{Cat}(1\\mathrm{Cat}) \\to 2\\mathrm{Cat}$ from double categories to $2$-categories which is right adjoint to the inclusion $2\\mathrm{Cat} \\hookrightarrow \\mathrm{Cat}(1\\mathrm{Cat})$; informally, $u(C) \\subseteq C$ contains all and only the $2$-cells of $C$ whose vertical boundaries are identities. Say we have a diagram $F : I \\to \\mathrm{Cat}(1\\mathrm{Cat})$.\n\nQuestion 1: Are there reasonable conditions on $F$ which ensure that the canonical map $m : \\mathrm{colim}_I uF \\to u(\\mathrm{colim}_I F)$ is an equivalence of $2$-categories?\n\nHere is a non-example. Given a category $A$ we can form:\n\n• a double category $\\mathrm{Sq}(A)$ whose objects are those of $A$, whose horizontal and vertical $1$-cells are the morphisms of $A$, and whose $2$-cells are the commutative squares in $A$;\n\n• another double category $\\mathrm{Sq}(A)^{\\mathrm{hop}}$ by reading the horizontal $1$-cells of $\\mathrm{Sq}(A)$ backwards;\n\n• and a double category $V(A)$ whose objects are those of $A$, whose vertical $1$-cells are the morphisms of $A$, and with only identity horizontal $1$-cells and $2$-cells.\n\nThere …",
+  "lean": "theorem main :\n    -- (1) Adjunction `incl ⊣ u` and unit isomorphism `u (incl T) ≅ T`\n    (∃ (toU : ∀ {T : TwoCat} {D : DoubleCat}, DoubleFunctor (incl T) D → TwoFunctor T (u D))\n       (fromU : ∀ {T : TwoCat} {D : DoubleCat}, TwoFunctor T (u D) → DoubleFunctor (incl T) D),\n      (∀ {T : TwoCat} {D : DoubleCat} (F : DoubleFunctor (incl T) D), fromU (toU F) = F) ∧\n      (∀ {T : TwoCat} {D : DoubleCat} (G : TwoFunctor T (u D)), toU (fromU G) = G) ∧\n      (∀ {S T : TwoCat} {D : DoubleCat} (H : TwoFunctor S T) (F : DoubleFunctor (incl T) D),\n        toU (DoubleFunctor.comp F (inclFunctor H)) = TwoFunctor.comp (toU F) H) ∧\n      (∀ {T : TwoCat} {D E : DoubleCat} (K : DoubleFunctor D E) (F : DoubleFunctor (incl T) D),\n        toU (DoubleFunctor.comp K F) = TwoFunctor.comp (uFunctor K) (toU F))) ∧\n    (∀ T : TwoCat, Nonempty (TwoIso (u (incl T)) T)) ∧\n    -- (2a) Positive condition: all colimits of vertically trivial diagrams\n    (∀ (I : SmallCat) (G : TwoDiag I) (L : DoubleCat) (cL : DoubleCocone (inclDiag G) L)\n      (P : TwoCat) (cP : TwoCocone (uDiag (inclDiag G)) P),\n      IsDoubleColimit (inclDiag G) L cL →\n      IsTwoColimit (uDiag (inclDiag G)) P cP →\n      ∀ (m : TwoFunctor P (u L)),\n        (∀ i : I.Obj, TwoFunctor.comp m (cP.leg i) = uFunctor (cL.leg i)) →\n        (∃ inv : TwoFunctor (u L) P,\n          TwoFunctor.comp inv m = TwoFunctor.id P ∧\n          TwoFunctor.comp m inv = TwoFunctor.id (u L)) ∧\n        IsTwoEquiv m) ∧\n    -- (2b) Positive condition: all coproducts of arbitrary double categories\n    (∀ (Idx : Type) (F : DoubleDiag (discreteCat Idx))\n      (L : DoubleCat) (cL : DoubleCocone F L)\n      (P : TwoCat) (cP : TwoCocone (uDiag F) P),\n      IsDoubleColimit F L cL →\n      IsTwoColimit (uDiag F) P cP →\n      ∀ (m : TwoFunctor P (u L)),\n        (∀ i : Idx, TwoFunctor.comp m (cP.leg i) = uFunctor (cL.leg i)) →\n        (∃ inv : TwoFunctor (u L) P,\n          TwoFunctor.comp inv m = TwoFunctor.id P ∧\n          TwoFunctor.comp m inv = TwoFunctor.id (u L)) ∧\n        IsTwoEquiv m) ∧\n    -- (2c) Positive condition: all directed colimits of arbitrary double categories\n    (∀ (Q : DirectedPreorder) (F : DoubleDiag (preorderCat Q))\n      (L : DoubleCat) (cL : DoubleCocone F L)\n      (P : TwoCat) (cP : TwoCocone (uDiag F) P),\n      IsDoubleColimit F L cL →\n      IsTwoColimit (uDiag F) P cP →\n      ∀ (m : TwoFunctor P (u L)),\n        (∀ i : Q.Elem, TwoFunctor.comp m (cP.leg i) = uFunctor (cL.leg i)) →\n        (∃ inv : TwoFunctor (u L) P,\n          TwoFunctor.comp inv m = TwoFunctor.id P ∧\n          TwoFunctor.comp m inv = TwoFunctor.id (u L)) ∧\n        IsTwoEquiv m) ∧\n    -- (3) Exact non-example `Sq(A) ∪_{V(A)} Sq(A)^hop`\n    (∀ A : SmallCat,\n      Nonempty (TwoIso (u (sqDoubleCat A)) (disc2 A)) ∧\n      Nonempty (TwoIso (u (sqHopDoubleCat A)) (disc2 (opCat A))) ∧\n      Nonempty (TwoIso (u (vDoubleCat A)) (disc2 (discreteCat A.Obj)))) ∧\n    (let F := doubleSpanDiag (vDoubleCat arrowCat) (sqDoubleCat arrowCat) (sqHopDoubleCat arrowCat)\n        (vT",
+  "solution": {
+    "problem_id": "mo-483624",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255487",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T21:12:56.806096+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:29:14Z"
+}

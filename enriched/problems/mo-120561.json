@@ -1,0 +1,37 @@
+{
+  "id": "mo-120561",
+  "title": "Given that a conditional measure is Gaussian, how bad can the original measure be?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/120561",
+  "module": "OMAStatements.S_mo_120561",
+  "file": "statements/mo-120561.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-120561.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ and $Y$ be Banach spaces, and let $\\varphi : X \\to Y$ be a continuous linear map. Suppose that $\\mathbb P$ is a probability measure on $X$ which satisfies the continuous disintegration property with respect to $Y$. This means that there exists a measure-valued function $y \\mapsto \\mathbb P^y(d x)$ which is (1) a regular conditional probability (RCP), and (2) is continuous, where the space of probability distributions $\\Delta(X)$ is equipped with the topology of weak-* convergence of measures. \n\nSuppose that, for all $y \\in Y$, the probability measure $\\mathbb P^y$ is Gaussian with mean $m(y) \\in X$ and covariance operator $\\hat K : X^* \\to X$. It is a consequence of the linear structure that the covariance depends only on the function $\\varphi$ and not the actual observed value $y$.\n\nQuestion: How bad can the original measure $\\mathbb P$ be? More precisely, what is the set $G \\subseteq \\Delta(X)$ of probability measures $\\mathbb P$ which result in conditional Gaussian distributions $\\mathbb P^y$ of Gaussian type?\n\nFollowup question: Does the answer change if the map $y \\mapsto \\mathbb P^y(dx)$ is simply measurable, and not continuous?\n\nBeing a RCP means that $\\mathbb P$ …",
+  "lean": "theorem main : RadonClassification (E := E) (F := F) ∧\n    (∀ [SecondCountableTopology E], Classification (E := E) (F := F) ∧\n      ContinuityCriterion (E := E) (F := F)) ∧ StepObstruction",
+  "solution": {
+    "problem_id": "mo-120561",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198032",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T21:19:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:28:26Z"
+}

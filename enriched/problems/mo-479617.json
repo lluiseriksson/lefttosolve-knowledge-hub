@@ -1,0 +1,37 @@
+{
+  "id": "mo-479617",
+  "title": "Explicit $K$-basis of a Lie subalgebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/479617",
+  "module": "OMAStatements.S_mo_479617",
+  "file": "statements/mo-479617.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479617.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\Kbar}{{\\overline K}}\n\\newcommand{\\Q}{{\\mathbb Q}}\n$I consider Example 5.7 of Sansuc's paper Groupe de Brauer et arithmétique des groupes algébriques linéaires sur un corps de nombres of 1981.\n\nLet $K=\\Q$, $L=\\Q(\\sqrt{13},\\sqrt{17})$. Let\n$$ G=(R_{L/K} \\operatorname{SL}_4)\\,/ R^1_{L/K}\\,\\mu_4\\,.$$\nHere $R_{L/K}$ denotes the Weil restriction of scalars, and\n$$R^1_{L/K}\\,\\mu_4=\\ker\\bigl[\\operatorname{Nm}_{L/K}\\colon R_{L/K}\\,\\mu_4\\to\\mu_4\\bigr].$$\n\nQuestion: To test a computer program, I would like to embed $G\\hookrightarrow \\operatorname{GL}(W)$\nfor some vector space $W$ over $K$, and to compute (using a computer) a basis of the Lie subalgebra\n$\\operatorname{Lie}(G)\\subset \\mathfrak{gl}(W)$.\nHow can I do that?\n\nWrite $V=R_{L/K}L^4$, $H=R_{L/K}\\operatorname{SL}(V)$.\nThen $V$ is a $K$-irreducible representation of $H$,\nand $V_\\Kbar$ is a sum of four irreducible representations over $\\Kbar$\n$$V_\\Kbar=V_{\\phi_1}\\oplus V_{\\phi_2}\\oplus V_{\\phi_3}\\oplus V_{\\phi_4}$$\nwhere $\\phi_1,\\dots,\\phi_4$ are the different embeddings $L\\hookrightarrow \\Kbar$ over $K$.\nSet\n$$W=V^{\\otimes 4}=V\\otimes_K V \\otimes_K V \\otimes_K V.$$\nSet\n$$W_0=V_{\\phi_1}\\otimes V_{\\phi_2}\\otimes …",
+  "lean": "theorem main :\n    ((∀ x y z : Biquad, Biquad.mul (Biquad.mul x y) z = Biquad.mul x (Biquad.mul y z)) ∧\n     (∀ x y : Biquad, Biquad.mul x y = Biquad.mul y x) ∧\n     (∀ x : Biquad, x ≠ Biquad.zero → ∃ y : Biquad, Biquad.mul x y = Biquad.one) ∧\n     (∀ (γ : Slot) (x y : Biquad),\n       galAct γ (Biquad.mul x y) = Biquad.mul (galAct γ x) (galAct γ y)) ∧\n     (∀ (γ δ : Slot) (x : Biquad), galAct (galMul γ δ) x = galAct γ (galAct δ x))) ∧\n    ((∀ p : Fin 4 × Idx4, IsInW1Gamma (w1Basis p)) ∧\n     (∀ w : W1Space, IsInW1Gamma w → ∃ c : Fin 4 × Idx4 → ℚ, w = w1LinComb c) ∧\n     (∀ c : Fin 4 × Idx4 → ℚ, w1LinComb c = (fun _ _ => Biquad.zero) → ∀ p, c p = 0)) ∧\n    (∀ (A : Type*) [CommRing A],\n      (∀ w : W0Space A, groupActW0 (fun _ => matOne) w = w) ∧\n      (∀ (g h : Slot → Mat4 A) (w : W0Space A),\n        groupActW0 (fun δ => matMul (g δ) (h δ)) w = groupActW0 g (groupActW0 h w)) ∧\n      (∀ g : Slot → Mat4 A, (∀ δ, det4 (g δ) = 1) →\n        ((∀ w : W0Space A, groupActW0 g w = w) ↔\n          ∃ lam : Slot → A,\n            (∀ δ i j, g δ i j = if i = j then lam δ else 0) ∧\n            (∀ δ, lam δ ^ 4 = 1) ∧\n            (∏ δ : Slot, lam δ) = 1))) ∧\n    ((∀ (X : Mat4 Biquad) (w : W0Space Biquad),\n        IsInW0Gamma w → IsInW0Gamma (dRhoW0 X w)) ∧\n     (∀ (X : Mat4 Biquad) (w : W1Space),\n        IsInW1Gamma w → IsInW1Gamma (dRhoW1 X w)) ∧\n     (∀ (X Y : Mat4 Biquad) (w : W0Space Biquad) (i : Idx4),\n        dRhoW0 (matBracketL X Y) w i =\n          Biquad.sub (dRhoW0 X (dRhoW0 Y w) i) (dRhoW0 Y (dRhoW0 X w) i)) ∧\n     (∀ (X Y : Mat4 Biquad) (w : W1Space) (γ : Slot) (i : Idx4),\n        dRhoW1 (matBracketL X Y) w γ i =\n          Biquad.sub (dRhoW1 X (dRhoW1 Y w) γ i) (dRhoW1 Y (dRhoW1 X w) γ i)) ∧\n     (∀ p : Fin 4 × Fin 15, matTraceL (lieGBasis p) = Biquad.zero) ∧\n     (∀ X : Mat4 Biquad, matTraceL X = Biquad.zero →\n        ∃ c : Fin 4 × Fin 15 → ℚ,\n          (∀ (w : W0Space Biquad) (i : Idx4),\n            dRhoW0 X w i = ∑ p : Fin 4 × Fin 15, Biquad.smulQ (c p) (dRhoW0 (lieGBasis p) w i)) ∧\n          (∀ (w : W1Space) (γ : Slot) (i : Idx4),\n            dRhoW1 X w γ i = ∑ p : Fin 4 × Fin 15, Biquad.smulQ (c p) (dRhoW1 (lieGBasis p) w γ i))) ∧\n     (∀ c : Fin 4 × Fin 15 → ℚ,\n        (∀ (w : W0Space Biquad), IsInW0Gamma w →\n          ∀ i : Idx4, (∑ p : Fin 4 × Fin 15, Biquad.smulQ (c p) (dRhoW0 (lieGBasis p) w i)) = Biquad.zero) →\n        ∀ p, c p = 0) ∧\n     (∀ c : Fin 4 × Fin 15 → ℚ,\n        (∀ (w : W1Space), IsInW1Gamma w →\n          ∀ (γ : Slot) (i : Idx4),\n            (∑ p : Fin 4 × Fin 15, Biquad.smulQ (c p) (dRhoW1 (lieGBasis p) w γ i)) = Biquad.zero) →\n        ∀ p, c p = 0))",
+  "solution": {
+    "problem_id": "mo-479617",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255485",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:12:59.228452+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:28:46Z"
+}

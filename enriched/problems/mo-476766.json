@@ -1,0 +1,36 @@
+{
+  "id": "mo-476766",
+  "title": "Algorithm to determine closedness of orbits?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/476766",
+  "module": "OMAStatements.S_mo_476766",
+  "file": "statements/mo-476766.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476766.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a reductive group $G$ acting on an affine variety $X$. It is known that for every $x\\in X$, we have $G.x\\subseteq\\overline{G.x}$ is open dense. Then $\\partial({G.x})\\subseteq X$ is a closed subvariety. We have\n$$\\partial(G.x)=\\emptyset\\iff G.x \\text{ is closed}. $$\n\nI want to know how can I get the ideal cutting out $\\partial({G.x})$, giving the action $G\\curvearrowright X$ and $x\\in X$.\n\nI expect an algorithm that I can program for easy examples. I have read the algorithm calculating ring of invariants, involving finding Gröbner bases of ideals. It would be great if anyone knows a similar algorithm.\n\nThe motivation is finding polystable points for the $G$-action.",
+  "lean": "theorem main :\n    -- Part 1: Elimination / graph ideal computes the orbit closure ideal ker(ψ) = I(G · x)\n    (∀ (K G R H T : Type) [Field K] [Group G]\n        [CommRing R] [Algebra K R] [CommRing H] [Algebra K H] [CommRing T] [Algebra K T]\n        (A : AlgAction K G R) (x : R →ₐ[K] K)\n        (psi : R →ₐ[K] H) (evalG : G → (H →ₐ[K] K))\n        (ι₁ : H →ₐ[K] T) (ι₂ : R →ₐ[K] T) (μ : T →ₐ[K] H),\n      (∀ u : H, μ (ι₁ u) = u) →\n      (∀ f : R, μ (ι₂ f) = psi f) →\n      (∀ (g : G) (f : R), evalG g (psi f) = ptAct A g x f) →\n      Ideal.comap ι₂.toRingHom (graphIdeal ι₁ ι₂ psi) = RingHom.ker psi.toRingHom ∧\n      ((∀ u : H, (∀ g : G, evalG g u = 0) → u = 0) →\n        RingHom.ker psi.toRingHom = vanishingIdeal (orbit A x) ∧\n        zeroLocus (RingHom.ker psi.toRingHom) = zariskiClosure (orbit A x)))\n    ∧\n    -- Part 2: Exact orbit boundary ideal J = I(G · x) + ⟨G · h⟩ and closedness criterion\n    (∀ (K G R : Type) [Field K] [Group G] [CommRing R] [Algebra K R]\n        (A : AlgAction K G R) (x : R →ₐ[K] K) (h : R),\n      (∃ g₀ : G, ptAct A g₀ x h ≠ 0) →\n      basicOpen h ∩ zariskiClosure (orbit A x) ⊆ orbit A x →\n      zeroLocus (boundaryIdeal A x h) = orbitBoundary A x ∧\n      (orbit A x = zariskiClosure (orbit A x) ↔ zeroLocus (K := K) (boundaryIdeal A x h) = ∅) ∧\n      ((1 : R) ∈ boundaryIdeal A x h → orbit A x = zariskiClosure (orbit A x)))\n    ∧\n    -- Part 3: Algorithmic finite generation of the boundary ideal via coaction coefficients\n    (∀ (K G R : Type) [Field K] [Group G] [CommRing R] [Algebra K R]\n        (A : AlgAction K G R) (x : R →ₐ[K] K) (h : R)\n        (m : ℕ) (c : Fin m → G → K) (f : Fin m → R),\n      (∃ g₀ : G, ptAct A g₀ x h ≠ 0) →\n      basicOpen h ∩ zariskiClosure (orbit A x) ⊆ orbit A x →\n      LinIndepFun c →\n      (∀ g : G, A.act g h = ∑ i : Fin m, c i g • f i) →\n      orbitIdeal A h = Ideal.span (Set.range f) ∧\n      coactionBoundaryIdeal (vanishingIdeal (orbit A x)) f = boundaryIdeal A x h ∧\n      zeroLocus (coactionBoundaryIdeal (vanishingIdeal (orbit A x)) f) = orbitBoundary A x)\n    ∧\n    -- Part 4: Worked verification on canonical reductive group actions 𝔾_m ↷ 𝔸² and SL₂ ↷ 𝔸²\n    ((∀ (K : Type) [Field K],\n        let I_clos : Ideal (MvPolynomial (Fin 2) K) :=\n          Ideal.span {MvPolynomial.X 0 * MvPolynomial.X 1 - 1}\n        let J_alg := coactionBoundaryIdeal I_clos ![MvPolynomial.X 0]\n        (1 : MvPolynomial (Fin 2) K) ∈ J_alg ∧\n        zeroLocus (K := K) J_alg = ∅ ∧\n        orbitBoundary (gmAct K) (pt2 1 1) = ∅ ∧\n        orbit (gmAct K) (pt2 1 1) = zariskiClosure (orbit (gmAct K) (pt2 1 1))) ∧\n     (∀ (K : Type) [Field K] [Infinite K],\n        let I_clos : Ideal (MvPolynomial (Fin 2) K) := Ideal.span {MvPolynomial.X 1}\n        let J_alg := coactionBoundaryIdeal I_clos ![MvPolynomial.X 0]\n        zeroLocus (K := K) J_alg = {pt2 0 0} ∧\n        orbitBoundary (gmAct K) (pt2 1 0) = {pt2 0 0} ∧\n        orbit (gmAct K) (pt2 1 0) ≠ zariskiClosure (orbit (gmAct K) (pt2 1 0))) ∧\n     (∀ (K : Type) [Field K] [Infinite K],",
+  "solution": {
+    "problem_id": "mo-476766",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255488",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:12:58.536892+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:29:11Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-87893",
+  "title": "Category of modules over a coPoisson-bialgebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/87893",
+  "module": "OMAStatements.S_mo_87893",
+  "file": "statements/mo-87893.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-87893.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a ground commutative ring $k$. A coPoisson-bialgebra is a bialgebra $H$ equipped with a linear mapping $\\pi:H \\rightarrow H \\otimes_k H$ s.t.\n\n• $\\pi$ is a coLie bracket\n\n• $\\pi$ is a coderivation\n\n• $\\pi(ab) = \\Delta(a)\\pi(b)+\\pi(a)\\Delta(b)$\n\nI'm mostly interested in the case of cocommutative $H$. For such $H$, coPoisson structure is morally an infinitesimal deformation away from cocommutativity (the structure needed for \"coquantization\" preserving bialgebra structure). Also, I'm mostly interested in the Hopf algebra case but this doesn't seem important for the question\n\nThe category of left modules over $H$ is a $k$-linear Abelian category (just because H is a $k$-algebra) equipped with a tensor product functor (due to the coproduct $\\Delta$ on H). For cocommutative $H$ the tensor product is symmetric. The question is:\n\n What additional structure(s) on this category are obtained from $\\pi$?\n\nEDIT: I think I figured out the answer in case $k$ is a field. In this case the tensor product functor is exact (rather than just right exact)\n\nIntroduce $h$ a formal parameter satisfying $h^2=0$. $\\pi$ defines a \"deformed\" coproduct on $H[h]$ given …",
+  "lean": "theorem main :\n    ∀ (k H : Type) [CommRing k] [Ring H] [Algebra k H] (B : CoPoissonBialgebra k H)\n      (X Y : Type)\n      [AddCommGroup X] [Module k X] [Module H X] [IsScalarTower k H X]\n      [AddCommGroup Y] [Module k Y] [Module H Y] [IsScalarTower k H Y],\n      ((deformedH B X Y).comp (deformedH B X Y) = 0) ∧\n      (Function.Injective (deformedIncl B X Y) ∧\n        Function.Surjective (deformedProj B X Y) ∧\n        LinearMap.range (deformedIncl B X Y) = LinearMap.ker (deformedProj B X Y) ∧\n        ∃ s : UndefTensor B X Y →ₗ[k] DeformedTensor B X Y,\n          ∀ u : UndefTensor B X Y, deformedProj B X Y (s u) = u) ∧\n      ((∃ s : UndefTensor B X Y →ₗ[H] DeformedTensor B X Y,\n          ∀ u : UndefTensor B X Y, deformedProj B X Y (s u) = u) ↔\n        ∃ σ : (X ⊗[k] Y) →ₗ[k] (X ⊗[k] Y),\n          ∀ (a : H) (u : X ⊗[k] Y),\n            actTensor (B.π a) u =\n              actTensor (B.Δ a) (σ u) - σ (actTensor (B.Δ a) u)) ∧\n      (∃ (pBaer : BaerSum B X Y →ₗ[H] UndefTensor B X Y)\n          (sBaer : UndefTensor B X Y →ₗ[H] BaerSum B X Y),\n        (∀ e : baerPullback B X Y, pBaer (Submodule.Quotient.mk e) = deformedProj B X Y e.1.1) ∧\n        (∀ u : UndefTensor B X Y, pBaer (sBaer u) = u))",
+  "solution": {
+    "problem_id": "mo-87893",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255476",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T21:12:54.571868+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:29:22Z"
+}

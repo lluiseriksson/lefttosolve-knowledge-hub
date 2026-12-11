@@ -1,0 +1,36 @@
+{
+  "id": "mo-499034",
+  "title": "Algebraic structure on q-derivations of a graded algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/499034",
+  "module": "OMAStatements.S_mo_499034",
+  "file": "statements/mo-499034.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a commutative algebra equipped with a $\\mathbf{Z}$ grading, which we can choose to intepret as an action of the algebraic group $\\mathbf{G}_m$. Let us write $\\mathcal{O}(\\mathbf{G}_m)=k[q,1/q]$. Then there is a bimodule structure on $A[q,1/q]$ defined so that $a*b(q)*c:=ab(q)cq^{w(c)}$, where $w(c)$ is the weight of $c$.\n\nGeometrically we might think of $A$ as $\\mathcal{O}(X)$ and the bimodule structure as induced from the morphism $\\mathbf{G}_m\\times X\\xrightarrow{\\pi_2\\times\\operatorname{act}} X\\times X$.\n\nDefinition. A $q$-derivation is a morphism $d:A\\rightarrow A[q,1/q]$ so that we have the relation $d(ab)=ad(b)+d(a)bq^{w(b)}.$ Equivalently it is a Hochschild $1$-cocycle $A\\rightarrow A[q,1/q]$, where $A[q,1/q]$ is given the above bimodule structure. If $M$ is a general $A$-module then we have a notion of a $q$-derivation $A\\rightarrow M[q,1/q]$ defined essentially identically.\n\nExample. There is $q$-deformed version of the Euler derivation, $\\nu:a\\mapsto w(a)a$, defined by $$^{q}\\nu:a\\mapsto [w(a)]_q a$$ where $[n]_q$ is the quantum integer associated to $n$.\n\nQuestion. What is the natural structure on $q$-derivations? Of course the fiber at $q=1$ recovers the …",
+  "lean": "theorem main :\n    -- Part 1: Hochschild 1-cocycle characterization & q-Euler derivation\n    (∀ {k : Type u} [CommRing k] (A : ZGradedCommAlg k),\n      (∀ (r : Int) (d : HochCochain A 0),\n        A.IsQDeriv r (fun a => d.fn (fun _ => a)) ↔ ∀ v, hochDiffFn A r d v = Laurent.zero) ∧\n      (∃ hlin : A.IsKLinear A.qEuler,\n        A.IsQDeriv 1 A.qEuler ∧ A.IsGmEquiv1 A.qEuler hlin ∧\n        (∀ a, Laurent.ev1 (A.qEuler a) = A.classicalEuler a) ∧\n        A.IsClassicalDeriv A.classicalEuler)) ∧\n    -- Part 2: Obstruction to ordinary Lie algebra on single-twist q-derivations on ℤ[x]\n    (∃ (d₁ : IntPoly.gradedAlg.A → Laurent IntPoly.gradedAlg.A)\n       (h₁ : IntPoly.gradedAlg.IsQDeriv 1 d₁)\n       (h₂ : IntPoly.gradedAlg.IsQDeriv 1 IntPoly.gradedAlg.qEuler),\n      ¬ IntPoly.gradedAlg.IsQDeriv 1 (fun a =>\n        Laurent.sub\n          (IntPoly.gradedAlg.ext1 d₁ h₁.1.1 (IntPoly.gradedAlg.map_zero_of_add.down d₁ h₁.1.1)\n            (IntPoly.gradedAlg.qEuler a))\n          (IntPoly.gradedAlg.ext1 IntPoly.gradedAlg.qEuler h₂.1.1\n            (IntPoly.gradedAlg.map_zero_of_add.down IntPoly.gradedAlg.qEuler h₂.1.1)\n            (d₁ a)))) ∧\n    -- Part 3: Hom-Lie algebra structure on single-twist cyclic q-derivation submodules\n    (∀ {k : Type u} [CommRing k] (A : ZGradedCommAlg k) (m : Int)\n       (D : A.A → Laurent A.A) (hD : A.IsQDeriv 1 D)\n       (hD0 : D 0 = Laurent.zero)\n       (hD_wt : ∀ f, A.sigma 1 (A.ext1 D hD.1.1 hD0 f) =\n         Laurent.mul (Laurent.qPow m) (A.ext1 D hD.1.1 hD0 (A.sigma 1 f))),\n      ∃ (HL : HomLieAlgebra.{u}) (hL : HL.L = Laurent A.A),\n        (∀ f : Laurent A.A, A.IsQDeriv 1 (fun a => Laurent.mul f (D a))) ∧\n        (∀ f g : Laurent A.A,\n          HL.bracket (hL ▸ f) (hL ▸ g) =\n            hL ▸ Laurent.sub (Laurent.mul f (A.ext1 D hD.1.1 hD0 g))\n              (Laurent.mul g (A.ext1 D hD.1.1 hD0 f))) ∧\n        (∀ f : Laurent A.A,\n          HL.twist (hL ▸ f) =\n            hL ▸ Laurent.add f (Laurent.mul (Laurent.qPow m) (A.sigma 1 f))) ∧\n        (∀ f g : Laurent A.A,\n          Laurent.ev1 (hL.symm ▸ HL.bracket (hL ▸ f) (hL ▸ g)) =\n            Laurent.ev1 f * Laurent.ev1 (D (Laurent.ev1 g)) -\n              Laurent.ev1 g * Laurent.ev1 (D (Laurent.ev1 f)))) ∧\n    -- Part 4: ℤ-twist-graded Gerstenhaber DG-Lie algebra on C^*_eq(A, M_•)\n    (∀ {k : Type u} [CommRing k] (A : ZGradedCommAlg k),\n      ∃ (br : ∀ {r s : Int} {p t : Nat},\n          EquivHochCochain A r p → EquivHochCochain A s t → EquivHochCochain A (r + s) (p + t))\n        (diff : ∀ {r : Int} {p : Nat},\n          EquivHochCochain A r p → EquivHochCochain A r (p + 1)),\n        -- Differential agrees with hochDiffFn\n        (∀ {r : Int} {p : Nat} (f : EquivHochCochain A r p) v,\n          (diff f).cochain.fn v = hochDiffFn A r f.cochain v) ∧\n        -- Graded skew-symmetry\n        (∀ {r s : Int} {p t : Nat} (f : EquivHochCochain A r p) (g : EquivHochCochain A s t)\n          (v : Fin (p + t + 1) → A.A),\n          (br g f).cochain.fn (fun i => v ⟨i.val, by omega⟩) =\n            Laurent",
+  "solution": {
+    "problem_id": "mo-499034",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255495",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T21:12:59.70309+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:28:43Z"
+}

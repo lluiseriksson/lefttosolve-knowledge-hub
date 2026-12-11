@@ -1,0 +1,36 @@
+{
+  "id": "mo-84807",
+  "title": "About a General Definition of Profunctor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/84807",
+  "module": "OMAStatements.S_mo_84807",
+  "file": "statements/mo-84807.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-84807.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given categories $\\mathcal{A},\\ \\mathcal{B}$ let $\\mathcal{A}^{<}:=Fun(\\mathcal{A}, Set)$ the category of copresheaves on $\\mathcal{A}$, let $\\mathcal{A}^{>}:=(\\mathcal{A}^{op})^{<}$ the category of presheaves on $\\mathcal{A}$.\n\nLet $coCont.Fun(\\mathcal{A}, \\mathcal{B})$ the category of colimit preserving functors (and natural transformations). \n\nGiven the categories $\\mathcal{A},\\ \\mathcal{B}$, (small for simplicity) a profunctor $P: \\mathcal{A}\\dashrightarrow \\mathcal{B}$ is (defined as) as an object \nof $(\\mathcal{A}^{op}\\times$$\\mathcal{B})^{<}$.\n\nWe have the isomorphisms:\n\n$(\\mathcal{A}^{op}\\times \\mathcal{B})^<\\cong (Fun({A}^{op}, \\mathcal{B}^<)\\cong \n(coCont.Fun({A}^<, \\mathcal{B}^<)$\n\nwhere the first isomorphism is the elementary trasposte, the second one is the left Kan extension by the yoneda contravariant $h^-: \\mathcal{A}^{op}\\to $$\\mathcal{A}^{<}$. Then we can view the profunctor $P$ as a (cocontinuous) functor $\\widetilde{P}: {A}^{<}\\to \\mathcal{B}^{<}$, and given another profunctor $Q: \\mathcal{B}\\dashrightarrow \\mathcal{C}$ the composition $Q\\otimes P$ (I use the left convenction) correspond to the functor composition $\\widetilde{Q}\\circ $$ \\widetilde{P}$ .\nQuite …",
+  "lean": "theorem main :\n    -- Part 1: Classical Set-based profunctor equivalences and composition compatibility\n    (∀ (A B : SmallCat.{u}),\n      Function.Bijective (@curryProf A B) ∧\n      (∀ P Q : Profunctor A B, Function.Bijective (@curryProfHom A B P Q)) ∧\n      (∃ (Φ : Profunctor A B → CopshFunctor A B)\n         (Φ_map : ∀ {P Q : Profunctor A B}, ProfHom P Q → CopshNatTrans (Φ P) (Φ Q)),\n        (∀ P : Profunctor A B, IsLeftKanOf P (Φ P)) ∧\n        (∀ (L : CopshFunctor A B), IsCocontinuous L →\n          Nonempty (CopshNatIso (Φ (evalYonedaSet L)) L)) ∧\n        (∀ (P Q : Profunctor A B), Function.Bijective (@Φ_map P Q)) ∧\n        (∀ (C : SmallCat.{u}) (ΦBC : Profunctor B C → CopshFunctor B C)\n           (ΦAC : Profunctor A C → CopshFunctor A C),\n          (∀ Q : Profunctor B C, IsLeftKanOf Q (ΦBC Q)) →\n          (∀ R : Profunctor A C, IsLeftKanOf R (ΦAC R)) →\n          ∀ (P : Profunctor A B) (Q : Profunctor B C),\n            Nonempty (CopshNatIso (ΦAC (profComp Q P)) (CopshFunctor.comp (Φ P) (ΦBC Q)))))) ∧\n    -- Part 2: Obstruction for external cocontinuous functors in E = Set × Set (A = B = 1)\n    (∃ F : SetProdFunctor.{u},\n      IsSetProdLeftAdjoint F ∧ ∀ P : Type u × Type u, IsEmpty (SetProdNatIso F (setProdTensor P))) ∧\n    -- Part 3: General internal profunctors in any BaseCat E (including every elementary topos)\n    (∀ (E : BaseCat.{u}) (A B : InternalCat E),\n      Function.Bijective (@internalProfToOpDiag E A B) ∧\n      (∃ (Φ : InternalProf E A B → IndexedCoCont E A B)\n         (Φ_map : ∀ {P Q : InternalProf E A B}, InternalProfHom P Q → IndexedNatTrans (Φ P) (Φ Q))\n         (Ψ : IndexedCoCont E A B → InternalProf E A B),\n        (∀ P : InternalProf E A B,\n          Nonempty (InternalProfIso (Ψ (Φ P)) P)) ∧\n        (∀ F : IndexedCoCont E A B,\n          Nonempty (IndexedNatIso (Φ (Ψ F)) F)) ∧\n        (∀ P Q : InternalProf E A B, Function.Bijective (@Φ_map P Q)) ∧\n        (∀ (F : IndexedCoCont E A B),\n          (Ψ F).val = (F.obj A.obj (genericYoneda E A)).copsh.val ∧\n          HEq (Ψ F).s (F.obj A.obj (genericYoneda E A)).idx ∧\n          HEq (Ψ F).t (F.obj A.obj (genericYoneda E A)).copsh.proj)))",
+  "solution": {
+    "problem_id": "mo-84807",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255517",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T21:19:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:28:33Z"
+}
