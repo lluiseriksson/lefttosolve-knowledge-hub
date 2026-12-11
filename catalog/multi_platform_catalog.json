@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T20:54:54Z",
-  "cycle": 130,
+  "updated_utc": "2026-12-11T21:30:41Z",
+  "cycle": 131,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,91 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2555,
-        "projects": 1910
+        "results": 2556,
+        "projects": 1911
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000061",
+          "title": "Pure Singularity of the Euler Totient Ratio Distribution (Erdős Problem #50)",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "ChironTheCentaur/rh-lab-erdos50",
+          "trust": "high",
+          "published_at": "2026-12-11T21:22:16Z",
+          "abstract": "Complete Lean 4 / Mathlib formalization of Erdős's theorem that the Schoenberg asymptotic distribution function f(c) = lim_{N→∞} (1/N) |{n < N : φ(n) < c n}| is purely singular on [0, 1]: it is continuous on [0, 1] and its derivative within [0, 1] vanishes Lebesgue almost everywh",
+          "theorem_names": [
+            "Erdos50.erdos_50_singular"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "euler"
+          ],
+          "matched_repos": [
+            "erdos-107-happy-ending-chirotope-barriers",
+            "qft-snf-euler-optimality-dyson-beta-quaternionic-exterior",
+            "residual-derivative-windowed-lsi-v2",
+            "erdos-1056-factorial-congruences",
+            "jsp-000853-set-mappings",
+            "schoenberg-bures-projective-snowflaking-collapse"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-04-000078",
+          "title": "Optimal Four-Site Spectral Gap Threshold for Frustration-Free Spin Rings and Non-Regular Lattice Bounds",
+          "arxiv_cats": [
+            "math-ph",
+            "cond-mat.str-el",
+            "quant-ph"
+          ],
+          "repository": "mathdiscoveries/optimal-frustration-free-gap-thresholds",
+          "trust": "high",
+          "published_at": "2026-12-11T20:55:19Z",
+          "abstract": "For frustration-free projection Hamiltonians, Lean 4 and Mathlib prove 28 compared theorems across seven analytical results with zero external compute certificates: a translation-free four-site periodic ring decomposition for m >= 5 (positive semidefinite when projections commute",
+          "theorem_names": [
+            "FrustrationFreeGaps.periodic_ring_decomposition_eq",
+            "FrustrationFreeGaps.periodic_ring_decomposition_loewnerGe",
+            "FrustrationFreeGaps.periodic_ring_decomposition_five",
+            "FrustrationFreeGaps.periodic_ring_four_wrap_identity",
+            "FrustrationFreeGaps.periodic_ring_four_heisenberg_not_loewnerGe",
+            "FrustrationFreeGaps.fourSiteRationalCoeff_le_sharp"
+          ],
+          "domains": [
+            "yang_mills_lattice_qft",
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "collatz",
+            "graph",
+            "positive semidefinite",
+            "ring",
+            "spectral",
+            "spectral gap"
+          ],
+          "matched_repos": [
+            "plucker-grassmannian-exterior-square-two-qubit-magic",
+            "erdos-222-two-squares-gap-barriers",
+            "spin-product-ising-spectral-law-frustration-collapse",
+            "covering-spectral-gap-dichotomy",
+            "d4-ym-reflection-positivity-static-quark-potential-and-mass-gap",
+            "lovasz-theta-triangle-free-thresholds"
+          ],
+          "top_repo_score": 17,
+          "priority_score": 140
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000060",
@@ -1413,89 +1494,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000022",
-          "title": "Poisson bounds for marked matchings and the optimal retained mass",
-          "arxiv_cats": [
-            "math.PR",
-            "math.CO"
-          ],
-          "repository": "jtraverso/poisson-matchings",
-          "trust": "high",
-          "published_at": "2026-12-11T07:49:16Z",
-          "abstract": "Formal companion to the preprint, restricted to the 32 declarations of its Appendix A table. Conventions: K_{2r} has vertex set Fin r × Fin 2 and edges are two-element vertex sets; a perfect matching is a partition into r edges; the uniform perfect matching is the row partition o",
-          "theorem_names": [
-            "PoissonRoute.equipartition_pushforward_uniform",
-            "PoissonMatching.weighted_clique_bound",
-            "PoissonRoute.attain_profile",
-            "PoissonRoute.perfect_pairing_poisson_iff_no_marked_perfect",
-            "PoissonRoute.odd_exact_rounding",
-            "PoissonRoute.weighted_positive_test"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "clique",
-            "polynomial",
-            "rack",
-            "ring"
-          ],
-          "matched_repos": [
-            "iterated-sum-product-dimension-v2",
-            "all-r-bollobas-nikiforov-mehler",
-            "komlos-weighted-epigraph-lift",
-            "lovasz-theta-triangle-free-thresholds",
-            "quantum-max-d-cut-breaking-two-thirds",
-            "affine-subspace-odd-half-barrier"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000021",
-          "title": "StaircaseTwoCore: Exact Littlewood 2-Core Reachability of Parity-Split Young Diagrams and Power-of-Two Four-Quarter Mergers",
-          "arxiv_cats": [
-            "math.CO",
-            "cs.DS",
-            "cs.DM"
-          ],
-          "repository": "totomanov/sortforge",
-          "trust": "high",
-          "published_at": "2026-12-11T07:31:45Z",
-          "abstract": "Pure core Lean 4.35.0 formalization (zero external dependencies, zero sorry, zero native_decide) characterizing the exact quadrant zero-count geometry of parity-split binary Young diagrams via Littlewood 2-cores and establishing existence of standard comparator networks on 4 * d^",
-          "theorem_names": [
-            "StaircaseTwoCore.youngQuarterSplit_parityCorner",
-            "StaircaseTwoCore.youngQuarterSplit_diagBound",
-            "StaircaseTwoCore.youngQuarterSplit_linearCorner",
-            "StaircaseTwoCore.youngQuarterSplit_reachable_iff",
-            "StaircaseTwoCore.exists_pruned_young2d_even",
-            "StaircaseTwoCore.exists_pruned_young2d_odd"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "hall",
-            "littlewood",
-            "ring"
-          ],
-          "matched_repos": [
-            "affine-subspace-even-quadratic",
-            "turan-parity-cone",
-            "special-function-complete-monotonicity-geometry",
-            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
-            "hypercube-two-parity-conjecture",
-            "quantum-cloning-estimation-geometry"
-          ],
-          "top_repo_score": 14,
-          "priority_score": 110
         }
       ]
     },
