@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1910.11723",
+  "title": "The Racah algebra and $\\mathfrak{sl}_n$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1910.11723",
+  "module": "OMAStatements.S_arxiv_1910_11723",
+  "file": "statements/arxiv-1910.11723.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1910.11723.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture the existence of an embedding of the Racah algebra into the universal enveloping algebra of $\\mathfrak{sl}_n$.\n\nWe conjecture the existence of an embedding of the Racah algebra into the universal enveloping algebra of $\\mathfrak{sl}_n$. Evidence of this conjecture is offered by realizing both algebras using differential operators and giving an embedding in this realization.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (k : ℝ) (A B : Finset (Fin (n - 1))) (α : Fin (n - 1))\n      (f : MvPolynomial (Fin (n - 1)) ℝ),\n      uSum B * Eop k (pderiv α f) - pderiv α (uSum B * Eop k f) =\n          -(uSum B * pderiv α f) - C (delta α B) * Eop k f ∧\n        uSum A * pderiv α f - pderiv α (uSum A * f) = -(C (delta α A) * f)",
+  "solution": {
+    "problem_id": "arxiv-1910.11723",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209600",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-09T00:35:05.241703+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:40:33Z"
+}

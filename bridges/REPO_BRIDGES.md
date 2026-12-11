@@ -1,9 +1,16 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-11T15:29:08Z` (Cycle #678). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-11T15:41:45Z` (Cycle #679). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (8844 enriched items)
+## Domain: `algebra_complexity_coding_info` (8853 enriched items)
 
+- **`wpc-vp-vs-vnp.R2.H1`** (`step` / `proof`, 2026-12-11) — Step H1 of VP versus VNP (Valiant's conjecture)
+  - Repos: `lean-transfer-matrix`, `orth-matrix-rep-phase-transition`, `d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix`, `matrix-isoperimetry-block-zeno-v2` | Detail: `enriched/problems/wpc-vp-vs-vnp.R2.H1.json`
+- **`mse-5133875.R2.H1`** (`step` / `proof`, 2026-12-11) — Step H1 of Signs of polynomials in $e$ and $\pi$
+  - Repos: `acyclic-index-c55`, `airr-science-index`, `erdos-1056-factorial-congruences`, `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse` | Detail: `enriched/problems/mse-5133875.R2.H1.json`
+- **`mse-3043380`** (`pending` / `disproof`, 2026-12-11) — Is there a substitution which transforms every Fermat curve into an elliptic curve?
+  - Repos: `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `quantum-cloning-estimation-geometry`, `extremal-polynomial-approximation-geometry` | Detail: `enriched/problems/mse-3043380.json`
+  - Lean: `theorem main :     ∀ n : ℕ, 3 ≤ n →       ∃ (A B : ℝ) (Pa Qa Pb Qb : MvPolynomial (Fin 2) ℝ),         4 * A ^ 3 + 27 * B ^ 2 ≠ 0 ∧         (∀ x y : ℝ, x ^ n + y ^ n = 1 →          `
 - **`mo-196155`** (`pending` / `disproof`, 2026-12-11) — A question on metric characterization of approximation property
   - Repos: `extremal-polynomial-approximation-geometry`, `all-cut-bosonic-ppt-balls-radical-law`, `all-r-bollobas-nikiforov-mehler`, `all-r-lorentz-kkt-hamming-turan` | Detail: `enriched/problems/mo-196155.json`
   - Lean: `theorem main :     ∀ (𝕜 : Type u) [RCLike 𝕜] (X : Type v)       [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X],     HasApproximationProperty 𝕜 X ↔       ∀ (ε : ℝ), 0 < `
@@ -54,19 +61,16 @@ Updated `2026-12-11T15:29:08Z` (Cycle #678). Each entry includes the Lean 4 theo
 - **`mo-96576`** (`pending` / `disproof`, 2026-12-11) — Equidecomposable graphs, unimodality and asymptotics
   - Repos: `quantum-max-d-cut-breaking-two-thirds`, `all-cut-bosonic-ppt-balls-radical-law`, `all-r-bollobas-nikiforov-mehler`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Detail: `enriched/problems/mo-96576.json`
   - Lean: `theorem main : ∀ n : ℕ, ∃ k : ℕ, k ≤ n.choose 2 ∧     MonotoneOn (f n) (Set.Icc 0 k) ∧ AntitoneOn (f n) (Set.Icc k (n.choose 2))`
-- **`oeis-a181487`** (`pending` / `proof`, 2026-12-11) — A181487: Numbers k such that Sum_{d|k, d<k, d not occurring before} d > k.
-  - Repos: `iterated-sum-product-dimension-v2`, `antidistinguishability-asymptotic-law`, `direct-sum-spectral-fanout-memory-v2`, `jsp-000853-set-mappings` | Detail: `enriched/problems/oeis-a181487.json`
-  - Lean: `theorem main :     ∀ T : Set ℕ, IsSAbundantSet T →       ∃ δ : ℝ, Filter.Tendsto (fun x : ℕ => (Set.ncard {k : ℕ | k ≤ x ∧ k ∈ T} : ℝ) / x)         Filter.atTop (nhds δ)`
-  - **Open reduction steps remaining (1):** `oeis-a181487.R1.H2`
-- **`mo-334712`** (`pending` / `proof`, 2026-12-11) — Can the effective topos be seen as symmetric monoidal?
-  - Repos: `jrs-antidistinguishability-all-n`, `all-h-additive-bases-subordinator`, `exact-bosonic-ppt-ball-sld-cartesian-frobenius`, `spherical-khintchine-all-d` | Detail: `enriched/problems/mo-334712.json`
-  - Lean: `theorem main : ∀ (C : Type u) [Category.{v} C] [HasPullbacks C] [HasTerminal C], ∃ (m : CartesianMonoidalCategory C), @Nonempty (@SymmetricCategory C _ m.toMonoidalCategory)`
-- **`mo-447876`** (`pending` / `proof`, 2026-12-11) — Additional symmetries in Theta-like function
-  - Repos: `all-r-bollobas-nikiforov-mehler`, `action-memory-diamond-passive-networks-v2`, `all-cut-bosonic-ppt-balls-radical-law`, `all-r-lorentz-kkt-hamming-turan` | Detail: `enriched/problems/mo-447876.json`
-  - Lean: `theorem main : ∀ z τ : ℂ, 0 < z.im → 0 < τ.im →     theta z τ = theta τ z ∧     theta (-(starRingEnd ℂ) z) τ = theta z τ ∧     theta z (-(starRingEnd ℂ) τ) = theta z τ ∧     theta `
 
-## Domain: `analytic_number_theory_arithmetic` (5150 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (5155 enriched items)
 
+- **`wpc-vp-vs-vnp.R2.H1`** (`step` / `proof`, 2026-12-11) — Step H1 of VP versus VNP (Valiant's conjecture)
+  - Repos: `lean-transfer-matrix`, `orth-matrix-rep-phase-transition`, `d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix`, `matrix-isoperimetry-block-zeno-v2` | Detail: `enriched/problems/wpc-vp-vs-vnp.R2.H1.json`
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3.R1.H1.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-11) — Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3.R1.H1.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3.R1.H1.R1.H2.R1.H2.json`
+- **`mse-3043380`** (`pending` / `disproof`, 2026-12-11) — Is there a substitution which transforms every Fermat curve into an elliptic curve?
+  - Repos: `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `quantum-cloning-estimation-geometry`, `extremal-polynomial-approximation-geometry` | Detail: `enriched/problems/mse-3043380.json`
+  - Lean: `theorem main :     ∀ n : ℕ, 3 ≤ n →       ∃ (A B : ℝ) (Pa Qa Pb Qb : MvPolynomial (Fin 2) ℝ),         4 * A ^ 3 + 27 * B ^ 2 ≠ 0 ∧         (∀ x y : ℝ, x ^ n + y ^ n = 1 →          `
 - **`mo-188376`** (`pending` / `disproof`, 2026-12-11) — Is the isomorphism between $BMO/\mathbb{R}$ and $(H^1(\mathbb{R}^n))^{\star}$ isometric?
   - Repos: `noncommutative-trace-operator-mean-geometry`, `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse`, `all-r-lorentz-kkt-hamming-turan`, `grassmannian-spherical-4designs-exterior-non-hadamard` | Detail: `enriched/problems/mo-188376.json`
   - Lean: `theorem main :     ∀ (n : ℕ), 0 < n → ∀ p : ℝ, 1 < p →       ∃ T : BMO n → HardyDual n p,         Function.Surjective T ∧         (∀ b d, T b = T d ↔ SameBMOClass b d) ∧         (∀`
@@ -114,18 +118,11 @@ Updated `2026-12-11T15:29:08Z` (Cycle #678). Each entry includes the Lean 4 theo
 - **`mo-497559`** (`pending` / `proof`, 2026-12-11) — Convergence question on quadratic variation
   - Repos: `quantum-k-subcritical-convergence`, `fejer-euler-bohr-agler`, `quantum-grassmannian-universal-k-convergence-and-crossover`, `turan-power-sum-c42` | Detail: `enriched/problems/mo-497559.json`
   - Lean: `theorem main :     (∀ t, Real.sin (t / 2) ≠ 0 →       Tendsto (fun k => fejer k t) atTop (nhds 0)) ∧     (∀ t, Real.sin (t / 2) = 0 →       Tendsto (fun k => fejer k t) atTop atTop`
-- **`mo-196264`** (`pending` / `proof`, 2026-12-11) — Constant group scheme and torsors
-  - Repos: `noncommutative-trace-operator-mean-geometry`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `algebraic-entropy-gauge-cmi-v2`, `complex-seidel-congruence-classes` | Detail: `enriched/problems/mo-196264.json`
-  - Lean: `theorem main : ∀ {G : Type u} [CommGroup G] {T : Type v} [MulAction G T]     {Γ : Type w} [Group Γ] [MulAction Γ T] [SMulCommClass Γ G T]     (hT : ∀ y z : T, ∃! g : G, g • y = z),`
-- **`mo-265818`** (`pending` / `proof`, 2026-12-11) — Atlas of finite groups, Character table of automorphism group of sporadic group
-  - Repos: `cyclotomic-galois-equiangular-lines`, `jrs-antidistinguishability-all-n`, `lattice-gauge-block-coercivity-v2`, `odd-approximate-hadamard-lfunc` | Detail: `enriched/problems/mo-265818.json`
-  - Lean: `theorem main : ∀ (E : Type*) [Group E] [Finite E] (G : Subgroup E), G.index = 2 →     outerColumns G = (Set.range (ConjClasses.map G.subtype))ᶜ ∧     ∀ x : E, Odd (orderOf x) →    `
-- **`mo-110023`** (`pending` / `proof`, 2026-12-11) — Level lowering for weight 1 forms
-  - Repos: `cartier-laurent-residue-certificates-v2`, `cyclotomic-galois-equiangular-lines`, `lean-transfer-matrix`, `orth-matrix-rep-phase-transition` | Detail: `enriched/problems/mo-110023.json`
-  - Lean: `theorem main :     ∀ {p : ℕ} [Fact p.Prime], 5 < p →       ∀ (N q : ℕ), ¬ p ∣ N → q.Prime → q ∣ N →       ∀ (χ : DirichletCharacter ℂ N) (f : WeightOneCuspForm N),       ∀ (ρ : Abs`
 
-## Domain: `erdos_combinatorics_graphs` (3572 enriched items)
+## Domain: `erdos_combinatorics_graphs` (3573 enriched items)
 
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3.R1.H1.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-11) — Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3.R1.H1.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3.R1.H1.R1.H2.R1.H2.json`
 - **`mo-443137`** (`pending` / `proof`, 2026-12-11) — On fractional parts and Behrend’s construction
   - Repos: `jrs-antidistinguishability-all-n`, `all-r-bollobas-nikiforov-mehler`, `quantum-max-d-cut-hook`, `all-r-lorentz-kkt-hamming-turan` | Detail: `enriched/problems/mo-443137.json`
   - Lean: `theorem main :     ∃ c : ℝ, 0 < c ∧ ∀ N : ℕ, 1 ≤ N →       sigma N ≤ (N : ℝ) * Real.exp (-c * Real.sqrt (Real.log N))`
@@ -176,10 +173,8 @@ Updated `2026-12-11T15:29:08Z` (Cycle #678). Each entry includes the Lean 4 theo
 - **`mo-427329`** (`pending` / `proof`, 2026-12-11) — A regularity type question in integral geometry
   - Repos: `convex-body-affine-volume-geometry`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `erdos-723-projective-plane-kernels`, `exact-projective-incidence-triangle-centers-conic-geometry` | Detail: `enriched/problems/mo-427329.json`
   - Lean: `theorem main : ∀ (f : ℝ × ℝ → ℝ),     ContDiff ℝ ⊤ f →     (∀ m b, Integrable (fun t => f (graphOverX m b t))) →     (∀ m b, Integrable (fun t => f (graphOverY m b t))) →     (∀ p,`
-- **`Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R2.H2`** (`step` / `proof`, 2026-12-11) — Step H2 of Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2
-  - Repos: `erdos-128-one-fortieth`, `erdos-lovasz-tihany-4-4-alpha-3-lean4`, `erdos-lovasz-tihany-4-5-alpha-3-lean4`, `all-r-bollobas-nikiforov-mehler` | Detail: `enriched/problems/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R2.H2.json`
 
-## Domain: `general` (3178 enriched items)
+## Domain: `general` (3185 enriched items)
 
 - **`ScholzConjecture.scholz_conjecture.R3.H1`** (`step` / `proof`, 2026-12-11) — Step H1 of Scholz conjecture on addition chains
   - Repos: `jacobi-beta-exact-log-sobolev` | Detail: `enriched/problems/ScholzConjecture.scholz_conjecture.R3.H1.json`
@@ -240,8 +235,10 @@ Updated `2026-12-11T15:29:08Z` (Cycle #678). Each entry includes the Lean 4 theo
 - **`oeis-a030547.R1.H1`** (`step` / `proof`, 2026-12-11) — Step H1 of A030547: Number of terms (including the initial term) needed to reach a palindrome when the Reverse Then Add! map (x -> x + (x-with-digits-
   - Repos: `exact-reverse-cauchy-schwarz-kantorovich-kms-stolarsky-geometry`, `reverse-brunn-minkowski-c70`, `slicing-reverse-brunn-minkowski` | Detail: `enriched/problems/oeis-a030547.R1.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (5126 enriched items)
+## Domain: `spectral_matrix_operator_pde` (5129 enriched items)
 
+- **`wpc-vp-vs-vnp.R2.H1`** (`step` / `proof`, 2026-12-11) — Step H1 of VP versus VNP (Valiant's conjecture)
+  - Repos: `lean-transfer-matrix`, `orth-matrix-rep-phase-transition`, `d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix`, `matrix-isoperimetry-block-zeno-v2` | Detail: `enriched/problems/wpc-vp-vs-vnp.R2.H1.json`
 - **`mo-196155`** (`pending` / `disproof`, 2026-12-11) — A question on metric characterization of approximation property
   - Repos: `extremal-polynomial-approximation-geometry`, `all-cut-bosonic-ppt-balls-radical-law`, `all-r-bollobas-nikiforov-mehler`, `all-r-lorentz-kkt-hamming-turan` | Detail: `enriched/problems/mo-196155.json`
   - Lean: `theorem main :     ∀ (𝕜 : Type u) [RCLike 𝕜] (X : Type v)       [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X],     HasApproximationProperty 𝕜 X ↔       ∀ (ε : ℝ), 0 < `
@@ -299,9 +296,6 @@ Updated `2026-12-11T15:29:08Z` (Cycle #678). Each entry includes the Lean 4 theo
 - **`mo-235774`** (`pending` / `proof`, 2026-12-11) — Is there a relation between the Hessian matrix and the structure Tensor?
   - Repos: `noncommutative-trace-operator-mean-geometry`, `orth-matrix-rep-phase-transition`, `orthogonal-spectral-fanout-memory-v2`, `partial-hadamard-quadratic-c23c` | Detail: `enriched/problems/mo-235774.json`
   - Lean: `theorem main :     (∃ f g : ℝ × ℝ → ℝ, ContDiff ℝ ⊤ f ∧ ContDiff ℝ ⊤ g ∧       (∀ x, structureTensor f x = structureTensor g x) ∧       (hessian f 0).trace ≠ (hessian g 0).trace) ∧`
-- **`mo-412501`** (`pending` / `proof`, 2026-12-11) — Splitting of induced module
-  - Repos: `algebraic-entropy-gauge-cmi-v2`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/mo-412501.json`
-  - Lean: `theorem main :     Function.Surjective evaluate ∧     (∀ a b s, evaluate (sectionAction a b s) = fiberAction a b (evaluate s)) ∧     ¬ ∃ f : (ℂ × ℂ) → Polynomial ℂ × Polynomial ℂ, `
 
 ## Domain: `yang_mills_lattice_qft` (736 enriched items)
 

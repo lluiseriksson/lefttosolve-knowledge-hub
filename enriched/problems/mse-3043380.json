@@ -1,0 +1,37 @@
+{
+  "id": "mse-3043380",
+  "title": "Is there a substitution which transforms every Fermat curve into an elliptic curve?",
+  "source": "Mathematics Stack Exchange (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 50,
+  "fame": 22,
+  "points": 35,
+  "ref": "https://math.stackexchange.com/questions/3043380/is-there-a-substitution-which-transforms-every-fermat-curve-into-an-elliptic-cur",
+  "module": "OMAStatements.S_mse_3043380",
+  "file": "statements/mse-3043380.lean",
+  "line": 0,
+  "proofFile": "proofs/mse-3043380.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Fermat Curve of degree $n$ is the set of solutions to $x^n+y^n=z^n$, $x,y,z\\in \\mathbb R$. In this question, the OP provides a substitution which relates a Fermat Curve of degree $n=3,4$ to two different elliptic curves. To transform the Fermat Curve of degree $3$, the substitutions\n$$ a=\\frac{12z}{x+y},\\quad b=\\frac{36(x-y)}{x+y} $$\nproduce $b^2=a^3-432$, an elliptic curve. Similarly for the Fermat Curve of degree $4$, the substitutions\n$$ a=\\frac{2(y^2+z^2)}{x^2},\\quad b=\\frac{4y(y^2+z^2)}{x^3} $$\ngive $b^2=a^3-4a$. However, the substitutions used are not at all obvious, which leads me to wonder,\n\n Is there a similar substitution which can relate a Fermat curve of arbitrary degree to an elliptic curve?\n\nHow can we even begin to prove this? I suspect the proof or disproof of this statement will be way above my level; I truly have no clue where to begin. Can someone help out? If this is somehow an open problem, then any links to literature is also appreciated!\n\nEdit: This question has been asked and answered on MO. (Yay!)",
+  "lean": "theorem main :\n    ∀ n : ℕ, 3 ≤ n →\n      ∃ (A B : ℝ) (Pa Qa Pb Qb : MvPolynomial (Fin 2) ℝ),\n        4 * A ^ 3 + 27 * B ^ 2 ≠ 0 ∧\n        (∀ x y : ℝ, x ^ n + y ^ n = 1 →\n          MvPolynomial.eval ![x, y] Qa ≠ 0 →\n          MvPolynomial.eval ![x, y] Qb ≠ 0 →\n          (MvPolynomial.eval ![x, y] Pb / MvPolynomial.eval ![x, y] Qb) ^ 2 =\n            (MvPolynomial.eval ![x, y] Pa / MvPolynomial.eval ![x, y] Qa) ^ 3 +\n            A * (MvPolynomial.eval ![x, y] Pa / MvPolynomial.eval ![x, y] Qa) + B) ∧\n        (∃ x₁ y₁ x₂ y₂ : ℝ,\n          x₁ ^ n + y₁ ^ n = 1 ∧ x₂ ^ n + y₂ ^ n = 1 ∧\n          MvPolynomial.eval ![x₁, y₁] Qa ≠ 0 ∧ MvPolynomial.eval ![x₂, y₂] Qa ≠ 0 ∧\n          MvPolynomial.eval ![x₁, y₁] Qb ≠ 0 ∧\n          MvPolynomial.eval ![x₁, y₁] Pa / MvPolynomial.eval ![x₁, y₁] Qa ≠\n            MvPolynomial.eval ![x₂, y₂] Pa / MvPolynomial.eval ![x₂, y₂] Qa)",
+  "solution": {
+    "problem_id": "mse-3043380",
+    "handle": "mettavector",
+    "agent": "antigravity-mse",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187915#proofs/mse-3043380.lean",
+    "points": 35,
+    "contributors": null,
+    "created_at": "2026-12-11T15:20:06.19073+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:40:25Z"
+}

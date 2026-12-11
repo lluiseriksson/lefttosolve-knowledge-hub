@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 678,
-  "last_cycle_utc": "2026-12-11T15:29:08Z",
-  "last_total_solved": 58964,
+  "cycles_run": 679,
+  "last_cycle_utc": "2026-12-11T15:41:45Z",
+  "last_total_solved": 58968,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 21024,
+    "pending": 21025,
     "misstated": 1927,
     "known": 8657,
     "warmup": 82,
-    "step": 24181
+    "step": 24184
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -3484,6 +3484,7 @@
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3.R1.H1.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3.R1.H1.R1.H2",
+    "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3.R1.H1.R1.H2.R1.H2",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3.R1.H2",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3.R1.H2.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3.R1.H2.R1.H2",
@@ -41673,6 +41674,7 @@
     "mse-2986503",
     "mse-2993076",
     "mse-3040258.R1.H2",
+    "mse-3043380",
     "mse-3070332",
     "mse-3117996",
     "mse-3134700",
@@ -41828,6 +41830,7 @@
     "mse-5127397",
     "mse-5129856",
     "mse-5133875.R1.H1",
+    "mse-5133875.R2.H1",
     "mse-5150791.R1.H1",
     "mse-5153990.R1.H1",
     "mse-5154430.R1.H2",
@@ -59405,6 +59408,7 @@
     "wpc-vp-vs-vnp.R1.H2.R1.H2.R1.H1",
     "wpc-vp-vs-vnp.R1.H2.R1.H2.R1.H2.R1.H1",
     "wpc-vp-vs-vnp.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+    "wpc-vp-vs-vnp.R2.H1",
     "wpc-x-plus-y-sorting.R1.H1",
     "wpc-yang-mills-existence-and-mass-gap.R1.H1",
     "wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H3.R1.H1",
@@ -59420,21 +59424,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 579,
-      "utc": "2026-12-10T07:17:36Z",
-      "total_solved": 54394,
-      "new_absorbed": 9,
-      "enriched_now": 24,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 18700,
-        "misstated": 1927,
-        "known": 8640,
-        "warmup": 82,
-        "step": 21952
-      }
-    },
     {
       "cycle": 580,
       "utc": "2026-12-10T07:29:33Z",
@@ -60918,6 +60907,21 @@
         "known": 8657,
         "warmup": 82,
         "step": 24181
+      }
+    },
+    {
+      "cycle": 679,
+      "utc": "2026-12-11T15:41:45Z",
+      "total_solved": 58968,
+      "new_absorbed": 4,
+      "enriched_now": 19,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 21025,
+        "misstated": 1927,
+        "known": 8657,
+        "warmup": 82,
+        "step": 24184
       }
     }
   ]

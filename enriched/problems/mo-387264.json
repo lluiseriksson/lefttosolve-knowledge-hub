@@ -1,0 +1,55 @@
+{
+  "id": "mo-387264",
+  "title": "Maximum number of intersecting subsets with size at most k",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/387264",
+  "module": "OMAStatements.S_mo_387264",
+  "file": "statements/mo-387264.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387264.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is assume that we have a set with $n\\geq 2k$ elements and we want to find the maximal number of pairwise intersecting subsets of $[n]$ with at most $k$ elements?",
+  "lean": "theorem main : ∀ n k : ℕ, 2*k ≤ n →\n    IsGreatest {s : ℕ | ∃ F : Finset (Finset (Fin n)), feasible n k F ∧ F.card = s}\n      (bound n k)",
+  "solution": {
+    "problem_id": "mo-387264",
+    "handle": "Ciphore",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105309#closed",
+    "points": 3,
+    "contributors": [
+      "Briggs599"
+    ],
+    "created_at": "2026-12-10T23:15:37.396416+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-387264.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ n k : ℕ, 2*k ≤ n → (bound n k) ∈ {s : ℕ | ∃ F : Finset (Finset (Fin n)), feasible n k F ∧ F.card = s}"
+    },
+    {
+      "id": "mo-387264.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ n k : ℕ, 2*k ≤ n → ∀ m ∈ {s : ℕ | ∃ F : Finset (Finset (Fin n)), feasible n k F ∧ F.card = s}, m ≤ (bound n k)"
+    }
+  ],
+  "enriched_utc": "2026-12-11T15:41:13Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-39615",
+  "title": "The Mapping Cylinder of a Pullback Square",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/39615",
+  "module": "OMAStatements.S_mo_39615",
+  "file": "statements/mo-39615.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-39615.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a pullback square, which I think of as a map from the fibration \n$q:X\\to A$ to the fibration $p:Y\\to B$. Then there is an induced map $m: M \\to N$\nfrom the mapping cylinder $M$ of $X\\to Y$ to the mapping cylinder $N$ of $A\\to B$.\nIs $m$ a fibration?\n\nHere's what I know: if we pull $p$ back by the canonical quotient $N \\to B$ (which is a homotopy equivalence), we obtain a fibration $P \\to N$, and the map $M\\to N$ in question factors as $M \\to P \\to N$; the comparison map $M\\to P$ is both a bijection and a homotopy equivalence; and I can show that if the image of $A\\to B$ is a closed subset of $B$, then $M\\to P$ is a closed map, and hence a homeomorphism.\n\nMotivation: I'm reading the proof of Mather's First Cube Theorem. Mather proves\nthat a certain map can be compressed (over the base) into such a mapping cylinder and \nconcludes that the map is a weak fibration (satisfies the weak CHP), citing a Lemma to the effect that if a map deforms, over the base, into a fibration then it is a weak fibration.\nI can make this work by converting to a cofibration twice (!), but it feels artificial, \nand I thought maybe it was common knowledge to some people that these mapping …",
+  "lean": "theorem main :\n    ∀ (X A Y B : TopCat.{u}) (q : X ⟶ A) (p : Y ⟶ B) (f : X ⟶ Y) (g : A ⟶ B)\n      (square : IsPullback f q p g),\n      (IsHurewiczFibration q → IsHurewiczFibration p →\n        IsHurewiczFibration (mappingCylinderMap square.toCommSq))",
+  "solution": {
+    "problem_id": "mo-39615",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19780#proofs/mo-39615.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:33.58127+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:40:28Z"
+}

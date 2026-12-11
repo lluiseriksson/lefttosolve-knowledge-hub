@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a120862",
+  "title": "A120862: Fixed-j dispersion for Q = 13: array D(g,h) (g, h >= 1), read by ascending antidiagonals.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A120862",
+  "module": "OMAStatements.S_oeis_a120862",
+  "file": "statements/oeis-a120862.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a120862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For arbitrary g >= 1, once row g is defined, define D(g+1,1) = least positive integer not in rows 1,2,...,g; D(g+1,2) = f(D(g+1,1)); and D(g+1,h) = 11*D(g+1,h-1) - D(g+1,h-2) for h >= 3. All rows after row 1 are thus inductively defined. [Corrected using Conjecture 1 in Kimberling (2007) by Petros Hadjicostas, Jul 07 2020]",
+  "lean": "theorem main :\n    (∀ g h : ℕ, 0 < entry g h) ∧\n    StrictMono (fun g => entry g 0) ∧\n    (∀ g : ℕ, StrictMono (entry g)) ∧\n    (∀ n : ℕ, 0 < n → ∃! gh : ℕ × ℕ, entry gh.1 gh.2 = n) ∧\n    (∀ g r i h : ℕ, entry g i < entry r h → entry r h < entry g (i + 1) →\n      entry g (i + 1) < entry r (h + 1) ∧ entry r (h + 1) < entry g (i + 2)) ∧\n    (∀ g : ℕ, ∃ j : ℤ, 0 < j ∧\n      ∀ h : ℕ, ∃ k : ℤ, 0 < k ∧\n        (j + k + 1) ^ 2 - 4 * k = 13 * (entry g h : ℤ) ^ 2)",
+  "solution": {
+    "problem_id": "oeis-a120862",
+    "handle": "pramakaisar",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144187",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-08T05:15:38.893606+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:40:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-332231",
+  "title": "What does the Grothendieck topos tell us about the homotopy type of a space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/332231",
+  "module": "OMAStatements.S_mo_332231",
+  "file": "statements/mo-332231.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332231.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M_1$, $M_2$ be two closed connected topological manifolds. We can consider the small sites of open coverings of them, and the categories of sheaves on these sites.\n\n• what can we say about $M_1$ and $M_2$ if the sites are equivalent?\n\n• what can we say about $M_1$ and $M_2$ if the topoi are equivanent?",
+  "lean": "theorem main :\n    ∀ (M₁ M₂ : Type) (d₁ d₂ : ℕ)\n      [TopologicalSpace M₁] [T2Space M₁] [CompactSpace M₁] [ConnectedSpace M₁]\n      [SecondCountableTopology M₁] [ChartedSpace (EuclideanSpace ℝ (Fin d₁)) M₁]\n      [TopologicalSpace M₂] [T2Space M₂] [CompactSpace M₂] [ConnectedSpace M₂]\n      [SecondCountableTopology M₂] [ChartedSpace (EuclideanSpace ℝ (Fin d₂)) M₂],\n      (Nonempty (SiteEquiv M₁ M₂) ↔ Nonempty (M₁ ≃ₜ M₂)) ∧\n      (Nonempty (Topos M₁ ≌ Topos M₂) ↔ Nonempty (M₁ ≃ₜ M₂))",
+  "solution": {
+    "problem_id": "mo-332231",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216934",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:25:17.044063+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:40:54Z"
+}

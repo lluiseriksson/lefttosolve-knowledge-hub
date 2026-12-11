@@ -1,0 +1,37 @@
+{
+  "id": "mo-439519",
+  "title": "Bounding the Betti numbers of Čech complexes in Euclidean space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/439519",
+  "module": "OMAStatements.S_mo_439519",
+  "file": "statements/mo-439519.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-439519.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a set of $n$ points in $\\mathbb{R}^d$, where $d \\ge 2$. Then let $C=C(S)$ denote the union of closed balls of radius $1$ centered at points of $S$.\n\nFor $0 \\le j \\le d-1$, how large can the Betti number $b_j ( C)$ be? Let $M=M(n,j,d)$ be the maximum possible Betti number over all configurations of $n$ points. We're mostly interested in the asymptotic rate of growth of $M$ as $j$ and $d$ are fixed and $n \\to \\infty$. By the Nerve Theorem, the union of balls $C$ is homotopy equivalent to the Čech complex, so you can consider the Čech complex instead of the union of balls if you like.\n\nIn all the examples we know of, we have that $M(n,j,d) \\le c n$. Here $c=c(j,d)$ is a constant that depends on $j$ and $d$, but not on $n$. Does this hold in general?\n\nHere are a few things we know.\n\n• A linear bound certainly holds for $j=0$.\n\n• If you consider the Vietoris–Rips complex instead of the Čech complex, it holds for $j=1$ and $d\\ge 2$, but fails for larger $j,d$. In particular, according to this paper of Goff, once $j=2$ and $d=5$, the Betti number can be of order at least $n^{3/2}$.\n\n• A linear upper bound on Betti numbers holds asymptotically almost surely for random Čech and …",
+  "lean": "theorem main :\n    ∀ d j : ℕ, 2 ≤ d → j < d →\n      ∃ c : ℝ, ∀ (n : ℕ) (centers : Fin n ↪ EuclideanSpace ℝ (Fin d)),\n        (cechBetti centers j : ℝ) ≤ c * n",
+  "solution": {
+    "problem_id": "mo-439519",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230024",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T23:24:04.198771+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:40:36Z"
+}

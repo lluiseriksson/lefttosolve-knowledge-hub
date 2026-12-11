@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2407.18678",
+  "title": "Rationality of Seshadri constants on blow-ups of ruled surfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2407.18678",
+  "module": "OMAStatements.S_arxiv_2407_18678",
+  "file": "statements/arxiv-2407.18678.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2407.18678.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We propose a conjecture for classifying all the negative self-intersection curves on the blow-up of a ruled surface at very general points, analogous to the $(-1)$-curves conjecture in $\\mathbb{P}^2$.\n\nIn this note, we continue the study of Seshadri constants on blow-ups of Hirzebruch surfaces initiated in arXiv:2312.14555. Now we consider blow-ups of ruled surfaces more generally. We propose a conjecture for classifying all the negative self-intersection curves on the blow-up of a ruled surface at very general points, analogous to the $(-1)$-curves conjecture in $\\mathbb{P}^2$. Assuming this conjecture is true, we exhibit an ample line bundle with an irrational Seshadri constant at a very general point on such a surface.",
+  "lean": "theorem main : ∀ a r : ℤ, 2 ≤ a →\n    (4 * a - 1) * (8 * a - 1)^2 ≤ 4 * r →\n    ∃ s : ℕ, 0 < s ∧ 4 * (s : ℤ)^2 * a - 4 ≥ 4 * r ∧\n      4 * r ≥ 4 * (s : ℤ)^2 * a - (s : ℤ)^2",
+  "solution": {
+    "problem_id": "arxiv-2407.18678",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204259",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-08T23:10:38.076038+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:40:39Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-414012",
+  "title": "When is a Grothendieck construction a presheaf category?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/414012",
+  "module": "OMAStatements.S_mo_414012",
+  "file": "statements/mo-414012.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414012.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a small category, $\\mathcal{P}C$ its presheaf category, and $F:\\mathcal{P}C^{\\rm op} \\to \\rm Cat$ a pseudofunctor. Are there general conditions we can impose ensuring that the Grothendieck construction $\\int F$ is also a presheaf category?\n\nI'm happy to assume, for instance, that each category $F(X)$ is a presheaf category, say $\\mathcal{P} (D_X)$, and that each transition functor $F(f) : F(Y) \\to F(X)$ is induced by some functor $D_X\\to D_Y$. In this case there is an induced pseudofunctor $D : C \\to \\rm Cat$, so one might conjecture that $\\int F$ is $\\mathcal{P}(\\int D)$. But I don't immediately see any reason to expect that to be true except that $\\int D$ is the only small category in sight.\n\nIt also seems reasonable to assume some kind of accessibility or cocontinuity of $F$, or even some sort of p.r.a. or weak representability condition. (For instance, Makkai and Pare proved that if $E$ is accessible and $F:E^{\\rm op} \\to \\rm Acc$ is accessible, then $\\int F$ is again accessible. Thus, if $E$ is locally presentable and $F$ lands in locally presentable categories and right adjoints, then $\\int F$ is locally presentable. How can we improve this to …",
+  "lean": "theorem main : ∀ (D : Type w) [Category.{v} D],\n    IsEmpty (Total.{u} ≌ (Dᵒᵖ ⥤ Type u))",
+  "solution": {
+    "problem_id": "mo-414012",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216651",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:56:19.291889+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:40:57Z"
+}

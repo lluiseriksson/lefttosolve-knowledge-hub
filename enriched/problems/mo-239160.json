@@ -1,0 +1,36 @@
+{
+  "id": "mo-239160",
+  "title": "How to generate a Latin square $M'$ in the same main class as $M \\in \\mathrm{LS}(9)$ which agrees with $L$ in the most cells?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/239160",
+  "module": "OMAStatements.S_mo_239160",
+  "file": "statements/mo-239160.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239160.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm brainstorming an idea for storing a compressed list of main class representatives of Latin squares of order $9$. One way to compress the list would be to store one Latin square $L_1$, and for $i \\geq 2$, store the Latin trade between $L_i$ and $L_{i-1}$. We can reduce the size of the Latin trade by replacing $L_i$ by another main class representative that agrees with $L_{i-1}$ in more positions. However, main classes of Latin squares of order $9$ usually contain $6 \\times 9!^3>10^{17}$ Latin squares, which is too many to look at exhaustively.\n\nQuestion: Given two Latin squares, $L$ and $M$, of order $9$, which Latin square $M'$ in the same main class as $M$ agrees with $L$ in the most cells? How can we generate it?\n\nI'm seeking an algorithmic answer (something implementable), and practical approximations would suffice.",
+  "lean": "theorem main : ∀ (L M : Sq), Latin L → Latin M → ∀ (U : Sq) (k : ℕ),\n    (MainClass M U ∧ k ≤ (U ∩ L).card) ↔\n    ∃ (s : Equiv.Perm Ax) (b : Bits) (marked : Sq), Feasible L M k s b marked ∧ decode M s b = U",
+  "solution": {
+    "problem_id": "mo-239160",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209626",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T00:42:07.937107+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:40:31Z"
+}

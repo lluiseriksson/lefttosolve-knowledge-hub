@@ -1,0 +1,36 @@
+{
+  "id": "mo-414667",
+  "title": "The square-integrability of $p$ and $\\nabla u$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/414667",
+  "module": "OMAStatements.S_mo_414667",
+  "file": "statements/mo-414667.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414667.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We consider the stationary Stokes problem in $\\mathbb{R}^n$\n$$\\DeclareMathOperator{\\Dvg}{\\nabla\\cdot}\n\\begin{cases} \\Delta u + \\nabla p = f & \\text{ in $\\mathbb{R}^n$} \\\\\n\\Dvg u =0.\n\\end{cases}\n$$\nApplying the $\\operatorname{div}$ or $\\Dvg$ operator to both side of the above equation, we get\n$ -\\Delta p = -\\Dvg f $, then the solution $( u, p )$ is written in terms of the fundamental solution $\\Gamma$ of $-\\Delta$ as\n$$\n\\begin{split}\n u & = \\Gamma \\star f + \\Gamma \\star \\nabla (\\Dvg \\Gamma) \\star f \\\\\n p & = - (\\Dvg \\Gamma) \\star f\n\\end{split}\n$$\nwhere\n$$\n\\Gamma(x)= \n\\begin{cases}\n\\dfrac{1}{d(d-2) \\omega_{d}} \\dfrac{1}{|x|^{d-2}} & (d \\geq 3), \\\\ \n\\\\\n-\\dfrac{1}{2 \\pi} \\ln |x| & (d=2).\n\\end{cases}\n$$\n$\\omega_{d}$ is the volume of the unit sphere in $\\mathbb{R}^d$.\n\nWhen $n=2$, I am confused a little bit. I am trying to prove the square-integrability of $p$, and $\\nabla u$ when $f \\in W^{1,1}(\\Bbb R^2)$, and to do this I thought about the Hardy–Littlewood–Sobolev inequality but that somehow couldn't help:\nI would be so grateful if you share any thoughts.",
+  "lean": "theorem main : ∀ f : Plane → Fin 2 → ℝ, InW11 f →\n    MemLp (pressure f) 2 volume ∧ ∀ i k, MemLp (velocityGradient f i k) 2 volume",
+  "solution": {
+    "problem_id": "mo-414667",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215532",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:46:08.779407+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:40:59Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-231517",
+  "title": "A weighted ergodic average",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/231517",
+  "module": "OMAStatements.S_mo_231517",
+  "file": "statements/mo-231517.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231517.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According to my simulations, it looks like the number of times that the $N$ first iterates $u_0$, $\\ldots$, $u_{N-1}$ of the sequence $(u_n)$ defined here meets an interval $I$ is close to $N|I|$ for any initial value $u_0=x$. \n\nThis observation is just the motivation of the following question. I don't need to recall the sequence $(u_n)$ in order to state the question. \n\nBecause of this observation, one could expect that for almost all $x$,\n\n$$\n\\lim_{N \\to \\infty} \\sum_{k=0}^{\\infty} a_{N,k} {\\boldsymbol 1}_{T^kx \\in I} = |I| \n$$\nwhere $T$ is an irrational rotation, and $a_{N,k} = \\dfrac{\\#\\{i | 0 \\leq i \\leq N-1, K_i = k\\}}{N}$ \nwhere $K_N=\\sum_{i = 0}^{N-1} \\epsilon_i2^i$ and ${(\\epsilon_n)}_{n \\geq 0}$ is a sequence of independent $0$-$1$ symmetric Bernoulli random variables (thus $a_{N,k}=0$ for $k > 2^N-1$ and $\\sum_{k=0}^{2^N-1} a_{N,k}=1)$. \n\nObserve that the $a_{N,k}$ are random, so I should also say that the above limit holds for almost all sequences ${(\\epsilon_n)}_{n \\geq 0}$.\n\nThus the expectation is that the following limit holds for almost every realisation of the $a_{N,k}$:\n$$\n\\sum_{k=0}^{\\infty} a_{N,k} f(T^k x) \\overset{a.s.}{\\to} E(f) \n$$\nfor every $f \\in L^1$. …",
+  "lean": "theorem main :\n    ∀ α : ℝ, Irrational α →\n      ∀ f : ℝ → ℝ, OnePeriodic f → IntegrableOn f (Set.Ico (0 : ℝ) 1) →\n        ∀ᵐ ε ∂coinLaw, ∀ᵐ x ∂(volume.restrict (Set.Ico (0 : ℝ) 1)),\n          Tendsto (weightedAverage α f ε x) atTop\n            (nhds (∫ y in Set.Ico (0 : ℝ) 1, f y ∂volume))",
+  "solution": {
+    "problem_id": "mo-231517",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223973",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T02:46:43.942903+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:40:51Z"
+}
