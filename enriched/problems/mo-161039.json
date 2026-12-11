@@ -1,0 +1,36 @@
+{
+  "id": "mo-161039",
+  "title": "Angular distribution for Gaussian vector with non-zero mean",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/161039",
+  "module": "OMAStatements.S_mo_161039",
+  "file": "statements/mo-161039.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161039.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The angular central Gaussian distribution (ACG) is the distribution of $\\frac{\\mathbf{x}}{\\|\\mathbf{x}\\|}$, when $\\mathbf{x}\\sim\\mathcal{N}\\left(\\boldsymbol{0},\\mathbf{A}\\right)$, where $\\mathbf{x}$ is a $p$-dimensional vector and $\\mathbf{A}$ is a positive definite matrix.\n\nIs there a distribution for $\\frac{\\mathbf{x}}{\\|\\mathbf{x}\\|}$, when $\\mathbf{x}\\sim\\mathcal{N}\\left(\\boldsymbol{\\mu},\\sigma\\mathbf{I}\\right)$, where $\\boldsymbol{\\mu}$ is the mean vector (non-zero) and $\\mathbf{I}$ is the identity matrix?\n\nThanks,\nCorina",
+  "lean": "theorem main : ∀ (d : ℕ) (μ : EuclideanSpace ℝ (Fin (d + 1))) (v : ℝ), 0 < v →\n  ∀ h : EuclideanSpace ℝ (Fin (d + 1)) → ℝ≥0∞, Measurable h →\n    (∫⁻ x, h (‖x‖⁻¹ • x) ∂(volume.withDensity (gaussianDensity μ v))) =\n      ∫⁻ u : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,\n        h u.val * (∫⁻ r in Ioi (0 : ℝ),\n          gaussianDensity μ v (r • u.val) * ENNReal.ofReal (r ^ d))\n        ∂(volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))).toSphere",
+  "solution": {
+    "problem_id": "mo-161039",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245112",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:13:11.293434+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:19:14Z"
+}

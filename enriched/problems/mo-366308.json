@@ -1,0 +1,37 @@
+{
+  "id": "mo-366308",
+  "title": "Extending rational maps of nodal curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/366308",
+  "module": "OMAStatements.S_mo_366308",
+  "file": "statements/mo-366308.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366308.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a discrete valuation ring with fraction field $K$ and $C, D$ two nodal (=prestable) curves over $\\operatorname{Spec} R$. If I have a map $C_K \\to D_K$ between the restriction of the curves to the generic point $\\operatorname{Spec} K$,\n\n• can I blow up $C$ to extend this to a map $C \\to D$ over $\\operatorname{Spec} R$?\n\n• If I blow up $C$ to do this, can I ensure that the result remains a nodal curve and the generic fiber $C_K$ is unchanged?\n\nIf it helps, the map $C_K \\to D_K$ is a \"partial stabilization\" -- it contracts $\\mathbb{P}^1$'s.\n\nRemark: This is pretty clear for smooth curves, and well documented in the stacks project.\n\n(My plan of attack so far:\n\nA) Stacks 0BX7 should let me extend the map away from a finite set of closed points in the special fiber of $C$.\n\nB) I believe these closed points should be nodes that get smoothed out in the generic fiber -- if the node persists, then maybe I can define the map at the node via specialization of the two generic points without a problem.\n\nC) If the node gets smoothed out, this is etale-locally pulled back from $\\mathbb{A}^2 \\to \\mathbb{A}^1$ and one can see directly the blowup at this node remains nodal.\n\nD) By taking …",
+  "lean": "theorem main :\n    ∀ (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]\n      [Field K] [Algebra R K] [IsFractionRing R K]\n      {C D : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))\n      (d : D ⟶ Spec (CommRingCat.of R)),\n    IsPrestable c → IsPrestable d →\n    let η := Spec.map (CommRingCat.ofHom (algebraMap R K))\n    ∀ f : pullback c η ⟶ pullback d η,\n      f ≫ pullback.snd d η = pullback.snd c η →\n      ∃ (B : Scheme.{u}) (b : B ⟶ C) (I : C.IdealSheafData) (g : B ⟶ D),\n        Dense ((I.support : Set C)ᶜ) ∧ IsBlowup b I ∧\n          ∃ h : g ≫ d = b ≫ c,\n            pullback.map (b ≫ c) η c η b (𝟙 _) (𝟙 _) (by simp) (by simp) ≫ f =\n              pullback.map (b ≫ c) η d η g (𝟙 _) (𝟙 _) (by simpa using h.symm) (by simp)",
+  "solution": {
+    "problem_id": "mo-366308",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246353",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T21:40:12.281464+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:19:07Z"
+}

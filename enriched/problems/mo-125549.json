@@ -1,0 +1,36 @@
+{
+  "id": "mo-125549",
+  "title": "Orthogonal transformations with trivial spinor norm as product of reflections $r_w$ with $(w,w)=-2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/125549",
+  "module": "OMAStatements.S_mo_125549",
+  "file": "statements/mo-125549.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-125549.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to prove that, for a standard unimodular even lattice $\\Lambda$ (by standard I mean that it is direct sum of copies of the hyperbolic plane $U$ and $E_8$) every element of $O^+(\\Lambda)$, i.e. the elements of the orthogonal group of $\\Lambda$ with spinor norm $1$ can be written as product of reflections $r_w$ ($r_w(\\epsilon)=\\epsilon-\\frac{2(\\epsilon,w)}{(w,w)}w$) with $(w,w)=-2$.\n\nObviously to define the spinor norm of $g\\in O(\\Lambda)$ I use the fact that I can write $g$ as a product of reflection $r_{w_1}\\cdots r_{w_k}$ and then I calculate the spinor norm $sp(g)$ of $g$ as the product of the spinor norms of the $r_{w_i}$ ($sp(r_{w_i})=1$ if $(w_i,w_i)<0$ and $sp(r_{w_i})=-1$ if $(w_i,w_i)>0$).\n\nIn this article of C.T.C. Wall\nhttp://gdz.sub.uni-goettingen.de/dms/load/img/?PPN=GDZPPN002180294&IDDOC=253592\nit is proved ( theorem 4.8) that every element of $O(\\Lambda)$ can be written as a product of reflections $r_w$ with $(w,w)=\\pm 2$. It is close to the statement I'm trying to prove, but it is not sufficient: given Wall's result, for $g\\in O^+(\\Lambda)$ it may happen $g=r_{w_1}\\cdots r_{w_i}r_{w_{i+1}}\\cdots r_{w_k}$ with $(w_i,w_i)=(w_{i+1},w_{i+1})=2$ and …",
+  "lean": "theorem main :\n    ∃ S T : V ℝ, S ∈ lattice ∧ T ∈ lattice ∧ form S S = 2 ∧ form T T = 2 ∧\n      action [S, T] '' lattice = lattice ∧\n      ¬ ∃ roots : List (V ℝ), (∀ w ∈ roots, w ∈ lattice ∧ form w w = -2) ∧\n        action roots = action [S, T]",
+  "solution": {
+    "problem_id": "mo-125549",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245128",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:13:12.69257+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:19:12Z"
+}

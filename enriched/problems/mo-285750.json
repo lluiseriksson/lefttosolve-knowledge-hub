@@ -1,0 +1,36 @@
+{
+  "id": "mo-285750",
+  "title": "Connection between Gauss's lemma and Zolotarev's lemma",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/285750",
+  "module": "OMAStatements.S_mo_285750",
+  "file": "statements/mo-285750.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285750.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "So I was reflecting on the relationship between Gauss's Lemma and Zolotarev's Lemma in proofs of quadratic reciprocity:\n\nGL: $(a/p) = -1^n$, where $n$ is the number of least positive residues of $ax$ for $x$ in $\\{1, ..., (p-1)/2 \\}$ that are greater than $p/2$\n\nZL: $(a/p)$ = sign of the permutation in $S_{p-1}$ induced by multiplying the numbers by $a$\n\nOn the face of it, these feel like very different statements, so it's almost surprising that both are true. One way to interpret this, I think, is to think of the partition of $\\{1, 2, ..., p-1\\}$ into two sets $\\{1, 2, ..., (p-1)/2 \\}$ and $\\{ (p+1)/2, ..., p-1\\}$ as an \"indicator partition\" for the sign of the permutation.\n\nMore formally, for a permutation $\\sigma$ in $S_{p-1}$, define an indicator partition to be a partition $A \\cup B = \\{1, 2, ..., p-1\\}$, $A \\cap B = \\emptyset$, if the parity of $\\sigma(A) \\cap B = \\epsilon(\\sigma)$.\n\nFor a set of permutations, $X$, in $S_{p-1}$, define an indicator partition to be a partition $A \\cup B = \\{1, 2, ..., p-1\\}$, $A \\cap B = \\emptyset$, if the parity of $\\sigma(A) \\cap B = \\epsilon(\\sigma)$ for all $\\sigma$ in $X$.\n\nThen the equivalence of the lemmas above is expressed by saying …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ∀ (a : ℤ) (ha : (a : ZMod p) ≠ 0),\n    legendreSym p a = (-1) ^ #{x ∈ Ico 1 (p / 2).succ | p / 2 < (a * x.cast : ZMod p).val} ∧\n    legendreSym p a = ((Equiv.Perm.sign (Equiv.mulLeft (Units.mk0 (a : ZMod p) ha)) : ℤˣ) : ℤ)",
+  "solution": {
+    "problem_id": "mo-285750",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246670",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:12:04.285825+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:19:04Z"
+}

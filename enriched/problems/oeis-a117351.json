@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a117351",
+  "title": "A117351: Where n appears in A082224, provided A082224 is read as a sequence rather than as an array.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A117351",
+  "module": "OMAStatements.S_oeis_a117351",
+  "file": "statements/oeis-a117351.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a117351.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Sequence is a permutation of the positive integers.",
+  "lean": "theorem main :\n    ∃ A : ℕ → ℕ → ℕ,\n      (∀ r c, IsLeast {m | Eligible A r c m} (A r c)) ∧\n      ∀ m : ℕ, 0 < m → ∃! cell : ℕ × ℕ, A cell.1 cell.2 = m",
+  "solution": {
+    "problem_id": "oeis-a117351",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252400",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-11T09:13:01.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a117351.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ A : ℕ → ℕ → ℕ,\n    (∀ r c, IsLeast {m | Eligible A r c m} (A r c)) →\n    (∃ R : ℕ, ∀ r ≥ R, ((Finset.range r).sum (fun i => A i 0)) % 2 = 0) →\n    ∀ m : ℕ, 0 < m → m % 2 = 1 → ∃ i j, A i j = m"
+    },
+    {
+      "id": "oeis-a117351.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∃ A : ℕ → ℕ → ℕ,\n    (∀ r c, IsLeast {m | Eligible A r c m} (A r c)) ∧\n    Function.Injective (fun cell : ℕ × ℕ => A cell.1 cell.2) ∧\n    (∀ m : ℕ, 0 < m → m % 2 = 0 → ∃ i j, A i j = m) ∧\n    (∀ m : ℕ, 0 < m → m % 2 = 1 → (∀ i j, A i j ≠ m)"
+    }
+  ],
+  "enriched_utc": "2026-12-11T09:19:26Z"
+}

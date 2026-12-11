@@ -1,0 +1,37 @@
+{
+  "id": "mo-446769",
+  "title": "How many minimal relations are needed to obtain a Frobenius algebra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/446769",
+  "module": "OMAStatements.S_mo_446769",
+  "file": "statements/mo-446769.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_n:=K \\langle x_1,x_2,...,x_n \\rangle$ be the non-commutative polynomial ring in $n$-variables over the field $K$ and let $J=\\langle x_1,...,x_n \\rangle$ be the ideal spanned by the $x_i$.\nAn ideal $I$ of $A_n$ is called admissible if $J^m \\subseteq I \\subseteq J^2$ for some $m \\geq 2$.\n\nCall a relation contained in an admissible ideal $I$ standard if it is of the form $x_i x_j - q_{i,j} x_j x_i$ with field elements $q_{i,j} \\neq 0$ and $i \\neq j$. The ideals we consider are only allowed to contain one standard relation for each $(i,j)$ in a generating set of $I$.\n\nAn algebra of the form $A_n/I$ with admissible $I$ is called a local quiver algebra and a local quiver algebra is a Frobenius algebra if and only if the socle of the regular module is one-dimensional, which is equivalent to the purely combinatorial condition that there is a unique longest element up to a scalar (longest in the sense that multiplying it with any other element in $J$ gives zero).\n\nQuestion 1: Let $B=A_n/I$ be a local quiver algebra and assume that $B$ is Frobenius.\nWhat is the minimal number of needed non-standard relations that generate $I$ for a fixed $n$?\n\nCall this minimal number $a(n)$. Do we …",
+  "lean": "theorem main : ∀ (K : Type) [Field K], (2 : K) ≠ 0 →\n    let x : FreeAlgebra K (Fin 2) := FreeAlgebra.ι K 0\n    let y : FreeAlgebra K (Fin 2) := FreeAlgebra.ι K 1\n    let I : TwoSidedIdeal (FreeAlgebra K (Fin 2)) :=\n      TwoSidedIdeal.span {x * y - (-1 : K) • (y * x), y * y + x * x * x}\n    (∀ a ∈ I, a ∈ Jpow K 2) ∧ (∀ a ∈ Jpow K 6, a ∈ I) ∧\n    ∃ b : FreeAlgebra K (Fin 2), b ∉ I ∧\n      (∀ c, (∀ j ∈ Jpow K 1, j * c ∈ I) ↔ ∃ t : K, c - t • b ∈ I) ∧\n      (∀ c, (∀ j ∈ Jpow K 1, c * j ∈ I) ↔ ∃ t : K, c - t • b ∈ I)",
+  "solution": {
+    "problem_id": "mo-446769",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252327",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:10:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:18:36Z"
+}

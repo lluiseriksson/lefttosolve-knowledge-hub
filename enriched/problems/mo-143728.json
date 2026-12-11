@@ -1,0 +1,36 @@
+{
+  "id": "mo-143728",
+  "title": "Differential Geometry of (Non-Abelian) Gerbes in the language of Brylinski",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/143728",
+  "module": "OMAStatements.S_mo_143728",
+  "file": "statements/mo-143728.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143728.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Context\n\nIn an effort to have a definition for connection on a non-abelian gerbe, in the style of Brylinski, I am reading Breen and Messing's Differential Geometry of Gerbes [BM]. It seems that there are (at least) 4 (equivalent) definitions for non-abelian gerbe:\n\n• 2-Bundles\n\n• Bundle-Gerbes\n\n• Cocycles\n\n• Sheaf of Groupoids\n\nAs I am working in the context of number 4, I have been working to find a definition of connection on a sheaf of groupoids which, for certain examples, would line up nicely with the local definitions I have read in the 2-Bundle case.\n\nQuestion\n\nFollowing [BM]: Let $S$ be a scheme, $X$ be an $S$-scheme, and $G$ be a sheaf of groups on $X$. They denote by $ \\Delta^n_{X/S} $, the $S$- scheme which parametrizes the $(n+1)$-tuples of first order infinitesimally close points of $X$.\n\nAfter learning Gerbes via Brylinski (and other similar approaches), I want to use the fact that we can cover $X$ with open sets $U_i$ and define $Y = \\coprod U_i$, so that we have\n$$X \\xrightarrow{\\Delta} Y \\times_X Y \\xrightarrow{p_1, p_2} X$$ and similar maps for higher fibered products. I am tempted to set $ \\Delta^n_{X/S} $ equal to the n-fold fibered product of $Y$ with itself. …",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R], Nonempty\n    ({p : R × R // (p.1 - p.2)^2 = 0} ≃ {p : R × R // p.1 = p.2})",
+  "solution": {
+    "problem_id": "mo-143728",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247456",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T23:20:13.329699+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:18:49Z"
+}

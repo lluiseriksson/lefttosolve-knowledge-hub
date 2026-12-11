@@ -1,0 +1,36 @@
+{
+  "id": "mo-167745",
+  "title": "Optimality condition for non-differentiable constrained convex optimization problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/167745",
+  "module": "OMAStatements.S_mo_167745",
+  "file": "statements/mo-167745.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-167745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(EDIT: see proof at the end) Consider the problem\n$$\n\\min f(x) \\; \\text{s.t.} \\; x\\in D\n$$\nwhere $f(x)$ is convex but not differentiable, and $D$ is convex.\n\nFor differentiable $f$, we know that $x$ is optimal if and only if $\\forall y\\in D, \\; \\nabla f(x)^T(y-x)\\geq0$ (4.2.3 in Boyd, for instance).\n\nI'm trying to show something similar for non-differentiable $f$.\nNamely, I believe it should be true that $x$ is optimal if and only if $\\exists v\\in \\partial f(x)$ such that $\\forall y\\in D,\\; v^T(y-x)\\geq0$ (where $\\partial f(x)$ is the subdifferential).\n\nOne direction is easy -- assume $\\exists v\\in \\partial f(x)$ such that $\\forall y\\in D,\\; v^T(y-x)\\geq0$.\nThen, by definition of the subdifferential, $\\forall y\\in D$ we have $f(y)\\geq f(x) + v^T(y-x) \\geq f(x)$.\n\nFor the other direction, it seems easiest to begin by assuming that we have found some $y\\in D$ such that $\\forall v\\in\\partial f(x),\\; v^T(y-x)<0$, and going from there.\nAt this point Boyd uses differentiability to argue that for some $t\\in(0,1)$ sufficiently small, one must have $f(x+t(y-x))<f(x)$.\nFor the same approach to work here, one needs to argue that for some element of the subdifferential, the subdifferential …",
+  "lean": "theorem main : ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin n) → ℝ) (D : Set (EuclideanSpace ℝ (Fin n))),\n    ConvexOn ℝ Set.univ f → Convex ℝ D → ∀ x ∈ D,\n      (IsMinOn f D x ↔\n        ∃ v : EuclideanSpace ℝ (Fin n),\n          (∀ y, f x + inner ℝ v (y - x) ≤ f y) ∧ ∀ y ∈ D, 0 ≤ inner ℝ v (y - x))",
+  "solution": {
+    "problem_id": "mo-167745",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246666",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:12:07.00648+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:18:58Z"
+}

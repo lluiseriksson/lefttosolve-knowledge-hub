@@ -1,0 +1,36 @@
+{
+  "id": "mo-434379",
+  "title": "Did anybody study split homotopy cartesian squares in triangulated categories?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/434379",
+  "module": "OMAStatements.S_mo_434379",
+  "file": "statements/mo-434379.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434379.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us call a commutative square\n$$ \\require{AMScd}\n\\begin{CD}\n A @>{g'}>> B \\\\\n @V{f'}VV @VV{f}V \\\\\n C @>>{g}> D \n\\end{CD}\n$$\nin a triangulated category split homotopy cartesian if the (\"split\") triangle $A\\stackrel{f'\\bigoplus g'}{\\to}C\\bigoplus B\\stackrel{g\\bigoplus -f}{\\to} D \\stackrel{0}{\\to} A[1]$ is distinguished. Certainly, this is equivalent to the existence of an isomorphism $C\\bigoplus B\\cong A\\bigoplus D$ that is \"coherent\" with these arrows. Yet do you know any criteria that would be \"closer to the original square\"?",
+  "lean": "theorem main : ∀ {T : Type*} [Category T] [Preadditive T] [HasZeroObject T]\n    [HasShift T ℤ] [∀ n : ℤ, (shiftFunctor T n).Additive] [Pretriangulated T] [IsTriangulated T]\n    {A B C D : T} (f' : A ⟶ C) (g' : A ⟶ B) (g : C ⟶ D) (f : B ⟶ D)\n    (_ : f' ≫ g = g' ≫ f),\n    Triangle.mk (biprod.lift f' g') (biprod.desc g (-f)) (0 : D ⟶ A⟦(1 : ℤ)⟧)\n        ∈ distTriang T ↔\n      IsPushout f' g' g f ∧\n        (∃ (r : C ⟶ A) (s : B ⟶ A), f' ≫ r + g' ≫ s = 𝟙 A)",
+  "solution": {
+    "problem_id": "mo-434379",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247642",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T23:48:53.973478+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:18:46Z"
+}

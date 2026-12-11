@@ -1,0 +1,36 @@
+{
+  "id": "mo-307473",
+  "title": "Gradient blowup for the 1-dim heat equation near an irregular boundary point",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/307473",
+  "module": "OMAStatements.S_mo_307473",
+  "file": "statements/mo-307473.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307473.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to estimate the rate of boundary gradient blow-up for the 1-dim heat equation near an irregular boundary point.\n\nLet $b(t) := (1-t)^\\alpha$, $\\alpha < 1/2$. Let $u(t,x)$ solve the following Dirichlet problem for the heat equation:\n\\begin{align}\nu_t &= \\frac{1}{2} u_{xx}, \\quad t \\in [0,1], \\; \\; x \\leq b(t), \\\\\nu(t,b(t)) &= 0, \\qquad t \\in [0,1], \\\\\nu(0,x) &= f(x) \n\\end{align}\nwhere $f$ is bounded, $f(0) = u(0,b(0)) = 0$, $f$ is in $C^2$, $f$ is not identically zero. \n\nThe boundary point $(t,x) = (1, 0)$ is an irregular point in the Kolmogorov-Petrovsky sense. ($f$ needs to be slightly smoother than Holder-1/2 for every boundary point to be regular.) \n\nThe solution $u$ remains bounded by $\\int t^{-1/2} f(x) e^{-x^2/(2t)}dx$ but its gradient at the boundary $u_x(t,b(t))$ will become unbounded as $t \\to 1$.\n\nI'd like to estimate the rate of this blow-up. Something like\n\n$$ -u_x(t,x)\\bigl|_{x = b(t)} \\sim (1-t)^\\beta \\quad \\text{as }t \\to 1.$$\nMy intuition is that $\\beta \\geq \\alpha - 1$, maybe even $\\beta \\geq \\alpha - 1/2$, but I don't have a complete proof.\n\nI have also posted this question at stackexchange, along with some things I've …",
+  "lean": "theorem main :\n    ∀ (α : ℝ), 0 < α → α < 1 / 2 →\n      ∀ (f : ℝ → ℝ) (u : ℝ → ℝ → ℝ),\n      IsInitialData f → IsHeatSolution α f u →\n      ∃ (C δ : ℝ), 0 < C ∧ 0 < δ ∧\n        ∀ t ∈ Ioo (0 : ℝ) 1, 1 - t < δ →\n          |derivWithin (u t) (Iic (boundary α t)) (boundary α t)| ≤\n          C * Real.rpow (1-t) (α - 1 / 2)",
+  "solution": {
+    "problem_id": "mo-307473",
+    "handle": "yizhizhangxiu",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248182",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T01:12:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:18:42Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-19232",
+  "title": "Is the realization of a proper map of simplicial spaces proper ?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/19232",
+  "module": "OMAStatements.S_mo_19232",
+  "file": "statements/mo-19232.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-19232.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:X \\rightarrow Y$ be a map of $m$-dimensional simplicial spaces (which means that all simplices above dimension $m$ are degenerate). Recall, that $f$ is a natural transformation of functors from $\\Delta$ to spaces. I want to call such a map proper, if each $f_n:X_n\\rightarrow Y_n$ is proper.\n\nSo the question is, whether $f$ is proper if and only if $|f|$ is proper.\n\nThe finite dimensionality is required, as the following example shows:\nTake $X$ to be any simplicial space with a finite, positive number of nondegenerate simplices in each dimension. Then the map $f:X\\rightarrow pt$ is proper (in the notation from above), but $|X|$ is not compact and hence $|f|$ is not proper.",
+  "lean": "theorem main : ∀ (m : ℕ) (X Y : SimplicialObject TopCat) (f : X ⟶ Y),\n    SSet.HasDimensionLT (X ⋙ forget TopCat) (m + 1) →\n    SSet.HasDimensionLT (Y ⋙ forget TopCat) (m + 1) →\n    ((∀ n : ℕ, IsProperMap (⇑((f.app (Opposite.op (SimplexCategory.mk n))).hom))) ↔\n      IsProperMap (realizationMap f))",
+  "solution": {
+    "problem_id": "mo-19232",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185737#proofs/mo-19232.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T00:14:45.164835+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:18:44Z"
+}
