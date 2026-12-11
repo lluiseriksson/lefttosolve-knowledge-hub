@@ -1,0 +1,37 @@
+{
+  "id": "mo-369652",
+  "title": "Distance spectra of uniform tilings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369652",
+  "module": "OMAStatements.S_mo_369652",
+  "file": "statements/mo-369652.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369652.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let a uniform tiling be defined by a vertex configuration $(n_1.n_2.\\cdots.n_k)^m$, which is either spherical, Euclidean or hyperbolic. Assume that the tiling is vertex-transitive, especially that each vertex has the same number of vertices at all distances $d=1,2,3,\\dots$ (not the geometrical distance but the number of edges between two vertices).\n\nLet the distance spectrum $\\delta$ of such a tiling be the vector with $\\delta_d$ = number of vertices at distance $d$ (which is by assumption the same for all vertices).\n\nFor the spherical uniform tilings, i.e. the Platonic polyhedra, the distance spectrum is finite:\n\n• tetrahedron $(3)^3 \\rightarrow$ $\\delta = \\langle 3 \\rangle$\n\n• cube $(4)^3 \\rightarrow \\delta = \\langle 3,3,1 \\rangle$\n\n• octahedron $(3)^4 \\rightarrow \\delta = \\langle 4,1 \\rangle$\n\n• dodecahedron $(5)^3 \\rightarrow \\delta = \\langle 3,6,6,3,1 \\rangle$\n\n• icosahedron $(3)^5 \\rightarrow \\delta = \\langle 5,5,1 \\rangle$\n\nI am more interested in uniform tilings of the plane (Euclidean or hyperbolic), which of course have infinite distance spectra which have to be expressed by a function $\\delta(d)$.\n\nFor the three regular tilings of the Euclidean plane this function can …",
+  "lean": "theorem main : ∀ root : ℤ × ℤ,\n    ((secondShell root).card : ℤ) = proposedDistanceTwo 5 1 faceSizes",
+  "solution": {
+    "problem_id": "mo-369652",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/61468#proofs/mo-369652.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:23:34.33529+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:43:37Z"
+}

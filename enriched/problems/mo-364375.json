@@ -1,0 +1,36 @@
+{
+  "id": "mo-364375",
+  "title": "Bruhat-Tits theory: how does the normalizer act on an apartment?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/364375",
+  "module": "OMAStatements.S_mo_364375",
+  "file": "statements/mo-364375.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364375.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be the points of a split, simply connected, semisimple algebraic group over a $p$-adic field $k$. Let $T$ be a maximal torus of $G$, $T_c$ its unique maximal compact subgroup, and $N$ the normalizer of $T$ in $G$. The canonical apartment of $G$ should be the vector space $V = X_{\\ast}(T) \\otimes \\mathbb R$, where $X_{\\ast}(T)$ is the lattice of cocharacters of $T$.\n\nThere is a natural action of $N$ as a group of vector space automorphisms of $V$, induced from the action of $N$ on cocharacters of $T$:\n\n$$ n. \\gamma(x) = n\\gamma(x)n^{-1} \\tag{$n \\in N, x \\in k^{\\ast}, \\gamma \\in X_{\\ast}(T)$}$$\nHowever, in Bruhat-Tits theory there should be a more general action of $N$ as a group of affine space automorphisms of $V$, satisfying the following properties:\n\n• The translations on $V$ should come from $T$, and the kernel of the action on $N$ should be $T_c$.\n\n• Since every affine space automorphism of $V$ is a linear transformation (the \"linear part\") followed by a translation, the linear part of the automorphism induced by any $n \\in N$ should be the one I just described above (coming from the action $n.\\gamma(x) = n\\gamma(x)n^{-1}$).\n\n• The action should depend on some sort of …",
+  "lean": "theorem main :\n    ∀ (D : BruhatTitsData),\n      (∃ rho : AffineAction D,\n        ∀ n : D.N, (∀ v : D.V, rho.act n v = v) ↔ InMaxCompact D n) ∧\n      (∀ rho1 rho2 : AffineAction D,\n        ∃ v0 : D.V,\n          (∀ (n : D.N) (v : D.V),\n            rho2.act n v = D.vadd (rho1.act n (D.vadd v (D.vneg v0))) v0) ∧\n          ((∀ u : D.V, (∀ w : D.W, D.wAct w u = u) → u = D.vzero) →\n            ∀ v1 : D.V,\n              (∀ (n : D.N) (v : D.V),\n                rho2.act n v = D.vadd (rho1.act n (D.vadd v (D.vneg v1))) v1) →\n              v1 = v0)) ∧\n      (∀ (s : D.W → D.N),\n        (∀ w : D.W, D.proj (s w) = w) →\n        (∀ w1 w2 : D.W,\n          InMaxCompact D (D.mul (D.mul (s w1) (s w2)) (D.inv (s (D.wmul w1 w2))))) →\n        ∃ rho_s : AffineAction D,\n          (∀ w : D.W, rho_s.act (s w) D.vzero = D.vzero) ∧\n          (∀ (t : D.N) (ht : D.proj t = D.wone) (w : D.W) (v : D.V),\n            rho_s.act (D.mul t (s w)) v = D.vadd (D.wAct w v) (D.nu t ht)))",
+  "solution": {
+    "problem_id": "mo-364375",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255323",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:33:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:43:25Z"
+}

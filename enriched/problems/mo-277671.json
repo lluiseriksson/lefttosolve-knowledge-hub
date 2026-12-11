@@ -1,0 +1,36 @@
+{
+  "id": "mo-277671",
+  "title": "Transport tubes in a sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/277671",
+  "module": "OMAStatements.S_mo_277671",
+  "file": "statements/mo-277671.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277671.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a unit-radius sphere in $\\mathbb{R}^3$.\n\n Q0. Where should one place $3$ disjoint lines intersecting $S$ to minimize the maximum distance between\n any two points in $S$, where distance is measured as follows.\n Distance off the lines is Euclidean distance, but the distance between any two\n points on one line is zero. \n\nThe lines are like very fast transportation tubes.\n(I have in mind Star Wars' Coruscant.)\n\nWith no tubes, the maximum distance is $2$, realized by any antipodal pair.\nOne tube, or two tubes, do not help reduce the maximum, but three tubes seem to help.\nIn particular, I believe if one selects the three tubes to be the $x,y,z$\naxes, slightly displaced to satisfy disjointness, then\nthe maximum distance is $2 \\sqrt{\\frac{2}{3}} + \\epsilon \\approx 1.63$,\nillustrated below.\n\n Q1. Is there a better arrangement of the three tubes?\n\nThe red point is the origin/center of the sphere.\nThe point $(1,1,1)/\\sqrt{3}$ is $\\sqrt{\\frac{2}{3}}$ (green) from each axis.\n\nThe natural generalization is: $d$ tubes intersecting a \nunit-radius sphere in $\\mathbb{R}^d$.",
+  "lean": "theorem main :\n    (∀ (d m : ℕ) (L : Fin m → Tube d) (p : Fin d → ℝ),\n      onSphere p → (∀ r : Fin m, dot (L r).dir p = 0) →\n      ∀ γ : TubePath L p (fun i => -p i), 2 ≤ γ.cost) ∧\n    (∀ (L : Fin 2 → Tube 3),\n      ∃ p : Fin 3 → ℝ, onSphere p ∧\n        ∀ γ : TubePath L p (fun i => -p i), 2 ≤ γ.cost) ∧\n    (∀ (d : ℕ), 2 ≤ d →\n      2 * Real.sqrt (((d : ℝ) - 1) / (d : ℝ)) < 2 ∧\n      ∀ x y : Fin d → ℝ, onSphere x → onSphere y →\n        ∃ γ : TubePath (coordAxes d) x y,\n          γ.cost ≤ 2 * Real.sqrt (((d : ℝ) - 1) / (d : ℝ))) ∧\n    (∀ (d : ℕ), 2 ≤ d →\n      let c : Fin d → ℝ := fun _ => 1 / Real.sqrt (d : ℝ)\n      onSphere c ∧\n      (∀ k : Fin d, ptTubeDist c (coordAxes d k) = Real.sqrt (((d : ℝ) - 1) / (d : ℝ))) ∧\n      (∀ γ : TubePath (coordAxes d) c (fun i => -c i),\n        2 * Real.sqrt (((d : ℝ) - 1) / (d : ℝ)) ≤ γ.cost)) ∧\n    (∀ ε : ℝ, 0 < ε →\n      ∃ L : Fin 3 → Tube 3,\n        (∀ i j : Fin 3, i ≠ j → ∀ p : Fin 3 → ℝ, ¬ ((L i).Mem p ∧ (L j).Mem p)) ∧\n        (∀ i : Fin 3, ∃ q : Fin 3 → ℝ, onSphere q ∧ (L i).Mem q) ∧\n        (∀ x y : Fin 3 → ℝ, onSphere x → onSphere y →\n          ∃ γ : TubePath L x y, γ.cost ≤ 2 * Real.sqrt (2 / 3 : ℝ) + ε)) ∧\n    (∀ (u : Fin 3 → Fin 3 → ℝ) (hu : ∀ i : Fin 3, sqNorm (u i) = 1),\n      ∃ x : Fin 3 → ℝ, onSphere x ∧\n        ∀ γ : TubePath (fun i => originTube (u i) (hu i)) x (fun k => -x k),\n          2 * Real.sqrt (2 / 3 : ℝ) ≤ γ.cost) ∧\n    (∀ (d : ℕ), 2 ≤ d →\n      ∀ (u v : Fin d → Fin d → ℝ) (hu : ∀ i : Fin d, sqNorm (u i) = 1),\n        (∀ i j : Fin d, dot (v j) (u i) = if i = j then 1 else 0) →\n        ∃ x : Fin d → ℝ, onSphere x ∧\n          ∀ γ : TubePath (fun i => originTube (u i) (hu i)) x (fun k => -x k),\n            2 * Real.sqrt (((d : ℝ) - 1) / (d : ℝ)) ≤ γ.cost)",
+  "solution": {
+    "problem_id": "mo-277671",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255285",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:30:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:43:14Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-372573",
+  "title": "Relation between two limit presentations of Eilenberg--Moore objects",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/372573",
+  "module": "OMAStatements.S_mo_372573",
+  "file": "statements/mo-372573.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372573.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{T}=({\\cal T}\\colon C\\to C,\\mu,\\eta)$ be a monad (in the\n$2$-category $\\mathsf{Cat}$), which we view as a $2$-functor\n$\\mathbb{T}\\colon\\mathsf{B}\\Delta_{\\mathrm{a}}\\to\\mathsf{Cat}$ (where\n$\\mathsf{B}\\Delta_{\\mathrm{a}}$ is the classifying one-object\n$2$-category for the monoidal category\n$(\\Delta_{\\mathrm{a}},+,[-1])$). It is well-known that its\nEilenberg–Moore category $\\mathbb{T}{-}\\mathsf{Alg}$ is obtained as\nthe limit of\n$\\mathbb{T}\\colon\\mathsf{B}\\Delta_{\\mathrm{a}}\\to\\mathsf{Cat}$\nweighted by the $2$-functor ${\\cal\nW}\\colon\\mathsf{B}\\Delta_{\\mathrm{a}}\\to\\mathsf{Cat}$\nsending the object $\\ast$ to ${\\cal W}(\\ast)=\\Delta_{\\mathrm{split}}$\n(and with functoriality given by the restriction to\n$\\Delta_{\\mathrm{split}}\\subset\\Delta_{\\mathrm{a}}$ of the product).\n\nIt is perhaps less well-known, but was observed in an answer by Peter\nLeFanu Lumsdaine to another\nquestion, that\n$\\mathbb{T}{-}\\mathsf{Alg}$ can also be obtained by first taking the\ninserter of the $1$-morphisms\n${\\cal T},\\operatorname{id}_{C}\\colon C\\rightrightarrows C$ and then\ntaking two equifiers imposing the \"associativity\" and \"unitality\"\nconstraints, giving a version of the usual explicit description of …",
+  "lean": "theorem main :\n    (∀ {C : Type u} [Category.{v} C] (T : Monad C),\n      ∃ e : E2 T ≌ T.Algebra,\n        e.functor ⋙ Monad.forget T = U2 T ∧ e.inverse ⋙ U2 T = Monad.forget T) ∧\n    (∀ {C D K : Type u} [Category.{v} C] [Category.{v} D] [Category.{v} K] (F G : C ⥤ D),\n      Nonempty ((K ⥤ Inserter F G) ≌ InserterCone (K := K) F G)) ∧\n    (∀ {C D K : Type u} [Category.{v} C] [Category.{v} D] [Category.{v} K]\n      {F G : C ⥤ D} (α β : F ⟶ G),\n      Nonempty ((K ⥤ Equifier α β) ≌ EquifierCone (K := K) α β)) ∧\n    (∀ {C K : Type u} [Category.{v} C] [Category.{v} K] (T : Monad C),\n      Nonempty ((K ⥤ T.Algebra) ≌ EMCone (K := K) T) ∧\n      Nonempty ((K ⥤ E2 T) ≌ EMCone (K := K) T))",
+  "solution": {
+    "problem_id": "mo-372573",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255326",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:33:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:42:56Z"
+}

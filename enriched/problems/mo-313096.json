@@ -1,0 +1,37 @@
+{
+  "id": "mo-313096",
+  "title": "Invariant lattices of group representations over a $p$-adic field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/313096",
+  "module": "OMAStatements.S_mo_313096",
+  "file": "statements/mo-313096.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313096.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group, $K$ be a $p$-adic field with an uniformizer $\\pi$ and residue field $k \\cong \\Bbb F_q$, and $V$ be an irreducible representation of $G$ over $K$.\n\nLet $X_{V}^G$ be the set of $G$-invariant lattices in $V$ modulo scaling (if $\\Lambda$ is invariant so is $a \\Lambda$ for any $a \\in K^{\\times}$). \n\nFor any $\\Lambda \\in X_V^G$, by reduction we get a $k$-representation $\\rho_{\\Lambda}$ of $G$ (well-defined up to isomorphism). Let $Y_{V}$ be the set of all isomorphism classes of such representations respect to $V$.\n\nIt's well-known that $X_V^G \\not = \\varnothing$ and $\\rho_{\\Lambda}^{ss}$ (semisimplification) is independent of $\\Lambda$. My question is, \n\n• How do we compute $\\# X^G_V$ and $\\# Y_V$?\n\n• How do we classify the shape of $X_{V}^G$ (a little vague, maybe inside Bruhat-Tits building as below)?\n\nIf $\\text{dim}V=2$, then we can consider the relation $\\pi L_1\\subseteq L_1 \\subseteq L_2$ to make $X_V$ the set of all lattices module scaling in $V$ a tree i.e the Bruhat-Tits tree. Using such tool, one proves that $X_V^G$ is a finite set (convex inside $X_V$) and is a singleton, or a segment, or a graph that all neighbors of any interior point in $X_{V}$ …",
+  "lean": "theorem main :\n    -- Part 1: Irreducible reduction rigidity in arbitrary dimension\n    (∀ (O K k G : Type) [CommRing O] [Field K] [Field k] [Group G]\n        (D : DVR O K k) (d : Nat) (ρ : LinRep G K d) (L₀ : Lattice D d),\n      IsGInvariant ρ L₀ → RedIrreducible ρ L₀ →\n      ∀ (L : Lattice D d), IsGInvariant ρ L → Homothetic L L₀ ∧ RedIso ρ L L₀) ∧\n    -- Part 2: Dimension-2 Bruhat-Tits tree structure and Ribet's lemma\n    (∀ (O K k G : Type) [CommRing O] [Field K] [Field k] [Group G]\n        (D : DVR O K k) (ρ : LinRep G K 2),\n      -- 2A: Neighbor-submodule correspondence\n      (∀ (L : Lattice D 2), IsGInvariant ρ L →\n        (∀ (L' : Lattice D 2), IsGInvariant ρ L' → IsSubNeighbor L L' →\n          ∃ W : RedSubspace L, W.IsGInvariant ρ ∧ W.IsProperNonzero ∧ ∀ v, W.mem v ↔ L'.mem v) ∧\n        (∀ (W : RedSubspace L), W.IsGInvariant ρ → W.IsProperNonzero →\n          ∃ L' : Lattice D 2, IsGInvariant ρ L' ∧ IsSubNeighbor L L' ∧ ∀ v, L'.mem v ↔ W.mem v)) ∧\n      -- 2B: Geodesic convexity in the Bruhat-Tits tree\n      (∀ (L₁ L₂ : Lattice D 2), IsGInvariant ρ L₁ → IsGInvariant ρ L₂ →\n        LatSub L₁ L₂ → (∃ v, L₁.mem v ∧ ¬ scaleLattice 1 L₂ v) →\n        ∃ (dist : Nat) (M : Fin (dist + 1) → Lattice D 2),\n          (∀ v, (M ⟨0, Nat.zero_lt_succ dist⟩).mem v ↔ L₂.mem v) ∧\n          (∀ v, (M ⟨dist, Nat.lt_succ_self dist⟩).mem v ↔ L₁.mem v) ∧\n          (∀ j, IsGInvariant ρ (M j)) ∧\n          (∀ j : Fin dist,\n            IsSubNeighbor (M ⟨j.val, Nat.lt_succ_of_lt j.isLt⟩)\n                          (M ⟨j.val + 1, Nat.succ_lt_succ j.isLt⟩))) ∧\n      -- 2C: Shape trichotomy (≥ 3 neighbors in X_V^G implies all X_V-neighbors lie in X_V^G)\n      (∀ (L : Lattice D 2), IsGInvariant ρ L →\n        (∃ L₁ L₂ L₃ : Lattice D 2,\n          IsGInvariant ρ L₁ ∧ IsGInvariant ρ L₂ ∧ IsGInvariant ρ L₃ ∧\n          IsSubNeighbor L L₁ ∧ IsSubNeighbor L L₂ ∧ IsSubNeighbor L L₃ ∧\n          (¬ ∀ v, L₁.mem v ↔ L₂.mem v) ∧\n          (¬ ∀ v, L₁.mem v ↔ L₃.mem v) ∧\n          (¬ ∀ v, L₂.mem v ↔ L₃.mem v)) →\n        RedScalarAction ρ L ∧\n        (∀ L' : Lattice D 2, IsSubNeighbor L L' → IsGInvariant ρ L')) ∧\n      -- 2D: Ribet's lemma (unique neighbor in X_V^G implies reducible non-semisimple reduction)\n      (∀ (L : Lattice D 2), IsGInvariant ρ L →\n        (∃ L₁ : Lattice D 2, IsGInvariant ρ L₁ ∧ IsSubNeighbor L L₁ ∧\n          ∀ L₂ : Lattice D 2, IsGInvariant ρ L₂ → IsSubNeighbor L L₂ →\n            ∀ v, L₂.mem v ↔ L₁.mem v) →\n        RedReducibleNonSemisimple ρ L)) ∧\n    -- Part 3: Feit's exact classification for S_n on V_n = {x ∈ K^n | ∑ x_i = 0}\n    (∀ (O K k : Type) [CommRing O] [Field K] [Field k]\n        (D : DVR O K k) (n e : Nat), 3 ≤ n →\n      (∃ u : O, D.red u ≠ 0 ∧ ((n : O) = D.pi ^ e * u)) →\n      ∃ L_feit : Fin (e + 1) → ReflLattice D n,\n        (∀ j, (L_feit j).IsSnInvariant ∧ ∀ v, (L_feit j).mem v ↔ feitLatMem D n j.val v) ∧\n        (∀ j₁ j₂ : Fin (e + 1), ReflHomothetic (L_feit j₁) (L_feit j₂) → j₁ = j₂) ∧\n        (∀ L : ReflLattice D n, L.IsSnInvariant →\n          ∃! j ",
+  "solution": {
+    "problem_id": "mo-313096",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255299",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:30:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:42:45Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-268876",
+  "title": "Gauge equivalence between operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/268876",
+  "module": "OMAStatements.S_mo_268876",
+  "file": "statements/mo-268876.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-268876.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have tried to figure out the following problem for some time now, but with little success: \nLet $ \\mathcal{L} $ be a third order linear differential operator with coefficients in $ \\mathbb{C}(X) $. Consider the Picard-Vessiot extension $ K $ of $ \\mathbb{C}(X) $ associated to $ \\mathcal{L} $ and let $ G $ be the differential Galois group of $ K $ over $ \\mathbb{C}(X) $. Assume that $ G \\subset \\textbf{SO}(3,\\mathbb{C})\\times\\mathbb{C}^{*} $. Show then that $ \\mathcal{L} $ is gauge equivalent to the symmetric square of a second order linear differential operator. \n\nIf $ G \\subset \\textbf{SL}(3,\\mathbb{C}) $, then it is not to difficult to prove that the statement holds, granted that there exist linear independent solutions over $ \\mathbb{C} $ of $ \\mathcal{L}(y)=0 $, call them $ y_{1},y_{2},y_{3} $ such that $ y_{2}^{2}=y_{1}y_{3} $, but I don't know how to adapt this to the situation above. \n\nI would appreciate any help. Thank you!",
+  "lean": "theorem main :\n    ∀ {K : Type*} [Field K] [Algebra Base K] [Differential K]\n      (a₃ a₂ a₁ a₀ : Base), a₃ ≠ 0 →\n      (∃ Y : Matrix (Fin 3) (Fin 3) K,\n        IsPicardVessiot (companion (a₂ / a₃) (a₁ / a₃) (a₀ / a₃)) Y ∧\n        GaloisInScalarSpecialOrthogonal Y) →\n      ∃ p q : Base, GaugeEquivalent (companion (a₂ / a₃) (a₁ / a₃) (a₀ / a₃))\n        (symmetricSquare p q)",
+  "solution": {
+    "problem_id": "mo-268876",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/45146#proofs/mo-268876.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:26:40.990971+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:42:15Z"
+}

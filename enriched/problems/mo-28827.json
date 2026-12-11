@@ -1,0 +1,36 @@
+{
+  "id": "mo-28827",
+  "title": "Natural morphism appearing in Grothendieck spectral sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/28827",
+  "module": "OMAStatements.S_mo_28827",
+  "file": "statements/mo-28827.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-28827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume we are in the setting of the Grothendieck spectral sequence (Weibel, 5.8): $G : A \\to B, F : B \\to C$ are left exact functors such that $G$ sends injective objects to $F$-acyclic objects. Now the edge maps should be some natural maps $(R^p F)(GA) \\to R^p(FG)(A)$ and $R^q(FG)(A) \\to F((R^q G)(A))$. But how are they defined? \n\nI've managed to write down a definition in the special case of the Leray spectral sequence, there $G : Sh(X) \\to Sh(Y)$ is a direct image functor of a map $f : X \\to Y$ and $F : Sh(Y) \\to Ab$ is a global section functor: The first map is $H^q(Y,f_* A) \\to H^q(X,A)$ and the second map is $H^q(X,A) \\to H^0(Y,(R^q f_*) A)$. For the first one, you may use the inverse image functor and define $H^q(Y,-) \\to H^q(X,f^{-1} -)$ using universal $\\delta$-functors, and then compose this with the adjunction morphism $f^{-1} f_* A \\to A$. For the second one, you may use an injective resolution $I^*$ of $A$ and use the canonical maps $H^0(Y,Z)/H^0(Y,B) \\to H^0(Y,Z/B)$ for a subsheaf $B \\subseteq Z$.\n\nBut this method does not generalize.\n\nAlso, I want to know why these maps are natural with respect to $F$ and $G$. For example in the special case above, if $f' : X' \\to …",
+  "lean": "theorem main :\n    -- Part 1: Injective resolution of complexes and acyclic resolution lemma\n    (∀ {B C : Type u} [Category.{v} B] [Category.{v} C]\n      [Abelian B] [EnoughInjectives B] [Abelian C]\n      (F : B ⥤ C) [F.Additive] [PreservesFiniteLimits F],\n      (∀ (K : CochainComplex B ℕ),\n        ∃ (I : CochainComplex B ℕ) (q : K ⟶ I),\n          (∀ n, Injective (I.X n)) ∧ IsQuasiIso q) ∧\n      (∀ (K L : CochainComplex B ℕ) (q : K ⟶ L),\n        (∀ n, IsFAcyclic F (K.X n)) → (∀ n, IsFAcyclic F (L.X n)) →\n        IsQuasiIso q →\n        IsQuasiIso ((F.mapHomologicalComplex (ComplexShape.up ℕ)).map q))) ∧\n    -- Part 2: First edge morphism e₁ : G ⋙ R^p F ⟶ R^p(G ⋙ F)\n    (∀ {A B C : Type u} [Category.{v} A] [Category.{v} B] [Category.{v} C]\n      [Abelian A] [EnoughInjectives A] [Abelian B] [EnoughInjectives B] [Abelian C],\n      (∀ (G : A ⥤ B) [G.Additive] [PreservesFiniteLimits G]\n        (F : B ⥤ C) [F.Additive] [PreservesFiniteLimits F]\n        (_ : ∀ (I : A) [Injective I], IsFAcyclic F (G.obj I)) (p : ℕ),\n        ∃! e₁ : G ⋙ F.rightDerived p ⟶ (G ⋙ F).rightDerived p,\n          IsRightDerivedEdge1 G F p e₁) ∧\n      (∀ (G : A ⥤ B) [G.Additive] [PreservesFiniteLimits G]\n        (F : B ⥤ C) [F.Additive] [PreservesFiniteLimits F]\n        (e₁ : G ⋙ F.rightDerived 0 ⟶ (G ⋙ F).rightDerived 0),\n        IsRightDerivedEdge1 G F 0 e₁ →\n        letI : PreservesFiniteLimits (G ⋙ F) := comp_preservesFiniteLimits G F\n        e₁ ≫ (G ⋙ F).rightDerivedZeroIsoSelf.hom =\n          Functor.whiskerLeft G F.rightDerivedZeroIsoSelf.hom) ∧\n      (∀ (G : A ⥤ B) [G.Additive] [PreservesFiniteLimits G]\n        (F F' : B ⥤ C) [F.Additive] [PreservesFiniteLimits F]\n        [F'.Additive] [PreservesFiniteLimits F']\n        (_ : ∀ (I : A) [Injective I], IsFAcyclic F (G.obj I))\n        (_ : ∀ (I : A) [Injective I], IsFAcyclic F' (G.obj I))\n        (α : F ⟶ F') (p : ℕ)\n        (e₁ : G ⋙ F.rightDerived p ⟶ (G ⋙ F).rightDerived p)\n        (e₁' : G ⋙ F'.rightDerived p ⟶ (G ⋙ F').rightDerived p),\n        IsRightDerivedEdge1 G F p e₁ → IsRightDerivedEdge1 G F' p e₁' →\n        e₁ ≫ NatTrans.rightDerived (Functor.whiskerLeft G α) p =\n          Functor.whiskerLeft G (NatTrans.rightDerived α p) ≫ e₁') ∧\n      (∀ (G G' : A ⥤ B) [G.Additive] [PreservesFiniteLimits G]\n        [G'.Additive] [PreservesFiniteLimits G']\n        (F : B ⥤ C) [F.Additive] [PreservesFiniteLimits F]\n        (_ : ∀ (I : A) [Injective I], IsFAcyclic F (G.obj I))\n        (_ : ∀ (I : A) [Injective I], IsFAcyclic F (G'.obj I))\n        (β : G ⟶ G') (p : ℕ)\n        (e₁ : G ⋙ F.rightDerived p ⟶ (G ⋙ F).rightDerived p)\n        (e₁' : G' ⋙ F.rightDerived p ⟶ (G' ⋙ F).rightDerived p),\n        IsRightDerivedEdge1 G F p e₁ → IsRightDerivedEdge1 G' F p e₁' →\n        e₁ ≫ NatTrans.rightDerived (Functor.whiskerRight β F) p =\n          Functor.whiskerRight β (F.rightDerived p) ≫ e₁')) ∧\n    -- Part 3: Second edge morphism e₂ : R^q(G ⋙ F) ⟶ R^q G ⋙ F\n    (∀ {A B C : Type u} [Category.{v} A] [Category.{v} B] [Category.{v} C]\n      [Ab",
+  "solution": {
+    "problem_id": "mo-28827",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255291",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:30:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:42:11Z"
+}

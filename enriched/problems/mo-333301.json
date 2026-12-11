@@ -1,0 +1,37 @@
+{
+  "id": "mo-333301",
+  "title": "Asymptotics of regular semisimple elements in finite groups of lie type",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/333301",
+  "module": "OMAStatements.S_mo_333301",
+  "file": "statements/mo-333301.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333301.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a reductive algebraic group defined over $\\mathbb{F}_{q}$. Let $G(\\mathbb{F_{q}})$ denote the finite group of fixed points under the Frobenius map $F$. Now, we know that the set of regular semisimple elements is dense in $G$. \n\nLet $RSS(G(\\mathbb{F}_{q}))$ denote the set of regular semisimple elements in $G(\\mathbb{F}_{q})$. I want to know, what can one say about the following\n\n$$\\lim_{q\\to \\infty} \\frac{|RSS(G(\\mathbb{F}_{q}))|}{|G(\\mathbb{F}_{q})|}$$. I think that this answer probably is 1. This is what happens when we look at the group $GL_{n}(k)$. The following question probably asks something similar for $SL_{n}(k)$:Regular semisimple elements in $SL(n,q)$\n\nThere is a comment on this question, which says this result follow from \"Deligne's proof of Weil Conjectures\". I am not much aware of this. I hope to get some kind of answer to my question, or reference where this question has been studied in details.\n\nThank you!!",
+  "lean": "theorem main :\n    -- Part 1: Steinberg–Carter maximal-torus / Weyl-group averaging & asymptotics\n    ((∀ (G : Type) (cardG cardW numTori numOrbits numRoots q c : Nat)\n        (D : LieTypeTorusData G cardG cardW numTori numOrbits numRoots q c),\n      -- 1A: Exact disjoint-union sum over F-stable maximal tori\n      cardPred D.eG D.isRSS = sumFinNat (fun i => cardPred D.eG (D.isRegInTorus i)) ∧\n      -- 1B: Upper bound |RSS| ≤ |G| and Steinberg–Carter quantitative lower bound\n      cardPred D.eG D.isRSS ≤ cardG ∧\n      (q - 1) * cardG ≤ (q - 1) * cardPred D.eG D.isRSS + c * numRoots * cardG) ∧\n    -- 1C: Asymptotic convergence lim_{q → ∞} |RSS(G(F_q))| / |G(F_q)| = 1\n    (∀ (numRoots c ε_den : Nat), 0 < ε_den →\n      ∃ Q₀ : Nat, ∀ (G : Type) (cardG cardW numTori numOrbits q : Nat)\n        (D : LieTypeTorusData G cardG cardW numTori numOrbits numRoots q c),\n        0 < cardG → Q₀ ≤ q →\n        ε_den * (cardG - cardPred D.eG D.isRSS) < cardG)) ∧\n    -- Part 2: Borovoi's Lang–Weil variety ratio theorem\n    (∀ (r C mY mZ ε_den : Nat), 1 ≤ r → 0 < ε_den →\n      ∃ Q₀ : Nat, ∀ (q W_q Y_q Z_q : Nat), Q₀ ≤ q →\n        Y_q ≤ Z_q → Z_q ≤ W_q →\n        -- Lang–Weil bound |W_q - q^r|^2 ≤ C^2 * q^(2r - 1) and codim ≥ 1 bounds\n        ((W_q - q ^ r) + (q ^ r - W_q)) * ((W_q - q ^ r) + (q ^ r - W_q)) ≤\n          C * C * q ^ (2 * r - 1) →\n        Y_q ≤ mY * q ^ (r - 1) →\n        Z_q ≤ mZ * q ^ (r - 1) →\n        0 < W_q - Y_q ∧\n        W_q - Z_q ≤ W_q - Y_q ∧\n        ε_den * ((W_q - Y_q) - (W_q - Z_q)) < W_q - Y_q) ∧\n    -- Part 3: Concrete GL_2(F) and SL_2(F) over every finite field F\n    ((∀ (F : Type) [Field F] [DecidableEq F] (q : Nat) (e : FinBij F q),\n      -- 3A: Algebraic-closure separability equivalence for isRSS_GL2\n      (∀ M : Mat2 F, isRSS_GL2 e M = true ↔\n        M.det ≠ 0 ∧ ∀ (E : Type) [Field E] (ι : FieldHom F E) (μ : E),\n          ¬(μ * μ - ι.toFun M.tr * μ + ι.toFun M.det = 0 ∧ (1 + 1) * μ = ι.toFun M.tr)) ∧\n      -- 3B: Exact GL_2(F) cardinalities and ratio identity (all characteristics)\n      cardPred (mat2Bij e) isGL2 = q * (q - 1) * (q - 1) * (q + 1) ∧\n      cardPred (mat2Bij e) (isRSS_GL2 e) = q * (q - 1) * (q * q - q - 1) ∧\n      (q * q - 1) * cardPred (mat2Bij e) (isRSS_GL2 e) =\n        (q * q - q - 1) * cardPred (mat2Bij e) isGL2 ∧\n      -- 3C: Exact SL_2(F) cardinalities (odd and even characteristic)\n      cardPred (mat2Bij e) isSL2 = q * (q - 1) * (q + 1) ∧\n      (((1 + 1 : F) ≠ 0 →\n        cardPred (mat2Bij e) (isRSS_SL2 e) = q * (q * q - 2 * q - 1) ∧\n        (q * q - 1) * cardPred (mat2Bij e) (isRSS_SL2 e) =\n          (q * q - 2 * q - 1) * cardPred (mat2Bij e) isSL2) ∧\n       ((1 + 1 : F) = 0 →\n        cardPred (mat2Bij e) (isRSS_SL2 e) = q * (q * q - q - 1) ∧\n        (q * q - 1) * cardPred (mat2Bij e) (isRSS_SL2 e) =\n          (q * q - q - 1) * cardPred (mat2Bij e) isSL2))) ∧\n    -- 3D: Concrete lim_{q → ∞} = 1 for both GL_2(F) and SL_2(F)\n    (∀ ε_den : Nat, 0 < ε_den →\n      ∃ Q₀ : Nat, ∀ (F : Type) [Field F] [DecidableEq F] (q : Na",
+  "solution": {
+    "problem_id": "mo-333301",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255302",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:30:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:42:22Z"
+}

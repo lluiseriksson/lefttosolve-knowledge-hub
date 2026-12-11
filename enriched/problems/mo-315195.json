@@ -1,0 +1,37 @@
+{
+  "id": "mo-315195",
+  "title": "Generalization of Bieberbach's second theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/315195",
+  "module": "OMAStatements.S_mo_315195",
+  "file": "statements/mo-315195.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315195.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F_0$ and $F_1$ be compact flat manifolds of dimensions $k$ and $m$, respectively, where $k \\geq m$. Suppose $f : \\pi_1(F_0) \\to \\pi_1(F_1)$ is a surjective homomorphism. Consider the covering maps $\\mathbb{R}^k \\overset{\\phi_0}{\\longrightarrow} \\mathbb{T}^k \\overset{\\phi_1}{\\longrightarrow} F_0$ and $\\mathbb{R}^m \\overset{\\psi_0}{\\longrightarrow} \\mathbb{T}^m \\overset{\\psi_1}{\\longrightarrow} F_1$. Without loss of generality, suppose that $\\phi_0$ and $\\psi_0$ are the quotient maps by the standard integer lattices $\\mathbb{Z}^k$ and $\\mathbb{Z}^m$. Denote by $\\{ e_1,\\ldots,e_k \\}$ and $\\{ e^1,\\ldots,e^m \\}$ the standard bases for $\\mathbb{R}^k$ and $\\mathbb{R}^m$, respectively, and by $\\{ [s_1],\\ldots,[s_k] \\}$ and $\\{ [s^1],\\ldots,[s^m] \\}$ the standard generators for $\\pi_1(\\mathbb{T}^k)$ and $\\pi_1(\\mathbb{T}^m)$.\n\nThere exist integers $c_{ij}$ such that $f([s_i]) = \\sum_j c_{ij} [s^j]$. Let $T : \\mathbb{R}^k \\to \\mathbb{R}^m$ be the linear map defined by $T(e_i) = \\sum_j c_{ij} e^j$. It's clear that $T$ descends to a map $\\tilde{T} : \\mathbb{T}^k \\to \\mathbb{T}^m$ such that the diagram\n$\\require{AMScd}$\n\\begin{CD}\n \\mathbb{R}^k @>T>> \\mathbb{R}^m\\\\\n @V \\phi_0 V V @VV …",
+  "lean": "theorem main :\n    (∀ (k m : ℕ) (Γ₀ : BieberbachGroup k) (Γ₁ : BieberbachGroup m)\n      (f : Γ₀.carrier → Γ₁.carrier),\n      IsGroupHom Γ₀ Γ₁ f → Function.Surjective f →\n      ∃ C : Matrix (Fin m) (Fin k) ℤ,\n        (∀ v : Fin k → ℤ,\n          (f ⟨intTrans v, Γ₀.contains_lattice v⟩).1 = intTrans (C.mulVec v)) ∧\n        (∀ C' : Matrix (Fin m) (Fin k) ℤ,\n          (∀ v : Fin k → ℤ,\n            (f ⟨intTrans v, Γ₀.contains_lattice v⟩).1 = intTrans (C'.mulVec v)) →\n          C' = C) ∧\n        (∀ (g : Γ₀.carrier) (x : Fin k → ℝ),\n          linMapOfIntMat C (g.1.1.val.mulVec x) =\n            (f g).1.1.val.mulVec (linMapOfIntMat C x)) ∧\n        Function.Surjective (linMapOfIntMat C) ∧\n        m ≤ k ∧\n        ∃ (d : Fin m → ℝ) (Stilde : Torus k → Torus m)\n          (Shat : FlatManifold Γ₀ → FlatManifold Γ₁),\n          (∀ (g : Γ₀.carrier) (x : Fin k → ℝ),\n            linMapOfIntMat C (affAct g.1 x) + d =\n              affAct (f g).1 (linMapOfIntMat C x + d)) ∧\n          Function.Surjective (fun x : Fin k → ℝ => linMapOfIntMat C x + d) ∧\n          Function.Surjective Stilde ∧\n          Function.Surjective Shat ∧\n          (∀ x : Fin k → ℝ,\n            Stilde (torusProj k x) = torusProj m (linMapOfIntMat C x + d)) ∧\n          (∀ t : Torus k,\n            Shat (coverProj Γ₀ t) = coverProj Γ₁ (Stilde t))) ∧\n    (∀ (k m : ℕ) (Γ₀ : BieberbachGroup k) (Γ₁ : BieberbachGroup m)\n      (f : Γ₀.carrier → Γ₁.carrier),\n      IsGroupHom Γ₀ Γ₁ f → Function.Surjective f →\n      (k = m ↔ Function.Bijective f)) ∧\n    (∀ (k : ℕ) (Γ₀ Γ₁ : BieberbachGroup k) (f : Γ₀.carrier → Γ₁.carrier),\n      IsGroupHom Γ₀ Γ₁ f → Function.Surjective f →\n      ∃ S : AffElem k, ∀ g : Γ₀.carrier,\n        (f g).1 = affMul (affMul S g.1) (affInv S)) ∧\n    (∃ (Γ₀ Γ₁ : BieberbachGroup 2) (f : Γ₀.carrier → Γ₁.carrier),\n      IsGroupHom Γ₀ Γ₁ f ∧ Function.Bijective f ∧\n      (∀ v : Fin 2 → ℤ,\n        (f ⟨intTrans v, Γ₀.contains_lattice v⟩).1 = intTrans v) ∧\n      ¬ ∃ That : FlatManifold Γ₀ → FlatManifold Γ₁,\n          ∀ t : Torus 2, That (coverProj Γ₀ t) = coverProj Γ₁ t)",
+  "solution": {
+    "problem_id": "mo-315195",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255263",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:30:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:43:06Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-427994",
+  "title": "When does the null-cone consist entirely of eigenvectors?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427994",
+  "module": "OMAStatements.S_mo_427994",
+  "file": "statements/mo-427994.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427994.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a finite-dimensional representation of a complex reductive Lie algebra $\\mathfrak g$.\n\nFor our purposes, we may define the null-cone like this: $v\\in V$ belongs to the null-cone if and only if there is a semisimple $h\\in\\mathfrak g$ and a decomposition $v=v_1+...+v_k$ such that $hv_1=\\lambda_1v_1$, ..., $hv_k=\\lambda_kv_k$ for some strictly positive $\\lambda_1,...,\\lambda_k$.\n\nBy the Jacobson-Morozov theorem, for the adjoint representation one does not need the decomposition: $v$ is nilpotent if and only if it is the eigenvector with nonzero eigenvalue for some semisimple element. By Vinberg's theory of theta-groups this is true more generally for the action of $\\mathfrak g=\\mathfrak a^{(0)}$ on $V=\\mathfrak a^{(1)}$ for a cyclically graded reductive Lie algebra $\\mathfrak a=\\bigoplus_{j\\in\\mathbb Z/n\\mathbb Z}\\mathfrak a^{(j)}$.\n\nThere are however very easy examples showing that in general the decomposition is necessary.\nFor example, the form $f=x^5+x^3y^2$ is in the null-cone of the 6-dimensional irrep of $\\mathfrak{sl}_2$ but $gf=\\lambda f$ implies $g=0$ for any $g\\in\\mathfrak{sl}_2$.\n\nI do know one example of a representation which does not come from a theta-group …",
+  "lean": "theorem main :\n    (f = X 0 ^ 5 + X 0 ^ 3 * X 1 ^ 2 ∧\n      act 1 0 0 (X 0 ^ 5) = (5 : ℂ) • X 0 ^ 5 ∧\n      act 1 0 0 (X 0 ^ 3 * X 1 ^ 2) = (1 : ℂ) • (X 0 ^ 3 * X 1 ^ 2)) ∧\n    ∀ a b c l : ℂ, act a b c f = l • f → a = 0 ∧ b = 0 ∧ c = 0",
+  "solution": {
+    "problem_id": "mo-427994",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44327#proofs/mo-427994.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:26:32.827808+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:42:48Z"
+}

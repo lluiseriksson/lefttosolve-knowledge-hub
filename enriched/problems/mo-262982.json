@@ -1,0 +1,37 @@
+{
+  "id": "mo-262982",
+  "title": "Definitions of Hochschild Cohomology $HH^{\\bullet}(A)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/262982",
+  "module": "OMAStatements.S_mo_262982",
+  "file": "statements/mo-262982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an associative unital $k$-algebra, and let $M$ be a bimodule of $A$. The Hochschild cohomology of $A$ with coefficients in $M$ can be defined as\n$$HH^{n}(A,\\,M)=\\mathrm{Ext}^{n}_{A^{e}}(A,\\,M)$$\nwhere $A^{e}$ is the enveloping algebra of $A$.\n\nSince both $A$ and its $k$-linear dual $A^{*}$ are $A$-bimodules, we have two cohomology theories $HH^{\\bullet}(A,\\,A)$ and $HH^{\\bullet}(A,\\,A^{*})$. Most of papers I saw call $HH^{\\bullet}(A,\\,A)$ the Hochschild cohomology of $A$ and denote it by $HH^{\\bullet}(A)$. However, in Loday's book, he used $HH^{\\bullet}(A)$ to denote $HH^{\\bullet}(A,\\,A^{*})$.\n\nSo it seems like that we have two different definitions of $HH^{\\bullet}(A)$, the Hochschild cohomology of $A$. And these two definitions have their own advantages.\n\nFor example, $HH^{\\bullet}(A,\\,A)$ is a Gerstenhaber algebra and even a Batalin-Vilkovisky algebra for some algebra $A$. Moreover, if $A$ is smooth, we can relate $HH^{\\bullet}(A,\\,A)$ to the polyvector ﬁelds as the dual of differential forms.\n\nOn the other hand, $HH^{\\bullet}(A,\\,A^{*})$ is a contravariant functor from the category of $k$-algebras to the category of $k$-vector spaces. This definition of …",
+  "lean": "theorem main :\n    (∀ (k A M : Type) [CommRing k] [Ring A] [Algebra k A]\n      [AddCommGroup M] [Module k M] [Module A M] [Module Aᵐᵒᵖ M]\n      [SMulCommClass A Aᵐᵒᵖ M] [IsScalarTower k A M] [IsScalarTower k Aᵐᵒᵖ M] [SMulCommClass k Aᵐᵒᵖ M] (n : ℕ),\n      (hochschildDiff k A M (n + 1)).comp (hochschildDiff k A M n) = 0) ∧\n    (∀ (k A : Type) [CommRing k] [Ring A] [Algebra k A],\n      Nonempty (HochschildCohomology k A A 0 ≃ₗ[k] Subalgebra.center k A) ∧\n      Nonempty (HochschildCohomology k A (DualBimodule k A) 0 ≃ₗ[k] TraceFunctionals k A)) ∧\n    (∀ (k : Type) [CommRing k] (n : ℕ),\n      ∃ map : ∀ {A B : Type} [Ring A] [Algebra k A] [Ring B] [Algebra k B],\n        (A →ₐ[k] B) →\n          (HochschildCohomology k B (DualBimodule k B) n →ₗ[k]\n            HochschildCohomology k A (DualBimodule k A) n),\n        (∀ (A : Type) [Ring A] [Algebra k A], map (AlgHom.id k A) = LinearMap.id) ∧\n        (∀ {A B C : Type} [Ring A] [Algebra k A] [Ring B] [Algebra k B] [Ring C] [Algebra k C]\n          (f : A →ₐ[k] B) (g : B →ₐ[k] C),\n          map (g.comp f) = (map f).comp (map g))) ∧\n    (∀ (k A : Type) [CommRing k] [Ring A] [Algebra k A],\n      (∃ Φ : A ≃ₗ[k] DualBimodule k A,\n        (∀ a x : A, Φ (a * x) = a • Φ x) ∧\n        (∀ a x : A, Φ (x * a) = MulOpposite.op a • Φ x)) →\n      ∀ n : ℕ, Nonempty (HochschildCohomology k A A n ≃ₗ[k]\n        HochschildCohomology k A (DualBimodule k A) n)) ∧\n    (∀ (k : Type) [Field k],\n      ∃ (A : Type) (_ : Ring A) (_ : Algebra k A),\n        Module.finrank k (HochschildCohomology k A A 0) = 1 ∧\n        Module.finrank k (HochschildCohomology k A (DualBimodule k A) 0) = 2)",
+  "solution": {
+    "problem_id": "mo-262982",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255273",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:30:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:43:27Z"
+}

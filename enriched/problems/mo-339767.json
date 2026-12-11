@@ -1,0 +1,36 @@
+{
+  "id": "mo-339767",
+  "title": "Which tetrahedra are scissor congruent to a cube?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/339767",
+  "module": "OMAStatements.S_mo_339767",
+  "file": "statements/mo-339767.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339767.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: Which Euclidean tetrahedra are scissor congruent to cubes?\n\nConsider a Euclidean tetrahedron $T$ in $\\mathbb{R}^3$ with edge lengths $l_1,\\ldots, l_6$ and dihedral angles $\\alpha_1,\\ldots, \\alpha_6.$\nAccording to Sydler's theorem this is equivalent to vanishing of the Dehn invariant\n$$\nD(T)=\\sum l_i \\otimes \\alpha_i \\in \\mathbb{R}\\otimes \\mathbb{R}/2\\pi \\mathbb{Z}.\n$$\nDenote by $r(T)$ the dimension of the $\\mathbb{Q}-$span $\\langle \\alpha_1,\\ldots,\\alpha_6, \\pi \\rangle.$ It is easy to see that $1 \\leq r(T)\\leq 6.$\n\nA list of partial results:\n\n• If $r(T)=1$ then all angles of $T$ are rational multiples of $\\pi,$ such tetrahedra were classified by Coxeter (this is explained here).\n\n• Some examples of $1-$dimensional families of tetrahedra with $r(T)=2,3$ are presented here.\n\n• A similar question about right-angled pyramid appeared on MOF recently and was beautifully solved. It is easy to see that such pyramid is\n\nscissor congruent to a centrally symmetric Schläfli orthoscheme.\n\nIt might be simpler to restrict to a certain family of examples, like Schläfli orthoschemes.\n\nSimpler questions:\n\n• What examples of Euclidean tetrahedra scissor congruent to cubes are known?\n\n• …",
+  "lean": "theorem main :\n    (∀ T : Tetrahedron,\n      1 ≤ angleRank T ∧ angleRank T ≤ 7 ∧\n      (angleRank T = 1 ↔ ∀ e : Fin 6, ∃ q : ℚ, dihedralAngle T e = (q : ℝ) * Real.pi) ∧\n      (angleRank T = 1 → dehnInvariant T = 0)) ∧\n    (isNonDegenerate (hillTet 0) ∧\n      angleRank (hillTet 0) = 1 ∧\n      dehnInvariant (hillTet 0) = 0) ∧\n    ((∀ c : ℝ, -(1 / 2 : ℝ) < c → c < 1 →\n      isNonDegenerate (hillTet c) ∧\n      edgeLength (hillTet c) 0 = 1 ∧\n      edgeLength (hillTet c) 3 = 1 ∧\n      edgeLength (hillTet c) 5 = 1 ∧\n      edgeLength (hillTet c) 1 = Real.sqrt (2 + 2 * c) ∧\n      edgeLength (hillTet c) 4 = Real.sqrt (2 + 2 * c) ∧\n      edgeLength (hillTet c) 2 = Real.sqrt (3 + 6 * c) ∧\n      dihedralAngle (hillTet c) 1 = Real.pi / 2 ∧\n      dihedralAngle (hillTet c) 4 = Real.pi / 2 ∧\n      dihedralAngle (hillTet c) 2 = Real.pi / 3 ∧\n      dihedralAngle (hillTet c) 0 = dihedralAngle (hillTet c) 5 ∧\n      dihedralAngle (hillTet c) 3 = Real.pi - 2 * dihedralAngle (hillTet c) 0 ∧\n      dehnInvariant (hillTet c) = 0) ∧\n      (∀ c₁ c₂ : ℝ, -(1 / 2 : ℝ) < c₁ → c₁ < c₂ → c₂ < 1 →\n        edgeLength (hillTet c₁) 2 / edgeLength (hillTet c₁) 0 <\n          edgeLength (hillTet c₂) 2 / edgeLength (hillTet c₂) 0)) ∧\n    ((angleRank (hillTet (1 / 2)) = 2 ∧ dehnInvariant (hillTet (1 / 2)) = 0) ∧\n      (angleRank (hillTet (-(1 / 4))) = 2 ∧ dehnInvariant (hillTet (-(1 / 4))) = 0)) ∧\n    (isNonDegenerate regularTet ∧\n      (∀ e : Fin 6, edgeLength regularTet e = Real.sqrt 2 ∧\n        dihedralAngle regularTet e = Real.arccos (1 / 3)) ∧\n      angleRank regularTet = 2 ∧\n      dehnInvariant regularTet ≠ 0)",
+  "solution": {
+    "problem_id": "mo-339767",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255324",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:33:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:42:51Z"
+}

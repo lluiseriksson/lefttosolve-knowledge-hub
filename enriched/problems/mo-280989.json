@@ -1,0 +1,36 @@
+{
+  "id": "mo-280989",
+  "title": "Equivalence of deformations of non-associative algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/280989",
+  "module": "OMAStatements.S_mo_280989",
+  "file": "statements/mo-280989.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280989.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\mathcal A,\\mu)$ be an associative algebra. According to usual deformation theory, deformations of $(\\mathcal A,\\mu)$ as an associative algebra are controlled by a differential graded algebra (DGLA). The latter is known as the Hochschild DGLA $(H(\\mathcal A),\\delta_\\mu,[\\cdot,\\cdot]_G)$ where:\n\n-$H(\\mathcal A)$ is the Hochschild graded vector space (where $H(\\mathcal A)^i:=Hom(\\mathcal A^{\\otimes i+1},\\mathcal A)$).\n\n-$\\delta_\\mu$ is the Hochschild differential.\n\n-$[\\cdot,\\cdot]_G$ is the Gerstenhaber bracket. \n\nNote that the Hochschild operator is nilpotent and compatible with the Gerstenhaber bracket only if $\\mu$ is associative.\n\nExplicitly, a deformation $\\star$ of $\\mu\\in H^{1}(\\mathcal A)$ is a formal power series:\n$\\star=\\mu+\\epsilon x^{(1)}+\\epsilon^2 x^{(2)}+\\cdots$ where $x^{(i)}\\in H^{1}(\\mathcal A)$ such that $x:=\\epsilon x^{(1)}+\\epsilon^2 x^{(2)}+\\cdots$ satisfies the Maurer-Cartan equation: \n\n$$\\delta_\\mu x+\\frac12[x,x]_G=0$$\n\nthus ensuring the associativity of $\\star$. \n\nThere is furthermore a natural notion of equivalence between deformations given by the following equivalence relation:\n\nTwo deformations $\\star',\\star$ of $\\mu$ are said equivalent if there …",
+  "lean": "theorem main :\n    ∀ (k : Type u) [CommRing k] [Algebra ℚ k] (V : Type v) [AddCommGroup V] [Module k V]\n      (μ : V →ₗ[k] V →ₗ[k] V),\n      ∃ (L : TwoTermDGLA.{u, v} k) (e0 : L.g0 ≃ₗ[k] Module.End k V)\n        (e1 : L.g1 ≃ₗ[k] (V →ₗ[k] V →ₗ[k] V)),\n        (∀ (star' star : ℕ → (V →ₗ[k] V →ₗ[k] V)),\n          star' 0 = μ → star 0 = μ →\n            (DeformEquiv star' star ↔\n              DGLAGaugeEquiv L (fun m => e1.symm (perturb star' m))\n                (fun m => e1.symm (perturb star m)))) ∧\n        (∀ (r : ℕ) (_ : 1 ≤ r) (star' star : ℕ → (V →ₗ[k] V →ₗ[k] V)),\n          star' 0 = μ → star 0 = μ → (∀ i < r, star' i = star i) →\n            ((∃ φ : ℕ → Module.End k V,\n                (∀ i, 0 < i → i < r → φ i = 0) ∧ DeformEquivUpto star' star φ r) ↔\n              e1.symm (star' r - star r) ∈ LinearMap.range L.d)) ∧\n        (Function.Surjective L.d →\n          ∀ (star : ℕ → (V →ₗ[k] V →ₗ[k] V)), star 0 = μ →\n            DeformEquiv star (trivialDeform μ)) ∧\n        (∀ (f : Module.End k V) (a b : V),\n          e1 (L.d (e0.symm f)) a b = f (μ a b) - μ (f a) b - μ a (f b))",
+  "solution": {
+    "problem_id": "mo-280989",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255281",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:30:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:43:09Z"
+}

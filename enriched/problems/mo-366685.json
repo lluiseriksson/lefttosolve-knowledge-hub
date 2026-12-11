@@ -1,0 +1,37 @@
+{
+  "id": "mo-366685",
+  "title": "The best way for obtaining the canonical label of a matroid?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/366685",
+  "module": "OMAStatements.S_mo_366685",
+  "file": "statements/mo-366685.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366685.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a graph, we can canonical labelings with Nauty or other methods. But for a matroid, I do not find an easy way to labeling.\n\nDillon Mayhewa, Gordon F. Royle introduced the hyperplane graph of a matroid in their paper \"Matroids with nine elements\", which is the bipartite graph whose vertices are the elements and hyperplanes of the matroid and where a hyperplane-vertex is adjacent to an element-vertex if and only if the hyperplane contains the element. Then we can use Nauty to labelings the bipartite graph. But this method is a bit slow.\n\nSo I want to know is there any better method for canonical labeling of a matroid?",
+  "lean": "theorem main :\n    (∀ {α : Type} (M : Matroid α) (H : Set α),\n      IsHyperplane M H ↔ H ⊆ M.E ∧ M✶.IsCircuit (M.E \\ H)) ∧\n    (∀ {α β : Type} (M₁ : Matroid α) (M₂ : Matroid β) [M₁.Finite] [M₂.Finite],\n      (IsMatroidIso M₁ M₂ ↔\n        ColorPreservingBipartiteIso M₁.E {H | IsHyperplane M₁ H} M₂.E {H | IsHyperplane M₂ H}) ∧\n      (IsMatroidIso M₁ M₂ ↔\n        ColorPreservingBipartiteIso M₁.E {B | M₁.IsBase B} M₂.E {B | M₂.IsBase B}) ∧\n      (IsMatroidIso M₁ M₂ ↔\n        ColorPreservingBipartiteIso M₁.E {C | M₁.IsCircuit C} M₂.E {C | M₂.IsCircuit C}) ∧\n      (IsMatroidIso M₁ M₂ ↔\n        ColorPreservingBipartiteIso M₁.E {F | M₁.IsFlat F} M₂.E {F | M₂.IsFlat F})) ∧\n    (∃ M₁ M₂ : Matroid (Fin 5),\n      M₁.E = Set.univ ∧ M₂.E = Set.univ ∧ M₂ = M₁✶ ∧\n      {H | IsHyperplane M₁ H}.ncard < {B | M₁.IsBase B}.ncard ∧\n      {H | IsHyperplane M₁ H}.ncard < {C | M₁.IsCircuit C}.ncard ∧\n      {C | M₂.IsCircuit C}.ncard < {B | M₂.IsBase B}.ncard ∧\n      {C | M₂.IsCircuit C}.ncard < {H | IsHyperplane M₂ H}.ncard)",
+  "solution": {
+    "problem_id": "mo-366685",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255320",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:30:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:42:25Z"
+}

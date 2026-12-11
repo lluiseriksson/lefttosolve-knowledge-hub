@@ -1,0 +1,37 @@
+{
+  "id": "mo-181272",
+  "title": "Finding a smooth 6-manifold with a closed 2-form which is degenerate only along some embedded 2-spheres",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/181272",
+  "module": "OMAStatements.S_mo_181272",
+  "file": "statements/mo-181272.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181272.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a symplectic 6-manifold $(M,\\omega)$ and an embedded\nsymplectic 2-sphere $C\\subset M$ whose normal bundle has the first\nChern class -2. How to find on $M$ another closed 2-form $\\eta$ which\nonly degenerate along the 2-sphere $C$?\n\nHere, the restriction on a neighborhood of $C$ is isomorphic to the\npull-back the canonical symplectic form on $\\mathbb{C}^{4}$ by the\nfollowing map:$$L\\oplus L\\to\n\\{w^{2}+x^{2}+y^{2}+z^{2}=0\\}\\subset\\mathbb{C}^{4}$$\n$$w=a+b',x=i(a-b'),y=a'-b,z=i(a'+b)$$\n\nwhere $L$ is the complex line bundle over $\\mathbb{C}P^{1}$ with the\nfirst Chern class -1, $a,b$ are the linear functionals on the first\n$L$, $a',b'$ are the linear functionals on the second $L$, and they\nsatisfy $ab'-a'b=0$(see C. H. Clemens' paper \"Double Solids\"(Adv. in\nMath. 47(1983), 107-230))\n\nIn I. Smith, R.P. Thomas, S.-T. Yau's paper\"Symplectic Conifold Transitions\" (J. Differential\nGeometry 62(2002), 209-242) , it says that \"finding families of\nsymplectic forms which degenerate only along such spheres, yielding\nconifolds, is more subtle\". According to their paper, finding such a 2-form $\\eta$ is a necessary and sufficient condition which can make the corresponding symplectic surgery …",
+  "lean": "theorem main : Set.BijOn clemens {p | p.1.1 * p.2.2 - p.2.1 * p.1.2 = 0}\n    {q | q.1.1 ^ 2 + q.1.2 ^ 2 + q.2.1 ^ 2 + q.2.2 ^ 2 = 0}",
+  "solution": {
+    "problem_id": "mo-181272",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44325#proofs/mo-181272.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:26:29.253703+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:43:16Z"
+}

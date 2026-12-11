@@ -1,0 +1,36 @@
+{
+  "id": "mo-290035",
+  "title": "Bar construction and the $\\infty$-categorical Barr-Beck theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/290035",
+  "module": "OMAStatements.S_mo_290035",
+  "file": "statements/mo-290035.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290035.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying the proof of the $\\infty$-categorical version of the Barr-Beck theorem in Lurie's Higher Algebra, but there is a step of the proof that is puzzling me. In Lemma 4.7.3.13, a simplicial object $M_{\\bullet}$ in the $\\infty$-category $\\mathrm{LMod}_T(\\mathcal C)$ is constucted as $\\operatorname{Bar}_T(T,M)_{\\bullet}$.\n\nMy question is: what are the correct choices of $\\mathcal C^{\\otimes}$, $F_0$ and $f$ in Construction 4.4.2.7 in order to obtain the $\\operatorname{Bar}_T(T,M)_{\\bullet}$ used in the proof of Lemma 4.7.3.13?\n\nAs far as I understand, the idea is to apply the bar construction (Construction 4.4.2.7), to the coCartesian fibration of $\\infty$-operads $\\mathcal A^{\\otimes} \\to \\mathcal{LM}^{\\otimes}$ (here I am using $\\mathcal A$ instead of $\\mathcal C$ to avoid the conflict of notation with the $\\mathcal C$ of Lemma 4.7.3.13) expressing $\\mathcal C$ as weakly enriched over $\\mathrm{End}(\\mathcal C)^{\\otimes}$ (that is, with $\\mathcal A^{\\otimes}_{\\mathfrak m} \\simeq \\mathcal C$ and $\\mathcal A^{\\otimes}_{\\mathfrak a} \\simeq \\mathrm{End}(\\mathcal C)^{\\otimes}$). My problem is now how to define $F_0$ and $f$ (with the notations of Construction 4.4.2.7) in order …",
+  "lean": "theorem main :\n    -- (1) BM^⊗ extension with right algebra * identifies BMod_{T,*}(C) ≅ LMod_T(C)\n    (∀ (A : StrictMonCat) (L : LeftTensored A) (T : AlgObj A),\n      ∃ iso : CatIso (BModCat (leftToBitensored L) T termAlg) (LModCat L T),\n        Func.comp (forgetLMod L T) iso.toFunc = forgetBMod (leftToBitensored L) T termAlg) ∧\n    -- (2) Example 4.4.2.12 operadic retraction f\n    ((∀ c : BMColor, fRetract (iSection c) = c) ∧\n      (∀ (cs : List BarColor) (c : BarColor),\n        BarActive cs c → BMActive (cs.map fRetract) (fRetract c)) ∧\n      (∀ n : Nat, (barProfile n).map fRetract = List.replicate (n + 2) BMColor.m)) ∧\n    -- (3) Two-sided bar construction Bar_T(T, M)_• in LMod_T(L), splitting in L.cat,\n    --     absolute colimit under every functor, and colimit in LMod_T(L) (HA Lemma 4.7.3.13)\n    (∀ (A : StrictMonCat) (L : LeftTensored A) (T : AlgObj A) (M : LModObj L T),\n      ∃ B : AugSimpObj (LModCat L T),\n        B.augObj = M ∧\n        (∀ n : Nat, B.X.obj n = freeLMod L T (iterAct L T n M.carrier) ∧\n          (B.X.obj n).carrier = L.actObj (selfBimod A T).lmod.carrier (iterAct L T n M.carrier)) ∧\n        HEq B.ε.hom M.act ∧\n        Nonempty (SplitAugSimp (B.map (forgetLMod L T))) ∧\n        (∀ (D : Cat) (F : Func L.cat D), IsSimpColimit ((B.map (forgetLMod L T)).map F)) ∧\n        IsSimpColimit B) ∧\n    -- (4) Instantiation to A = End(C) acting on C by evaluation\n    (∀ (C : Cat) (T : AlgObj (endMonCat C)) (M : LModObj (endLeftTensored C) T),\n      ∃ B : AugSimpObj (LModCat (endLeftTensored C) T),\n        B.augObj = M ∧\n        (∀ n : Nat, B.X.obj n = freeLMod (endLeftTensored C) T (iterAct (endLeftTensored C) T n M.carrier)) ∧\n        Nonempty (SplitAugSimp (B.map (forgetLMod (endLeftTensored C) T))) ∧\n        IsSimpColimit B)",
+  "solution": {
+    "problem_id": "mo-290035",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255288",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:30:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:43:29Z"
+}

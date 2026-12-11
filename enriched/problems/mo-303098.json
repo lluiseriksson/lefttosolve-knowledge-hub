@@ -1,0 +1,36 @@
+{
+  "id": "mo-303098",
+  "title": "Internal van Kampen colimits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/303098",
+  "module": "OMAStatements.S_mo_303098",
+  "file": "statements/mo-303098.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303098.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a category with pullbacks. Recall that a colimit in $C$ is van Kampen if it is preserved by $C/(-): C^{op} \\to CAT$, $c \\mapsto C/c$.\n\nWe can $C$-internalize everything in sight:\n\n• Let $\\underline C$ be the $C$-indexed category whose fiber over $c$ is $C/c$; let $\\underline C^{op}$ be the $C$-indexed category whose fiber over $c$ is $(C/c)^{op}$. Reindexing is given by pullback in $C$.\n\n• Let $\\underline{CAT}(C)$ be the $C$-indexed category whose fiber over $c$ is the category of categories fibered over $C/c$, with reindexing by pullback.\n\n• Define a $C$-indexed functor $\\underline C/(-): \\underline C^{op} \\to \\underline{CAT}(C)$ (on fibers, this maps $(C/c)^{op} \\to CAT(C/c)$) as follows. The fiber of $\\underline{C}/(d \\to c)$ over $e \\to c$ is $C/d \\times_c e$.\n\nNow let's say that a $C$-internal colimit in $\\underline C$ is internally van Kampen if it is preserved by $\\underline C /(-)$. Say that $C$ has internally van Kampen colimtis if all $C$-colimits in $\\underline C$ are internally van Kampen.\n\nQuestions:\n\n• Has the notion of \"internal van Kampen colimits\" been studied before?\n\n• Which categories have internally van Kampen colimits? Do they include all locally …",
+  "lean": "theorem main :\n    -- (1) Universal internal van Kampen for C-indexed coproducts\n    (∀ (C : PullbackCat) (c I : C.Obj) (p : C.Hom I c) (X : SliceObj C I),\n      IsIntVKIndexedCoprod p X) ∧\n    -- (2) Internal van Kampen implies external van Kampen and is base-change stable\n    (∀ (C : PullbackCat) (c : C.Obj) (X₁ X₂ Q : SliceObj C c)\n      (i₁ : SliceHom X₁ Q) (i₂ : SliceHom X₂ Q),\n      IsIntVKBinCoprod i₁ i₂ →\n        IsExtVKBinCoprod i₁ i₂ ∧\n        ∀ (e : SliceObj C c), IsIntVKBinCoprod (pbHom e.hom i₁) (pbHom e.hom i₂)) ∧\n    (∀ (C : PullbackCat) (c : C.Obj) (G : InternalGroupoid C c) (Q : SliceObj C c)\n      (q : SliceHom G.G0 Q) (hcoeq : SliceHom.comp q G.src = SliceHom.comp q G.tgt),\n      IsIntVKGroupoidQuot G q hcoeq → IsExtVKGroupoidQuot G q hcoeq) ∧\n    -- (3) Positive witness (Set): LCCC with internally van Kampen binary coproducts\n    --     and internal equivalence-relation quotients, plus 1-categorical groupoid failure\n    (∃ C : PullbackCat,\n      IsLCCC C ∧\n      (∀ (c : C.Obj) (X₁ X₂ Q : SliceObj C c) (i₁ : SliceHom X₁ Q) (i₂ : SliceHom X₂ Q),\n        IsBinCoprod X₁ X₂ Q i₁ i₂ → IsIntVKBinCoprod i₁ i₂) ∧\n      (∀ (c : C.Obj) (G : InternalGroupoid C c) (Q : SliceObj C c)\n        (q : SliceHom G.G0 Q) (hq : IsCoequalizer G Q q),\n        IsEquivRel G → IsIntVKGroupoidQuot G q hq.coeq) ∧\n      (∃ (c : C.Obj) (G : InternalGroupoid C c) (Q : SliceObj C c)\n        (q : SliceHom G.G0 Q) (hq : IsCoequalizer G Q q),\n        ¬ IsIntVKGroupoidQuot G q hq.coeq)) ∧\n    -- (4a) Negative answer for LCCCs (binary coproduct fails)\n    (∃ (C : PullbackCat),\n      IsLCCC C ∧\n      ∃ (c : C.Obj) (X₁ X₂ Q : SliceObj C c) (i₁ : SliceHom X₁ Q) (i₂ : SliceHom X₂ Q),\n        IsBinCoprod X₁ X₂ Q i₁ i₂ ∧ ¬ IsIntVKBinCoprod i₁ i₂) ∧\n    -- (4b) Sharp negative answer for extensive LCCCs (equivalence-relation quotient fails)\n    (∃ (C : PullbackCat),\n      IsLCCC C ∧\n      (∀ (c : C.Obj) (X₁ X₂ Q : SliceObj C c) (i₁ : SliceHom X₁ Q) (i₂ : SliceHom X₂ Q),\n        IsBinCoprod X₁ X₂ Q i₁ i₂ → IsIntVKBinCoprod i₁ i₂) ∧\n      ∃ (c : C.Obj) (G : InternalGroupoid C c) (Q : SliceObj C c)\n        (q : SliceHom G.G0 Q) (hq : IsCoequalizer G Q q),\n        IsEquivRel G ∧ ¬ IsIntVKGroupoidQuot G q hq.coeq)",
+  "solution": {
+    "problem_id": "mo-303098",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255295",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:30:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:43:31Z"
+}

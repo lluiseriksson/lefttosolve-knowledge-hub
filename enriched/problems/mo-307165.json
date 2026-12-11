@@ -1,0 +1,37 @@
+{
+  "id": "mo-307165",
+  "title": "How rich is the class of vertex- and edge-transitive polytopes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/307165",
+  "module": "OMAStatements.S_mo_307165",
+  "file": "statements/mo-307165.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307165.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are only a few regular polytopes (five in 3D, six in 4D, three in any dimension above). In contrast, the class of uniform polytopes becomes very rich with higher dimensions.\n\nThe class of vertex- and edge-transitive polytopes is in the middle between these two classes (in 3D, they are called quasi-regular). Recently I had a result only applying to polytopes from this class, and now I wonder how relevant this result is. Does it only apply to a small finite number per dimension, or only a few infinite families? Or are there many \"new\" such polytopes in every higher dimension?\n\nNote: I am only interested in convex polytopes in Euclidean spaces.",
+  "lean": "theorem main :\n    (∀ d : ℕ, 2 ≤ d →\n      ∃ F : Fin ((d + 1) / 2) → Finset (EuclideanSpace ℝ (Fin d)),\n        (∀ i, IsFullDim (F i) ∧ IsVertexTransitive (F i) ∧ IsEdgeTransitive (F i)) ∧\n        Function.Injective (fun i => (vertices (F i)).ncard)) ∧\n    (∀ m : ℕ, 1 ≤ m → ∀ N : ℕ,\n      ∃ V : Finset (EuclideanSpace ℝ (Fin (2 * m))),\n        IsFullDim V ∧ IsVertexTransitive V ∧ IsEdgeTransitive V ∧\n        N ≤ (vertices V).ncard)",
+  "solution": {
+    "problem_id": "mo-307165",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255265",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:30:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:42:58Z"
+}

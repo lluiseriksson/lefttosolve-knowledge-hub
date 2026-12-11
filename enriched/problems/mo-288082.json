@@ -1,0 +1,36 @@
+{
+  "id": "mo-288082",
+  "title": "When is the Poincare-polynomial of an element in the Grothendieck ring the actual Poincare polynomial of a representative?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/288082",
+  "module": "OMAStatements.S_mo_288082",
+  "file": "statements/mo-288082.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288082.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is a well-defined map\n$$P:K(Var)\\to \\mathbb{Z}[t]$$\nwhich sends smooth projective varieties to their Poincare polynomial. This is in fact enough to define $P$ on all elements of $K(Var)$. \n\nI wonder if there are any sufficient conditions under which $P([X])$ is the Poincare polynomial of $X$, other then $X$ being smooth projective?",
+  "lean": "theorem main :\n    -- 1. Exact weight-defect identity and equivalence (P_virt = P_c ↔ IsPure) under Deligne's\n    --    weight bound.\n    (∀ (N : ℕ) (h : WeightTable N),\n      (∑ j : Fin (N + 1), (j.val : ℤ) * (compactPoincare h j - virtPoincare h j) =\n        ∑ k : Fin (N + 1), ∑ j : Fin (N + 1),\n          ((k.val : ℤ) - (j.val : ℤ) * (-1 : ℤ) ^ (k.val + j.val)) * (h k j : ℤ)) ∧\n      (SatisfiesDeligneBound h → (virtPoincare h = compactPoincare h ↔ IsPure h))) ∧\n    -- 2. Smooth d-dimensional duality criterion and affine-space non-palindromic obstruction.\n    (∀ (d : ℕ) (h : WeightTable (2 * d)),\n      IsPure h →\n      ((∀ j : Fin (2 * d + 1), virtPoincare h j = compactPoincare h ⟨2 * d - j.val, by omega⟩) ↔\n        (∀ j : Fin (2 * d + 1), compactPoincare h j = compactPoincare h ⟨2 * d - j.val, by omega⟩))) ∧\n    (∀ (d : ℕ), 1 ≤ d →\n      let hA : WeightTable (2 * d) := affinePavingTable (fun _ : Fin 1 => d)\n      virtPoincare hA = compactPoincare hA ∧\n      virtPoincare hA ⟨2 * d, by omega⟩ ≠ compactPoincare hA ⟨2 * d - 2 * d, by omega⟩) ∧\n    -- 3. Closure under Künneth products (with multiplicativity of P_virt) and affine pavings.\n    (∀ (N₁ N₂ : ℕ) (h₁ : WeightTable N₁) (h₂ : WeightTable N₂),\n      (SatisfiesDeligneBound h₁ → SatisfiesDeligneBound h₂ →\n        SatisfiesDeligneBound (kunnethTable h₁ h₂)) ∧\n      (IsPure h₁ → IsPure h₂ → IsPure (kunnethTable h₁ h₂)) ∧\n      (virtPoincare (kunnethTable h₁ h₂) = polyMul (virtPoincare h₁) (virtPoincare h₂))) ∧\n    (∀ (r N : ℕ) (d : Fin r → ℕ),\n      IsPure (affinePavingTable (N := N) d) ∧\n      virtPoincare (affinePavingTable (N := N) d) =\n        compactPoincare (affinePavingTable (N := N) d)) ∧\n    -- 4. Explicit non-pure counterexamples: G_m and the proper nodal cubic curve.\n    (SatisfiesDeligneBound gmTable ∧ ¬ IsPure gmTable ∧\n      virtPoincare gmTable ≠ compactPoincare gmTable ∧\n      virtPoincare gmTable ⟨0, by decide⟩ = -1) ∧\n    (SatisfiesDeligneBound nodalCubicTable ∧ ¬ IsPure nodalCubicTable ∧\n      virtPoincare nodalCubicTable ≠ compactPoincare nodalCubicTable ∧\n      virtPoincare nodalCubicTable ⟨0, by decide⟩ = 0 ∧\n      compactPoincare nodalCubicTable ⟨0, by decide⟩ = 1)",
+  "solution": {
+    "problem_id": "mo-288082",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255268",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:30:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:42:13Z"
+}
