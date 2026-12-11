@@ -1,0 +1,36 @@
+{
+  "id": "mo-411911",
+  "title": "Positive first eigenvalue; operator satisfies maximum principle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/411911",
+  "module": "OMAStatements.S_mo_411911",
+  "file": "statements/mo-411911.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-411911.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am attempting to understand a paper. They have $u$ is a stable smooth solution of $ -\\Delta u = f(u)$ in $ \\Omega$ with $ u=0$ on $ \\partial \\Omega$ where $\\Omega$ is a bounded domain in Euclidean space. By stable they mean the first eigenvalue of the linearized operator is strictly positive; ie. there is some $ \\mu>0$ and $ \\phi>0$ which solves\n$$-\\Delta \\phi - f'(u) \\phi=\\mu \\phi \\; \\; \\mbox{ in } \\; \\; \\Omega$$ with $ \\phi=0$ on $ \\partial \\Omega$. They then go on to say that $ \\sup_\\Omega | \\nabla u| = \\sup_{\\partial \\Omega} | \\nabla u|$ by the maximum principle since $ \\mu$ is positive and since $ u_{x_i}$ solves $-\\Delta (u_{x_i}) - f'(u) u_{x_i}=0$ in $ \\Omega$.\n\nThe part I don't understand is this final claim about the maximum of the gradient being obtained on the boundary. I assume this must come directly off the standard maximum principle but I don't see it.\n\nFor instance I assume they are saying if $ C(x)>0$ is some smooth function and there is some $ \\phi>0$ in $ \\Omega$ and $ \\mu>0$ which satisfies $ -\\Delta \\phi - C(x) \\phi = \\mu \\phi$ in $ \\Omega$ with $ \\phi=0$ on $ \\partial \\Omega$ and $ -\\Delta \\psi - C(x) \\psi=0$ in $ \\Omega$ that we must have $ \\sup_{\\Omega} …",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n      [FiniteDimensional ℝ E] [Nontrivial E]\n      (Ω : Set E) (C φ ψ : E → ℝ) (μ : ℝ),\n      IsOpen Ω → IsConnected Ω → Bornology.IsBounded Ω →\n      ContDiffOn ℝ ∞ C Ω → (∀ x ∈ Ω, 0 < C x) →\n      ContDiffOn ℝ ∞ φ Ω → ContinuousOn φ (closure Ω) →\n      (∀ x ∈ Ω, 0 < φ x) → (∀ x ∈ frontier Ω, φ x = 0) → 0 < μ →\n      (∀ x ∈ Ω, -(Δ φ) x - C x * φ x = μ * φ x) →\n      ContDiffOn ℝ ∞ ψ Ω → ContinuousOn ψ (closure Ω) →\n      (∀ x ∈ Ω, -(Δ ψ) x - C x * ψ x = 0) →\n      sSup ((fun x => |ψ x|) '' Ω) = sSup ((fun x => |ψ x|) '' frontier Ω)",
+  "solution": {
+    "problem_id": "mo-411911",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255772",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T21:53:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:05:34Z"
+}

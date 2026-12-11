@@ -1,0 +1,36 @@
+{
+  "id": "mo-467110",
+  "title": "Derivative with respect to initial condition for the solution of an SDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467110",
+  "module": "OMAStatements.S_mo_467110",
+  "file": "statements/mo-467110.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467110.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have an SDE (assuming the Lipschitz continuous conditions required for the existence of the solution):\n\\begin{align}\ndX_t = \\mu(X_t,t)dt + \\sigma(X_t,t)dW_t\n\\end{align}\nand define its solution starting at $x$ at $t=0$ as follows :\n\\begin{align}\nX_t^x = x + \\int_0^t\\mu(X_s,s)ds + \\int_0^t\\sigma(X_s,s)dW_s\n\\end{align}\nor using Kunita's notation of stochastic flows\n\\begin{align}\n\\Phi_{0,t}(x) := X_t^x = x + \\int_0^t\\mu(X_s,s)ds + \\int_0^t\\sigma(X_s,s)dW_s\n\\end{align}\nKunita defines and shows the existence of the derivative $\\frac{\\partial \\Phi_{0,t}}{\\partial x}(x)$ in his lecture notes.\n\nI was wondering if this derivative can be used in a Taylor expansion to approximate $\\Phi_{0,t}(x_1)$ knowing $\\Phi_{0,t}(x_0)$, for example :\n\n\\begin{align}\nX_t^{x_1}(\\omega) = X_t^{x_0}(\\omega) + (x_1 - x_0)\\times\\frac{\\partial \\Phi_{0,t}}{\\partial x}(x_1) + o(x)\n\\end{align}\nIt seems to work for the Ornstein-Uhlenbeck and Geometric Brownian processes, but I cant find a reference to this subject or any rigorous definition.",
+  "lean": "theorem main : ∃ (μ : ℝ → ℝ) (Φ : ℝ → ℝ → ℝ), LipschitzWith 1 μ ∧\n    (∀ t x, Φ t x = x + ∫ s in (0 : ℝ)..t, μ (Φ s x)) ∧\n    (∀ t > 0, ¬ DifferentiableAt ℝ (Φ t) 0) ∧\n    (∀ t > 0, ¬ ∃ d : ℝ, (fun x => Φ t x - Φ t 0 - (x - 0) * d) =o[𝓝 0] (fun x : ℝ => x - 0))",
+  "solution": {
+    "problem_id": "mo-467110",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255823",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:53:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:05:49Z"
+}

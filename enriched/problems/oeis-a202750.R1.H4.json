@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a202750.R1.H4",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 5,
+  "ref": null,
+  "module": "OMAReductions.R_oeis_a202750_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/oeis-a202750.R1.H4.lean",
+  "parent": "oeis-a202750",
+  "reduction": "oeis-a202750.R1",
+  "statement": "(∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ 196 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((120 * k + 109 : ℕ) : ℤ) * row 196 k) ∧\n  (∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ -324 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((34 * k + 31 : ℕ) : ℤ) * row (-324) k) ∧\n  (∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ 1296 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((130 * k + 121 : ℕ) : ℤ) * row 1296 k) ∧\n  (∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ 5776 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((816 * k + 769 : ℕ) : ℤ) * row 5776 k)",
+  "lean": "",
+  "solution": {
+    "problem_id": "oeis-a202750.R1.H4",
+    "handle": "MK-Henry",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249678#closed",
+    "points": 0,
+    "contributors": [
+      "MK-Henry"
+    ],
+    "created_at": "2026-12-11T21:59:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:06:17Z"
+}

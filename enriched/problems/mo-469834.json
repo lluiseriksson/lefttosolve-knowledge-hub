@@ -1,0 +1,36 @@
+{
+  "id": "mo-469834",
+  "title": "Variant of Leray-Hirsch for complex-oriented cohomology theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/469834",
+  "module": "OMAStatements.S_mo_469834",
+  "file": "statements/mo-469834.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469834.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in a variant of the Leray-Hirsch theorem. Let $\\mathbb{E}^*$ be a complex-oriented cohomology theory and let $\\mathbb{E}_*$ the coefficient ring. Suppose that $F \\xrightarrow{i} P \\to B$ is a fiber bundle with $F,P,B$ finite CW complexes. I assume that $B$ has only even dimensional cells\n(though I expect the claim to be true more generally). Suppose I have a splitting $\\mathbb{E}^*(F) \\to \\mathbb{E}^*(P)$ of the restriction $i^*: \\mathbb{E}^*(P) \\to \\mathbb{E}^*(F).$\n\nIs the resulting map $$\\mathbb{E}^*(F)\\otimes_{\\mathbb{E}_{*}}\\mathbb{E}^*(B) \\to \\mathbb{E}^*(P) $$ an isomorphism? I suspect that if this is true, it can be proven with standard spectral sequence arguments. Is there a reference for the result in this form?",
+  "lean": "theorem main : ∃ (F B : Type) (_ : Fintype F) (_ : Fintype B) (b : B) (s : H F →ₗ[ℤ] H (F × B)),\n    (restrict F B b).comp s = LinearMap.id ∧ ¬ Function.Bijective (leray s)",
+  "solution": {
+    "problem_id": "mo-469834",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gemini-4-hydrogen-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255824",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:53:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:06:01Z"
+}

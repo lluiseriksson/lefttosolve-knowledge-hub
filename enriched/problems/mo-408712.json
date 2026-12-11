@@ -1,0 +1,36 @@
+{
+  "id": "mo-408712",
+  "title": "Fundamental domains for proper Lie group actions on smooth manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/408712",
+  "module": "OMAStatements.S_mo_408712",
+  "file": "statements/mo-408712.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408712.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The setting: $M$ an arbitrary smooth manifold, $G$ a Lie group acting effectively and properly on $M$ by diffeomorphisms.\n\nMotivation: when trying to figure out the homeomorphism type of the orbit space, one tries to find a \"fundamental domain\" $D$ that contains exactly one representative of each orbit except for a set of measure zero on which identifications may occur, in which case you have some orbits with more than one representative. You want the projection $\\pi:M \\rightarrow M / G$ to restrict to a quotient map on your fundamental domain so that you're sure $D / G$ is homeomorphic to $M / G$.\n\nI have only seen good definitions for what is meant by \"fundamental domain\" in the case of properly discontinuous actions, and the conversation seems to focus on the free action of a discrete Lie group—see Misha's answer to Proper discontinuity and existence of a fundamental domain for example—, but I am interested in non-free actions of not-necessarily-discrete Lie groups, and researchers in my field take \"fundamental domain\" to be an undefined intuitive concept, so think of a \"fundamental domain\" in whatever way you see fit.\n\nThe question: can you think of any example of an action in …",
+  "lean": "theorem main :\n    ∃ (E F G M : Type)\n      (_ : NormedAddCommGroup E) (_ : NormedSpace ℝ E) (_ : FiniteDimensional ℝ E)\n      (_ : NormedAddCommGroup F) (_ : NormedSpace ℝ F) (_ : FiniteDimensional ℝ F)\n      (_ : Group G) (_ : TopologicalSpace G) (_ : T2Space G) (_ : SecondCountableTopology G)\n      (_ : ChartedSpace E G) (_ : LieGroup 𝓘(ℝ, E) ∞ G)\n      (_ : TopologicalSpace M) (_ : T2Space M) (_ : SecondCountableTopology M)\n      (_ : ChartedSpace F M) (_ : IsManifold 𝓘(ℝ, F) ∞ M)\n      (_ : MulAction G M) (_ : FaithfulSMul G M) (_ : ProperSMul G M)\n      (_ : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, F)) 𝓘(ℝ, F) ∞ (fun p : G × M => p.1 • p.2))\n      (D : Set M),\n      (∀ x : M, ∃ g : G, g • x ∈ D) ∧\n      ¬ Topology.IsQuotientMap\n          (fun d : D => Quotient.mk (MulAction.orbitRel G M) d.1) ∧\n      ¬ Nonempty (Quotient (Setoid.comap (Subtype.val : D → M) (MulAction.orbitRel G M))\n          ≃ₜ Quotient (MulAction.orbitRel G M))",
+  "solution": {
+    "problem_id": "mo-408712",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255775",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T21:53:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:05:28Z"
+}

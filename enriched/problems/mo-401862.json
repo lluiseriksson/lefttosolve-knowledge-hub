@@ -1,0 +1,36 @@
+{
+  "id": "mo-401862",
+  "title": "What is the distribution of determinant of multi multiplication of some Gaussian matrices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401862",
+  "module": "OMAStatements.S_mo_401862",
+  "file": "statements/mo-401862.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a square matric $H = (ABC)(ABC)^H$ where $A$ and $C$ are complex Gaussian matrices with some correlation matrices and $B$ is a diagonal matrix with entries $e^{j \\theta}$ on the diagonal such that each $\\theta$ is uniformly chosen from $[0, 1]$. Do you have any idea about the distribution of the determinant of this matrix, i.e., $\\det[H] \\sim {?}$",
+  "lean": "theorem main :\n  ∀ (n : ℕ) (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (A C : Ω → Fin n → Fin n → ℂ) (θ : Ω → Fin n → ℝ),\n    Measurable A → Measurable C →\n    let a := determinantMagnitude ∘ A\n    let c := determinantMagnitude ∘ C\n    let mul : ℝ × ℝ → ℝ := fun z => z.1 * z.2\n    Measure.map (fun ω => gramDeterminant (A ω) (C ω) (θ ω)) μ =\n        Measure.map mul (Measure.map (fun ω => (a ω, c ω)) μ) ∧\n      (IndepFun A C μ →\n        Measure.map (fun ω => gramDeterminant (A ω) (C ω) (θ ω)) μ =\n          Measure.map mul ((Measure.map a μ).prod (Measure.map c μ)))",
+  "solution": {
+    "problem_id": "mo-401862",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255809",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:53:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:05:47Z"
+}

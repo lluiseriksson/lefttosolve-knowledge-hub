@@ -1,0 +1,37 @@
+{
+  "id": "mo-313707",
+  "title": "Is there a homological interpretation for the cokernel of the kernel of a map between complexes induced by tensor product?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/313707",
+  "module": "OMAStatements.S_mo_313707",
+  "file": "statements/mo-313707.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313707.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a free abelian group of rank 2, and let $S = \\mathbb{Z}[A]\\cong\\mathbb{Z}[a_1^{\\pm1},a_2^{\\pm1}]$ the group algebra for $A$.\n\nLet $t : S\\times S\\rightarrow S$ be the $S$-module map given by $t(s_1,s_2) = s_1(a_1-1) + s_2(a_2-1)$. Then, the image of $t$ is the augmentation ideal of $S$, and the cokernel of $t$ is the augmentation map $\\epsilon : S\\rightarrow\\mathbb{Z}$, with $\\mathbb{Z}$ given the trivial action by $A\\subset S^\\times$.\n\nLet $p : S\\rightarrow N$ be a surjection of $S$-modules (so $N$ is a cyclic $S$-module). Then, tensoring with $N$ yields $t\\otimes_S N : N\\times N\\rightarrow N$. Since $t$ is the first step of a free resolution of $\\mathbb{Z}$, the cokernel of $t\\otimes_S N$ has a homological interpretation as $\\text{Tor}_0^S(\\mathbb{Z},N) = H_0(A,N)$ (the latter being group homology), which is also just $N_A$ (the $A$-coinvariants of $N$).\n\nDoes $\\text{coker}(\\text{ker}(t)\\rightarrow\\text{ker}(t\\otimes N))$ have a homological interpretation?",
+  "lean": "theorem main :\n  ∀ (N : Type) [AddCommGroup N] [Module S N] (p : S →ₗ[S] N),\n    Function.Surjective p →\n    Nonempty (cokernel (ModuleCat.ofHom (X := t.ker) (Y := (tensorBoundary (N := N)).ker)\n      (cycleComparison p)) ≅ (tensorComplex N).homology)",
+  "solution": {
+    "problem_id": "mo-313707",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255735",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T21:53:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:05:29Z"
+}

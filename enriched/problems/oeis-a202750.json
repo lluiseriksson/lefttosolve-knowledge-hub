@@ -1,0 +1,147 @@
+{
+  "id": "oeis-a202750",
+  "title": "A202750: Triangle T(n,k) = binomial(n,k)^4 read by rows, 0<=k<=n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A202750",
+  "module": "OMAStatements.S_oeis_a202750",
+  "file": "statements/oeis-a202750.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a202750.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Zhi-Wei Sun has conjectures related to the arithmetic mean of the polynomials formed from the rows of this sequence.",
+  "lean": "theorem main :\n    integerMean (-2) 6 4 1 ∧ integerMean (-64) 8 7 1 ∧ integerMean 4 24 17 1 ∧\n    integerMean 1 3 2 2 ∧ integerMean (-9) 5 4 2 ∧ integerMean 36 8 7 1 ∧\n    integerMean 196 120 109 1 ∧ integerMean (-324) 34 31 1 ∧ integerMean 1296 130 121 1 ∧\n    integerMean 5776 816 769 1 ∧ integerMean 12 4 3 1 ∧ integerMean (-20) 6 5 1",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a202750.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p n r : ℕ, p.Prime → p ≠ 2 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((3 * k + 2 : ℕ) : ℤ) * row 1 k"
+    },
+    {
+      "id": "oeis-a202750.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p n r : ℕ, p.Prime → p ≠ 2 → ¬ (p : ℤ) ∣ -9 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((5 * k + 4 : ℕ) : ℤ) * row (-9) k"
+    },
+    {
+      "id": "oeis-a202750.R1.H3.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n r : ℕ, 0 < n → 2 ^ r ∣ n →\n    (2 : ℤ) ^ (r + 1) ∣ ∑ k ∈ Finset.range n, ((3 * k + 2 : ℕ) : ℤ) * row 1 k"
+    },
+    {
+      "id": "oeis-a202750.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n r : ℕ, 0 < n → 2 ^ r ∣ n →\n    (2 : ℤ) ^ (r + 1) ∣ ∑ k ∈ Finset.range n, ((5 * k + 4 : ℕ) : ℤ) * row (-9) k"
+    },
+    {
+      "id": "oeis-a202750.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ 196 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((120 * k + 109 : ℕ) : ℤ) * row 196 k"
+    },
+    {
+      "id": "oeis-a202750.R1.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ -324 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((34 * k + 31 : ℕ) : ℤ) * row (-324) k"
+    },
+    {
+      "id": "oeis-a202750.R1.H4.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ 1296 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((130 * k + 121 : ℕ) : ℤ) * row 1296 k"
+    },
+    {
+      "id": "oeis-a202750.R1.H4.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ 5776 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((816 * k + 769 : ℕ) : ℤ) * row 5776 k"
+    },
+    {
+      "id": "oeis-a202750.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ -64 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((8 * k + 7 : ℕ) : ℤ) * row (-64) k"
+    },
+    {
+      "id": "oeis-a202750.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ 4 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((24 * k + 17 : ℕ) : ℤ) * row 4 k"
+    },
+    {
+      "id": "oeis-a202750.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ 36 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((8 * k + 7 : ℕ) : ℤ) * row 36 k"
+    },
+    {
+      "id": "oeis-a202750.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "(∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ -2 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((6 * k + 4 : ℕ) : ℤ) * row (-2) k) ∧\n  (∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ 12 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n"
+    },
+    {
+      "id": "oeis-a202750.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "(∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ -64 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((8 * k + 7 : ℕ) : ℤ) * row (-64) k) ∧\n  (∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ 4 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range "
+    },
+    {
+      "id": "oeis-a202750.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "(∀ p n r : ℕ, p.Prime → 0 < n → p ^ r ∣ 2 * n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((3 * k + 2 : ℕ) : ℤ) * row 1 k) ∧\n  (∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ -9 → 0 < n → p ^ r ∣ 2 * n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((5 * k + "
+    },
+    {
+      "id": "oeis-a202750.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "(∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ 196 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((120 * k + 109 : ℕ) : ℤ) * row 196 k) ∧\n  (∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ -324 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.r"
+    }
+  ],
+  "enriched_utc": "2026-12-11T22:07:10Z"
+}

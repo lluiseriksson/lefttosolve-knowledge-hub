@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a362451",
+  "title": "A362451: Gilbreath transform of {sigma(i), i >= 1} (cf. A000203).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A362451",
+  "module": "OMAStatements.S_oeis_a362451",
+  "file": "statements/oeis-a362451.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a362451.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We give two examples. (1) For the Gilbreath transform of the sequence of primes (cf. A000040), the array A is given in A036262. The Gilbreath transform begins {2, 1, 1, 1, 1, ...}, and the famous Gilbreath conjecture is that every term after the initial 2 is equal to 1. · (2) For the Gilbreath transform of {tau(i), i >= 1} (cf. A000005), the array A is given in A362450, and the Gilbreath transform is given in A361897. The authors of the latter sequence conjecture that its terms are just 0's and 1's.",
+  "lean": "theorem main :\n    gilb (sigmas 160) 0 = 1 ∧\n    gilb (sigmas 160) 1 = 2 ∧\n    gilb (sigmas 160) 2 = 1 ∧\n    gilb (sigmas 160) 3 = 1 ∧\n    gilb (sigmas 160) 4 = 1 ∧\n    gilb (sigmas 160) 5 = 2 ∧\n    gilb (sigmas 160) 6 = 1 ∧\n    gilb (sigmas 160) 7 = 0 ∧\n    gilb (sigmas 160) 8 = 0 ∧\n    gilb (sigmas 160) 9 = 1 ∧\n    gilb (sigmas 160) 10 = 0 ∧\n    gilb (sigmas 160) 11 = 4 ∧\n    gilb (sigmas 160) 12 = 0 ∧\n    gilb (sigmas 160) 13 = 3 ∧\n    gilb (sigmas 160) 14 = 0 ∧\n    gilb (sigmas 160) 15 = 2 ∧\n    gilb (sigmas 160) 16 = 1 ∧\n    gilb (sigmas 160) 17 = 1 ∧\n    gilb (sigmas 160) 18 = 1 ∧\n    gilb (sigmas 160) 19 = 0 ∧\n    gilb (sigmas 160) 20 = 1 ∧\n    gilb (sigmas 160) 21 = 1 ∧\n    gilb (sigmas 160) 22 = 1 ∧\n    gilb (sigmas 160) 23 = 1 ∧\n    gilb (sigmas 160) 24 = 1 ∧\n    gilb (sigmas 160) 25 = 1 ∧\n    gilb (sigmas 160) 26 = 1 ∧\n    gilb (sigmas 160) 27 = 0 ∧\n    gilb (sigmas 160) 28 = 1 ∧\n    gilb (sigmas 160) 29 = 1 ∧\n    gilb (sigmas 160) 30 = 1 ∧\n    gilb (sigmas 160) 31 = 1 ∧\n    gilb (sigmas 160) 32 = 1 ∧\n    gilb (sigmas 160) 33 = 0 ∧\n    gilb (sigmas 160) 34 = 1 ∧\n    gilb (sigmas 160) 35 = 0 ∧\n    gilb (sigmas 160) 36 = 1 ∧\n    gilb (sigmas 160) 37 = 0 ∧\n    gilb (sigmas 160) 38 = 1 ∧\n    gilb (sigmas 160) 39 = 1",
+  "solution": {
+    "problem_id": "oeis-a362451",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255903",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-11T21:59:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:05:54Z"
+}
