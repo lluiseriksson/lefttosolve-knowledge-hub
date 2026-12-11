@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T22:07:54Z",
-  "cycle": 132,
+  "updated_utc": "2026-12-11T22:41:41Z",
+  "cycle": 133,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,93 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2557,
-        "projects": 1912
+        "results": 2559,
+        "projects": 1914
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000064",
+          "title": "Sums of two powerful numbers: r(n) << n^(7/18 + epsilon) (towards Erdős Problem 943)",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "ahaytoumi97/erdos-943-seven-eighteenths",
+          "trust": "high",
+          "published_at": "2026-12-11T22:32:44Z",
+          "abstract": "A Lean 4 proof that for every epsilon > 0 the number r(n) of ordered pairs (a, b) of powerful numbers with a + b = n is O(n^(7/18 + epsilon)). The trivial bound is O(n^(1/2)). Erdős Problem 943 asks whether r(n) = n^(o(1)); this weaker bound does not solve it. The proof writes ea",
+          "theorem_names": [
+            "Erdos943.erdos_943.variants.upper_bound_seven_eighteenths"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "fourier"
+          ],
+          "matched_repos": [
+            "erdos-222-two-squares-gap-barriers",
+            "recht-re-upper-threshold-m6-bargmann-galois-fourier",
+            "geometric-markov-modulo-fixed-points-v2",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-273-frontier",
+            "erdos-791-additive-2-bases"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000063",
+          "title": "The Boyle-Handelman (1993) generalized spectral conjecture holds over subfields for repeated non-real and negative-real Jordan blocks",
+          "arxiv_cats": [
+            "math.DS",
+            "math.SP",
+            "math.RA",
+            "math.AC"
+          ],
+          "repository": "david44hello/paper_boyle-handelman-1993-generalized-spectral-conjecture",
+          "trust": "high",
+          "published_at": "2026-12-11T22:13:04Z",
+          "abstract": "The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 432 lines, module mode, pure term-mode definitions with zero tactic proof blocks and 6 deliberate sorry placeholders as statement-side Comparator scaffolding, zero external hypotheses) directly compar",
+          "theorem_names": [
+            "BoyleHandelmanGSC.Registry.theorem_1_cyclic_cokernel_gsc",
+            "BoyleHandelmanGSC.Registry.theorem_2_derogatory_subfield_gsc",
+            "BoyleHandelmanGSC.Registry.theorem_3_prepeeled_derogatory_gsc",
+            "BoyleHandelmanGSC.Registry.corollary_4_6_large_perron_derogatory",
+            "BoyleHandelmanGSC.Registry.theorem_4_2_principal_scaled_nonunital",
+            "BoyleHandelmanGSC.Registry.theorem_4_3_dense_nonunital_realization"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "eigenvalue",
+            "hall",
+            "ideal",
+            "matrix",
+            "np",
+            "polynomial",
+            "ring",
+            "spectral",
+            "trace"
+          ],
+          "matched_repos": [
+            "boyle-handelman-niep-spectral-barriers",
+            "polynomial-decomposition-reconfig-certificates-v2",
+            "decoupled-z2-uniform-spectral-modulus-v2",
+            "cartier-laurent-residue-certificates-v2",
+            "linear-arboricity-forest-barriers",
+            "char2-self-reciprocal-kloosterman-v2"
+          ],
+          "top_repo_score": 22,
+          "priority_score": 110
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000062",
@@ -159,8 +242,8 @@
             "plucker-grassmannian-exterior-square-two-qubit-magic",
             "erdos-222-two-squares-gap-barriers",
             "spin-product-ising-spectral-law-frustration-collapse",
-            "covering-spectral-gap-dichotomy",
             "d4-ym-reflection-positivity-static-quark-potential-and-mass-gap",
+            "kr-free-spectral-spread",
             "lovasz-theta-triangle-free-thresholds"
           ],
           "top_repo_score": 17,
@@ -287,15 +370,15 @@
             "entropy"
           ],
           "matched_repos": [
+            "ym2d-dyadic-rg-lsi",
             "all-r-bollobas-nikiforov-mehler",
             "algebraic-entropy-gauge-cmi-v2",
             "all-cut-bosonic-ppt-balls-radical-law",
             "all-r-lorentz-kkt-hamming-turan",
-            "gaussian-elliptic-wick-spectral-turan",
-            "parity-entropy-code-tensorization-v3"
+            "gaussian-elliptic-wick-spectral-turan"
           ],
-          "top_repo_score": 8,
-          "priority_score": 74
+          "top_repo_score": 9,
+          "priority_score": 77
         },
         {
           "platform": "palomar",
@@ -482,9 +565,9 @@
           ],
           "matched_repos": [
             "affine-subspace-f4-spectral-c54",
-            "covering-spectral-gap-dichotomy",
             "hadamard-kronecker-rayleigh-equiangular-lines",
             "grassmannian-spherical-4designs-exterior-non-hadamard",
+            "kr-free-spectral-spread",
             "algebraic-entropy-gauge-cmi-v2",
             "unitary-gate-magic-hadamard-weighing"
           ],
@@ -581,9 +664,9 @@
             "all-r-lorentz-kkt-hamming-turan",
             "entropic-ricci-complete-graph-potts",
             "gaussian-elliptic-wick-spectral-turan",
+            "kr-free-spectral-spread",
             "conway-99-graph-spectral-barriers",
-            "all-r-bollobas-nikiforov-mehler",
-            "lovasz-theta-triangle-free-thresholds"
+            "all-r-bollobas-nikiforov-mehler"
           ],
           "top_repo_score": 14,
           "priority_score": 95
@@ -649,11 +732,11 @@
           ],
           "matched_repos": [
             "one-amos-three-sites-v2",
+            "multiscale-martingale-poincare-v2",
             "lovasz-theta-triangle-free-thresholds",
             "special-function-complete-monotonicity-geometry",
             "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "entropic-ricci-complete-graph-potts",
-            "entropic-ricci-johnson-triangle-square"
+            "entropic-ricci-complete-graph-potts"
           ],
           "top_repo_score": 10,
           "priority_score": 80
@@ -725,8 +808,8 @@
             "chebyshev-block-sensitivity-bounds",
             "free-lsi-circle-sharp-constant",
             "polynomial-decomposition-reconfig-certificates-v2",
-            "all-r-lorentz-kkt-hamming-turan",
-            "alternating-product-free-kernels"
+            "ym2d-all-coupling-lsi",
+            "all-r-lorentz-kkt-hamming-turan"
           ],
           "top_repo_score": 11,
           "priority_score": 95
@@ -843,10 +926,10 @@
           "matched_repos": [
             "entropic-ricci-complete-graph-potts",
             "extremal-polynomial-approximation-geometry",
+            "hl-maximal-c47-upper",
             "ym-d4-all-lengths-zero-straddling-osrp",
             "erdos-222-two-squares-gap-barriers",
-            "quantum-xy-extremal",
-            "reed-triangle-free-haxell-barriers"
+            "quantum-xy-extremal"
           ],
           "top_repo_score": 13,
           "priority_score": 95
@@ -910,10 +993,10 @@
           "matched_repos": [
             "littlewood-l1-sharp-constant",
             "potts-ising-simplex-ir-critical-bounds",
+            "rp-bakry-emery-lsi-landau",
             "steinhaus-littlewood-biunimodular",
             "extremal-polynomial-approximation-geometry",
-            "jacobi-beta-exact-log-sobolev",
-            "odd-approximate-hadamard-lfunc"
+            "jacobi-beta-exact-log-sobolev"
           ],
           "top_repo_score": 8,
           "priority_score": 74
@@ -952,7 +1035,7 @@
             "alternating-product-free-kernels",
             "char2-self-reciprocal-kloosterman-v2",
             "erdos-lovasz-tihany-4-5-alpha-3-lean4",
-            "lsi-killing-cartan-rigidity-free-s1"
+            "kr-free-spectral-spread"
           ],
           "top_repo_score": 16,
           "priority_score": 95
@@ -1048,10 +1131,10 @@
           "matched_repos": [
             "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-273-frontier",
             "erdos-lovasz-tihany-4-4-alpha-3-lean4",
             "erdos-lovasz-tihany-4-5-alpha-3-lean4",
-            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
-            "entropic-ricci-complete-graph-potts"
+            "discrete-integral-hardy-carleman-hilbert-opial-geometry"
           ],
           "top_repo_score": 9,
           "priority_score": 92
@@ -1089,7 +1172,7 @@
             "complex-seidel-congruence-classes",
             "komlos-weighted-epigraph-lift",
             "lieb-convex-descent-swap-barriers",
-            "orth-matrix-rep-phase-transition"
+            "perron-coupled-slice-vacuum-v2"
           ],
           "top_repo_score": 15,
           "priority_score": 80
@@ -1167,9 +1250,9 @@
             "jsp-000656-list-chromatic-random",
             "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc",
             "erdos36-minimum-overlap-038052",
-            "hypercube-statistics-q5",
             "jsp-000493-determined-lines",
-            "plucker-grassmannian-exterior-square-two-qubit-magic"
+            "plucker-grassmannian-exterior-square-two-qubit-magic",
+            "recht-re-upper-threshold-m6-bargmann-galois-fourier"
           ],
           "top_repo_score": 11,
           "priority_score": 95
@@ -1337,15 +1420,15 @@
             "ring"
           ],
           "matched_repos": [
-            "covering-spectral-gap-dichotomy",
             "classical-lie-gauge-matching-chasm",
             "immanant-matching-staircase-chasm",
             "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
             "d4-ym-reflection-positivity-static-quark-potential-and-mass-gap",
-            "davies-heisenberg-cut-witness-v2"
+            "davies-heisenberg-cut-witness-v2",
+            "erdos-911-size-ramsey-barriers"
           ],
-          "top_repo_score": 8,
-          "priority_score": 74
+          "top_repo_score": 7,
+          "priority_score": 71
         },
         {
           "platform": "palomar",
@@ -1377,8 +1460,8 @@
             "alon-tarsi-short-cycle-cover",
             "dwz-fourth-power-surplus-barriers",
             "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "all-r-lorentz-kkt-hamming-turan",
-            "classical-lie-gauge-matching-chasm"
+            "ym2d-all-coupling-lsi",
+            "all-r-lorentz-kkt-hamming-turan"
           ],
           "top_repo_score": 9,
           "priority_score": 92
@@ -1423,74 +1506,6 @@
           ],
           "top_repo_score": 13,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000025",
-          "title": "Irregular subgraph in a regular graph",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "QuanyuTang-alt/irregular-regular-graphs-palomar",
-          "trust": "high",
-          "published_at": "2026-12-11T08:38:49Z",
-          "abstract": "Exact realization of nearly uniform degree histograms by spanning subgraphs of finite regular graphs, in the range d up to n^(1/12 - epsilon). The additive-one consequence holds without prescribing a target histogram.",
-          "theorem_names": [
-            "CaoTangWu.exact_degree_histogram",
-            "CaoTangWu.degree_histogram_within_one"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "graph"
-          ],
-          "matched_repos": [
-            "biased-graph-lorentzian-wall-chasm",
-            "additive-bases-laplace-fourier",
-            "entropic-ricci-complete-graph-potts",
-            "erdos-791-additive-2-bases",
-            "graph-operator-snf-duality-v2",
-            "signed-graph-snf-blockcut-v2"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 74
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000024",
-          "title": "Explicit positive density for Collatz convergence at 1/2^2^2^156",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "anotb/collatz-density-156",
-          "trust": "high",
-          "published_at": "2026-12-11T08:31:15Z",
-          "abstract": "A Lean proof that for every N at least ⌊N/2^2^2^156⌋ of the odd n < N reach 1 within ⌊10.46 log n⌋ Collatz steps and within ⌊3.4881 log n⌋ accelerated Collatz steps. This improves the constant 1/2^2^2^163 of Kenny Lau's explicit positive-density theorem for target 1, as formalize",
-          "theorem_names": [
-            "Collatz156.positive_density_collatz_reaches_one",
-            "Collatz156.positive_density_collatz_and_collatzAccel_reaches_one",
-            "Collatz156.positive_density_collatz_and_collatzAccel_reaches_one_of_korobov"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "collatz",
-            "fourier",
-            "ring"
-          ],
-          "matched_repos": [
-            "iterated-sum-product-dimension-v2",
-            "jsp-001003-sums-of-products",
-            "odd-approximate-hadamard-lfunc",
-            "erdos791-fourier-bochner-hbases",
-            "nonabelian-fourier-coxeter-ricci",
-            "quantum-k-sudakov-fernique-exact-constant"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 89
         }
       ]
     },
@@ -3776,6 +3791,11 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "2fead132e2",
+          "date": "2026-12-11T21:49:14",
+          "message": "feat(Wikipedia/RiemannZetaValues): link Lean proof of `infinite_irrational_at_odd` (#8397)"
+        },
+        {
           "sha": "323cdb6a89",
           "date": "2026-12-11T19:07:15",
           "message": "feat(Wikipedia/SumnerUniversalTournamentConjecture): link Lean proof of `sumner_conjecture.variants.el_sahili`"
@@ -3809,11 +3829,6 @@
           "sha": "e518ae726c",
           "date": "2026-12-11T12:15:30",
           "message": "feat(ErdosProblems/436): add the growth-rate question (#6961)"
-        },
-        {
-          "sha": "f76cfc6012",
-          "date": "2026-12-11T10:51:19",
-          "message": "feat(ErdosProblems/394): link disproof of erdos_394.variants.hall_conjecture (#9334)"
         }
       ]
     }
@@ -3842,9 +3857,9 @@
         "dwz-fourth-power-surplus-barriers",
         "recht-re-degree-6-7-upper-refutation",
         "lean-transfer-matrix",
-        "orth-matrix-rep-phase-transition",
         "recht-re-upper-threshold-m6-bargmann-galois-fourier",
-        "d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix"
+        "d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix",
+        "hl-maximal-c47-upper"
       ],
       "top_repo_score": 24,
       "priority_score": 110
