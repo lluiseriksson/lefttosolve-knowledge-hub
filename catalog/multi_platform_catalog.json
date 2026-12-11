@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T14:54:03Z",
-  "cycle": 120,
+  "updated_utc": "2026-12-11T15:29:51Z",
+  "cycle": 121,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,86 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2536,
-        "projects": 1896
+        "results": 2538,
+        "projects": 1897
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000043",
+          "title": "Explicit positive density for Collatz convergence at 1/2^2^2^116",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "anotb/collatz-density-116",
+          "trust": "high",
+          "published_at": "2026-12-11T15:07:20Z",
+          "abstract": "A Lean proof that for every N at least ⌊N/2^2^2^116⌋ of the odd n < N reach 1 within ⌊10.46 log n⌋ Collatz steps and within ⌊3.4881 log n⌋ accelerated Collatz steps, with no hypotheses. This improves the constant 1/2^2^2^163 of Kenny Lau's explicit positive-density theorem for ta",
+          "theorem_names": [
+            "Collatz116.positive_density_collatz_reaches_one",
+            "Collatz116.positive_density_collatz_and_collatzAccel_reaches_one",
+            "Collatz116.positive_density_collatz_reaches_one_of_korobov",
+            "Collatz116.positive_density_collatz_and_collatzAccel_reaches_one_of_korobov"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "collatz",
+            "fourier",
+            "ring"
+          ],
+          "matched_repos": [
+            "iterated-sum-product-dimension-v2",
+            "levine-hat-c99-fourier-sdp",
+            "odd-approximate-hadamard-lfunc",
+            "erdos-222-two-squares-gap-barriers",
+            "erdos791-fourier-bochner-hbases",
+            "nonabelian-fourier-coxeter-ricci"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 89
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000042",
+          "title": "Ohba's Conjecture (Noel–Reed–Wu) and Shitov's Upper Bound for the Černý Conjecture",
+          "arxiv_cats": [
+            "math.CO",
+            "cs.FL"
+          ],
+          "repository": "ChironTheCentaur/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-11T14:50:57Z",
+          "abstract": "Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of two major combinatorial theorems whose statements match `google-deepmind/formal-conjectures` @ `5df6107b116f` verbatim, with zero custom hypotheses and standard axioms only: (1) `OhbaConjecture.ohba_conjec",
+          "theorem_names": [
+            "OhbaConjecture.ohba_conjecture",
+            "CernyConjecture.shitov_upper_bound"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "colouring",
+            "extremal",
+            "graph",
+            "hall",
+            "polynomial",
+            "ring"
+          ],
+          "matched_repos": [
+            "entropic-ricci-complete-graph-potts",
+            "extremal-polynomial-approximation-geometry",
+            "ym-d4-all-lengths-zero-straddling-osrp",
+            "erdos-222-two-squares-gap-barriers",
+            "quantum-xy-extremal",
+            "reed-triangle-free-haxell-barriers"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000041",
@@ -1466,84 +1542,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000005",
-          "title": "On Albert's theorem and the cone without amplitudes",
-          "arxiv_cats": [
-            "quant-ph",
-            "math.RA",
-            "math.RT",
-            "math.PR",
-            "math.OC"
-          ],
-          "repository": "macgregor-sudo/finite-quantum-memory",
-          "trust": "high",
-          "published_at": "2026-12-11T01:49:00Z",
-          "abstract": "A completely positive (CP) realization of dimension d reproduces a function on words by a d by d density matrix and one CP map per letter. A minimal quasi-realization on a simple Euclidean Jordan algebra of rank at least two is Zariski dense when the units of its closed word mono",
-          "theorem_names": [
-            "FiniteMemoryTargets.amplitudes_of_realization",
-            "FiniteMemoryTargets.stationary_memory_classification",
-            "FiniteMemoryTargets.albert_record_separation",
-            "FiniteMemoryTargets.complex_lift_least_twelve",
-            "FiniteMemoryTargets.cut_psd_rank_twelve",
-            "FiniteMemoryTargets.field_lift_ranges"
-          ],
-          "domains": [
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "group",
-            "matrix",
-            "monoid",
-            "operator",
-            "psd"
-          ],
-          "matched_repos": [
-            "lattice-gauge-large-field-suppression-v2",
-            "lie-lindblad-milnor-spin-parity",
-            "one-amos-three-sites-v2",
-            "permanent-determinant-tensor-rank-chasm",
-            "turan-parity-cone",
-            "all-cut-bosonic-ppt-balls-radical-law"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000004",
-          "title": "Proof of Erdős Problem 1062 Part (ii) (Limiting Density and Irrationality of Fork-Free Sets)",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-11T01:25:41Z",
-          "abstract": "Formal Lean 4 proof of Erdős Problem 1062 part (ii) (`Erdos1062.erdos_1062.parts.ii` in google-deepmind/formal-conjectures). Challenge.lean exports the existential statement that the limiting density c = lim_{n -> infinity} f(n)/n exists and is irrational (part (i) is out of scop",
-          "theorem_names": [
-            "Erdos1062.erdos_1062.parts.ii"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "hall"
-          ],
-          "matched_repos": [
-            "erdos-142-ap-free-behrend-barriers",
-            "erdos-128-one-fortieth",
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
-            "erdos-lovasz-tihany-4-5-alpha-3-lean4",
-            "on-commutator-rotation-ir-bounds",
-            "all-r-lorentz-kkt-hamming-turan"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 80
         }
       ]
     },
@@ -3829,6 +3827,31 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "334af2a7f6",
+          "date": "2026-12-11T14:01:09",
+          "message": "feat(Wikipedia/Fuglede): disprove Fuglede's conjecture in dimension 2 (#8867)"
+        },
+        {
+          "sha": "7c4910509f",
+          "date": "2026-12-11T13:43:00",
+          "message": "feat(Wikipedia/Mills): link a Lean proof of `exists'` and `exists_least` (no RH) (#8316)"
+        },
+        {
+          "sha": "4bf4d85a75",
+          "date": "2026-12-11T12:47:01",
+          "message": "feat(ErdosProblems/32): link formal disproof of erdos_32.variants.log_bound (#9779)"
+        },
+        {
+          "sha": "e518ae726c",
+          "date": "2026-12-11T12:15:30",
+          "message": "feat(ErdosProblems/436): add the growth-rate question (#6961)"
+        },
+        {
+          "sha": "f76cfc6012",
+          "date": "2026-12-11T10:51:19",
+          "message": "feat(ErdosProblems/394): link disproof of erdos_394.variants.hall_conjecture (#9334)"
+        },
+        {
           "sha": "7e4ae77636",
           "date": "2026-12-11T10:46:59",
           "message": "feat(ErdosProblems/1183): link proof of erdos_1183.parts.iii (#9332)"
@@ -3842,31 +3865,6 @@
           "sha": "b3b4c10298",
           "date": "2026-12-11T10:31:36",
           "message": "Erdős Problem 475: valid orderings with distinct partial sums (#6430)"
-        },
-        {
-          "sha": "ce800e04ff",
-          "date": "2026-12-11T10:31:32",
-          "message": "add Erdős Problem 634 (#8021)"
-        },
-        {
-          "sha": "d8f3885475",
-          "date": "2026-12-11T10:31:29",
-          "message": "feat(ErdosProblems): 809 (#6634)"
-        },
-        {
-          "sha": "874f76eeb0",
-          "date": "2026-12-11T10:31:24",
-          "message": "feat: formalize the Bochner-Riesz conjecture #7976 (#8005)"
-        },
-        {
-          "sha": "59d1a240c3",
-          "date": "2026-12-11T10:31:20",
-          "message": "feat(Wikipedia/Mersenne): add the Lenstra–Pomerance–Wagstaff conjecture (#7866)"
-        },
-        {
-          "sha": "fba417d921",
-          "date": "2026-12-11T10:31:17",
-          "message": "Add graph neighborhood, degree-class, and set-distance definitions (#8823)"
         }
       ]
     }

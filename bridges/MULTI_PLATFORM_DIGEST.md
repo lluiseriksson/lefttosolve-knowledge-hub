@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #120
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #121
 
-- **Updated (UTC):** `2026-12-11T14:54:03Z`
+- **Updated (UTC):** `2026-12-11T15:29:51Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,269,271` thms / `305,201` defs / `26,836,969` edges | `2026-12-11T13:45:20.761217+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,536` results across `1,896` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,538` results across `1,897` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-11` | `PALOMAR-2026-12-11-000043` | `high` | `iterated-sum-product-dimension-v2`, `levine-hat-c99-fourier-sdp`, `odd-approximate-hadamard-lfunc` | Explicit positive density for Collatz convergence at 1/2^2^2^116 |
+| `2026-12-11` | `PALOMAR-2026-12-11-000042` | `high` | `entropic-ricci-complete-graph-potts`, `extremal-polynomial-approximation-geometry`, `ym-d4-all-lengths-zero-straddling-osrp` | Ohba's Conjecture (Noel–Reed–Wu) and Shitov's Upper Bound for the Černý Conjecture |
 | `2026-12-11` | `PALOMAR-2026-12-11-000041` | `qualified` | `all-r-bollobas-nikiforov-mehler`, `c89c-ramsey-k6-bilinear-refinement`, `jsp-000455-induced-ramsey` | Upper bounds for multicolour Ramsey numbers |
 | `2026-12-11` | `PALOMAR-2026-12-11-000040` | `high` | `littlewood-l1-sharp-constant`, `potts-ising-simplex-ir-critical-bounds`, `steinhaus-littlewood-biunimodular` | Littlewood's 1914 Oscillation Theorem for π(x) - li(x) (Skewes's Number) |
 | `2026-12-11` | `PALOMAR-2026-12-11-000039` | `high` | `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse`, `iterated-sum-product-dimension-v2`, `alternating-product-free-kernels` | Positive Variation, Exponential Repulsion, and Sharp Aho–Sloane Phase Transitions for |
@@ -30,8 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000031` | `high` | `ym-entropic-ricci-cycles-exact-order`, `eulerian-bipartite-c4-packing`, `biased-graph-lorentzian-wall-chasm` | Edge-disjoint Hamilton cycles in near-bipartite graphs (Csaba–Kühn–Lo–Osthus–Treglown |
 | `2026-12-11` | `PALOMAR-2026-12-11-000030` | `high` | `erdos-911-size-ramsey-barriers`, `erdos-222-two-squares-gap-barriers`, `erdos-128-one-fortieth` | Erdos Problem 750: Independent Sets in Graphs of Infinite Chromatic Number |
 | `2026-12-11` | `PALOMAR-2026-12-11-000029` | `high` | `dwz-fourth-power-surplus-barriers`, `jacobi-beta-exact-log-sobolev`, `quantum-bohr-radius-purity-duality` | Power-law lower bounds for cylinders tangent to a sphere |
-| `2026-12-11` | `PALOMAR-2026-12-11-000028` | `high` | `covering-spectral-gap-dichotomy`, `classical-lie-gauge-matching-chasm`, `immanant-matching-staircase-chasm` | The first Mills number on fourteen vertices |
-| `2026-12-11` | `PALOMAR-2026-12-11-000027` | `high` | `all-r-bollobas-nikiforov-mehler`, `alon-tarsi-short-cycle-cover`, `dwz-fourth-power-surplus-barriers` | Erdős 514(ii): total disk length of a superpolynomial escape path |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
