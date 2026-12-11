@@ -1,0 +1,37 @@
+{
+  "id": "mo-179556",
+  "title": "Interpolation between L^1 and Sobolev Space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/179556",
+  "module": "OMAStatements.S_mo_179556",
+  "file": "statements/mo-179556.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-179556.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $D^\\alpha$ is fractional differentiation of order $\\alpha$ on the real line. Is it true that \n\n$||D^\\alpha f||_{L^\\frac{2 \\beta}{2 \\beta - \\alpha}({\\mathbb R})} \\leq C_{\\alpha,\\beta} ||f||_{L^1({\\mathbb R})}^{1-\\frac{\\alpha}{\\beta}} ||D^\\beta f||_{L^2({\\mathbb R})}^{\\frac{\\alpha}{\\beta}}$ \n\nfor $0 < \\alpha \\leq \\beta$ arbitrary (i.e., fractional)?\nThis is a special case of a Gagliardo-Nirenberg-Sobolev inequality, but Nirenberg's 1959 proof in Ann. Scuola Norm. Sup. Pisa only holds for integer $\\alpha, \\beta$. There are many authors who prove slightly different GNS inequalities, but I need this exact one and it won't budge. One can play with Nirenberg's idea to remove the constraint that $\\beta$ is an integer. Knowing that, you can work even harder and get $1 \\leq \\alpha \\leq \\beta$. But for $0 < \\alpha < 1$, the proof breaks seemingly irreparably. It's also unfortunately true that the $L^1$ breaks Littlewood-Paley proofs (at least without some replacement for Nirenberg's magic).\n\nHas anyone seen this particular family of inequalities anywhere? If it's a folk theorem, what's the trick?",
+  "lean": "theorem main :\n    ∀ α β : ℝ, 0 < α → α ≤ β → ∃ C : ℝ, 0 < C ∧\n      ∀ (f : Lp ℂ 1 (volume : Measure ℝ)) (gβ : Lp ℂ 2 (volume : Measure ℝ)),\n        IsFractionalDerivative β f gβ →\n          ∃ gα : Lp ℂ (ENNReal.ofReal (2 * β / (2 * β - α))) (volume : Measure ℝ),\n            IsFractionalDerivative α f gα ∧\n              ‖gα‖ ≤ C * ‖f‖ ^ (1 - α / β) * ‖gβ‖ ^ (α / β)",
+  "solution": {
+    "problem_id": "mo-179556",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250370",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:56:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:02:27Z"
+}

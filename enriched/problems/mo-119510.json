@@ -1,0 +1,36 @@
+{
+  "id": "mo-119510",
+  "title": "Lefschetz Fixpoint theorem for non-orientable manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/119510",
+  "module": "OMAStatements.S_mo_119510",
+  "file": "statements/mo-119510.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-119510.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The classical lefschetz fixpoint theorem is stated for oriented compact manifolds $M$ and a smooth map $f:M\\to M$ as follows:\nthe intersection number $I(\\Delta, \\mathrm{graph}(f))$ is equal to the lefschetz number $L(f)$.\n\nFirst it is clear, that the intersection number at a fixpoint is independent of the orientation attached to a neighborhood of the fixpoint. So the intersection number makes sense.\n\nThere is the weaker lefschetz fixpoint theorem for finite simplicial complexes, which also applies in this case, where you only get the existence of fixpoints.\n\nThe question is if the above version with the intersection number holds for non-orientable manifolds too.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (U : TopologicalSpace.Opens (Coordinates n)) (origin_mem : 0 ∈ U)\n      (f : Coordinates n → Coordinates n) (smooth : ContDiffOn ℝ ∞ f U)\n      (fixedPoints : ∀ z ∈ U, f z = z ↔ z = 0)\n      (first second : NeighborhoodOrientation U origin_mem),\n      localIntersectionNumber smooth fixedPoints first =\n        localIntersectionNumber smooth fixedPoints second",
+  "solution": {
+    "problem_id": "mo-119510",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250322",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:56:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:02:59Z"
+}

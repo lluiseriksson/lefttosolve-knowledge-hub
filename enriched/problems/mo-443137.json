@@ -1,0 +1,37 @@
+{
+  "id": "mo-443137",
+  "title": "On fractional parts and Behrend’s construction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/443137",
+  "module": "OMAStatements.S_mo_443137",
+  "file": "statements/mo-443137.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443137.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $\\theta \\in \\Bbb{T}^D := \\Bbb{R}^D/\\Bbb{Z}^D$, write $f_\\theta$ for the homomorphism from $\\Bbb{Z}\\to \\Bbb{T}^D$ induced by $1\\mapsto \\theta$.\n\nFor $x\\in \\Bbb{T}^D$, let $||x||$ be the smallest $\\delta \\ge 0$ such that $x \\in [-\\delta,\\delta]^D+\\Bbb{Z}^D$.\n\nGiven $\\theta\\in \\Bbb{T}^D$, let $$F_\\theta(N) := \\#(n\\in \\{1,\\dots,N\\}: ||f_\\theta(n)|| < 1/4),$$\n$$\\delta_\\theta(N) := \\min_{n\\in \\{1,\\dots,N\\}} \\{||f_\\theta(n)||\\}.$$Finally, let $\\sigma_D(N) := \\max_{\\theta \\in \\Bbb{T}^D}\\{\\sqrt{\\delta_\\theta(N)}F_\\theta(N)\\}$ and $$\\sigma(N) := \\max_D\\{\\frac{\\sigma_D(N)}{D}\\}.$$\n\nMy question is: what are some upper bounds for $\\sigma_D(N)$ and $\\sigma(N)$? Ambitiously, it would be very nice to show $\\sigma(N) \\le N \\exp(-c \\sqrt{\\log N})$ for some absolute constant $c>0$.\n\nEdit:\n\nIt occurs to me that $\\sigma_{D+1}(N)\\le \\sigma_D(N)$, since you can isometrically embed $\\Bbb{T}^D\\hookrightarrow \\Bbb{T}^{D+1}$ by appending a zero to the last coordinate.\n\nI also realize that we probably also have that $\\sigma_D(N)\\le N\\exp(-c\\sqrt{\\log N})$ for all $D,N\\ge 1$ (meaning that the \"$1/D$\" factor in the definition of $\\sigma(N)$ may be a minor red herring).\n\nMotivation and further …",
+  "lean": "theorem main :\n    ∃ c : ℝ, 0 < c ∧ ∀ N : ℕ, 1 ≤ N →\n      sigma N ≤ (N : ℝ) * Real.exp (-c * Real.sqrt (Real.log N))",
+  "solution": {
+    "problem_id": "mo-443137",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250392",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:56:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:02:34Z"
+}

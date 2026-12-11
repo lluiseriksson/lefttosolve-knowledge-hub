@@ -1,0 +1,36 @@
+{
+  "id": "mo-406613",
+  "title": "Bounds on the entropy of the 2D Ising model",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/406613",
+  "module": "OMAStatements.S_mo_406613",
+  "file": "statements/mo-406613.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406613.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in good estimators of (or analytical bounds on) the entropy $\\mathsf{H}_\\beta:=-\\sum_{\\mathbf{x}} P(\\mathbf{x})\\log_2(P(\\mathbf{x}))$ of the two-dimensional Ising model (with no external field) on configurations $\\mathbf{x}$ on the 2D grid $\\mathbb{Z}^2\\cap [0,m]\\times [0,n]$. The Hamiltonian is given by:\n$$E(\\mathbf{x}) = -\\beta\\sum_{i\\sim j} J_{ij}x_i x_j,$$\nwhere $i \\sim j$ denotes that the vertex $i$ is a neighbour of vertex $j$ in the grid.\n\nWhat is known about bounds on the entropy? In particular, I am interested in causal distributions on configurations, which allow me to lower bound $\\mathsf{H}_\\beta$ (where, by causal, I mean that each of the conditional distributions $P_i$ in $P(\\mathbf{x}) = \\prod_{i=1}^{mn} P_i(x_i|x_1,\\ldots,x_{i-1})$ must be easily computable). Any simplifications such as setting $J_{ij} = J, \\forall i,j$, such that $i\\sim j$, are also acceptable.\n\nMy interest stems from wanting to compute information-theoretic quantities like the mutual information rate when one passes a 2D Ising model through a discrete memoryless channel ...",
+  "lean": "theorem main : ∀ (m n : ℕ) (β : ℝ) (J : Site m n → Site m n → ℝ),\n    let H := -∑ x : Site m n → Bool, gibbs β J x * (Real.log (gibbs β J x) / Real.log 2)\n    max 0 ((m+1 : ℕ) * (n+1 : ℕ) - |β| * (∑ e ∈ edges m n, |J e.1 e.2|) / Real.log 2) ≤ H",
+  "solution": {
+    "problem_id": "mo-406613",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250233",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:46:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:02:47Z"
+}

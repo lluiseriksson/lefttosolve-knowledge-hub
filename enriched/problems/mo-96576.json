@@ -1,0 +1,36 @@
+{
+  "id": "mo-96576",
+  "title": "Equidecomposable graphs, unimodality and asymptotics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/96576",
+  "module": "OMAStatements.S_mo_96576",
+  "file": "statements/mo-96576.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-96576.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I will call two graphs $G$ and $H$, $r$-equidecomposable (in analogy with Hilbert's third problem) if they can be written as unions of disjoint subgraphs\n$$G\\cong \\bigsqcup_{i=1}^r G_i\\quad ,\\quad H\\cong \\bigsqcup_{i=1}^r H_i$$\n(disjoint here means they have no common edges), and $G_i\\cong H_i $ for $1\\le i \\le r$. Let $\\epsilon(G,H)$ be the smallest $r$ for which $G$ and $H$ are $r$-equidecomposable. Let\n$$f(n,m)=\\max_{G,H\\in V(n,m) } \\epsilon(G,H) $$\nwhere $V(n,m)$ is the collection of all graphs with $n$ vertices and $m$ edges.\n\nIs the sequence $f(n,m)$ unimodal for fixed $n$? Can one find asymptotics for values such as $f\\left(n,\\frac{n(n-1)}{4}\\right)$ when $n$ is large?",
+  "lean": "theorem main : ∀ n : ℕ, ∃ k : ℕ, k ≤ n.choose 2 ∧\n    MonotoneOn (f n) (Set.Icc 0 k) ∧ AntitoneOn (f n) (Set.Icc k (n.choose 2))",
+  "solution": {
+    "problem_id": "mo-96576",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250363",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:54:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:03:27Z"
+}

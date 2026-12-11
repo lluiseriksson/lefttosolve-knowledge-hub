@@ -1,0 +1,36 @@
+{
+  "id": "mo-447876",
+  "title": "Additional symmetries in Theta-like function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447876",
+  "module": "OMAStatements.S_mo_447876",
+  "file": "statements/mo-447876.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447876.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "cross-posted from https://math.stackexchange.com/questions/4708694/curious-symmetry-in-a-theta-like-function\n\nLet $\\Theta : \\mathfrak{h}\\times \\mathfrak{h} \\to \\mathbb{R}$ be defined as follows\n$$ \\Theta(z,\\tau) = \\sum_{\\omega_1, \\omega_2 \\ \\in \\ \\mathbb{Z}\\tau + \\mathbb{Z}} \\exp\\Big(-2\\pi\\frac{| \\omega_1 z + \\omega_2|^2 + | \\omega_1\\bar{z} + \\omega_2|^2}{\\Im(z)\\Im(\\tau)}\\Big) $$\n\nThis function is clearly invariant under the action of $\\operatorname{SL}_2(\\mathbb{Z})\\times\\operatorname{SL}_2(\\mathbb{Z})$ acting on $(z,\\tau)$ by linear fractional transformations. However it also satisfies the symmetry\n$$ \\Theta(z,\\tau) = \\Theta(\\tau,z).$$\nThis last symmetry can be proven by noticing that\n$$ |(m_1\\tau+n_1)z + (m_2\\tau+n_2)|^2 = |(m_1z+m_2)\\tau + (n_1z+n_2)|^2.$$\nI am curious to know whether there are any more symmetries satisfied by this function. A way to determine this might be to find a more conceptual proof of this final symmetry - perhaps a proof which treats all symmetries on an equal footing, and places the function above within a larger framework. Any ideas for a more conceptual proof which would determine the full group of symmetries would be most welcome.",
+  "lean": "theorem main : ∀ z τ : ℂ, 0 < z.im → 0 < τ.im →\n    theta z τ = theta τ z ∧\n    theta (-(starRingEnd ℂ) z) τ = theta z τ ∧\n    theta z (-(starRingEnd ℂ) τ) = theta z τ ∧\n    theta (z + 1) τ = theta z τ ∧ theta z (τ + 1) = theta z τ ∧\n    theta (-z⁻¹) τ = theta z τ ∧ theta z (-τ⁻¹) = theta z τ",
+  "solution": {
+    "problem_id": "mo-447876",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250332",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:54:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:03:23Z"
+}

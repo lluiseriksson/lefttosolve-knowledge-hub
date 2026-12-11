@@ -1,0 +1,36 @@
+{
+  "id": "mo-265818",
+  "title": "Atlas of finite groups, Character table of automorphism group of sporadic group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/265818",
+  "module": "OMAStatements.S_mo_265818",
+  "file": "statements/mo-265818.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265818.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am consulting ATLAS of finite group for character table of Automorphism Group of sporadic group.\n\nI am reading from Inverse Galois Theory by G. Malle \n\nLet me start with $G=M_{12}$\n\nThis(image attached) is from ATLAS page of $G=M_{12}$, It's automorphism group is $G.2$\n\nNow in the proposition we have taken conjugacy class triple $(2C,3A,12A)$, but see the block(character table) for $G.2$ on right hand side top, $2C$ and $12A$ are there but there is no $3A$ in that block.\n\nWhat is the explanation ?\n\nIn the character table of $G.2$ there is no conjugacy class of type $3A$ but in proposition he taken the triple $(2C,3A,12A)$.\n\nIn all other cases, I am encountering the same kind of problem, eg. In $Aut(M_{22}), Aut(J_{2})$, etc\n\nKindly sort me out.\n\n------------------------Edits ----------------------------\nPage 21, The ATLAS",
+  "lean": "theorem main : ∀ (E : Type*) [Group E] [Finite E] (G : Subgroup E), G.index = 2 →\n    outerColumns G = (Set.range (ConjClasses.map G.subtype))ᶜ ∧\n    ∀ x : E, Odd (orderOf x) →\n      ConjClasses.mk x ∈ Set.range (ConjClasses.map G.subtype) ∧\n      ConjClasses.mk x ∉ outerColumns G",
+  "solution": {
+    "problem_id": "mo-265818",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250298",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:51:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:03:33Z"
+}

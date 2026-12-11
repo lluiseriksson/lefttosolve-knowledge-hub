@@ -1,0 +1,37 @@
+{
+  "id": "mo-72739",
+  "title": "An elementary proof of a criterion for $k$ sufficiently large that $M_k = \\Gamma(\\mathbb{P}^n, \\widetilde{M}(k))$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/72739",
+  "module": "OMAStatements.S_mo_72739",
+  "file": "statements/mo-72739.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-72739.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that coherent sheaves on $\\mathbb{P}^n$ are equivalent, as a category, to finitely generated graded modules over the polynomial ring, provided that in the latter category, morphisms need only be defined on sufficiently large degrees. However, actually using this reason about sheaves can be problematic. For instance, given a homogeneous ideal $I$ of the polynomial ring $S$, if we let $X \\subset \\mathbb{P}^n$ be the associated closed subscheme, it can be difficult to determine the global sections of $\\mathscr{O}_X(n)$ from $S/I$.\n\nSuch computations can be made more feasible by the following theorem, which can be extracted from Bayer and Stillman's 1987 paper, \"A criterion for detecting $m$-regularity\": \n\n Theorem: Let $S = \\Bbbk[x_0, \\dotsc, x_n]$, where $\\Bbbk$ is an infinite field. Let $M$ be a finitely generated graded $S$-module, with associated coherent sheaf $\\mathscr{F}$ on $\\mathbb{P}^n_{\\Bbbk}$. Suppose that \n\n • $M$ admits a finite presentation with generators in degrees $\\leq m$ and relations in degrees $\\leq m+1$, and\n\n • There exist $h_1, \\dotsc, h_j \\in S_1$ for some $j \\geq 0$ such that $(h_1, \\dotsc, h_j)M_{m} = M_{m+1}$ and for all $i = 1, \\dotsc, …",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] [Infinite K] (n : ℕ)\n      (M : Type*) [AddCommGroup M] [Module (S K n) M]\n      (G : ℤ → AddSubgroup M) [DirectSum.Decomposition G],\n    (∀ (d : ℕ) (e : ℤ) (p : S K n) (x : M),\n      p.IsHomogeneous d → x ∈ G e → p • x ∈ G ((d : ℤ) + e)) →\n    ∀ m : ℤ, BoundedPresentation (K := K) (n := n) G m →\n      LinearFormCriterion (K := K) (n := n) G m →\n      ∀ k : ℤ, m + 1 ≤ k →\n        Function.Bijective (toGlobalSections (K := K) (n := n) G k)",
+  "solution": {
+    "problem_id": "mo-72739",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250248",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:50:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:03:36Z"
+}

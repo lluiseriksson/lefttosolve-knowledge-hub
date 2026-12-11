@@ -1,0 +1,36 @@
+{
+  "id": "mo-452134",
+  "title": "Equalizer-product formula for $(\\infty, 1)$-limits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/452134",
+  "module": "OMAStatements.S_mo_452134",
+  "file": "statements/mo-452134.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452134.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $F : K \\to C$ is a functor of ordinary categories and $C$ has products and equalizers, then there is an isomorphism\n\\begin{equation*}\n\\lim F \\cong \\mathrm{eq} \\left( \\prod_{k_0 \\in K_0} F(k_0) \\rightrightarrows \\prod_{(k_0 \\to k_1) \\in K_1} F(k_1) \\right)\n\\end{equation*}\nwhere $K_0$ and $K_1$ are, respectively, the set of objects and the set of morphisms of $K$, and the two arrows are induced by a projection and then composition with a morphism $k_0 \\to k_1$ or with the identity $k_1 \\to k_1$.\n\nI'm interested in a similar formula for limits of functors $F : \\mathcal{K} \\to \\mathcal{C}$ of $\\infty$-categories (where $\\mathcal{C}$ has all small limits) and it seems like a (possibly naive) candidate is the following. Let $\\mathbf{\\Delta}$ be the simplicial indexing category. There is a functor\n\\begin{equation*}\nL : \\mathbf{\\Delta} \\to {\\mathrm{Set}_{/\\mathcal{C}}}, \\quad [n] \\mapsto (\\mathrm{Fun}(\\Delta^n, \\mathcal{K})_0 \\to \\mathcal{K}^{n+1} \\to \\mathcal{K} \\to \\mathcal{C});\n\\end{equation*}\nhere the second to last arrow is the projection onto the last factor and the last arrow is $F$. Composing $L$ with the limit functor yields a cosimiplicial object $X : \\mathbf{\\Delta} \\to …",
+  "lean": "theorem main : ∀ (X : SimplexCategory ⥤ Type) (e : ∀ n, X.obj n ≃ ProdAt n)\n    (r : ∀ {m n : SimplexCategory}, (m ⟶ n) → Str n → Str m)\n    (h : ∀ {m n} (f : m ⟶ n) (s : Str n), last (r f s) = last s),\n    (∀ {m n} (f : m ⟶ n) (x : X.obj m) (s : Str n),\n      e n (X.map f x) s = (h f s) ▸ (e m x (r f s))) →\n    ∀ (c : Cone X), IsLimit c → ¬ Nonempty (c.pt ≃ PUnit)",
+  "solution": {
+    "problem_id": "mo-452134",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250247",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:54:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:03:20Z"
+}

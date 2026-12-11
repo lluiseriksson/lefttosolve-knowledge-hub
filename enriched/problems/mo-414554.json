@@ -1,0 +1,36 @@
+{
+  "id": "mo-414554",
+  "title": "An algebraic foliation of $\\mathbb{C}^2$ which admits a non-algebraic complex limit cycle $L$ with $L\\cap \\mathbb{R}^2=\\emptyset$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/414554",
+  "module": "OMAStatements.S_mo_414554",
+  "file": "statements/mo-414554.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414554.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a polynomial vector field on $\\mathbb{R}^2$ whose corresponding singular complex foliation of $\\mathbb{C}^2 $ admits a complex limit cycle $L$ such that $L$ does not intersect the real plane $\\mathbb{R}^2 $, moreover $L$ is not an algebraic leaf?\n\nThe following paper provide an example of this situation except the non-algebraic requirement.\n\nIn Question 1 of this note we pose the above question\n\nhttps://maco.lu.ac.ir/article-1-86-en.html",
+  "lean": "theorem main :\n    ∃ P Q : MvPolynomial (Fin 2) ℝ,\n      IsRelPrime P Q ∧\n      ∃ p₀ : ℂ × ℂ,\n        IsComplexLimitCycle (evalVec P Q) p₀ ∧\n        (∀ x y : ℝ, ((x : ℂ), (y : ℂ)) ∉ Leaf (evalVec P Q) p₀) ∧\n        ¬ IsAlgebraicLeaf (Leaf (evalVec P Q) p₀)",
+  "solution": {
+    "problem_id": "mo-414554",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250403",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:56:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:03:13Z"
+}

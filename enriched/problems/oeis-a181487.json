@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a181487",
+  "title": "A181487: Numbers k such that Sum_{d|k, d<k, d not occurring before} d > k.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A181487",
+  "module": "OMAStatements.S_oeis_a181487",
+  "file": "statements/oeis-a181487.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a181487.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Amiram Eldar, Aug 11 2023: Sometimes called S-abundant numbers, since they are analogous to abundant numbers (A005101) as S-perfect numbers (A118372) are analogous to perfect numbers (A000396). De Koninck and Ivić conjectured that this sequence has an asymptotic density. The numbers of terms not exceeding 10^k, for k = 2, 3, ..., are 15, 152, 1567, 15336, 154301, 1541445, 15392073, ... . Apparently, the asymptotic density of this sequence exists and equals 0.15... .",
+  "lean": "theorem main :\n    ∀ T : Set ℕ, IsSAbundantSet T →\n      ∃ δ : ℝ, Filter.Tendsto (fun x : ℕ => (Set.ncard {k : ℕ | k ≤ x ∧ k ∈ T} : ℝ) / x)\n        Filter.atTop (nhds δ)",
+  "solution": {
+    "problem_id": "oeis-a181487",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250351",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-11T05:54:05.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a181487.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ ε : ℝ, 0 < ε →\n    ∃ B : ℝ, 0 < B ∧\n      ∀ δ : ℝ, 0 < δ →\n        ∃ y : ℕ, 0 < y ∧\n          ∀ᶠ x : ℕ in Filter.atTop,\n            (Set.ncard {n : ℕ | 1 ≤ n ∧ n ≤ x ∧\n              (B * (n : ℝ) < (∑ d ∈ n.divisors, (d : ℝ)) ∨\n           "
+    },
+    {
+      "id": "oeis-a181487.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ Tstar : Set ℕ,\n    (∀ m : ℕ, m ∈ Tstar ↔ 1 ≤ m ∧ m ≤ ∑ d ∈ m.properDivisors.filter (fun d => d ∉ Tstar), d) →\n    ∀ ε : ℝ, 0 < ε →\n      ∃ η : ℝ, 0 < η ∧\n        ∀ᶠ x : ℕ in Filter.atTop,\n          (Set.ncard {n : ℕ | 1 ≤ n ∧ n ≤ x ∧\n    "
+    }
+  ],
+  "enriched_utc": "2026-12-11T06:02:37Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-218327",
+  "title": "On a very weak notion of fibration (of topological spaces)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/218327",
+  "module": "OMAStatements.S_mo_218327",
+  "file": "statements/mo-218327.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218327.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $f:Y \\to X$ is a map of topological spaces, and lets assume for simplicity that $X$ is connected. For the fibers of $f$ to compute the homotopy fibers, one would usually want to demand that $f$ is a fibration (or at least a quasi-fibration). However, how about the weaker condition of not demanding that this holds for all points, but only asking that there exists a point $x$ in $X$ such that the natural map $$Y_x \\to hofib_x\\left(f\\right)$$ is a weak homotopy equivalence? I have encountered some non-trivial examples of such maps and was wondering what is known about them, and if there are some easy to check conditions (besides the obvious ones of actually being a fibration of quasi-fibration) that guarantee such a property. \n\nIf it helps, in the situation in which I am most interested, the spaces involved are locally contractible. (Also note that if $X$ is contractible, this condition is equivalent to asking for there to be a point such that the inclusion of the fiber $Y_x$ into $Y$ to be a weak homotopy equivalence).\n\nThanks a lot!",
+  "lean": "theorem main : ∀ (f : C(Y,X)) (x : X) (h : C(I × X,X)) (k : C(I × Y,Y)),\n    (∀ z, h (0,z) = z) → (∀ z, h (1,z) = x) → (∀ t, h (t,x) = x) →\n    (∀ y, k (0,y) = y) → (∀ t y, f (k (t,y)) = h (t,f y)) →\n    ∃ r : C(HF f x, Fib f x), (r.comp (cmp f x)).Homotopic (ContinuousMap.id _) ∧\n      ((cmp f x).comp r).Homotopic (ContinuousMap.id _)",
+  "solution": {
+    "problem_id": "mo-218327",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250227",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:46:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:03:59Z"
+}

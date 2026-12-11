@@ -1,0 +1,37 @@
+{
+  "id": "mo-452617",
+  "title": "Is a variety always contained in a hypersurface of smaller or equal degree?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/452617",
+  "module": "OMAStatements.S_mo_452617",
+  "file": "statements/mo-452617.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452617.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(a) Let $V\\subset \\mathbb{A}^n$ be an affine variety (not necessarily irreducible). Write $\\deg(V)$ for the sum of the degrees of its irreducible components. Must there be a hypersurface $W\\subset \\mathbb{A}^n$ with $\\deg(W)\\leq \\deg(V)$ containing $V$?\n\n(b) Let $V,Z\\subset \\mathbb{A}^n$ be affine varieties such that $V$ does not contain $Z$. Must there be a hypersurface $W\\subset \\mathbb{A}^n$ with $\\deg(W)\\leq \\deg(V)$ containing $V$ but not $Z$?\n\n(Note: in both cases, I am talking about affine varieties over arbitrary fields.)",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] (n : ℕ) (I : Ideal (Coord K n)),\n    I.IsRadical → I ≠ ⊤ → I ≠ ⊥ →\n    ∃ f : Coord (AlgebraicClosure K) n,\n      Squarefree f ∧ 0 < f.totalDegree ∧\n        f ∈ (I.map (MvPolynomial.map (algebraMap K (AlgebraicClosure K)))).radical ∧\n          f.totalDegree ≤ varietyDegree I",
+  "solution": {
+    "problem_id": "mo-452617",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250245",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:46:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:04:09Z"
+}

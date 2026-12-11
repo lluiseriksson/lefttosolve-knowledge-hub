@@ -1,0 +1,36 @@
+{
+  "id": "mo-443105",
+  "title": "A Paley–Wiener theorem for a Volterra equation on compact operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/443105",
+  "module": "OMAStatements.S_mo_443105",
+  "file": "statements/mo-443105.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k(t) \\in \\mathcal{L}(E; E)$, $t \\geq 0$ be a family of compact operators on a Banach space $E$, such that\n$$ \\int_0^\\infty \\lVert k(t)\\rVert dt < \\infty. $$\nLet $r(t) \\in \\mathcal{L}(E; E)$ be the solution of integral equation\n$$\\forall t \\geq 0, \\quad r(t) = k(t) + \\int_0^t{ k(t-s) r(s) ds}. $$\nThe integral with respect to $s$ is well-defined as an Bochner integral and $k(t-s)r(s)$ is the composition of $k(t-s)$ and $r(s)$.\nFor $\\Re(z) \\geq 0$, denote by $\\hat{k}(z) = \\int_0^\\infty{e^{-zt} k(t) dt}$ the Laplace transform of $k$. Assume that\n$$\\forall z \\in \\mathbb{C} \\text{ with } \\Re(z) \\geq 0, \\quad I - \\hat{k}(z) \\text{ is invertible}, $$\nwhere $I$ stands for the identity operator on $\\mathcal{L}(E; E)$.\nIt is true that $\\int_0^\\infty{\\lVert r(t)\\rVert dt} < \\infty$ ?\n\nIt is easy to check that the condition on the Laplace transform is required for $r \\in L^1(\\mathbb{R}_+; \\mathcal{L}(E;E))$. Indeed, when $r \\in L^1(\\mathbb{R}_+; \\mathcal{L}(E;E))$, we have for $\\Re(z) \\geq 0$: $(I+\\hat{r}(z))(I-\\hat{k}(z)) = (I-\\hat{k}(z))(I+\\hat{r}(z)) = I $, so $I-\\hat{k}(z)$ is invertible. When $dim(E) < \\infty$, it is known that this condition is sufficient by the Paley–Wiener theorem …",
+  "lean": "theorem main :\n    ∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]\n      (k r : ℝ → E →L[ℂ] E),\n      (∀ t ≥ 0, IsCompactOperator (k t)) →\n      IntegrableOn k (Set.Ici 0) volume →\n      (∀ T ≥ 0, IntegrableOn r (Set.Icc 0 T) volume) →\n      (∀ t ≥ 0, IntervalIntegrable (fun s => (k (t - s)).comp (r s)) volume 0 t) →\n      (∀ t ≥ 0, r t = k t + ∫ s in 0..t, (k (t - s)).comp (r s) ∂volume) →\n      (∀ z : ℂ, 0 ≤ z.re → IsUnit (1 - laplaceTransform k z)) →\n      IntegrableOn r (Set.Ici 0) volume",
+  "solution": {
+    "problem_id": "mo-443105",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250226",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:46:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:02:50Z"
+}

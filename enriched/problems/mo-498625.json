@@ -1,0 +1,37 @@
+{
+  "id": "mo-498625",
+  "title": "Can we assume piecewise linear $i$-sphere?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/498625",
+  "module": "OMAStatements.S_mo_498625",
+  "file": "statements/mo-498625.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498625.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a finite abstract simplicial complex $C$ (with finitely many points) is $k$-connected if for every $-1\\le i\\le k$, every triangulation $T$ of $S^i$, and every simplicial map $f:V(T)\\rightarrow V(C)$, there exists a triangulation $T'$ of $B^{i+1}$ and a simplicial map $g:V(T')\\rightarrow V(C)$ such that $T'$ agrees with $T$ on $\\partial B^{i+1}$ and $g\\mid_{V(T)}=f$.\n\nI am wondering if we replace the triangulation of $S^i$ by “PL $i$-sphere” (which means it’s a subdivision of the boundary of the geometric $i$-simplex), will the definition still stay the same?",
+  "lean": "theorem main :\n    ∀ (V : Type*) [Finite V] (C : AbstractSimplicialComplex V) (k : ℤ),\n      IsConnectedBySphereTests C k ↔ IsConnectedByPLSphereTests C k",
+  "solution": {
+    "problem_id": "mo-498625",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250225",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:46:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:03:55Z"
+}

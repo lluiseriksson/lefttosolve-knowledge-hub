@@ -1,0 +1,37 @@
+{
+  "id": "mo-458640",
+  "title": "Uniqueness of the solution to systems of first-order linear PDEs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458640",
+  "module": "OMAStatements.S_mo_458640",
+  "file": "statements/mo-458640.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458640.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Context:\n\nLet $\\Omega \\subset \\mathbb{R}^p$ be an domain.\nFor functions $A_{jk}^i : \\Omega \\to \\mathbb{R}$ and $B_k^i : \\Omega \\to \\mathbb{R}$ with some regularity, I am interested in the following system of PDEs:\n$$\n\\sum_{j = 1}^n \\sum_{k = 1}^m \nA_{jk}^i (x) \\frac{\\partial f_k}{\\partial x_j} (x)\n+\nB_{k}^i (x) f_k (x)\n=\n0\n\\ \\ \\text{for} \\ \\ \ni = 1, \\dots, r\n$$\nwhere $f = (f_1, \\dots, f_m)$ are variables.\nAssume that the number of equations is no less than the number of variables, i.e., $r \\geq m.$\nAlso, assume the Dirichlet boundary condition: $f_k = 0$ on $\\partial \\Omega.$\n\nQuestion:\n\nIt is obvious that $f_k = 0$ is a solution.\nI am wondering under what conditions on $A_{jk}^i$ and $B_k^i$ the uniqueness is guaranteed.\n\nWhat I have tried:\n\nI found some potentially useful books/papers/notes.\n\n(1) Wavefronts and Rays as Characteristics and Asymptotics by Andrej Bóna and Michael A Slawinski.\n\nIn section 1.7 (page 24), they briefly explain how to solve the system. Their setup is almost the same as what I have in mind, but their method relies on the higher-order differentiability of $A_{jk}^i,$ which is not ideal for me.\n\n(2) Methods of Mathematical Physics Volume II by R. Courant …",
+  "lean": "theorem main :\n    ∀ {n m r : ℕ} (Ω : Set (Fin n → ℝ))\n      (A : (Fin n → ℝ) → Fin r → Fin n → Fin m → ℝ)\n      (B : (Fin n → ℝ) → Fin r → Fin m → ℝ),\n      IsOpen Ω → IsCompact (closure Ω) → m ≤ r →\n      (∀ x ∈ Ω, ∃ L : Fin m → Fin r → ℝ, ∃ a : Fin n → ℝ,\n        (∀ l j k, (∑ i, L l i * A x i j k) = if l = k then a j else 0) ∧\n        (∀ u : Fin m → ℝ, u ≠ 0 →\n          0 < ∑ l, ∑ k, u l * (∑ i, L l i * B x i k) * u k)) →\n      ∀ f, DirichletSolution Ω A B f → ∀ x ∈ closure Ω, f x = 0",
+  "solution": {
+    "problem_id": "mo-458640",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250328",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:56:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:03:05Z"
+}

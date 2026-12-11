@@ -1,0 +1,36 @@
+{
+  "id": "mo-506700",
+  "title": "Persistence of local minimizers in constrained variational problems under small perturbations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/506700",
+  "module": "OMAStatements.S_mo_506700",
+  "file": "statements/mo-506700.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506700.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a space of smooth maps $\\mathbb{R}^3 \\to S^3$ with fixed degree and suitable decay at infinity.\nConsider a coercive energy functional\n$$\nE_0 : X \\to \\mathbb{R}\n$$\nadmitting an isolated local minimizer $\\Psi_0$, modulo symmetries.\n\nLet\n$$\nE_\\varepsilon = E_0 + \\varepsilon\\,\\Delta E\n$$\nbe a small smooth perturbation preserving the constraints and symmetries.\n\nQuestion.\nUnder what conditions does there exist a continuous family of local minimizers\n$\\Psi_\\varepsilon$ for sufficiently small $\\varepsilon$?\nAre there known obstructions or standard references\n(e.g. Lyapunov--Schmidt reduction, implicit function methods)\nthat guarantee or prevent such persistence?",
+  "lean": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n      (E : ℝ → H → ℝ) (x₀ : H),\n      ContDiff ℝ 2 (fun y : ℝ × H => E y.1 y.2) →\n      IsLocalMin (E 0) x₀ →\n      (∃ c : ℝ, 0 < c ∧ ∀ h : H,\n        c * ‖h‖ ^ 2 ≤ (fderiv ℝ (fun x => fderiv ℝ (E 0) x) x₀ h) h) →\n      ∃ (δ r : ℝ) (x : ℝ → H), 0 < δ ∧ 0 < r ∧\n        x 0 = x₀ ∧ ContDiffOn ℝ 1 x (Ioo (-δ) δ) ∧\n        ∀ ε ∈ Ioo (-δ) δ, x ε ∈ ball x₀ r ∧\n          ∀ y ∈ ball x₀ r, y ≠ x ε → E ε (x ε) < E ε y",
+  "solution": {
+    "problem_id": "mo-506700",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250228",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:50:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:03:45Z"
+}
