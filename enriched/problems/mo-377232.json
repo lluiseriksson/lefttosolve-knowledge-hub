@@ -1,0 +1,36 @@
+{
+  "id": "mo-377232",
+  "title": "Projectivization of cokernel of 2-term-Koszul-like morphism depends only on certain simple data?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/377232",
+  "module": "OMAStatements.S_mo_377232",
+  "file": "statements/mo-377232.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377232.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a scheme and $D \\subset X$ an effective Cartier divisor on $X$. For any line bundle ${\\mathcal L} \\in \\mathrm{Pic}(X)$ and any global section $s \\in \\Gamma(X,{\\mathcal L})$, define\n$$ Y({\\mathcal L},s):=\\mathrm{Proj}_X\\mathrm{Sym}\\mathrm{Coker} \\left( {\\mathcal O}_X \\xrightarrow{t \\mapsto ts \\oplus t} {\\mathcal L} \\oplus {\\mathcal O}_X(D)\\right). $$\nQuestion. Is it true that $Y({\\mathcal L},s)$ depends only on ${\\mathcal L}|_D$ and $s|_D$?\n\nSpecifically, if ${\\mathcal L}' \\in \\mathrm{Pic}(X)$, $s \\in \\Gamma(X,{\\mathcal L}')$, and $\\phi:{\\mathcal L}|_D \\simeq {\\mathcal L}'|_D$ is an isomorphism such that $\\phi(s|_D) = s'|_D$, is it true that there exists a (canonical) isomorphism $Y({\\mathcal L},s) \\simeq Y({\\mathcal L}',s')$ compatible with the projections to $X$?\n\nComments.\n\nOf course, the point is that in many cases $Y({\\mathcal L},s)$ is just the blowup of the vanishing locus of $s|_D$, but not always. I would like to know the answer to my question even in cases when this is not true -- so I might be happy with certain additional assumptions if they're necessary but certainly not assumptions which imply this.\n\nI realize that this has to be rather routine, but I am …",
+  "lean": "theorem main :\n    ∀ {X : Scheme.{u}} (D : CartierDivisor X) {L L' : X.Modules},\n    IsLineBundle L → IsLineBundle L' →\n    ∀ (s : structureModule X ⟶ L) (s' : structureModule X ⟶ L')\n      (φ : (Scheme.Modules.pullback D.ι).obj L ≅ (Scheme.Modules.pullback D.ι).obj L'),\n    (Scheme.Modules.pullback D.ι).map s ≫ φ.hom = (Scheme.Modules.pullback D.ι).map s' →\n    Nonempty (ProjectiveIso (presentedModule D s) (presentedModule D s'))",
+  "solution": {
+    "problem_id": "mo-377232",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253930",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T16:42:33.949806+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:53:35Z"
+}

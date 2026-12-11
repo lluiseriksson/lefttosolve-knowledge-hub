@@ -1,0 +1,37 @@
+{
+  "id": "mo-377320",
+  "title": "$W^{1,p}-$regularity on the boundary for solution of Laplace equation with Robin boundary condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/377320",
+  "module": "OMAStatements.S_mo_377320",
+  "file": "statements/mo-377320.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377320.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I came across with the attached paper and here is the part that I try to understand.\n\nIf the non-tangential maximal function of $\\nabla u$, i.e $(\\nabla u)^*$, belongs in $L^p(\\partial \\Omega)$, then can one derive that $u \\in W^{1,p}(\\partial \\Omega)$?\n\nI 'm not familiar with the term non-tangential maximal function, hence I have troubles understanding the result of the authors in this paper. I would really appreciate it if someone could enlighten me with this and in addition provide some good reference for the regularity of solutions to the Laplace equation with Robin boundary condition.\n\nThanks a lot in advance for your time!",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (Ω : Set (E (d + 1))) (p : ℝ) (u b f : E (d + 1) → ℝ),\n      2 ≤ d → IsBoundedLipschitzDomain Ω → IsConnected (frontier Ω) →\n      1 < p → p ≤ 2 → RobinCoefficient Ω p b →\n      MemLp f (ENNReal.ofReal p) (surfaceMeasure Ω) →\n      InnerProductSpace.HarmonicOnNhd u Ω → SatisfiesRobin Ω u b f →\n      MemLp (gradientMaximal Ω u) (ENNReal.ofReal p) (surfaceMeasure Ω) →\n      ∃ v : E (d + 1) → ℝ,\n        (∀ᵐ q ∂surfaceMeasure Ω, Tendsto u (𝓝[approachRegion Ω q] q) (𝓝 (v q))) ∧\n        BoundarySobolev Ω p v",
+  "solution": {
+    "problem_id": "mo-377320",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253931",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T16:42:33.110074+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:53:28Z"
+}

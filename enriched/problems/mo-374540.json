@@ -1,0 +1,36 @@
+{
+  "id": "mo-374540",
+  "title": "how much information $O_K$ points of a formal scheme over $\\mathbb{Z}_p$ contain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/374540",
+  "module": "OMAStatements.S_mo_374540",
+  "file": "statements/mo-374540.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374540.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "assume that $Spf\\,A\\to Spf\\,\\mathbb{Z}_p[[t_1,...,t_n]]$ is a closed immersion of flat integral formal schemes over $\\mathbb{Z_p}$. I see Kisin several time use that if $Spf\\,A(O_K)\\subset SPf\\,\\mathbb{Z}_p[[t_1,...,t_k]](O_K)$ inside $\\mathbb{Z}_p[[t_1,...,t_n]]$ for every finite extension of $\\mathbb{Q}_p$. then the map $Spf\\,A\\to Spf\\,\\mathbb{Z}_p[[t_1,...,t_n]]$ factors through $SPf\\,\\mathbb{Z}_p[[t_1,...,t_k]]$.\n\nwhy is this true? the best thing I can get is that all characteristic Zero points of codimension one of\n$Spf\\, A$ must be in $\\mathbb{Z}_p[[t_1,...,t_k]]$",
+  "lean": "theorem main :\n    ∀ (p n k : ℕ) [Fact p.Prime], k ≤ n →\n    ∀ (I : Ideal (Series p n)) [I.IsPrime] [Module.Flat (PadicInt p) (Series p n ⧸ I)],\n    (∀ (K : Type*) [Field K] [Algebra (Padic p) K] [FiniteDimensional (Padic p) K]\n      [Algebra (PadicInt p) K] [IsScalarTower (PadicInt p) (Padic p) K],\n      ∀ (f : (Series p n ⧸ I) →ₐ[PadicInt p] Integers p K), IsLocalHom f →\n        ∃ g : (Series p n ⧸ coordinateIdeal p n k) →ₐ[PadicInt p] Integers p K,\n          IsLocalHom g ∧\n            g.comp (Ideal.Quotient.mkₐ (PadicInt p) (coordinateIdeal p n k)) =\n            f.comp (Ideal.Quotient.mkₐ (PadicInt p) I)) →\n    ∃ g : (Series p n ⧸ coordinateIdeal p n k) →ₐ[PadicInt p] (Series p n ⧸ I),\n      IsLocalHom g ∧\n        g.comp (Ideal.Quotient.mkₐ (PadicInt p) (coordinateIdeal p n k)) =\n        Ideal.Quotient.mkₐ (PadicInt p) I",
+  "solution": {
+    "problem_id": "mo-374540",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253907",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T16:42:32.20645+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:53:21Z"
+}

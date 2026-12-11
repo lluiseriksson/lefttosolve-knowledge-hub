@@ -1,0 +1,37 @@
+{
+  "id": "mo-373527",
+  "title": "Tensor product and cohomology of dg categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/373527",
+  "module": "OMAStatements.S_mo_373527",
+  "file": "statements/mo-373527.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{C}$ and $\\mathcal{D}$ be dg categories over a field $k$ of characteristic zero. Then one can form their tensor product $\\mathcal{C} \\otimes \\mathcal{D}$: the objects of the tensor product are pairs of objects in $\\mathcal{C}$ and $\\mathcal{D}$, and the morphisms are the obvious ones.\n(see section 2.3: http://www.mi-ras.ru/~akuznet/dgcat/Keller%20On%20differential%20graded%20categories.pdf)\n\nMy question: how does tensor product behave with respect to passing to the cohomology category? Since we are over a field of characteristic zero, I have always believed that $H^*(\\mathcal{A}) \\otimes H^*(\\mathcal{B}) = H^*(\\mathcal{A} \\otimes \\mathcal{B})$. However, it seems from a paper I am reading that this is not automatically the case.\n\nCould someone explain what goes wrong? The Künneth formula seems to imply that the morphisms spaces coincide... maybe the issue has to do with naturality of multiplication?\n\nIf the above equality is indeed false, does one at least have a faithful functor $H^*(\\mathcal{A}) \\otimes H^*(\\mathcal{B}) \\to H^*(\\mathcal{A} \\otimes \\mathcal{B})$?\n\nEDIT:\nActually, I think my confusion was caused by a notational clash. The paper I was looking at was …",
+  "lean": "theorem main :\n    ∀ (k : Type*) [Field k] [CharZero k] (A : DGCategory.{u₁, v₁} k)\n      (B : DGCategory.{u₂, v₂} k),\n    ∃ e : ∀ X Y : A.Obj × B.Obj,\n        comparisonSource X Y ≃ₗ[k] comparisonTarget X Y,\n      (∀ (X Y : A.Obj × B.Obj)\n        (f : LinearMap.ker (A.d (X := X.1) (Y := Y.1)))\n        (g : LinearMap.ker (B.d (X := X.2) (Y := Y.2))),\n        Represents (tensorDiff A.d B.d) (f.val ⊗ₜ[k] g.val)\n          (e X Y (cycleClass A.d f ⊗ₜ[k] cycleClass B.d g))) ∧\n      (∀ (X Y : A.Obj × B.Obj) (n : ℤ),\n        (tensorGrade\n          (fun p => cohomologyGrade A.d ((A.Hom X.1 Y.1).grade p))\n          (fun q => cohomologyGrade B.d ((B.Hom X.2 Y.2).grade q)) n).map (e X Y).toLinearMap =\n        cohomologyGrade (tensorDiff A.d B.d)\n          (tensorGrade (A.Hom X.1 Y.1).grade (B.Hom X.2 Y.2).grade n)) ∧\n      PreservesComposition e",
+  "solution": {
+    "problem_id": "mo-373527",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253885",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T16:42:32.696834+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:53:19Z"
+}

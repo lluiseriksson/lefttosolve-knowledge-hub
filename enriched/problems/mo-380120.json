@@ -1,0 +1,37 @@
+{
+  "id": "mo-380120",
+  "title": "Most divisors on a curve aren't special?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/380120",
+  "module": "OMAStatements.S_mo_380120",
+  "file": "statements/mo-380120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a generic smooth curve $C$ of genus $g$ and fixed multiplicities $a_1, \\dots, a_n \\geq 0$ with $\\sum a_i = g+1$.\n\nQ1 : For generic marked points $p_1, \\dots, p_n \\in C$, must $\\sum a_i p_i$ be a non-special divisor?\n\nIf $n$ is one, I just have to avoid the finitely many Weierstrass points, and I'm looking for an analogy of this for special divisors. If the union of the supports of all special divisors was finite, that'd be great, but the spaces $G^r_d$ can be greater dimension than the curve. Even though I can make the support of the divisor generic, the multiplicities are fixed.\n\nQ2 : For generic marked points and any $b_1, \\dots, b_n$, $0 \\leq b_i < a_i$, must $\\sum b_i p_i$ be non-special? What if $\\sum b_i = g$?\n\nI was reading Akhil Matthew's notes on a course by Joe Harris, and the proof that there are finitely many Weierstrass points is \"something that eventually becomes obvious.\" I'm trying to generalize this, so I'd appreciate being made aware if there is a related result. A paper casually claims that $H^1(\\mathcal{O}(D)) = 0$ for a generic divisor of degree $g$ and I'm trying to check it.\n\nApologies that I'm quite inexperienced with curves.",
+  "lean": "theorem main :\n    ∀ (g n : ℕ) (a : Fin n → ℕ), (∑ i, a i) = g + 1 →\n      ∃ U : Set (GenusCurve g), ModuliOpen U ∧ ModuliDense U ∧\n        ∀ C ∈ U, GenericMarkings C.val a",
+  "solution": {
+    "problem_id": "mo-380120",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253953",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T16:45:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:53:23Z"
+}

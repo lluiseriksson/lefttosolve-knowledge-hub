@@ -1,0 +1,36 @@
+{
+  "id": "mo-370731",
+  "title": "Colimits in cohomology of profinite arithmetic groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/370731",
+  "module": "OMAStatements.S_mo_370731",
+  "file": "statements/mo-370731.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370731.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G\\subset \\operatorname{GL}_n$ be a linear algebraic group over $\\mathbb{Q}$ and let $\\Gamma\\subset G\\cap \\operatorname{GL}_n(\\mathbb{Z})$ be an arithmeric subgroup without torsion. Using a result of Borel-Serre, one shows that $\\mathbb{Z}$ has a bounded resolution with finite free terms as $\\mathbb{Z}[\\Gamma]$-module (see for example section 5.1). This implies that $\\Gamma$ has finite cohomological dimension. Moreover, this also shows that taking group cohomology commutes with filtered colimits.\n\nThe questions are the following:\n\nDoes the pro-completion $\\hat{\\Gamma}$ of $\\Gamma$ have either finite\ncohomological dimension or the compatibility with filtered colimits?\n\nAssume that $\\Gamma$ is a congruence subgroup. Does the ''congruence'' pro-completion (i.e. the completion with respect to congruence subgroups of finite index) have finite cohomological dimension or compatibility with filtered colimits?\n\nIn particular, I would like to know if filtered colimits commute with continuous cohomology of the Iwahori subgroup of $\\operatorname{GL}_2(\\mathbb{Z}_p)$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ)\n      (G : Subgroup (Matrix.GeneralLinearGroup (Fin n) (AlgebraicClosure ℚ))),\n      DefinedOverRat G →\n      ∀ Γ : Subgroup (Matrix.GeneralLinearGroup (Fin n) ℤ),\n        Γ ≤ integralPoints G → (Γ.subgroupOf (integralPoints G)).FiniteIndex →\n        (∀ (g : Γ) (m : ℕ), m ≠ 0 → g ^ m = 1 → g = 1) →\n        ∀ q : ℕ, PreservesFilteredColimits\n          (continuousCohomology (ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of Γ)) q)",
+  "solution": {
+    "problem_id": "mo-370731",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253886",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T16:42:32.955814+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:53:30Z"
+}
