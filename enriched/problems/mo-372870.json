@@ -1,0 +1,37 @@
+{
+  "id": "mo-372870",
+  "title": "Does the minimal surface system in the plane have the weak unique continuation property?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/372870",
+  "module": "OMAStatements.S_mo_372870",
+  "file": "statements/mo-372870.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372870.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega \\subset \\mathbf{R}^2$ be a domain in the plane and suppose that $u : \\Omega \\to \\mathbf{R}^k$ is a smooth function for which the graph of $u$ is a smooth minimal surface in $\\Omega \\times \\mathbf{R}^k$. Suppose that there is some open set $U \\subset \\Omega$ for which $u \\big \\rvert_U \\equiv 0$. Is it true that $u \\equiv 0$ on $\\Omega$?\n\nI suspect that if this is true it may have some extremely simple complex analysis proof. And it may follow from newer, more fancy unique continutation theorems.",
+  "lean": "theorem main : ∀ (k : ℕ) (Ω U : Set ℂ) (u : ℂ → Fin k → ℝ), IsOpen Ω → IsConnected Ω → ContDiffOn ℝ ∞ u Ω → MinimalGraph Ω u → IsOpen U → U.Nonempty → U ⊆ Ω → Set.EqOn u 0 U → Set.EqOn u 0 Ω",
+  "solution": {
+    "problem_id": "mo-372870",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256704",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:38:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:52:38Z"
+}

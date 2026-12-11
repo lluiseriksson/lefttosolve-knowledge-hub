@@ -1,0 +1,36 @@
+{
+  "id": "antichain-shadow-bounded-vc-dimension",
+  "title": "Shadows of antichains with bounded VC-dimension",
+  "source": "Community proposals",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 40,
+  "points": 56,
+  "ref": "https://arxiv.org/html/2611.24505v1#S4.Thmtheorem1",
+  "module": "OMAStatements.S_antichain_shadow_bounded_vc_dimension",
+  "file": "statements/antichain-shadow-bounded-vc-dimension.lean",
+  "line": 0,
+  "proofFile": "proofs/antichain-shadow-bounded-vc-dimension.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d\\ge 1$ and $n$ be integers. For a family $\\mathcal{A}$ of subsets of $[n]=\\{1,\\ldots,n\\}$, its $d$-shadow $\\partial_d\\mathcal{A}$ is the set of $d$-element subsets of $[n]$ contained in some member of $\\mathcal{A}$. A set $S\\subseteq[n]$ is shattered by $\\mathcal{A}$ if every subset of $S$ equals $A\\cap S$ for some $A\\in\\mathcal{A}$. The VC-dimension of $\\mathcal{A}$ is the largest size of a shattered set. Suppose $\\mathcal{A}$ is a nonempty antichain with VC-dimension at most $d$, and every member of $\\mathcal{A}$ has at least $d+1$ elements.\n\nIs it true that $|\\mathcal{A}|\\le|\\partial_d\\mathcal{A}|$? Is equality attained only when $\\mathcal{A}$ consists of all $r$-element subsets of some $Q\\subseteq[n]$ with $|Q|=r+d$ and $r>d$?\n\n**Why it is open** (from the proposer): Xiaochen Zhao and Gennian Ge state this as Conjecture 4.1 in their November 2026 paper. Their Theorem 1.2 settles the case where all members have the same size, and Theorem 4.4 settles $d\\le 2$. Their Proposition 4.3 shows that the inequality implies Frankl's conjecture that an antichain on $[n]$ with VC-dimension at most $d$ and $n\\ge 2d$ has at most $\\binom{n}{d}$ members. Frankl's conjecture is proved for $d\\le 3$ and, by Ge, Wang, Xu and Zhang, for every fixed $d$ and large $n$. Our search found no counterexample with $n\\le 7$.\n\nReferences: [1](https://arxiv.org/html/2611.24505v1#S4.Thmtheorem1) · [2](https://arxiv.org/abs/2611.24505) · [3](https://github.com/rpinho/solved-one/blob/main/problems/zhao-ge-antichain-shadow/PROBLEM.md)",
+  "lean": "theorem main :\n    ∀ (n d : ℕ) (hd : 1 ≤ d) (𝒜 : Finset (Finset (Fin n))),\n      𝒜.Nonempty →\n      (∀ A B, A ∈ 𝒜 → B ∈ 𝒜 → A ⊆ B → A = B) →\n      (∀ S, Shattered n 𝒜 S → S.card ≤ d) →\n      (∀ A ∈ 𝒜, d + 1 ≤ A.card) →\n      𝒜.card ≤ (shadow n d 𝒜).card ∧\n        (𝒜.card = (shadow n d 𝒜).card →\n          ∃ r, 𝒜 = Finset.univ.filter (fun s : Finset (Fin n) => s.card = r) ∧\n            d < r ∧ r + d = n)",
+  "solution": {
+    "problem_id": "antichain-shadow-bounded-vc-dimension",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256767",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-11T23:38:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:52:45Z"
+}
