@@ -1,6 +1,6 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-11T18:17:29Z` (Cycle #692). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-11T18:28:33Z` (Cycle #693). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
 ## Domain: `algebra_complexity_coding_info` (8912 enriched items)
 
@@ -112,8 +112,13 @@ Updated `2026-12-11T18:17:29Z` (Cycle #692). Each entry includes the Lean 4 theo
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H2.R1.H3.R2.H3.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-11) — Step H2 of Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H2.R1.H3.R2.H3.R1.H2
   - Repos: `jsp-000656-list-chromatic-random`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H2.R1._a12266bdbe80.json`
 
-## Domain: `erdos_combinatorics_graphs` (3654 enriched items)
+## Domain: `erdos_combinatorics_graphs` (3656 enriched items)
 
+- **`RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H4.R1.H3.R1.H2.R1.H3.R1.H1`** (`step` / `proof`, 2026-12-11) — Step H1 of RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H4.R1.H3.R1.H2.R1.H3
+  - Repos: `bent-laplacian-ramsey-k8`, `c89c-ramsey-k6-bilinear-refinement`, `erdos-911-size-ramsey-barriers`, `jsp-000455-induced-ramsey` | Detail: `enriched/problems/RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H4.R1.H3.R1.H2.R1.H3.R1.H1.json`
+- **`mo-401286`** (`pending` / `proof`, 2026-12-11) — Linking number of specific Reeb orbits in a toric domain ($S^3$ diffeomorphic)
+  - Repos: `erdos36-fiber-box-sdp-038058`, `hypergraph-sre-orbit-phase-transition`, `jsp-000455-induced-ramsey`, `jsp-000853-set-mappings` | Detail: `enriched/problems/mo-401286.json`
+  - Lean: `theorem main :     ∀ (a b : ℝ) (f : ℝ → ℝ)     (ha : 0 < a) (hb : 0 < b)     (hcontinuous : ContinuousOn f (Set.Icc 0 a))     (hconvex : ConvexOn ℝ (Set.Icc 0 a) f)     (h0 : f 0 =`
 - **`RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-11) — Step H2 of RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2
   - Repos: `bent-laplacian-ramsey-k8`, `c89c-ramsey-k6-bilinear-refinement`, `erdos-911-size-ramsey-barriers`, `jsp-000455-induced-ramsey` | Detail: `enriched/problems/RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H2.json`
 - **`RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H2.R1.H4`** (`step` / `proof`, 2026-12-11) — Step H4 of RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H2
@@ -150,10 +155,6 @@ Updated `2026-12-11T18:17:29Z` (Cycle #692). Each entry includes the Lean 4 theo
   - Repos: `jsp-000656-list-chromatic-random`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H1.R1.H4.R1._cd81b5fb9eef.json`
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H2.R1.H3.R2.H3.R1.H2`** (`step` / `proof`, 2026-12-11) — Step H2 of Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H2.R1.H3.R2.H3
   - Repos: `jsp-000656-list-chromatic-random`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H2.R1.H3.R2.H3.R1.H2.json`
-- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H2.R1.H3.R2.H3.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-11) — Step H1 of Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H2.R1.H3.R2.H3.R1.H2
-  - Repos: `jsp-000656-list-chromatic-random`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H2.R1._b13a3a943b50.json`
-- **`wp-negami-s-conjecture-on-projective-plane-embeddings-of-graphs-with-planar-covers.R2.H1`** (`step` / `proof`, 2026-12-11) — Step H1 of Negami's conjecture on projective-plane embeddings of graphs with planar covers
-  - Repos: `erdos-723-projective-plane-kernels`, `projective-spectral-rp-ir-bounds`, `dense-sidon-projective-barriers`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/wp-negami-s-conjecture-on-projective-plane-embeddings-of-graphs-with-planar-covers.R2.H1.json`
 
 ## Domain: `general` (3243 enriched items)
 

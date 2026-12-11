@@ -1,8 +1,72 @@
 {
-  "updated_utc": "2026-12-11T18:17:28Z",
-  "cycle": 692,
-  "count": 18243,
+  "updated_utc": "2026-12-11T18:28:32Z",
+  "cycle": 693,
+  "count": 18245,
   "items": [
+    {
+      "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H4.R1.H3.R1.H2.R1.H3.R1.H1",
+      "title": "Step H1 of RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H4.R1.H3.R1.H2.R1.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-11T18:13:08.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254545",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_RamseyNumbers_ramsey_number_four_five_R1_H2_R1_H1_R1_H4_R1_H3_R1_H2_R1_H3_R1",
+      "proofFile": "proofs/RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H4.R1.H3.R1.H2.R1.H3.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "clique",
+        "graph",
+        "ramsey"
+      ],
+      "matched_repos": [
+        "bent-laplacian-ramsey-k8",
+        "c89c-ramsey-k6-bilinear-refinement",
+        "erdos-911-size-ramsey-barriers",
+        "jsp-000455-induced-ramsey",
+        "ramsey-k7-flag-cascade",
+        "erdos-101-four-collinear-barriers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-401286",
+      "title": "Linking number of specific Reeb orbits in a toric domain ($S^3$ diffeomorphic)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-11T18:13:04.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254525",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_401286",
+      "proofFile": "proofs/mo-401286.lean",
+      "lean_preview": "theorem main :\n    ∀ (a b : ℝ) (f : ℝ → ℝ)\n    (ha : 0 < a) (hb : 0 < b)\n    (hcontinuous : ContinuousOn f (Set.Icc 0 a))\n    (hconvex : ConvexOn ℝ (Set.Icc 0 a) f)\n    (h0 : f 0 = b) (ha0 : f a = 0)\n    (hrange : Set.MapsTo f (Set.Icc 0 a) (Set.Icc 0 b))\n    (hpositive : ∀ x ∈ Set.Ico 0 a, 0 < f x)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "erdos36-fiber-box-sdp-038058",
+        "hypergraph-sre-orbit-phase-transition",
+        "jsp-000455-induced-ramsey",
+        "jsp-000853-set-mappings",
+        "tuza-general-mad-249-35",
+        "erdos-723-projective-plane-kernels"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
     {
       "problem_id": "mo-292883",
       "title": "Godbillon's proof of strong excision in de Rham cohomology with compact support",
