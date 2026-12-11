@@ -1,0 +1,37 @@
+{
+  "id": "mo-250851",
+  "title": "Hopf algebra translations of relations in operational calculus",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/250851",
+  "module": "OMAStatements.S_mo_250851",
+  "file": "statements/mo-250851.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250851.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Three particularly important reps of the exponential formula (cf. MO-Q) are the\n\n• refined Lah polynomials (OEIS A130561): Exp[o.g.f.] = Exp[formal power series]$\\; =\\exp[\\frac{1}{(1-a.x)}]$, umbrally with $(a.)^n = a_n$ and $(a.)^0 = a_0=0$\n\n• refined Stirling polynomials of the second kind, or Bell polynomials (A0036040): Exp[e.g.f.] = Exp[formal Taylor series] $\\; = \\exp[e^{b.x}]$ with $b_0=0$\n\n• refined Stirling polynomials of the first kind, or cycle index polynomials (CIPs) of the symmetric groups (A0036039): Exp[l.g.f.] = Exp[logarthmic rep]$ = \\exp[-\\ln(1-c.x)]$.\n\nThe Bell partition polynomials are characterized by the Faa di Bruno Hopf algebra (cf. MO-Q for refs on Hopf algebras in general) with the antipode given by A134685. The antipodes for the refined Lah polynomials and CIPs are A133932 and A133437.\n\nIn the HA formalism, the explicit, graded formulas for the antipode are usually derived through an algebraic recursion, as naturally befits an algebraic characterization. For our three sets of partition polynomials, the antipode is the Lagrange inversion formula, which can also be expressed at each order $x^n$ as an iteration of the Lie derivative $g(x) \\frac{d}{dx}= …",
+  "lean": "theorem main :\n    -- Part 1: Primitive Hopf algebra axioms on H = MvPolynomial ℕ ℚ and binomial coproduct\n    -- for the refined Lah, Bell, and cycle index polynomials\n    ((∀ f : MvPolynomial ℕ ℚ,\n        MvPolynomial.aeval (Sum.elim MvPolynomial.X (fun _ => (0 : MvPolynomial ℕ ℚ)))\n          (polyCoprod f) = f) ∧\n      (∀ f : MvPolynomial ℕ ℚ,\n        MvPolynomial.aeval (Sum.elim (fun _ => (0 : MvPolynomial ℕ ℚ)) MvPolynomial.X)\n          (polyCoprod f) = f) ∧\n      (∀ f : MvPolynomial ℕ ℚ,\n        MvPolynomial.aeval (Sum.elim MvPolynomial.X (fun m => polyAntipode (MvPolynomial.X m)))\n          (polyCoprod f) = MvPolynomial.C (polyCounit f)) ∧\n      (∀ f : MvPolynomial ℕ ℚ, polyAntipode (polyAntipode f) = f) ∧\n      (∀ n : ℕ,\n        polyCoprod (lahPoly n) =\n          ∑ k ∈ Finset.range (n + 1),\n            (n.choose k : ℚ) • (polyInl (lahPoly k) * polyInr (lahPoly (n - k)))) ∧\n      (∀ n : ℕ,\n        polyCoprod (bellPoly n) =\n          ∑ k ∈ Finset.range (n + 1),\n            (n.choose k : ℚ) • (polyInl (bellPoly k) * polyInr (bellPoly (n - k)))) ∧\n      (∀ n : ℕ,\n        polyCoprod (cipPoly n) =\n          ∑ k ∈ Finset.range (n + 1),\n            (n.choose k : ℚ) • (polyInl (cipPoly k) * polyInr (cipPoly (n - k))))) ∧\n    -- Part 2 (Question 2): Hopf-algebraic translation of lowering operators\n    -- (id ⊗ ξ_m) ∘ Δ = ∂/∂a_m on all of H, and exact lowering formulas for L_n, B_n, C_n\n    ((∀ (m : ℕ) (f : MvPolynomial ℕ ℚ),\n        hopfContract m f = MvPolynomial.pderiv m f) ∧\n      (∀ (m k : ℕ), 1 ≤ m →\n        dualPrim m (lahPoly k) = if k = m then (m.factorial : ℚ) else 0) ∧\n      (∀ (n m : ℕ), 1 ≤ m → m ≤ n →\n        MvPolynomial.pderiv m (lahPoly n) =\n          ((n.factorial : ℚ) / ((n - m).factorial : ℚ)) • lahPoly (n - m)) ∧\n      (∀ (n m : ℕ), 1 ≤ m → m ≤ n →\n        MvPolynomial.pderiv m (bellPoly n) =\n          (n.choose m : ℚ) • bellPoly (n - m)) ∧\n      (∀ (n m : ℕ), 1 ≤ m → m ≤ n →\n        MvPolynomial.pderiv m (cipPoly n) =\n          ((n.factorial : ℚ) / ((m : ℚ) * ((n - m).factorial : ℚ))) • cipPoly (n - m))) ∧\n    -- Part 3 (Question 1): Faa di Bruno antipode (unique compositional inverse in G_diff),\n    -- exact characterization via iterated Lie derivative D_g = g(x) d/dx = d/df(x),\n    -- and formal group law conjugation F_f(x, y) = f^{⟨-1⟩}(f(x) + f(y))\n    (∀ f : PowerSeries ℚ, IsFormalDiff f →\n      (∃! finv : PowerSeries ℚ,\n        IsFormalDiff finv ∧\n        PowerSeries.subst finv f = PowerSeries.X ∧\n        PowerSeries.subst f finv = PowerSeries.X) ∧\n      (∀ finv g : PowerSeries ℚ,\n        IsFormalDiff finv →\n        PowerSeries.subst finv f = PowerSeries.X →\n        PowerSeries.subst f finv = PowerSeries.X →\n        g * PowerSeries.derivative ℚ f = 1 →\n        (∀ u v : PowerSeries ℚ,\n          lieDeriv g (u * v) = lieDeriv g u * v + u * lieDeriv g v) ∧\n        lieDeriv g f = 1 ∧\n        (∀ (u : PowerSeries ℚ) (n : ℕ),\n          PowerSeries.constantCoeff ((lieDeriv g)^[n] u) =\n            (n.factorial : ℚ) * PowerSeries.co",
+  "solution": {
+    "problem_id": "mo-250851",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248635",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:47:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:03:10Z"
+}

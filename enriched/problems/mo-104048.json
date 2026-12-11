@@ -1,0 +1,36 @@
+{
+  "id": "mo-104048",
+  "title": "Defining the cup product in Ext using a Kunneth formula",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/104048",
+  "module": "OMAStatements.S_mo_104048",
+  "file": "statements/mo-104048.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-104048.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to make a Kunneth product of sorts on Ext. In particular, letting $C_*$ be a $R$-free resolution for $k$ over a $k$-hopf algebra $R$, elements in $Ext_R(k,k)$ are represented by maps in $Hom_R(C_*,k)$. Of course, we can consider $Hom_R(C_* \\otimes C_*,k)$, the cohomology of this being the same since $k\\otimes k \\cong k$. \n\nWhat I want then is a sort of Kunneth product:\n\n$$\\times :Hom_R(C_*,k)\\otimes Hom_R(C_*,k)\\to Hom_R(C_*\\otimes C_*,k).$$\n\nI want it to be the case that this defines the cup product (aka Yoneda product). If we get a magical map \n\n$$\\Delta : C_*\\to C_*\\otimes C_*,$$\n\nthen \n\n$$\\cup : Ext_R(k,k)\\otimes Ext_R(k,k)\\to Ext_R(k,k)$$\n\ncan be given, on the co-chain level,\n\n$$(a\\cup b)(\\sigma) = (a\\times b)(\\Delta \\sigma).$$\n\nNow, $\\Delta$ is possibly defined up to homotopy by the requirement that it commutes with the augmentation in $R$. \n\nMy question is this: is there a way to describe this Kunneth product using any $C_*$, or do I need to use a Bar resolution of sorts like in group cohomology. Does this method even make sense? Can you help flesh this out? \n\nThanks!",
+  "lean": "theorem main :\n    -- Part 1: Kunneth Leibniz rule and existence/uniqueness of diagonal approximation for any R-free resolution\n    (∀ (K : CRing) (R : HopfAlg K) (res : FreeRRes R),\n      (∀ (p q : Nat) (a : Cochain res p) (b : Cochain res q)\n          (tau : (tensorComplexObj res (p + q + 1)).mod.Carrier),\n        (kunnethProd a b).hom.toFun ((tensorComplexDiff res (p + q)).hom.toFun tau) =\n          K.add\n            ((kunnethProd (coboundary a) b).hom.toFun\n              (cast (congrArg (fun m => (tensorComplexObj res m).mod.Carrier) (by omega : p + q + 1 = p + 1 + q)) tau))\n            (signSmul (trivialMod R).mod p\n              ((kunnethProd a (coboundary b)).hom.toFun tau))) ∧\n      Nonempty (DiagApprox res) ∧\n      (∀ Δ Δ' : DiagApprox res, Nonempty (TensorChainHomotopy Δ.chain Δ'.chain))) ∧\n    -- Part 2: Well-defined cup product on Ext independent of Δ, coinciding with the Yoneda product\n    (∀ (K : CRing) (R : HopfAlg K) (res : FreeRRes R)\n        (Δ Δ' : DiagApprox res) (p q : Nat)\n        (a a' : Cochain res p) (b b' : Cochain res q),\n      IsCocycle a → IsCocycle a' → IsCocycle b → IsCocycle b' →\n      Cohomologous res a' a → Cohomologous res b' b →\n      IsCocycle (cupProd Δ a b) ∧\n      Cohomologous res (cupProd Δ a' b') (cupProd Δ a b) ∧\n      Cohomologous res (cupProd Δ a b) (cupProd Δ' a b) ∧\n      Nonempty (YonedaLift res b) ∧\n      (∀ L : YonedaLift res b, Cohomologous res (cupProd Δ a b) (yonedaProd a L))) ∧\n    -- Part 3: Positive non-degenerate witness (non-zero cup square in Ext^2)\n    (∃ (K : CRing) (R : HopfAlg K) (res : FreeRRes R) (Δ : DiagApprox res)\n        (x : Cochain res 1),\n      IsCocycle x ∧ ¬ IsCoboundary res (cupProd Δ x x)) ∧\n    -- Part 4: Negative witness (chain map not lifting id_K fails to reproduce the Yoneda product)\n    (∃ (K : CRing) (R : HopfAlg K) (res : FreeRRes R) (x : Cochain res 1)\n        (Δ_bad : TensorChainMap res),\n      IsCocycle x ∧\n      ∀ L : YonedaLift res x,\n        ¬ Cohomologous res (RHom.comp (kunnethProd x x) (Δ_bad.map (1 + 1))) (yonedaProd x L))",
+  "solution": {
+    "problem_id": "mo-104048",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248563",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T01:44:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:03:18Z"
+}

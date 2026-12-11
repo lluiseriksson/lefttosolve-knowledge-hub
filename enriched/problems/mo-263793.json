@@ -1,0 +1,36 @@
+{
+  "id": "mo-263793",
+  "title": "The non-curvilinear locus in $\\textrm{Hilb}^4(\\mathbb C^2)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/263793",
+  "module": "OMAStatements.S_mo_263793",
+  "file": "statements/mo-263793.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H_n=\\textrm{Hilb}^n(\\mathbb C^2)$ be the Hilbert scheme of $n$ points in $\\mathbb C^2$ and let $H_n^0\\subset H_n$ the punctual Hilbert scheme, parametrizing subschemes entirely supported at the origin. Then $H_n^0$ is irreducible of dimension $n-1$, in fact equal to the closure of the curvilinear locus $C_n^0$, which is open in $H_n^0$. I am interested in the complement of the curvilinear locus $$Y_n=H_n^0\\setminus C_n^0.$$ \n\nWe have $Y_n=\\emptyset$ for $n=1,2$ and $Y_3$ is a single point, corresponding to the ideal $(x,y)^2$. I would like to describe $Y_4$. Up to isomorphism, we only have the algebras $$A_1=\\mathbb C[x,y]/(x^2,y^2) \\,\\textrm{ and }\\, A_2=\\mathbb C[x,y]/(x^3,xy,y^2),$$ but how do the isomorphism classes of $\\textrm{Spec }A_1$ and $\\textrm{Spec }A_2$ \"spread around\" in $H_4^0$? I think the codimension of $Y_n\\subset H_n^0$ is always $1$ for $n\\geq 4$, so I would expect $Y_4$ to be two-dimensional. How to describe it explicitly? Is there a general description of $Y_n$ for arbitrary $n$?\n\nthanks!",
+  "lean": "theorem main :\n    (∀ {K : Type} (F : FieldData K),\n      -- Part 1: Y_1 = empty, Y_2 = empty, and Y_3 = { m^2 } is a unique point\n      (NonCurvilinearLocus F 1 → False) ∧\n      (NonCurvilinearLocus F 2 → False) ∧\n      (∃ (m3 : PunctualIdeal F 3) (hm3 : IsNonCurvilinear F 3 m3),\n        (∀ f, m3.mem f ↔ mSq3Mem F f) ∧\n        ∀ x : NonCurvilinearLocus F 3,\n          x = Quot.mk _ ⟨m3, hm3⟩) ∧\n      -- Part 2: Y_4 ≃ P^2(K) with exact two-orbit stratification by the smooth conic C ≃ P^1(K)\n      (∃ (mkI : NonzeroVec3 F → PunctualIdeal F 4)\n         (hmkI : ∀ v, IsNonCurvilinear F 4 (mkI v))\n         (e : NonCurvilinearLocus F 4 ≃ Proj2 F)\n         (eC : Proj1 F ≃ ConicLocus F),\n        (∀ v f, (mkI v).mem f ↔ idealABCMem F v f) ∧\n        (∀ v, e (Quot.mk _ ⟨mkI v, hmkI v⟩) = Quot.mk (Proj2Rel F) v) ∧\n        (∀ u : NonzeroVec2 F,\n          eC (Quot.mk (Proj1Rel F) u) =\n            Quot.mk _ ⟨veroneseVec F u, by\n              unfold OnConicVec veroneseVec\n              dsimp only\n              rw [F.mul_assoc, ← F.mul_assoc u.1.1 u.1.2 u.1.2,\n                F.mul_comm (F.mul u.1.1 u.1.2) u.1.2, ← F.mul_assoc]⟩) ∧\n        (AlgIso F 4 (mkI (vecA1 F)) (mkI (vecA2 F)) → False) ∧\n        (∀ v : NonzeroVec3 F,\n          (¬ OnConicVec F v ↔ SocleDimOne F 4 (mkI v)) ∧\n          (OnConicVec F v ↔ SocleDimTwo F 4 (mkI v)) ∧\n          (OnConicVec F v ↔ Nonempty (AlgIso F 4 (mkI v) (mkI (vecA2 F)))) ∧\n          ((∃ s : K, s ≠ F.zero ∧ F.mul s s = fSub F (F.mul v.1.2.1 v.1.2.1) (F.mul v.1.1 v.1.2.2)) ↔\n            Nonempty (AlgIso F 4 (mkI v) (mkI (vecA1 F)))))) ∧\n      -- Part 3: General n >= 4: explicit injective (n-2)-parameter family in Y_n with\n      -- Gorenstein/non-Gorenstein dichotomy and compatibility with Y_4 at n = 4\n      (∀ (n : Nat) (_ : 4 ≤ n),\n        ∃ fam : K → (Fin (n - 3) → K) → PunctualIdeal F n,\n          (∀ u v f, (fam u v).mem f ↔ familyMem F n u v f) ∧\n          (∀ u v, IsNonCurvilinear F n (fam u v)) ∧\n          (∀ u1 v1 u2 v2, IdealEq F n (fam u1 v1) (fam u2 v2) → u1 = u2 ∧ v1 = v2) ∧\n          (∀ u v,\n            (u ≠ F.zero ↔ SocleDimOne F n (fam u v)) ∧\n            (u = F.zero ↔ SocleDimTwo F n (fam u v)))) ∧\n      (∀ (u : K) (v : Fin 1 → K) (f : TruncPoly F (max 4 2)),\n        familyMem F 4 u v f ↔\n          idealABCMem F ⟨(F.one, v ⟨0, by omega⟩, F.add (F.mul (v ⟨0, by omega⟩) (v ⟨0, by omega⟩)) u),\n            Or.inl F.zero_ne_one.symm⟩ f)) ∧\n    -- Part 4: Non-degenerate concrete field witness F_5\n    (f5Data.add f5Data.one f5Data.one ≠ f5Data.zero)",
+  "solution": {
+    "problem_id": "mo-263793",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248645",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:47:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:03:07Z"
+}

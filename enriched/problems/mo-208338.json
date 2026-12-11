@@ -1,0 +1,36 @@
+{
+  "id": "mo-208338",
+  "title": "BL Algebras that allow for Compactness to hold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/208338",
+  "module": "OMAStatements.S_mo_208338",
+  "file": "statements/mo-208338.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208338.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Say we have a model $M$ of a theory $T$ of some core fuzzy logic.\n\nWhen dealing with compactness, we run in to a situation where the new model being built (by the use of compactness over $M$), will necessarily need a newer BL-algebra for the truth in it to be evaluated (for example, see here: Compactness and completeness in Gödel logic).\n\nIt is known that certain logics do not have this problem (the easiest being standard first order logic).\n\nMy question is, is there a classification on BL-algebras that says the BL-algebras having this property will allow for compactness (in the classical sense) to go through? \n\nEdit: Also I know that there are studies of this question from the viewpoint; Which logics have (classical) compactness. I would be very thankful if someone could point me in the direction of a comprehensive survey of these results.",
+  "lean": "theorem main :\n    -- Part 1: Every finite BL-algebra is compact\n    (∀ (L : BLAlgebra) (n : Nat), 1 ≤ n → (Fin n ≃ L.carrier) → IsCompactBL L) ∧\n    -- Part 2: Every nontrivial Boolean BL-algebra agrees with boolBL and is compact\n    (∀ (L : BLAlgebra),\n      L.bot ≠ L.top →\n      IsBooleanBL L →\n      (∀ Γ φ, EntailsBL L Γ φ ↔ EntailsBL boolBL Γ φ) ∧ IsCompactBL L) ∧\n    -- Part 3: Well-founded infinite Gödel BL-chains fail compactness (+ existence witness)\n    ((∀ (L : BLAlgebra),\n        IsGodelBL L → IsLinearBL L → NoInfDescBelowTop L → HasArbLongDescBelowTop L →\n        ¬ IsCompactBL L) ∧\n     (∃ L : BLAlgebra,\n        IsGodelBL L ∧ IsLinearBL L ∧ NoInfDescBelowTop L ∧ HasArbLongDescBelowTop L ∧\n        ¬ IsCompactBL L)) ∧\n    -- Part 4: Archimedean MV & Product BL-algebras fail compactness (+ existence witnesses)\n    ((∀ (L : BLAlgebra),\n        IsInvolutiveBL L → IsArchimedeanMV L → HasArbSmallMV L → ¬ IsCompactBL L) ∧\n     (∃ L : BLAlgebra,\n        IsInvolutiveBL L ∧ IsArchimedeanMV L ∧ HasArbSmallMV L ∧ ¬ IsCompactBL L) ∧\n     (∀ (L : BLAlgebra),\n        IsArchimedeanProd L → HasNonNilpSubTop L → ¬ IsCompactBL L) ∧\n     (∃ L : BLAlgebra,\n        IsArchimedeanProd L ∧ HasNonNilpSubTop L ∧ ¬ IsCompactBL L)) ∧\n    -- Part 5: Non-degenerate separating witnesses (infinite compact Boolean; finite non-Boolean compact)\n    ((∃ (L : BLAlgebra) (inj : Nat → L.carrier),\n        Function.Injective inj ∧ L.bot ≠ L.top ∧ IsBooleanBL L ∧ IsCompactBL L) ∧\n     (∃ (L : BLAlgebra) (n : Nat) (_ : 1 ≤ n) (_ : Fin n ≃ L.carrier),\n        ¬ IsBooleanBL L ∧ IsCompactBL L))",
+  "solution": {
+    "problem_id": "mo-208338",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248644",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:47:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:03:05Z"
+}

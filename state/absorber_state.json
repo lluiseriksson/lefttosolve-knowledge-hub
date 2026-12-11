@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 656,
-  "last_cycle_utc": "2026-12-11T10:52:41Z",
-  "last_total_solved": 58475,
+  "cycles_run": 657,
+  "last_cycle_utc": "2026-12-11T11:04:32Z",
+  "last_total_solved": 58489,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 20851,
+    "pending": 20854,
     "misstated": 1927,
     "known": 8655,
     "warmup": 82,
-    "step": 23867
+    "step": 23878
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -573,6 +573,7 @@
     "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H1.R1.H1.R1.H1.R2.H1",
     "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H1.R1.H1.R1.H1.R2.H3",
     "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H1.R1.H2",
+    "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H1.R2.H2",
     "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H2.R1.H2.R1.H1",
     "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H2.R2.H2",
     "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H2.R2.H3",
@@ -18879,7 +18880,9 @@
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H1.R1.H1",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H1.R1.H2",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H3",
+    "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H4",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H4.R1.H1",
+    "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H4.R1.H2",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H2",
@@ -26639,6 +26642,7 @@
     "mo-220463",
     "mo-220468",
     "mo-220490",
+    "mo-220498",
     "mo-220619",
     "mo-220631",
     "mo-220669",
@@ -31246,6 +31250,7 @@
     "mo-323552",
     "mo-323581",
     "mo-323612",
+    "mo-323628",
     "mo-323713",
     "mo-323720",
     "mo-323722",
@@ -40833,6 +40838,7 @@
     "mo-84166",
     "mo-84224",
     "mo-84247",
+    "mo-84305",
     "mo-84395",
     "mo-84406",
     "mo-84484",
@@ -43440,6 +43446,7 @@
     "oeis-a071715",
     "oeis-a071717",
     "oeis-a071722",
+    "oeis-a071824.R1.H1",
     "oeis-a071868.R1.H1",
     "oeis-a071870",
     "oeis-a071900",
@@ -56147,6 +56154,7 @@
     "oeis-a357990",
     "oeis-a357992.R2.H1",
     "oeis-a357992.R2.H2.R1.H1",
+    "oeis-a357994.R1.H1",
     "oeis-a357994.R1.H2",
     "oeis-a358002",
     "oeis-a358035",
@@ -56284,6 +56292,7 @@
     "oeis-a361281",
     "oeis-a361301.R1.H1",
     "oeis-a361321",
+    "oeis-a361321.R1.H1",
     "oeis-a361321.R1.H2",
     "oeis-a361322",
     "oeis-a361323",
@@ -57056,6 +57065,7 @@
     "oeis-a377992",
     "oeis-a378145",
     "oeis-a378145.R1.H1",
+    "oeis-a378145.R1.H2",
     "oeis-a378174",
     "oeis-a378258",
     "oeis-a378259",
@@ -57831,6 +57841,7 @@
     "oeis-a396324",
     "oeis-a396363.R1.H1",
     "oeis-a396456.R1.H1",
+    "oeis-a396456.R1.H1.R1.H2",
     "oeis-a396456.R1.H2",
     "oeis-a396493",
     "oeis-a396527.R1.H1",
@@ -58082,6 +58093,7 @@
     "oeis-a401694",
     "oeis-a401714",
     "oeis-a401715",
+    "oeis-a401736.R1.H1",
     "oeis-a401737.R1.H1",
     "oeis-a401759",
     "oeis-a401787.R1.H1",
@@ -58933,21 +58945,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 557,
-      "utc": "2026-12-10T02:32:21Z",
-      "total_solved": 53817,
-      "new_absorbed": 31,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 18416,
-        "misstated": 1927,
-        "known": 8636,
-        "warmup": 82,
-        "step": 21663
-      }
-    },
     {
       "cycle": 558,
       "utc": "2026-12-10T02:44:16Z",
@@ -60431,6 +60428,21 @@
         "known": 8655,
         "warmup": 82,
         "step": 23867
+      }
+    },
+    {
+      "cycle": 657,
+      "utc": "2026-12-11T11:04:32Z",
+      "total_solved": 58489,
+      "new_absorbed": 12,
+      "enriched_now": 27,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 20854,
+        "misstated": 1927,
+        "known": 8655,
+        "warmup": 82,
+        "step": 23878
       }
     }
   ]

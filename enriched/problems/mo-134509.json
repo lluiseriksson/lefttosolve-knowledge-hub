@@ -1,0 +1,36 @@
+{
+  "id": "mo-134509",
+  "title": "What's the normal cone to a union?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/134509",
+  "module": "OMAStatements.S_mo_134509",
+  "file": "statements/mo-134509.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134509.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a reducible variety, $X = \\bigcup_{i \\in I} X_i \\subset Y$, and I want to understand the normal cone $C_X Y$. \n\nI write $X_J$ for $\\cap_{j \\in J} X_j$. \n\n Can $C_X Y$ be expressed in terms of the $C_{X_J} X_K$? \n\n(I take the convention $X_\\emptyset = Y$ so that the $C_{X_i} Y$ are among the above.)\n\nIn fact in the example that has prompted this question, all the $X_J$ are smooth and connected, (though I do not know that they intersect transversely), and I am actually only interested in numerical information; i.e., \n\n Can the Segre class $S(X,Y)$ be expressed in terms of the Segre classes $S(X_J, X_K)$ for $J \\subset K$ and perhaps also the intersection multiplicities of $X_M$ and $X_N$ along their intersection?",
+  "lean": "theorem main :\n    (∀ (K : Type) (F : BaseField K),\n      -- Part 1a: M_alpha is an R-module for every alpha in K\n      (∀ α : K, ∀ p q : TriplePoly K,\n        inLineBundle F α p → inLineBundle F α q → inLineBundle F α (tripleAdd F p q)) ∧\n      (∀ α : K, ∀ f p : TriplePoly K,\n        inCoordRing F f → inLineBundle F α p → inLineBundle F α (tripleMul F f p)) ∧\n      -- Part 1b: Identical reduced-stratum restrictions and commuting diagrams for all alpha in K\n      (∀ α : K, ∀ i : Fin 3,\n        (∀ q : Poly1 K, FinSupp F q → ∃ p : TriplePoly K, inLineBundle F α p ∧ resBranch i p = q) ∧\n        (∀ p : TriplePoly K, inLineBundle F α p →\n          (resBranch i p = polyZero F ↔\n            ∃ f1 f2 q1 q2 : TriplePoly K,\n              inBranchIdeal F i f1 ∧ inBranchIdeal F i f2 ∧\n              inLineBundle F α q1 ∧ inLineBundle F α q2 ∧\n              p = tripleAdd F (tripleMul F f1 q1) (tripleMul F f2 q2)))) ∧\n      (∀ α : K,\n        (∀ c : K, ∃ p : TriplePoly K, inLineBundle F α p ∧ p.p1 0 = c) ∧\n        (∀ i : Fin 3, ∀ p : TriplePoly K, inLineBundle F α p → (resBranch i p) 0 = p.p1 0) ∧\n        (∀ p : TriplePoly K, inLineBundle F α p →\n          (p.p1 0 = F.zero ↔\n            ∃ f1 f2 q1 q2 : TriplePoly K,\n              inPointIdeal F f1 ∧ inPointIdeal F f2 ∧\n              inLineBundle F α q1 ∧ inLineBundle F α q2 ∧\n              p = tripleAdd F (tripleMul F f1 q1) (tripleMul F f2 q2)))) ∧\n      -- Part 1c: Exact classification and global section separation\n      (∀ α β : K, Nonempty (BundleIso F α β) ↔ α = β) ∧\n      (∃ p : TriplePoly K, isGlobalSection F F.zero p ∧ p.p1 0 ≠ F.zero) ∧\n      (∀ α : K, α ≠ F.zero → ∀ p : TriplePoly K, isGlobalSection F α p →\n        p.p1 = polyZero F ∧ p.p2 = polyZero F ∧ p.p3 = polyZero F) ∧\n      -- Part 2a: Identical reduced pairwise intersections for X_A and X_B\n      (∀ i j : Fin 3, i ≠ j → ∀ x y z : K,\n        (lineA F i x y z ∧ lineA F j x y z ↔ x = F.zero ∧ y = F.zero ∧ z = F.zero) ∧\n        (lineB F i x y z ∧ lineB F j x y z ↔ x = F.zero ∧ y = F.zero ∧ z = F.zero))) ∧\n    -- Part 2b: Exact monomial criterion for I_A^n\n    (∀ n a b c : Nat, inNonCoplanarPow n a b c ↔ nonCoplanarDec n a b c = true) ∧\n    -- Part 2c: Exact Hilbert-Samuel / Segre polynomials for L, X_A, X_B in P^3\n    (∀ n D : Nat, n ≤ D →\n      (6 : Int) * (hilbSingleLine n D : Int) =\n        3 * (n : Int) * ((n : Int) + 1) * (D : Int) +\n          ((-2) * (n : Int) ^ 3 + 3 * (n : Int) ^ 2 + 5 * (n : Int))) ∧\n    (∀ n D : Nat, 2 * n ≤ D →\n      (6 : Int) * (hilbNonCoplanar n D : Int) =\n        9 * (n : Int) * ((n : Int) + 1) * (D : Int) +\n          ((-10) * (n : Int) ^ 3 + 3 * (n : Int) ^ 2 + 13 * (n : Int))) ∧\n    (∀ n D : Nat, 3 * n ≤ D →\n      (6 : Int) * (hilbCoplanar n D : Int) =\n        9 * (n : Int) * ((n : Int) + 1) * (D : Int) +\n          ((-12) * (n : Int) ^ 3 + 12 * (n : Int))) ∧\n    -- Part 2d: Strict Segre class separation s_0(X_A, P^3) = -10 != -12 = s_0(X_B, P^3)\n    (∀ n D : Nat, 3 * n ≤ D →\n      (6 : Int) * ((hilbNonCoplanar n D : ",
+  "solution": {
+    "problem_id": "mo-134509",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248526",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T01:40:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:03:29Z"
+}

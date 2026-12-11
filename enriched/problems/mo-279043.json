@@ -1,0 +1,37 @@
+{
+  "id": "mo-279043",
+  "title": "Alternative Interpretation of the Schwarzian Derivative",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/279043",
+  "module": "OMAStatements.S_mo_279043",
+  "file": "statements/mo-279043.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279043.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Schwarzian derivative of a holomorphic function $f$ of a complex variable $z$ is defined as $\\{f, z\\} = \\frac{f^{\\prime\\prime\\prime}(z)}{f^\\prime(z)} - \\frac{3}{2}{\\Big(\\frac{f^{\\prime\\prime}(z)}{f^\\prime(z)}\\Big)}^2$. It is invariant under all linear fractional transformations, that is, \n$\\{g, z\\}$ for any linear fractional transformation $g(z) = \\frac{az + b}{cz + d}$ equals zero. \n\nThe Schwarzian derivative has a nice geometric interpretation based on its definition as an operator that is invariant under linear fractional transformations. (Read Bill Thurston's answer to a question posted on MathOverflow long back for a geometric description.) \n\nThe way I understand it, when we're looking from a geometric point of view, a linear fractional transformation is defined as a homography on the complex projective line. However, a linear fractional transformation can also be defined as a homography over the projective line over a ring. (See this for an explanation.)\n\n I'm interested in understanding if the definition of a linear\n fractional transformation as a homography over the projective line\n over a ring leads to (or can be used to obtain) an alternative\n description of the …",
+  "lean": "theorem main :\n    -- Part 1: Homography action and cross-ratio invariance on ℙ¹(R) over any commutative ring R\n    (∀ (R : Type) [CommRing R] (M₁ M₂ : Matrix.GeneralLinearGroup (Fin 2) R) (z : R)\n      (h₂ : IsUnit (M₂.1 1 0 * z + M₂.1 1 1))\n      (h₁ : IsUnit (M₁.1 1 0 * homographyAct M₂ z h₂ + M₁.1 1 1))\n      (h₁₂ : IsUnit ((M₁ * M₂).1 1 0 * z + (M₁ * M₂).1 1 1)),\n      homographyAct (M₁ * M₂) z h₁₂ = homographyAct M₁ (homographyAct M₂ z h₂) h₁) ∧\n    (∀ (R : Type) [CommRing R] (M : Matrix.GeneralLinearGroup (Fin 2) R) (z₁ z₂ z₃ z₄ : R)\n      (h₁ : IsUnit (M.1 1 0 * z₁ + M.1 1 1)) (h₂ : IsUnit (M.1 1 0 * z₂ + M.1 1 1))\n      (h₃ : IsUnit (M.1 1 0 * z₃ + M.1 1 1)) (h₄ : IsUnit (M.1 1 0 * z₄ + M.1 1 1))\n      (h14 : IsUnit (z₁ - z₄)) (h23 : IsUnit (z₂ - z₃)),\n      ∃ (h14' : IsUnit (homographyAct M z₁ h₁ - homographyAct M z₄ h₄))\n        (h23' : IsUnit (homographyAct M z₂ h₂ - homographyAct M z₃ h₃)),\n        crossRatio (homographyAct M z₁ h₁) (homographyAct M z₂ h₂)\n          (homographyAct M z₃ h₃) (homographyAct M z₄ h₄) h14' h23' =\n          crossRatio z₁ z₂ z₃ z₄ h14 h23) ∧\n    -- Part 2: Unique osculating K-homography in K[ε]/(ε³) and Schwarzian as 3-jet obstruction in K[ε]/(ε⁴)\n    (∀ (K : Type) [Field K] [CharZero K] (a₀ a₁ a₂ a₃ : K), a₁ ≠ 0 →\n      (∃ (M : Matrix.GeneralLinearGroup (Fin 2) K)\n        (hM : IsUnit ((M.map (algebraMap K (JetRing K 4))).1 1 0 * jetEps K 4 +\n          (M.map (algebraMap K (JetRing K 4))).1 1 1)),\n        jetTrunc43 K (homographyAct (M.map (algebraMap K (JetRing K 4))) (jetEps K 4) hM) =\n          jetTrunc43 K (jet3Poly a₀ a₁ a₂ a₃)) ∧\n      (∀ (M : Matrix.GeneralLinearGroup (Fin 2) K)\n        (hM : IsUnit ((M.map (algebraMap K (JetRing K 4))).1 1 0 * jetEps K 4 +\n          (M.map (algebraMap K (JetRing K 4))).1 1 1)),\n        jetTrunc43 K (homographyAct (M.map (algebraMap K (JetRing K 4))) (jetEps K 4) hM) =\n          jetTrunc43 K (jet3Poly a₀ a₁ a₂ a₃) →\n        jet3Poly a₀ a₁ a₂ a₃ -\n          homographyAct (M.map (algebraMap K (JetRing K 4))) (jetEps K 4) hM =\n          algebraMap K (JetRing K 4) (a₁ / 6 * schwarzianJet a₁ a₂ a₃) * jetEps K 4 ^ 3 ∧\n        ∃ (hMinv : IsUnit ((M⁻¹.map (algebraMap K (JetRing K 4))).1 1 0 * jet3Poly a₀ a₁ a₂ a₃ +\n            (M⁻¹.map (algebraMap K (JetRing K 4))).1 1 1)),\n          homographyAct (M⁻¹.map (algebraMap K (JetRing K 4))) (jet3Poly a₀ a₁ a₂ a₃) hMinv =\n            jetEps K 4 + algebraMap K (JetRing K 4) (schwarzianJet a₁ a₂ a₃ / 6) * jetEps K 4 ^ 3) ∧\n      ((∃ (M : Matrix.GeneralLinearGroup (Fin 2) K)\n        (hM : IsUnit ((M.map (algebraMap K (JetRing K 4))).1 1 0 * jetEps K 4 +\n          (M.map (algebraMap K (JetRing K 4))).1 1 1)),\n        homographyAct (M.map (algebraMap K (JetRing K 4))) (jetEps K 4) hM =\n          jet3Poly a₀ a₁ a₂ a₃) ↔\n        schwarzianJet a₁ a₂ a₃ = 0)) ∧\n    -- Part 3: Infinitesimal cross-ratio distortion in PowerSeries K\n    (∀ (K : Type) [Field K] [CharZero K] (f : PowerSeries K) (u₁ u₂ u₃ u₄ : K),\n      f.coeff 1 ≠ 0 →\n      (∀ ",
+  "solution": {
+    "problem_id": "mo-279043",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248637",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T01:47:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:03:13Z"
+}

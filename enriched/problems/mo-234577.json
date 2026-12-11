@@ -1,0 +1,37 @@
+{
+  "id": "mo-234577",
+  "title": "Does the Tate construction (defined with direct sums) have a derived interpretation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 39,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/234577",
+  "module": "OMAStatements.S_mo_234577",
+  "file": "statements/mo-234577.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-234577.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Any abelian group M with an action of a finite group $G$ has a Tate cohomology object $\\hat H(G;M)$ in the derived category of chain complexes. There are several ways to define this. One is as the tensor product $W \\otimes_G M$ with a particular (typically unbounded) complex of projective $\\Bbb Z[G]$-modules which happens to have trivial homology. One is to instead use $Hom^G(W',M)$ for $W'$ a similar complex. One is as the mapping cone of a norm map\n$$\nM_{hG} \\to M^{hG}\n$$\nfrom derived coinvariants to derived invariants, where we view $M$ as a complex concentrated in degree zero. \n\nWe can attempt to generalize this construction to the derived category of $\\Bbb Z[G]$-modules, or of $R[G]$-modules for $R$ a commutative ring. If $M_*$ is a chain complex of $\\Bbb Z[G]$-modules, these give us three definitions of the Tate construction on $M_*$:\n$$\n\\begin{align*}\nTate^\\oplus(M)_n &= \\bigoplus_{p+q=n} W_p \\otimes_G M_q\\\\\nTate^\\prod(M)_n &= \\prod_{p+q=n} W_p \\otimes_G M_q\\\\\nTate(M)_n &= \\bigcup_N \\prod_{p+q = n, p \\leq N} W_p \\otimes_G M_q\n\\end{align*}\n$$\n(There are natural maps $Tate^\\oplus \\to Tate \\to Tate^{\\prod}$ which are isomorphisms on bounded complexes.)\n\nThe first construction …",
+  "lean": "theorem main :\n    (∀ (M : C2ChainComplex) (n : ℤ),\n      (∀ f : TateProd M n, ∀ p : ℤ, tateDiff M (n - 1) (tateDiff M n f) p = 0) ∧\n      (∀ f : TateHalf M n, ∃ N : ℤ, ∀ p : ℤ, N < p → tateDiff M n f.1 p = 0) ∧\n      (∀ f : TateOplus M n, ∃ A B : ℤ, ∀ p : ℤ, p < A ∨ B < p → tateDiff M n f.1 p = 0)) ∧\n    (∀ (M : C2ChainComplex), IsBounded M → ∀ n : ℤ,\n      Function.Bijective (tateOplusToHalf M n) ∧ Function.Bijective (tateHalfToProd M n)) ∧\n    IsAcyclic W_F2 ∧\n    (∀ n : ℤ,\n      (∃ g : TateOplus W_F2 (n - 1),\n        (∀ p : ℤ, tateDiff W_F2 (n - 1) g.1 p = 0) ∧\n        (∀ f : TateOplus W_F2 n, tateDiff W_F2 n f.1 ≠ g.1)) ∧\n      (∃ g : TateProd W_F2 (n - 1),\n        (∀ p : ℤ, tateDiff W_F2 (n - 1) g p = 0) ∧\n        (∀ f : TateProd W_F2 n, tateDiff W_F2 n f ≠ g))) ∧\n    (∀ n : ℤ, ∀ g : TateHalf W_F2 (n - 1),\n      (∀ p : ℤ, tateDiff W_F2 (n - 1) g.1 p = 0) →\n      ∃ f : TateHalf W_F2 n, tateDiff W_F2 n f.1 = g.1)",
+  "solution": {
+    "problem_id": "mo-234577",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248650",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-11T01:47:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:03:15Z"
+}

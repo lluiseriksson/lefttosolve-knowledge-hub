@@ -1,0 +1,36 @@
+{
+  "id": "mo-18538",
+  "title": "Semistable filtered vector spaces, a Tannakian category.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/18538",
+  "module": "OMAStatements.S_mo_18538",
+  "file": "statements/mo-18538.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-18538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field (char = 0, perhaps). Let $(V,F)$ be a pair, where $V$ is a finite-dimensional $k$-vector space, and $F$ is a filtration of $V$, indexed by rational numbers, satisfying: \n\n• $F^i V \\supset F^j V$ when $i < j$.\n\n• $F^i V = V$ for $i << 0$. $F^i V = \\{ 0 \\}$ for $i >> 0$.\n\n• $F^i V = \\bigcap_{j < i} F^j V$.\n\nWe define:\n$$F^{i+} V = \\bigcup_{j > i} F^j V.$$\n\nThe slope of $(V,F)$ (when $V \\neq \\{ 0 \\}$) is the rational number:\n$$M(V,F) = \\frac{1}{dim(V)} \\sum_{i \\in Q} i \\cdot dim(F^i V / F^{i+} V).$$\n\nThe pair $(V,F)$ is called semistable if $M(W, F_W) \\leq M(V, F)$ for every subspace $W \\subset V$, with the subspace filtration $F_W$. \n\nA paper of Faltings and Wustholz constructs an additive category with tensor products, whose objects are semistable pairs $(V,F)$. A paper of Fujimori, \"On Systems of Linear Inequalities\", Bull. Soc. Math. France, seems to imply that the full subcategory of slope-zero objects (together with the zero object) is Tannakian (the abelian category axioms require semistability), with fibre functor to the category of $k$-vector spaces (though Fujimori considers quite a bit more).\n\nDoes anyone know another good reference for the properties of …",
+  "lean": "theorem main :\n    (∀ {K V : Type} [Field K] [AddCommGroup V] [Module K V] [Module.Finite K V]\n      (F : ℚ → Submodule K V) (qs : List ℚ) (c : ℚ),\n      0 < Module.finrank K V → qs ≠ [] → IsValidFil F qs →\n      multiSlope ⊤ [shiftFil c F] (qs.map (· + c)) = multiSlope ⊤ [F] qs + c ∧\n      (IsSemistable [shiftFil c F] (qs.map (· + c)) ↔ IsSemistable [F] qs)) ∧\n    (∀ {K V : Type} [Field K] [AddCommGroup V] [Module K V] [Module.Finite K V]\n      (F : ℚ → Submodule K V) (qs : List ℚ),\n      0 < Module.finrank K V → qs ≠ [] → IsValidFil F qs → IsSemistable [F] qs →\n      ∃ q0 : ℚ, q0 ∈ qs ∧ multiSlope ⊤ [F] qs = q0 ∧\n        (∀ q ∈ qs, q ≤ q0 → F q = ⊤) ∧\n        (∀ q ∈ qs, q0 < q → F q = ⊥)) ∧\n    (∀ {K V W : Type} [Field K] [AddCommGroup V] [Module K V] [Module.Finite K V]\n      [AddCommGroup W] [Module K W] [Module.Finite K W]\n      (Fs : List (ℚ → Submodule K V)) (Gs : List (ℚ → Submodule K W)) (qs : List ℚ)\n      (T : V →ₗ[K] W),\n      0 < Module.finrank K V → 0 < Module.finrank K W → qs ≠ [] →\n      (∀ F ∈ Fs, IsValidFil F qs) → (∀ G ∈ Gs, IsValidFil G qs) →\n      List.Forall₂ (fun F G => ∀ q : ℚ, Submodule.map T (F q) ≤ G q) Fs Gs →\n      IsSemistable Fs qs → IsSemistable Gs qs →\n      (multiSlope ⊤ Gs qs < multiSlope ⊤ Fs qs → T = 0) ∧\n      (multiSlope ⊤ Fs qs = 0 → multiSlope ⊤ Gs qs = 0 →\n        (LinearMap.ker T ≠ ⊥ → multiSlope (LinearMap.ker T) Fs qs = 0) ∧\n        (LinearMap.range T ≠ ⊥ → multiSlope (LinearMap.range T) Gs qs = 0))) ∧\n    (∀ {K : Type} [Field K],\n      let Fs2 := [lineFil (line1 K), lineFil (line2 K)]\n      let Fs3 := [lineFil (line1 K), lineFil (line2 K), lineFil (line3 K)]\n      multiSlope ⊤ Fs2 [-1, 1] = 0 ∧\n      IsSemistable Fs2 [-1, 1] ∧\n      lineFil (line1 K) 1 ≠ ⊤ ∧ lineFil (line1 K) 1 ≠ ⊥ ∧\n      lineFil (line2 K) 1 ≠ ⊤ ∧ lineFil (line2 K) 1 ≠ ⊥ ∧\n      multiSlope ⊤ Fs3 [-1, 1] = 0 ∧\n      (∀ W : Submodule K (Fin 2 → K), W ≠ ⊥ → W ≠ ⊤ → multiSlope W Fs3 [-1, 1] < 0))",
+  "solution": {
+    "problem_id": "mo-18538",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248524",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-11T01:40:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:03:34Z"
+}

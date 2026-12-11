@@ -1,0 +1,36 @@
+{
+  "id": "mo-208911",
+  "title": "The special embedding $\\mathfrak{so}(7)\\subset\\mathfrak{so}(8)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/208911",
+  "module": "OMAStatements.S_mo_208911",
+  "file": "statements/mo-208911.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208911.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is commonly known that we have a chain of embeddings\n\n$$SU(4)\\subset Spin(7)\\subset SO(8)$$\n\n(there is more than one possible $Spin(7)$, just take one).\n\nWhich is the explicit analog for the Lie Algebras embeddings? How may we describe the 21-dimensional space corresponding to $\\mathfrak{so}(7)$ in\n\n$$\\mathfrak{su}(4)\\subset \\mathfrak{so}(7)\\subset \\mathfrak{so}(8)$$\n\naccording to their matrices?\n\nAnd also,\n\nHow to characterise the image of a Cartan subalgebra of $\\mathfrak{so}(7)$?\n\nAny suggestion is welcome.",
+  "lean": "theorem main :\n    -- Part 1: Clifford generators & spinor Lie algebra monomorphism `so(7) ↪ so(8)`\n    ((∀ a : Fin 7, IsSkew (cliffG a) ∧ matMul (cliffG a) (cliffG a) = matNeg matId) ∧\n     (∀ a b : Fin 7, a ≠ b → matAdd (matMul (cliffG a) (cliffG b)) (matMul (cliffG b) (cliffG a)) = matZero) ∧\n     (∀ X Y : Mat 7, InSO7 X → InSO7 Y →\n       InSpin7 (spinEmb X) ∧\n       matBracket (spinEmb X) (spinEmb Y) = matScale 2 (spinEmb (matBracket X Y)) ∧\n       spinProj (spinEmb X) = matScale 8 X)) ∧\n    -- Part 2: Exact 21-dim matrix characterization & orthogonal decomposition `28 = 21 + 7`\n    ((∀ A : Mat 8, InSO8 A →\n       InSO7 (spinProj A) ∧\n       matScale 8 A = matAdd (spinEmb (spinProj A)) (perpProj A) ∧\n       (InSpin7 A ↔ matScale 8 A = spinEmb (spinProj A))) ∧\n     (∀ A B : Mat 8, InSpin7 A → InSpin7 B → InSpin7 (matBracket A B)) ∧\n     (∀ A B : Mat 8, InSU4 A → InSU4 B → InSU4 (matBracket A B))) ∧\n    -- Part 3: Explicit chain `su(4) ⊂ spin(7) ⊂ so(8)`, `su(4) ≅ so(6)`, and strictness witnesses\n    ((∀ A : Mat 8, InSU4 A → InSpin7 A) ∧\n     (∀ X : Mat 7, InSO7 X → (InSU4 (spinEmb X) ↔ InSO6 X)) ∧\n     (∃ A : Mat 8, InSU4 A ∧ A ≠ matZero) ∧\n     (∃ A : Mat 8, InSpin7 A ∧ ¬ InSU4 A) ∧\n     (∃ A : Mat 8, InU4 A ∧ ¬ InSpin7 A) ∧\n     (∃ A : Mat 8, InSO8 A ∧ ¬ InSpin7 A ∧ ¬ InU4 A)) ∧\n    -- Part 4: Cartan subalgebra image, hyperplane characterization, inverse, and maximality\n    ((∀ t s : Fin 3 → Int,\n       InSO7 (cartanSO7 t) ∧\n       matBracket (cartanSO7 t) (cartanSO7 s) = matZero ∧\n       spinEmb (cartanSO7 t) = cartanSO8 (cartanSpinWeights t)) ∧\n     (∀ lam mu : Fin 4 → Int,\n       InU4 (cartanSO8 lam) ∧\n       matBracket (cartanSO8 lam) (cartanSO8 mu) = matZero ∧\n       (InSpin7 (cartanSO8 lam) ↔ InSU4 (cartanSO8 lam)) ∧\n       (InSpin7 (cartanSO8 lam) ↔\n         lam ⟨0, by omega⟩ + lam ⟨1, by omega⟩ + lam ⟨2, by omega⟩ + lam ⟨3, by omega⟩ = 0)) ∧\n     (∀ lam : Fin 4 → Int,\n       lam ⟨0, by omega⟩ + lam ⟨1, by omega⟩ + lam ⟨2, by omega⟩ + lam ⟨3, by omega⟩ = 0 →\n       spinEmb (cartanSO7 (cartanInvWeights lam)) = matScale 2 (cartanSO8 lam)) ∧\n     (∀ A : Mat 8, InSO8 A →\n       (∀ lam : Fin 4 → Int, matBracket A (cartanSO8 lam) = matZero) →\n       ∃ mu : Fin 4 → Int, A = cartanSO8 mu) ∧\n     (∀ A : Mat 8, InSpin7 A →\n       (∀ t : Fin 3 → Int, matBracket A (spinEmb (cartanSO7 t)) = matZero) →\n       ∃ lam : Fin 4 → Int,\n         lam ⟨0, by omega⟩ + lam ⟨1, by omega⟩ + lam ⟨2, by omega⟩ + lam ⟨3, by omega⟩ = 0 ∧\n         A = cartanSO8 lam))",
+  "solution": {
+    "problem_id": "mo-208911",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248642",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:47:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:03:03Z"
+}

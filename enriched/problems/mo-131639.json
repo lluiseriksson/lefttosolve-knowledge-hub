@@ -1,0 +1,37 @@
+{
+  "id": "mo-131639",
+  "title": "On the associated graded ring to a section ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/131639",
+  "module": "OMAStatements.S_mo_131639",
+  "file": "statements/mo-131639.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-131639.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a nonsingular projective variety $X$ over an algebraically closed field $k$ and let $Y \\subseteq X$ be a nonsingular closed subvariety. Let $\\mathcal I \\subseteq \\mathcal O_X$ be the ideal sheaf of $Y$ and let $\\mathcal L$ be a very ample invertible sheaf on $X$. If it makes the setup any easier we can assume that $X$ is projectively normal under the associated embedding to some projective space. Set\n$$ R(\\mathcal L) := \\bigoplus_{n \\geq 0} \\Gamma( X, \\mathcal L^n ), $$\nthe section ring associated to $\\mathcal L$. Then for each $m \\geq 0$ we have the homogeneous ideal\n$$ R_m(\\mathcal L) := \\bigoplus_{n \\geq 0} \\Gamma( X, \\mathcal I^m \\otimes_{\\mathcal O_X} \\mathcal L^n ) $$\nof the ring $R(\\mathcal L)$. These ideals define a decreasing multiplicative filtration on $R(\\mathcal L)$ so we can consider the associated (bi-)graded ring $gr R(\\mathcal L)$.\n\nHere is my question: Under what conditions can we conclude that this graded ring is Noetherian? Is this always true? Unfortunately I do not have a deep knowledge of commutative algebra so I have gotten stuck on this point. If it makes the answer easier we can even assume that $Y$ is a point.",
+  "lean": "theorem main :\n    -- Part 1: General bigraded slope-attainment obstruction to Noetherianity of gr R(L)\n    (∀ (R : Type) [CommRing R] (G : BigradedAlg R),\n      IsValidBigradedAlg G →\n      HasFinGenIrrelIdeal G →\n      (∃ n m, 1 ≤ n ∧ HasNonzeroPiece G n m) →\n      ∃ n0 m0, 1 ≤ n0 ∧ HasNonzeroPiece G n0 m0 ∧\n        ∀ n m, 1 ≤ n → HasNonzeroPiece G n m → m * n0 ≤ m0 * n) ∧\n    (∀ (R : Type) [CommRing R] (G : BigradedAlg R) (d : Nat),\n      IsValidBigradedAlg G →\n      1 ≤ d →\n      (∀ n m, 1 ≤ n → d * n ≤ m → ¬ HasNonzeroPiece G n m) →\n      (∀ n, 1 ≤ n → HasNonzeroPiece G n (d * n - 1)) →\n      ¬ HasFinGenIrrelIdeal G) ∧\n    -- Part 2: Positive Veronese benchmarks (P^2, O(d)) at [1 : 0 : 0]\n    (∀ (R : Type) [CommRing R] (d : Nat),\n      (1 : R) ≠ 0 → 1 ≤ d →\n      IsValidBigradedAlg (veronese2GrAlg R d) ∧\n      HasFinGenIrrelIdeal (veronese2GrAlg R d) ∧\n      (d = 1 → ∀ n m, 1 ≤ n → HasNonzeroPiece (veronese2GrAlg R 1) n m → m ≤ n) ∧\n      (2 ≤ d → HasNonzeroPiece (veronese2GrAlg R d) 1 2 ∧\n        ∀ n1 n2 : Nat, 1 ≤ n1 → 1 ≤ n2 → n1 + n2 ≠ 1)) ∧\n    -- Part 3: Elliptic curve Rees dichotomy (E, L, P) with deg(L) = d >= 3\n    (∀ (d r n m : Nat),\n      (ellipticGrDim d r n m = 1 ↔ ellipticSupportBool d r n m = true) ∧\n      (ellipticGrDim d r n m = 0 ↔ ellipticSupportBool d r n m = false)) ∧\n    (∀ (R : Type) [CommRing R] (d r : Nat),\n      (1 : R) ≠ 0 → 3 ≤ d → 1 ≤ r →\n      IsValidBigradedAlg (reesEllipticGrAlg R d r) ∧\n      HasFinGenIrrelIdeal (reesEllipticGrAlg R d r)) ∧\n    (∀ (R : Type) [CommRing R] (d : Nat),\n      (1 : R) ≠ 0 → 3 ≤ d →\n      IsValidBigradedAlg (reesEllipticGrAlg R d 0) ∧\n      ¬ HasFinGenIrrelIdeal (reesEllipticGrAlg R d 0))",
+  "solution": {
+    "problem_id": "mo-131639",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248523",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:40:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:03:26Z"
+}
