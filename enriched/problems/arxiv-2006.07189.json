@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2006.07189",
+  "title": "Scaling Properties of a Moving Polymer",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2006.07189",
+  "module": "OMAStatements.S_arxiv_2006_07189",
+  "file": "statements/arxiv-2006.07189.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2006.07189.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For such a moving polymer taking values in $\\mathbf{R}^2$, we offer a conjecture that the effective radius is approximately $J^{5/4}$.\n\nWe set up an SPDE model for a moving, weakly self-avoiding polymer with intrinsic length $J$ taking values in $(0,\\infty)$. Our main result states that the effective radius of the polymer is approximately $J^{5/3}$; evidently for large $J$ the polymer undergoes stretching. This contrasts with the equilibrium situation without the time variable, where many earlier results show that the effective radius is approximately $J$. For such a moving polymer taking values in $\\mathbf{R}^2$, we offer a conjecture that the effective radius is approximately $J^{5/4}$.",
+  "lean": "theorem main : ∀ (x₁ x₂ : ℝ) (h₁ : 0 ≤ x₁) (h₁₂ : x₁ ≤ x₂) (h₂ : x₂ ≤ 1),\n    let D := Real.sqrt 2 / Real.pi ^ 2 * (Real.cos (Real.pi * x₁) - Real.cos (Real.pi * x₂))\n    (x₁ + x₂ ≤ 1 →\n      Real.sqrt 2 / (8 * Real.pi ^ 2) * (x₂ - x₁) * (x₂ + x₁) ≤ D) ∧\n    (1 < x₁ + x₂ →\n      Real.sqrt 2 / (2 * Real.pi ^ 2) * (x₂ - x₁) * (1 - (x₂ + x₁) / 2) ≤ D)",
+  "solution": {
+    "problem_id": "arxiv-2006.07189",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245028",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T19:04:11.641832+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:51:49Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1909.08360",
+  "title": "Global smooth solutions of the damped Boussinesq equations with a class of large initial data",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1909.08360",
+  "module": "OMAStatements.S_arxiv_1909_08360",
+  "file": "statements/arxiv-1909.08360.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1909.08360.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The global regularity problem concerning the inviscid Boussinesq equations remains an open problem.\n\nThe global regularity problem concerning the inviscid Boussinesq equations remains an open problem. In an attempt to understand this problem, we examine the damped Boussinesq equations and study how damping affects the regularity of solutions. In this paper, we consider the global existence to the damped Boussinesq equations with a class of large initial data, whose $B^{s}_{p,r}$ or $\\dot{B}^{s}_{p,r}$ norms can be arbitrarily large. The idea is splitting the linear Boussinesq equations from the damped Boussinesq equations, the exponentially decaying solution of the former equations together with the structure of the Boussinesq equations help us to obtain the global smooth solutions.",
+  "lean": "theorem main : ∀ (ν lam : ℝ), 0 < ν → 0 < lam →\n    ∀ (w₀ forcing : ℝ) (W : ℝ → ℝ), W 0 = w₀ →\n    (∀ t ∈ Set.Ici 0, HasDerivWithinAt W\n      (forcing * Real.exp (-lam * t) - ν * W t) (Set.Ici 0) t) →\n    ∀ t ∈ Set.Ici 0, W t = vorticityFormula ν lam w₀ forcing t",
+  "solution": {
+    "problem_id": "arxiv-1909.08360",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244987",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T19:00:07.666186+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:52:00Z"
+}

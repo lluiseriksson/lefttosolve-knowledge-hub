@@ -1,0 +1,36 @@
+{
+  "id": "mo-395155",
+  "title": "Open subset of the commuting variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/395155",
+  "module": "OMAStatements.S_mo_395155",
+  "file": "statements/mo-395155.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395155.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C_n$ be the variety of pairs of commuting $n\\times n$ matrices (let's say over $\\mathbb C$).\nIt is known to be irreducible and it is conjecturally normal.\nLet $f:C_n\\to \\mathfrak{gl}(n)$ be the map sending $(X,Y)$ to $XY$. Let $C_n^0=f^{-1}(\\mathfrak{gl}(n)_{reg})$ where by $\\mathfrak{gl}(n)_{reg}$ I mean the open subset of regular matrices (i.e. those, whose centralizer has dimension $n$).\n\n$\\mathbf{Question:}$ Is $C_n^0$ affine? Equivalently, is the complement of $C_n^0$ a Cartier divisor in $C_n$? If yes, what are the components of this divisor?",
+  "lean": "theorem main :\n    ¬ (∀ n : ℕ, 0 < n →\n      IsAffineOpen (X := Spec (CommRingCat.of (Coord n))) (regularLocus n))",
+  "solution": {
+    "problem_id": "mo-395155",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244868",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:57:13.671206+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:52:08Z"
+}

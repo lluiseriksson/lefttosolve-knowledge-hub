@@ -1,0 +1,36 @@
+{
+  "id": "mo-413215",
+  "title": "Is $\\{M\\to\\Lambda\\}^\\text{lr}$ the class of trivial fibrations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/413215",
+  "module": "OMAStatements.S_mo_413215",
+  "file": "statements/mo-413215.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-413215.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the weak left-right orthogonal $\\{M\\to \\Lambda\\}^\\text{lr}$ of a particular map of finite topological spaces with 5 and 3 points, depicted below, in fact it is the map of preorders contracting the V in M.\nThe map $M\\to \\Lambda$ is a trivial Serre fibration so $\\{M\\to \\Lambda\\}^\\text{lr}$\nis a class of trivial Serre fibrations. An elementary argument also gives that for a finite CW complex,\n$X\\to\\{o\\}\\in \\{M\\to \\Lambda\\}^\\text{lr}$ iff $X$ is contractible. Beyond this, I do not know much. This map is related to axiom T4 (normal) and\nin fact it may be more interesting to pick a different trivial Serre fibration related to axiom T5 (hereditary normal).\n\nIs this a class of trivial fibrations of some model structure?\n\n• Is it true that a (PL?) map of finite CW complexes is a trivial fibration iff it lies in $\\{M\\to \\Lambda\\}^\\text{lr}$?\n\n• Is it true that $\\{M\\to \\Lambda\\}^\\text{lr}$ contains all locally trivial maps whose fibres are finite CW complexes?\n\nAn elementary argument shows that a map from a Hausdorff space to a Hausdorff hereditary normal space is in\n$\\{M\\to \\Lambda\\}^\\text{l}$ iff it is a closed inclusion. Thus counterexamples to the questions above will …",
+  "lean": "theorem main :\n    Continuous collapse ∧\n    (∀ (A B : Type) [TopologicalSpace A] [TopologicalSpace B]\n      [T2Space A] [T2Space B] [CompletelyNormalSpace B]\n      (i : A → B), Continuous i →\n      (LiftProperty i collapse ↔ Topology.IsClosedEmbedding i)) ∧\n    LiftProperty endInclusion collapse ∧\n    ¬ LiftProperty endInclusion projection",
+  "solution": {
+    "problem_id": "mo-413215",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253212",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T13:40:19.081632+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:51:42Z"
+}

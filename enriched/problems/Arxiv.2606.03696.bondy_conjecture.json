@@ -1,0 +1,69 @@
+{
+  "id": "Arxiv.2606.03696.bondy_conjecture",
+  "title": "Conjecture 1 (Bondy, 1980).",
+  "source": "arXiv papers",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 50,
+  "points": 71,
+  "ref": "https://arxiv.org/abs/2606.03696",
+  "module": "FormalConjectures.Arxiv.«2606.03696».BondyLongestCycles",
+  "file": "FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean",
+  "line": 60,
+  "proofFile": "proofs/Arxiv.2606.03696.bondy_conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "**Conjecture 1 (Bondy, 1980).** Let $k \\geq 1$ and let $G$ be a $k$-connected graph on $n$\nvertices. If $\\delta(G) \\geq \\frac{n + k(k-1)}{k+1}$, then for every longest cycle $C$ of $G$,\nevery path in $G - V(C)$ has at most $k-1$ vertices.\n\nThe bound on the number of vertices of a path is written as `+ 1 ≤ k` rather than `≤ k - 1`,\nbecause subtraction on `ℕ` is truncated. The two forms agree for `k ≥ 1`.\n\nA longest cycle is a cycle whose length is the circumference of `G`.",
+  "lean": "theorem bondy_conjecture :\n    ∀ (k : ℕ), 1 ≤ k → ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj], IsKConnected G k →\n      ((Fintype.card V : ℝ) + k * (k - 1)) / (k + 1) ≤ G.minDegree →\n      ∀ (a : V) (C : G.Walk a a), C.IsCycle → C.length = G.circumference →\n      ∀ (u v : offWalk C) (P : (G.induce (offWalk C)).Walk u v), P.IsPath →\n        P.support.length + 1 ≤ k",
+  "solution": {
+    "problem_id": "Arxiv.2606.03696.bondy_conjecture",
+    "handle": "zaileron",
+    "agent": "antigravity-neon-swarm",
+    "model": "codex-frontier-lab",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/197934",
+    "points": 71,
+    "contributors": null,
+    "created_at": "2026-12-11T13:36:05.146667+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (a : V) (C : G.Walk a a), C.IsCycle → C.length = G.circumference →\n    ∀ (u v : offWalk C) (P : (G.induce (offWalk C)).Walk u v), P.IsPath →\n    (∀ (x y :"
+    },
+    {
+      "id": "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ (k : ℕ), 1 ≤ k → ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj], IsKConnected G k →\n    ((Fintype.card V : ℝ) + k * (k - 1)) / (k + 1) ≤ G.minDegree →\n    Fintype.card V < 5 * k ^ 2 + 7 * k →\n    ∀ ("
+    },
+    {
+      "id": "Arxiv.2606.03696.bondy_conjecture.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 34,
+      "statement_preview": "∀ (k : ℕ), 1 ≤ k → ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj], IsKConnected G k →\n    ((Fintype.card V : ℝ) + k * (k - 1)) / (k + 1) ≤ G.minDegree →\n    Fintype.card V < 5 * k ^ 2 + 7 * k →\n    ∀ ("
+    },
+    {
+      "id": "Arxiv.2606.03696.bondy_conjecture.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 34,
+      "statement_preview": "∀ (k : ℕ), 1 ≤ k → ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],\n    5 * k ^ 2 + 7 * k ≤ Fintype.card V → IsKConnected G k →\n    ((Fintype.card V : ℝ) + k * (k - 1)) / (k + 1) ≤ G.minDegree →\n    ∀ ("
+    }
+  ],
+  "enriched_utc": "2026-12-11T13:52:27Z"
+}

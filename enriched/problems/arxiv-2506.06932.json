@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.06932",
+  "title": "Towards a p-adic nowhere density conjecture of Hecke Orbits",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.06932",
+  "module": "OMAStatements.S_arxiv_2506_06932",
+  "file": "statements/arxiv-2506.06932.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.06932.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We propose a conjecture on the $p$-adic nowhere density of the Hecke orbit of subvarieties of Hodge type Shimura varieties.\n\nWe propose a conjecture on the $p$-adic nowhere density of the Hecke orbit of subvarieties of Hodge type Shimura varieties. By investigating the monodromy of $p$-adic Galois representations associated with points on such Shimura varieties, we prove that the locus in a formal $\\mathcal{O}_K$-neighborhood of a mod $p$ point that has large monodromy is open dense, where $K$ is a totally ramified finite extension of $\\breve{\\mathbb{Q}}_p.$",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (d : Type*) (m : ℕ),\n    ∃ e : (lattice p d m ⧸ nextLattice p d m) ≃ₗ[ℤ_[p]]\n        (lattice p d (m + 1) ⧸ nextLattice p d (m + 1)),\n      ∀ A : lattice p d m, ∀ B : lattice p d (m + 1),\n        B.val = (p : ℤ_[p]) • A.val →\n          e (Submodule.Quotient.mk A) = Submodule.Quotient.mk B",
+  "solution": {
+    "problem_id": "arxiv-2506.06932",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245045",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T19:00:07.628848+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:52:03Z"
+}

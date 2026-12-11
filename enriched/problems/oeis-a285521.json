@@ -1,0 +1,61 @@
+{
+  "id": "oeis-a285521",
+  "title": "A285521: Table read by rows: the n-th row gives the lexicographically earliest sequence of length n such that the convex hull of (1, a(1)),",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A285521",
+  "module": "OMAStatements.S_oeis_a285521",
+  "file": "statements/oeis-a285521.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a285521.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Even-length rows have rotational symmetry. · Conjecture: The maximum value in any even-length row is the same as the maximum value in the preceding row. · Conjecture by Peter Kagey: 24th row is 12, 14, 8, 17, 5, 4, 21, 22, 2, 23, 1, 1, 24, 24, 2, 23, 3, 4, 21, 20, 8, 17, 11, 13.",
+  "lean": "theorem main :\n    (∀ n f, Even n → IsRow n f → ∃ c, ∀ i ∈ Finset.Icc 1 n, f i + f (n + 1 - i) = c) ∧\n    (∀ n f g, Even n → 2 ≤ n → IsRow n f → IsRow (n - 1) g →\n      (Finset.Icc 1 n).sup f = (Finset.Icc 1 (n - 1)).sup g) ∧\n    (∀ f, IsRow 24 f → ∀ i, 1 ≤ i → i ≤ 24 → f i = row24.getD (i - 1) 0)",
+  "solution": {
+    "problem_id": "oeis-a285521",
+    "handle": "Smart-turtle",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199524",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-11T13:40:21.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a285521.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ n, Even n → ∀ u : Profile n, winner u →\n  ∃ c, ∀ i ∈ Finset.Icc 1 n, lift u i + lift u (n + 1 - i) = c"
+    },
+    {
+      "id": "oeis-a285521.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ n, Even n → 2 ≤ n → ∀ (u : Profile n) (v : Profile (n-1)),\n  winner u → winner v →\n  (Finset.Icc 1 n).sup (lift u) = (Finset.Icc 1 (n-1)).sup (lift v)\n\n-- The proposed 24th row has verified height 23 and every point is exposed.\n-- Only th"
+    },
+    {
+      "id": "oeis-a285521.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ v : Fin 24 → Fin 25, corners 24 (small v) → height 24 (small v) ≤ 23 →\n  height 24 (small v) = 23 ∧ ¬ before 24 (small v) row"
+    }
+  ],
+  "enriched_utc": "2026-12-11T13:51:33Z"
+}

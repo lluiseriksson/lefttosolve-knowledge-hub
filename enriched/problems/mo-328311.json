@@ -1,0 +1,37 @@
+{
+  "id": "mo-328311",
+  "title": "A closed point in the closure of any point in the closure of any point of an irreducible scheme",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/328311",
+  "module": "OMAStatements.S_mo_328311",
+  "file": "statements/mo-328311.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be the underlying space of an irreducible scheme. In particular, $X$ is non-empty. \n\nNote that the closure of any point is a closed irreducible subset. We say that a point has codimension $n$ if its closure has finite codimension equal to $n$. So, the unique point of codimension 0 is the generic point. \n\nGiven a non-negative integer $n$, is it possible that there is a closed point in the closure of any point of codimension$\\leq n$ but there is a point of codimension $n+1$ that has no closed points in its closure? \n\nNote that if there is such an $X$, then $X$ is neither quasi-compact nor of finite Krull dimension (because then there is a closed point in the closure of any point). \n\nP.S. a sub-question asked whether the fact that every point has a closed point in its closure implies the quasi-compactness of $X$. The answer is \"no\", as shown in the answer by A. Mathers.",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∃ X : Scheme.{u},\n      IrreducibleSpace X ∧\n        (∀ x : X, (pointCodimension X x ≤ (n : ℕ∞) →\n          ∃ z : X, IsClosed ({z} : Set X) ∧ z ∈ closure ({x} : Set X))) ∧\n        (∃ x : X, pointCodimension X x = ((n + 1 : ℕ) : ℕ∞) ∧\n          ¬ (∃ z : X, IsClosed ({z} : Set X) ∧ z ∈ closure ({x} : Set X)))",
+  "solution": {
+    "problem_id": "mo-328311",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195868",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T13:44:03.719192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:51:37Z"
+}

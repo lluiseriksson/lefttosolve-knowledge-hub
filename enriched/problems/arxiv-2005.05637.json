@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2005.05637",
+  "title": "Universal structures in $\\mathbb C$-linear enumerative invariant theories",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2005.05637",
+  "module": "OMAStatements.S_arxiv_2005_05637",
+  "file": "statements/arxiv-2005.05637.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2005.05637.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that there is a natural way to define $[{\\cal M}_α^{\\rm ss}(τ)]_{\\rm virt}$ in homology over $\\mathbb Q$, and that the resulting classes satisfy a universal wall-crossing formula under change of stability condition $τ$, written using the Lie bracket on $H_*({\\cal M}^{\\rm pl})$.\n\nAn enumerative invariant theory in Algebraic Geometry, Differential Geometry, or Representation Theory, is the study of invariants which 'count' $τ$-(semi)stable objects $E$ with fixed topological invariants $[E]=α$ in some geometric problem, using a virtual class $[{\\cal M}_α^{\\rm ss}(τ)]_{\\rm virt}$ in some homology theory for the moduli spaces ${\\cal M}_α^{\\rm st}(τ)\\subseteq{\\cal M}_α^{\\rm ss}(τ)$ of $τ$-(semi)stable objects. Examples include Mochizuki's invariants counting coherent sheaves on surfaces, Donaldson-Thomas type invariants counting coherent sheaves on Calabi-Yau 3- and 4-folds and Fano 3-folds, and Donaldson invariants of 4-manifolds. We make conjectures on new universal structures common to many enumerative invariant theories. Such theories have two moduli spaces ${\\cal M},{\\cal M}^{\\rm pl}$, where the second author gives $H_*({\\cal M})$ the structure of a graded vertex algebra, and $H_*({\\cal M}^{\\rm pl})$ a graded Lie algebra, closely related to $H_*({\\cal M})$. The virtual classes $[{\\cal M}_α^{\\rm ss}(τ)]_{\\rm virt}$ …",
+  "lean": "theorem main : ∀ {R A V : Type*} [CommRing R] [CommRing A] [Algebra R A]\n    (edge : V → V → Prop) (c : V → A) (connected : ∀ u v, Relation.EqvGen edge u v),\n    Algebra.adjoin R {x : A | ∃ u v, u ≠ v ∧ x = c v - c u} =\n      Algebra.adjoin R {x : A | ∃ u v, edge u v ∧ x = c v - c u}",
+  "solution": {
+    "problem_id": "arxiv-2005.05637",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245021",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T19:00:09.295282+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:51:58Z"
+}

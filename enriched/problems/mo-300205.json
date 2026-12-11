@@ -1,0 +1,36 @@
+{
+  "id": "mo-300205",
+  "title": "\"Reflexive\" differentials on Gorenstein affine toric variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/300205",
+  "module": "OMAStatements.S_mo_300205",
+  "file": "statements/mo-300205.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300205.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P \\subset \\mathbb{R}^{n-1}$ be a lattice polytope of dimension $n-1$ and let $\\sigma \\subset \\mathbb{R} \\times \\mathbb{R}^{n-1}$ be the cone over $1 \\times P$.\nTo the cone $\\sigma$, we may associate an n-dimensional Gorenstein affine toric variety $X_{\\sigma}$. Fix an integer $k\\geq 0$, to such a variety we may assign a sheaf of reflexive differential $ k$ forms $$ \\tilde{\\Omega}_{X_{\\sigma}}^k= (\\Omega_{X_{\\sigma}}^k)^{\\ast \\ast}$$ Equivalently, we can consider the pushforward $i_*(\\Omega_U^k)$ of from the smooth locus $U$. \n\nSuppose that $X_\\sigma$ admits a toric resolution $\\pi: X \\to X_\\sigma$ coming from a regular subdivision of $P$. \n\nQuestion A. Is it true that $\\pi_*(\\Omega^k_{X})= \\tilde{\\Omega}_{X_{\\sigma}}^k ?$ \n\nQuestion B. Do we have $R^p\\pi_*(\\Omega^k_{X})=0$ for $p>0$?\n\nRemarks. This is stated in Cox-Little-Schenck's book for $k=n$. If I am reading the main theorem of https://arxiv.org/pdf/1003.2913.pdf correctly, the answer to Question A. is yes (apparently toric singularities are \"klt\"). However, this paper is rather advanced and the situation I'm interested for now is very explicit.",
+  "lean": "theorem main : ∀ (d k : ℕ) (A : Finset (LatticePoint d)), A.Nonempty →\n    affineSpan ℝ (realPoint '' (↑A : Set (LatticePoint d))) = ⊤ →\n    ∀ (cells : Finset (LatticeSimplex d)), IsRegularSubdivision A cells →\n    ∀ m : Character d,\n    pushforwardWeight cells k m = differentialWeight (↑A) k m",
+  "solution": {
+    "problem_id": "mo-300205",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253221",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T13:44:03.662639+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:51:40Z"
+}

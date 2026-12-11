@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2002.04804",
+  "title": "Magnetic confinement at a boundary approximates specular reflection",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2002.04804",
+  "module": "OMAStatements.S_arxiv_2002_04804",
+  "file": "statements/arxiv-2002.04804.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2002.04804.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that for a plasma in a spatial domain with a boundary, the specular reflection effect of the boundary can be approximated by a large magnetic confinement field in the near-boundary region.\n\nWe conjecture that for a plasma in a spatial domain with a boundary, the specular reflection effect of the boundary can be approximated by a large magnetic confinement field in the near-boundary region. In this paper, we verify this conjecture for the 1.5D relativistic Vlasov-Maxwell system (RVM) on a bounded domain $Ω= (0, 1)$ with an external confining magnetic field.",
+  "lean": "theorem main : ∀ (a b N : ℝ) (X V₁ V₂ Ψ : ℝ → ℝ),\n    (∀ s ∈ Set.Icc a b, DifferentiableAt ℝ Ψ (N * X s)) →\n    (∀ s ∈ Set.Icc a b,\n      HasDerivAt X (V₁ s / gamma (V₁ s) (V₂ s)) s) →\n    (∀ s ∈ Set.Icc a b,\n      HasDerivAt V₁ (V₂ s / gamma (V₁ s) (V₂ s) * (N * deriv Ψ (N * X s))) s) →\n    (∀ s ∈ Set.Icc a b,\n      HasDerivAt V₂ (-(V₁ s / gamma (V₁ s) (V₂ s)) * (N * deriv Ψ (N * X s))) s) →\n    ∀ s ∈ Set.Icc a b, ∀ t ∈ Set.Icc a b,\n      V₁ s ^ 2 + V₂ s ^ 2 = V₁ t ^ 2 + V₂ t ^ 2 ∧\n      Ψ (N * X s) - Ψ (N * X t) = V₂ t - V₂ s",
+  "solution": {
+    "problem_id": "arxiv-2002.04804",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244972",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T18:57:13.857216+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:52:05Z"
+}

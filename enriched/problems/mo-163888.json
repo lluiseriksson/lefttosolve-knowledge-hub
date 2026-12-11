@@ -1,0 +1,36 @@
+{
+  "id": "mo-163888",
+  "title": "The proximality of low rank function approximation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/163888",
+  "module": "OMAStatements.S_mo_163888",
+  "file": "statements/mo-163888.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-163888.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The paper \"Best $n$-Dimensional approximation to sets of functions\" by A. L. Brown in 1964 gave a negative answer to the following question: \n\nQ1: Is there for a given integer $n$ always a best approximation (with respect to the $L_\\infty([0,1]^2)$-norm) to a complex valued continuous function of two variables on $[0,1]^2$ by a continuous function of the form $\\sum_{j=1}^n f_i(x)g_i(y)$? \n\nSome of the statements at the end of Brown's paper suggest that the following has a positive answer: \n\nQ2: Is there for a given integer $n$ always a best approximation (with respect to the $L_\\infty([0,1]^2)$-norm) to a complex valued continuous function of two variables on $[0,1]^2$ by functions of the form $\\sum_{j=1}^n f_i(x)g_i(y)$, where $f_i$ and $g_i$ are in $L_\\infty([0,1])$? \n\nI cannot find the right reference. \n\nI am also interested to know if the result remains true for functions of two variables in $L_\\infty([0,1]^2)$, i.e., \n\nQ3: Is there for a given integer $n$ always a best approximation (with respect to the $L_\\infty([0,1]^2)$-norm) to a function in $L_\\infty([0,1]^2)$ by functions of the form $\\sum_{j=1}^n f_i(x)g_i(y)$, where $f_i$ and $g_i$ are in $L_\\infty([0,1])$? \n\nThank …",
+  "lean": "theorem main : ∀ (n : ℕ) (F : ℝ × ℝ → ℂ),\n    ContinuousOn F (Set.Icc (0 : ℝ) 1 ×ˢ Set.Icc (0 : ℝ) 1) →\n    ∃ f g : Fin n → ℝ → ℂ, Admissible f g ∧\n      ∀ f' g' : Fin n → ℝ → ℂ, Admissible f' g' → err F f g ≤ err F f' g'",
+  "solution": {
+    "problem_id": "mo-163888",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166276",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T13:36:04.828411+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:51:46Z"
+}

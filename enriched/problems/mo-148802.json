@@ -1,0 +1,36 @@
+{
+  "id": "mo-148802",
+  "title": "On the obstruction of a sequence of simplicial spaces that is levelwise a fibration",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/148802",
+  "module": "OMAStatements.S_mo_148802",
+  "file": "statements/mo-148802.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-148802.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a sequence of simplicial spaces (actually bisimplicial sets) \n\n$$F\\to E\\to B$$\n\nthat is level-wise a fibration, then the geometric realisation does not necessarily have to be a fibration.\n\nIf I understand it correctly then a sufficient criterion is that all spaces are group-complete H-spaces and that the map of simplicial sets $\\pi_0(E)\\to \\pi_0(B)$ is surjective.\n\nNow consider a map of simplicial group complete H-spaces $f:X\\to Y$, the canonical maps $p_X:X\\to \\pi_0(X)$, $p_Y:Y\\to \\pi_0(Y)$ and the induced map $g:\\pi_0X\\to \\pi_0 Y$.\n\nLet me denote by $\\operatorname{hofib} |f|$ the homotopy fibre of the map $f$ and by $|\\operatorname{hofib} (f)|$ the geometric realisation of the level-wise homotopy fibres, similarly for $g$.\n\nThen I have induced maps $F: |\\operatorname{hofib} (f)|\\to \\operatorname{hofib} |f|$ and $G:|\\operatorname{hofib} (g)|\\to \\operatorname{hofib} |g|$. \n\nNow $\\operatorname{hofib}(F)$ and $\\operatorname{hofib}(G)$ measure the defect how far the geometric realisation of the level-wise fibres is away from the actual fibre. By the sufficient condition in the beginning this obstruction should be completely captured by the behaviour on the $\\pi_0$. But by …",
+  "lean": "theorem main :\n    ∀ {X Y : SimplexCategoryᵒᵖ ⥤ SSet.{u}} (f : X ⟶ Y)\n    (A : GroupCompleteHSpace (realizedLevels X))\n    (B : GroupCompleteHSpace (realizedLevels Y)),\n    let fTop := Functor.whiskerRight f (SSet.toTop ⋙ kFunctor)\n    ∀ (h : ∀ n, fTop.app n (A.unit.pt n) = B.unit.pt n)\n      (_hf : PreservesMultiplication A B fTop),\n    let F := comparison fTop B.unit\n    let G := componentComparison fTop B.unit\n    let b := levelFiberPoint A.unit B.unit h\n    let x := WithTopology.toTopology _ (realizePoint b)\n    let y := WithTopology.toTopology _ (realizePoint (componentPoint b))\n    Nonempty (ContinuousMap.HomotopyEquiv (hofib F (F x)) (hofib G (G y)))",
+  "solution": {
+    "problem_id": "mo-148802",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244846",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T18:57:07.59787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:52:19Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-331271",
+  "title": "Krull dimension of schemes locally of finite type over PID",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/331271",
+  "module": "OMAStatements.S_mo_331271",
+  "file": "statements/mo-331271.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331271.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a commutative unital ring that is a PID. Assume that $R$ is not a DVR. Let $X$ be an integral scheme locally of finite type over $\\mathrm{Spec}\\,R$. Can the Krull dimension of $\\mathcal{O}_X(X)$ exceed that of $X$? This is not true if we drop all assumptions on $X$.",
+  "lean": "theorem main :\n    ∃ (R : Type u) (_ : CommRing R) (_ : IsDomain R) (_ : IsPrincipalIdealRing R),\n      ¬ IsDiscreteValuationRing R ∧\n        ∃ (X : Scheme.{u}),\n          IsIntegral X ∧\n            ∃ (f : X ⟶ Spec (.of R)),\n              LocallyOfFiniteType f ∧\n                ringKrullDim Γ(X, ⊤) > topologicalKrullDim X",
+  "solution": {
+    "problem_id": "mo-331271",
+    "handle": "mrcoven94",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244861",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:57:07.646574+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:52:17Z"
+}
