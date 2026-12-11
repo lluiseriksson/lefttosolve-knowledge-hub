@@ -1,0 +1,37 @@
+{
+  "id": "mo-106296",
+  "title": "On the structure of commutative group schemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/106296",
+  "module": "OMAStatements.S_mo_106296",
+  "file": "statements/mo-106296.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-106296.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The structure of a commutative affine algebraic group $G$ over a field $k$ is understood (SGA 3): $G$ has a maximal subgroup of multiplicative type $M$ and the quotient $G/M$ is unipotent. \n\nI am looking for any generalization of this structure theory for commutative group schemes over an integral base scheme, $X$. I'd appreciate any general comments/references but for sake of an explicit question: \n\nBy a unipotent group scheme I mean a group scheme over $X$ that has a normal series with $\\mathbb G_a$-factors. Then the question is: let $G$ be a smooth commutative group scheme of finite type $G$ over an integral $\\mathbb C$-scheme $X$ admitting a maximal torus $T$. Does there exist a Zariski open $U \\subset X$ over which $G/T$ is unipotent in this sense?",
+  "lean": "theorem main :\n    ∀ (X : Scheme.{u}) [IsIntegral X], (X ⟶ Spec (.of (ULift.{u} ℂ))) →\n      ∀ (G T : GroupScheme X) [IsCommMonObj G.X] [Smooth G.X.hom]\n        [LocallyOfFiniteType G.X.hom] [QuasiCompact G.X.hom] (i : T ⟶ G),\n        IsMaximalTorus i →\n          ∃ U : X.Opens, U ≠ ⊥ ∧\n            ∃ (Q : GroupScheme U.toScheme) (q : (baseChange U.ι).obj G ⟶ Q),\n              IsQuotient ((baseChange U.ι).map i) q ∧ HasAdditiveSeries Q",
+  "solution": {
+    "problem_id": "mo-106296",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250169",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:42:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:49:51Z"
+}

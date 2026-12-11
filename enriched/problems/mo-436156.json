@@ -1,0 +1,37 @@
+{
+  "id": "mo-436156",
+  "title": "Sobolev embedding on sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/436156",
+  "module": "OMAStatements.S_mo_436156",
+  "file": "statements/mo-436156.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436156.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a two-dimensional sphere, $\\Delta$ be the Laplace-Beltrami operator on $S$ and $L^p(S)$, $p\\geq 1$, be the usual $L^p$ space of real-valued functions on $S$. We also set $\\|f\\|_{H^\\alpha(S)}:=\\|(1-\\Delta)^{\\alpha/2}f\\|_{L^2(S)}$,\n$\\alpha\\in\\mathbb{R}$.\n\nLet $p\\in[2,\\infty)$ and $\\alpha=1-2/p$.\nIs it true that there exists a constant $C$ such that for all $f\\in H^\\alpha(S)$ it holds\n\n$$ \\|f\\|_{L^p(S)} \\leq C \\|f\\|_{H^\\alpha(S)}? $$",
+  "lean": "theorem main :\n    ∀ (r : ℝ) (hr : 0 < r) (p : ℝ), 2 ≤ p →\n      ∃ C : ℝ, ∀ f : SphereL2 hr, memSobolev hr (1 - 2 / p) f →\n        MemLp (⇑f) (ENNReal.ofReal p) (surfaceArea hr) ∧\n        lpNorm (⇑f) (ENNReal.ofReal p) (surfaceArea hr) ≤ C * sobolevNorm hr (1 - 2 / p) f",
+  "solution": {
+    "problem_id": "mo-436156",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250199",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:42:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:49:27Z"
+}

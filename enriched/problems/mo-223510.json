@@ -1,0 +1,36 @@
+{
+  "id": "mo-223510",
+  "title": "Elliptic curves with potential good reduction over a prescribed extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/223510",
+  "module": "OMAStatements.S_mo_223510",
+  "file": "statements/mo-223510.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-223510.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Notation: Let $K/\\mathbb{Q}$ be a quadratic number field; let $p\\geq 3$ be a rational prime and let $\\mathfrak{p}$ denote a prime lying above $p$; let $K_{\\mathfrak{p}}$ denote the completion of $K$ with respect to the prime $\\mathfrak{p}$; let $R$ denote the ring of integers of $K_{\\mathfrak{p}}$.\n\nLet $E/\\mathbb{Q}$ be an elliptic curve define over $\\mathbb{Q}$, however, we want to consider $E$ as an elliptic curve over $K$. Suppose that $v_{\\mathfrak{p}}(j(E)) \\geq 0$, which is equivalent to $j(E) \\in R$. From Proposition VII.5.5 of Silverman's AEC, we know that $E$ has potential good reduction at $\\mathfrak{p}$, meaning that there exists a finite extension $K'/K$ such that $E$ has good reduction modulo all primes $\\mathfrak{p}_{K'}|\\mathfrak{p}$ over $K'$.\n\nQuestion: Can we pick $K'/K$ to be a normal extension such that $\\gcd(p,[K':K]) = 1$? \n\nAssumptions: I know that $E/\\mathbb{Q}$ does not have any $\\mathbb{Q}$-rational torsion of prime order, however, over the quadratic extension $K$, $E$ does gain a $K$-rational point of order 3,5 or 7. Also, one may assume that $K$ has class number 1, if that helps.\n\nExample: In a paper of Frey, he constructs such extensions for elliptic …",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] [NumberField K] (hK : Module.finrank ℚ K = 2)\n    (p : ℕ) (hp : p.Prime) (hp₃ : 3 ≤ p)\n    (𝔭 : HeightOneSpectrum (𝓞 K))\n    (h𝔭 : 𝔭.asIdeal.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ)))\n    (E : WeierstrassCurve ℚ) [E.IsElliptic]\n    (hj : 𝔭.valuation K (algebraMap ℚ K E.j) ≤ 1)\n    (hℚ : ∀ P : E.toAffine.Point, ¬ (addOrderOf P).Prime)\n    (hKtors :\n      letI : DecidableEq K := Classical.decEq K\n      ∃ P : (E.baseChange K).toAffine.Point,\n        addOrderOf P = 3 ∨ addOrderOf P = 5 ∨ addOrderOf P = 7),\n    ∃ L : IntermediateField K (AlgebraicClosure K),\n      ∃ hL : FiniteDimensional K L,\n        letI : NumberField L := NumberField.of_module_finite K L\n        Normal K L ∧ Nat.Coprime p (Module.finrank K L) ∧\n          ∀ 𝔮 : HeightOneSpectrum (𝓞 L),\n            𝔮.asIdeal.LiesOver 𝔭.asIdeal → GoodAt 𝔮 (E.baseChange L)",
+  "solution": {
+    "problem_id": "mo-223510",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250164",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:42:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:49:30Z"
+}

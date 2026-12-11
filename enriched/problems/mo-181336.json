@@ -1,0 +1,36 @@
+{
+  "id": "mo-181336",
+  "title": "Expanding graphs from iterated zig-zag product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/181336",
+  "module": "OMAStatements.S_mo_181336",
+  "file": "statements/mo-181336.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181336.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma \\, zz\\, G$ denote the zig-zag product of graphs $\\Gamma$ and $G$. \nReingold, Vadhan, and Wigderson proved that the second largest eigenvalue of the normalized adjacency matrix of the zig-zag product satisfies \n$$\n\\lambda(\\Gamma\\, zz\\, G)\\leq \\lambda(\\Gamma) + \\lambda(G).\n$$\nThis leads to a simple construction of expanders: given a graph $\\Gamma$ with sufficiently small $\\lambda(\\Gamma)$, the sequence \n$$\n\\Gamma_n=\\Gamma_{n-1}^2 \\, zz\\, \\Gamma\n$$\nis an expanding family, where $\\Gamma^2$ is the square of the graph. Basically, the zig-zag product reduces the degree, while the squaring reduces the second eigenvalue.\n\nQuestion: Is it possible to get expanders using just the iterated zig-zag product without squaring, i.e., is there a graph $\\Gamma$ such that $\\Gamma_n=\\Gamma_{n-1} \\, zz\\, \\Gamma$ is an expanding family?\nOr the zig-zag product necessary increases the second eigenvalue?",
+  "lean": "theorem main :\n    ∀ {n D d : ℕ}, 2 ≤ n → 2 ≤ D → 0 < d →\n      ∀ (G : RotationGraph (Fin n) (Fin D)) (H : RotationGraph (Fin D) (Fin d)),\n        secondEigenvalue (normalizedAdjacency G) < secondEigenvalue (zigZagAdjacency G H)",
+  "solution": {
+    "problem_id": "mo-181336",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250167",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:42:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:49:21Z"
+}

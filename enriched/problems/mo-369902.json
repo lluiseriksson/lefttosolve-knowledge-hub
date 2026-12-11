@@ -1,0 +1,37 @@
+{
+  "id": "mo-369902",
+  "title": "On sup over boundaries of Sobolev functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369902",
+  "module": "OMAStatements.S_mo_369902",
+  "file": "statements/mo-369902.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369902.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Gilbarg-Trudinger's section on the maximum principle for weak solutions, the sup of a boundary of a Sobolev function defined as follows:\n\nLet $\\Omega$ be a bounded domain in $\\mathbb{R}^n$. For $u, v \\in H^1(\\Omega)$, $u \\leq v$ on $\\partial \\Omega $ if $(u-v)^+ \\in H^1_0 (\\Omega)$. Define\n$$\\sup_{\\partial \\Omega} u = \\inf \\; \\{ k \\in \\mathbb{R} \\; | \\; u \\leq k \\text{ on } \\partial \\Omega \\}, \\quad u \\in H^1(\\Omega).$$\n\nHere, of course, $H^1(\\Omega) = W^{1,2}(\\Omega)$ and $H^1_0(\\Omega) = W^{1,2}_0(\\Omega)$.\n\nMy simple question is whether the following inequalities are valid.\n\nLet $u, v \\in H^1(\\Omega)$.\n\n• $\\sup_{\\partial \\Omega} (u+v) \\leq \\sup_{\\partial \\Omega} u + \\sup_{\\partial \\Omega} v.$\n\n• For $k \\in \\mathbb R$ with $\\sup_{\\partial \\Omega} u \\leq k$, $u \\leq k$ on $\\partial \\Omega$.\n\n• If $u \\leq v$ on $\\partial \\Omega$, then $\\sup_{\\partial \\Omega} u \\leq \\sup_{\\partial \\Omega} v.$\n\nI tried to prove these inequalities by the definition, but it does not seem straightforward. However, if we assume that the domain is at least Lipschitz, then we can use the trace operator. Considering this post on Math.SE, I can produce a quite straightforward proof for these inequalities …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (Ω : Opens (Ambient n)),\n      IsConnected (Ω : Set (Ambient n)) → Bornology.IsBounded (Ω : Set (Ambient n)) →\n      ∀ (u v : Ambient n → ℝ), MemH1 Ω u → MemH1 Ω v →\n        boundarySup Ω (fun x => u x + v x) ≤ boundarySup Ω u + boundarySup Ω v",
+  "solution": {
+    "problem_id": "mo-369902",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250200",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:42:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:49:24Z"
+}

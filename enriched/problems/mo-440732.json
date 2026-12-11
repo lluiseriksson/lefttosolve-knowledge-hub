@@ -1,0 +1,37 @@
+{
+  "id": "mo-440732",
+  "title": "Does \"Invariance of domain\" hold true for injective Darboux function (instead of continuous injection)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/440732",
+  "module": "OMAStatements.S_mo_440732",
+  "file": "statements/mo-440732.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440732.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f \\colon U\\subset \\mathbb{R^n}\\to\\mathbb{R}^n$ be an injective Darboux map.\nDoes this imply that $f$ is an open map?\n\nIf $f$ is continuous then the result follows from \"Invariance of domain\".\n\nMy Question: Does \"Invariance of domain\" hold true for injective Darboux function (instead of continuous injection)?",
+  "lean": "theorem main : ∀ (n : ℕ) (U : Set (EuclideanSpace ℝ (Fin n)))\n    (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)),\n    IsOpen U → Set.InjOn f U → IsDarbouxOn f U →\n      ∀ V ⊆ U, IsOpen V → IsOpen (f '' V)",
+  "solution": {
+    "problem_id": "mo-440732",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250012",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:34:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:50:08Z"
+}

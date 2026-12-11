@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2512.24483",
+  "title": "Decentralized Optimization over Time-Varying Row-Stochastic Digraphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2512.24483",
+  "module": "OMAStatements.S_arxiv_2512_24483",
+  "file": "statements/arxiv-2512.24483.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2512.24483.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Exact convergence of decentralized optimization over TVBNs has remained a long-standing open problem.\n\nDecentralized optimization over directed graphs underlies applications such asrobotic swarms, sensor networks, and distributed learning. In many such systems, the network is a Time-Varying Broadcast Network (TVBN), in which out-degrees are unknown and only row-stochastic mixing matrices can beconstructed. Exact convergence of decentralized optimization over TVBNs has remained a long-standing open problem. Row-stochastic mixing converges to aweighted average given by the limit vector of the matrix product; since this vector depends on unpredictable future graph realizations, bias-correction techniques that estimate it are infeasible. We develop the first decentralized optimization algorithm that converges exactly using only time-varying row-stochastic matrices. Its core is PULM (Pull-with-Memory), a gossip protocol based on a different principle: a limit vector that is not yet determined can be controlled rather than estimated. PULM interleaves row-stochastic gossip with a communication-free adjustment in which each of the $n$ nodes anchors the weight of its initial vector at $1/n$, achieving exponentially fast average consensus for every admissible graph sequence. Building on PULM, PULM-DGD finds a solution with squared …",
+  "lean": "theorem main : ∀ (n : ℕ) (ℓ : Fin n) (A : ℕ → Matrix (Fin n) (Fin n) ℝ),\n    (∀ s : ℕ, (∀ r < s, ∀ i j, 0 ≤ A r i j) →\n      ∀ i j, 0 ≤ lprod (fun r => del ℓ (A r)) s i j ∧\n        lprod (fun r => del ℓ (A r)) s i j ≤ del ℓ (lprod A s) i j) ∧\n    (∀ (B : ℕ) (η : ℝ), (∀ r < B, ∀ i j, 0 ≤ A r i j) → (∀ r < B, ∀ i, ∑ j, A r i j = 1) →\n      (∀ i j, η ≤ lprod A B i j) →\n      ∀ i, ∑ j, |lprod (fun r => del ℓ (A r)) B i j| ≤ 1 - η)",
+  "solution": {
+    "problem_id": "arxiv-2512.24483",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250182",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-11T05:42:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:49:48Z"
+}

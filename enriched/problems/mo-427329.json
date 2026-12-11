@@ -1,0 +1,36 @@
+{
+  "id": "mo-427329",
+  "title": "A regularity type question in integral geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/427329",
+  "module": "OMAStatements.S_mo_427329",
+  "file": "statements/mo-427329.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427329.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The affine projective space $AP^1$ is the 3 dimensional analytic manifold consists of all lines passing through arbitrary points of the plane.\nFor an smoith function $f:\\mathbb{R}^2\\to \\mathbb{R}$ which is integrable along each line in $AP^1$ we have an obvious map $I_f:AP^1\\to \\mathbb{R}$ via integration along each line.\n\nAssume that $I_f$ is real analytic. Does this implies that $f$ is real analytic too?",
+  "lean": "theorem main : ∀ (f : ℝ × ℝ → ℝ),\n    ContDiff ℝ ⊤ f →\n    (∀ m b, Integrable (fun t => f (graphOverX m b t))) →\n    (∀ m b, Integrable (fun t => f (graphOverY m b t))) →\n    (∀ p, AnalyticAt ℝ (integralOverX f) p) →\n    (∀ p, AnalyticAt ℝ (integralOverY f) p) →\n    ∀ p, AnalyticAt ℝ f p",
+  "solution": {
+    "problem_id": "mo-427329",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250025",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:34:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:49:45Z"
+}

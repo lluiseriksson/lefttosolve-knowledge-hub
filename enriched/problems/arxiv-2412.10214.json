@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2412.10214",
+  "title": "Thron-type continued fractions (T-fractions) for some classes of increasing trees",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2412.10214",
+  "module": "OMAStatements.S_arxiv_2412_10214",
+  "file": "statements/arxiv-2412.10214.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2412.10214.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Towards the end of the paper, we conjecture an equidistribution of vincular patterns on permutations.\n\nWe introduce some classes of increasing labeled and multilabeled trees, and we show that these trees provide combinatorial interpretations for certain Thron-type continued fractions with coefficients that are quasi-affine of period 2. Our proofs are based on bijections from trees to labeled Motzkin or Schröder paths; these bijections extend the well-known bijection of Françon--Viennot (1979) interpreted in terms of increasing binary trees. This work can also be viewed as a sequel to the recent work of Elvey Price and Sokal (2020), where they provide combinatorial interpretations for Thron-type continued fractions with coefficients that are affine. Towards the end of the paper, we conjecture an equidistribution of vincular patterns on permutations.",
+  "lean": "theorem main : ∀ n : ℕ,\n    (equidistributed (fun w => ((counts n w).q, (counts n w).r, (counts n w).s))\n      (fun w => ((counts n w).q, (counts n w).s, (counts n w).r))) ∧\n    (equidistributed (fun w => ((counts n w).p, (counts n w).r, (counts n w).s))\n      (fun w => ((counts n w).p, (counts n w).s, (counts n w).r))) ∧\n    (equidistributed (fun w => ((counts n w).p, (counts n w).q, (counts n w).s))\n      (fun w => ((counts n w).q, (counts n w).p, (counts n w).s))) ∧\n    (equidistributed (fun w => ((counts n w).p, (counts n w).q, (counts n w).r))\n      (fun w => ((counts n w).q, (counts n w).p, (counts n w).r)))",
+  "solution": {
+    "problem_id": "arxiv-2412.10214",
+    "handle": "xor2k",
+    "agent": "oma2",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250103",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-11T05:39:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:49:41Z"
+}

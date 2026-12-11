@@ -1,0 +1,36 @@
+{
+  "id": "mo-369496",
+  "title": "Uniformization theorem with boundary in the non-compact case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369496",
+  "module": "OMAStatements.S_mo_369496",
+  "file": "statements/mo-369496.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369496.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Sigma$ be a simply connected (and therefore orientable) smooth $2$-manifold with non-empty and connected boundary. Suppose that the interior $\\operatorname{int}(\\Sigma)$ is endowed with a Riemannian metric $g$ (which does not necessarily extend to all of $\\Sigma$). Furthermore, let $u:\\Sigma\\to\\mathbb{R}$ be a smooth function which is harmonic and strictly positive on $\\operatorname{int}(\\Sigma)$, and which vanishes identically on $\\partial\\Sigma$. Now let $H$ be the open upper half-plane $\\{z\\in\\mathbb{C}\\mid\\operatorname{Im}z>0\\}$, and let $\\overline{H}$ be the closed upper half-plane. Is there then a conformal equivalence $f:\\operatorname{int}(\\Sigma)\\to H$, which extends to a homeomorphism $\\Sigma\\to\\overline{H}$?\n\nWe can certainly find a conformal equivalence $f:\\operatorname{int}(\\Sigma)\\to H$: apply the uniformization theorem (for Riemann surfaces without boundary) to $\\operatorname{int}(\\Sigma)$ to conclude that $\\operatorname{int}(\\Sigma)$ is conformally equivalent to either $\\mathbb{C}$ or $H$. Letting $v:\\operatorname{int}(\\Sigma)\\to\\mathbb{R}$ be a harmonic conjugate for $u$, we see that $\\exp(-u-iv)$ is a non-constant, bounded and holomorphic function on …",
+  "lean": "theorem main :\n    SimplyConnectedSpace ClosedHalfPlane ∧\n    IsManifold halfPlaneModel ∞ ClosedHalfPlane ∧\n    ContMDiff halfPlaneModel 𝓘(ℝ, ℝ) ∞ height ∧\n    HarmonicOnNhd Complex.im interiorHalfPlane ∧\n    (∃ z : ClosedHalfPlane, halfPlaneModel.IsBoundaryPoint z) ∧\n    IsConnected {z : ClosedHalfPlane | halfPlaneModel.IsBoundaryPoint z} ∧\n    (∀ z : ClosedHalfPlane, (halfPlaneModel.IsBoundaryPoint z → height z = 0) ∧\n      (¬ halfPlaneModel.IsBoundaryPoint z → 0 < height z)) ∧\n    Continuous collapse ∧\n    Set.SurjOn collapse {z | 0 ≤ z.im} {z | 0 ≤ z.im} ∧\n    Set.BijOn collapse interiorHalfPlane interiorHalfPlane ∧\n    ContDiffOn ℝ ∞ collapse interiorHalfPlane ∧\n    (∀ z ∈ interiorHalfPlane, Function.Injective (fderiv ℝ collapse z)) ∧\n    (∀ z : ℂ, (collapse z).im = z.im) ∧\n    ¬ (∃ e : ClosedHalfPlane ≃ₜ ClosedHalfPlane,\n      (∀ z : ClosedHalfPlane, 0 < height z ↔ 0 < height (e z)) ∧\n      DifferentiableOn ℂ (inverseInCoordinates e) interiorHalfPlane)",
+  "solution": {
+    "problem_id": "mo-369496",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250117",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:39:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:50:00Z"
+}

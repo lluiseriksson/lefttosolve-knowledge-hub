@@ -1,0 +1,37 @@
+{
+  "id": "mo-280371",
+  "title": "Formal criterion of smoothness for analytic spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/280371",
+  "module": "OMAStatements.S_mo_280371",
+  "file": "statements/mo-280371.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280371.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does there exist a formal criterion of smoothness in the holomorphic category? \n\nI'm looking for an analogue in the category of complex analytic spaces of the following theorem in the category of schemes over $\\mathbb{C}$: a morphism of finite type schemes $f:X\\to Y$ is smooth (i.e., flat with non-singular fibres) if and only if for every square zero extension of affine schemes (or Artin local rings) $S\\to S'$, the map $X(S')\\to X(S)\\times_{Y(S)}Y(S')$ is surjective. \n\nThanks for your help!",
+  "lean": "theorem main :\n    ∀ (A B : Type u) [CommRing A] [CommRing B] [Algebra ℂ A] [Algebra ℂ B]\n      [IsLocalRing A] [IsLocalRing B],\n      IsAnalyticLocalAlgebra A → IsAnalyticLocalAlgebra B →\n      ∀ (f : A →ₐ[ℂ] B) [IsLocalHom f.toRingHom], SmoothAtGerm f ↔ HasArtinLifts f",
+  "solution": {
+    "problem_id": "mo-280371",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250097",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:39:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:50:05Z"
+}

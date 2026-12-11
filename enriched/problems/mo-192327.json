@@ -1,0 +1,36 @@
+{
+  "id": "mo-192327",
+  "title": "Finiteness of the set of $\\mathbb{Q}_p$-rational periodic points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/192327",
+  "module": "OMAStatements.S_mo_192327",
+  "file": "statements/mo-192327.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-192327.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The statement I am concerned with is this:\n\nLet $\\varphi : \\mathbb{P}^r_{\\mathbb{Z}_p} \\to \\mathbb{P}^r_{\\mathbb{Z}_p}$ be a morphism of degree higher than one. Then the set of $\\mathbb{Q}_p$-rational periodic points for $\\varphi$ is finite.\n\nThe assumption that $\\varphi$ is a morphism over $\\mathbb{Z}_p$ (and not just over $\\mathbb{Q}_p$) means that we deal with an iteration having a good reduction. An example showing the necessity of such an assumption is $r=1$ and $\\varphi_{\\mathbb{Q}_p}(z) = (z^p-z)/p$: all the periodic points in this example lie in $\\mathbb{Z}_p \\cup \\{\\infty\\}$. (Of course, the example has no model over $\\mathbb{Z}_p$.)\n\nI am aware of the following results in the literature:\n\n• When $r = 1$ the statement follows from a more precise result (Theorem 50) in Zieve's thesis Cycles of polynomial mappings (1996), which is also mentioned as Theorem 2.28 in Silverman's book The Arithmetic of Dynamical Systems.\n\n• When $\\varphi$ is a polynomial in $r$ variables with coefficients from $\\mathbb{Z}_p$, the statement holds provided one only considers points in $\\mathbb{Z}_p^r$ (even if $\\varphi$ is not a morphism of the projective space). This appears in a paper by T. …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (r d : ℕ), 1 < d →\n      ∀ φ : ProjectiveEndomorphism p r d,\n        (Function.periodicPts φ.onRationalPoints).Finite",
+  "solution": {
+    "problem_id": "mo-192327",
+    "handle": "LeGenAI",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250165",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:42:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:49:53Z"
+}

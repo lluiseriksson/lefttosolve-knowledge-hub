@@ -1,0 +1,37 @@
+{
+  "id": "mo-10031",
+  "title": "Collapsing the medial axis of a polytope",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/10031",
+  "module": "OMAStatements.S_mo_10031",
+  "file": "statements/mo-10031.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-10031.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let X be a convex polyhedron in hyperbolic 3-space.\n\nLet M be the medial axis of X.\n\nQuestion: Is M collapsible?\n\nIt is easy to see that M is contractable.\nIn the case of Euclidian 3-space, instead of hyperbolic 3-space, I think I have an elementary proof for the analogues statement.\nIn hyperbolic space, I guess that the statement still holds, but I do not have a proof. \n\nI would appreciate comments and references for the above question.\n\nDefinitions for the above question\n\nThe MEDIAL AIXS of X : consider a maximal round ball inscribed in X (maximal with respect to set inclusion), which at least has two points of tangency (on $\\partial X$). Take the union of the centers of all such maximal balls inscribed in X. Then, this union is called the medial axis of X, and it is a polygonal complex, to be precise, after adding the 1-skeleton of the boundary of X.\n\nM is COLLAPSIBLE: There is a strong deformation retract of M to a point that is a composition of certain simplicial homotopies, each of which reduces a single cell.",
+  "lean": "theorem main :\n    ∀ V : Finset Point, (↑V : Set Point) ⊆ kleinSpace →\n    (interior (convexHull ℝ (↑V : Set Point))).Nonempty →\n    Collapsible (barycentricSimplices (medialCells (convexHull ℝ (↑V : Set Point))))",
+  "solution": {
+    "problem_id": "mo-10031",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250134",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:39:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:50:21Z"
+}

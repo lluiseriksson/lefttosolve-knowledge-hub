@@ -1,0 +1,37 @@
+{
+  "id": "mo-374075",
+  "title": "Solution without using any k-theory tools",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/374075",
+  "module": "OMAStatements.S_mo_374075",
+  "file": "statements/mo-374075.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374075.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be the UHF-algebra of type $2^{\\infty}$. Suppose that $p$ and $q$ are two projections in $A$ and $\\tau(p) = \\tau(q)$, where $\\tau$ is the unique normalized trace. Then there is a partail isometry $v\\in A$ such that $vv^{*} = p$ and $v^{*}v = q$.\n\nI know that with tools of K-theory is can be easily proved. Since $p \\sim q$ (as Murray-von Neumann equivalence) and $Tr(p) = Tr(q)$ are equivalent for $p, q \\in Proj(\\mathbb{M}_n(\\mathbb{C}))$. So we can calculate its k-theory and so on.\n\nBut my question is: Are there any solutions or ideas for proving this not using k-thoery?",
+  "lean": "theorem main :\n    ∀ {A : Type*} [CStarAlgebra A], IsUHFTypeTwoInfinity A →\n    ∀ (τ : A →L[ℂ] ℂ), IsNormalizedTrace τ →\n      (∀ σ : A →L[ℂ] ℂ, IsNormalizedTrace σ → σ = τ) →\n    ∀ p q : A, IsStarProjection p → IsStarProjection q → τ p = τ q →\n      ∃ v : A, v * star v * v = v ∧ v * star v = p ∧ star v * v = q",
+  "solution": {
+    "problem_id": "mo-374075",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250114",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:39:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:50:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-449605",
+  "title": "Is that a local module the same as an $E_2$ module?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449605",
+  "module": "OMAStatements.S_mo_449605",
+  "file": "statements/mo-449605.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449605.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an $E_2$ algebra in a braided monoidal category $C$, i.e. a commutative monoid in $C$. Denote the braiding by $c_{x,y}$ for objects $x,y\\in C$. We define a local module over $A$ as follows:\n\nA left $A$-module $(M,\\rho)$ is called local if $\\rho\\circ c_{M,A}\\circ c_{A,M}=\\rho$.\n\nQuestion: Is this an $E_2$-module over the $E_2$-algebra $A$?\n\nWhat I know is the basic definition of an $E_n$-algebra by operad. And I have a geometric intuition of an $E_2$-module. But I never see a rigorous proof of the above question (if it is true). I hope someone can provide a rigorous argument from the language of operads to the language of ordinary module theory.\n\nMoreover, for an $E_1$-algebra $A'$ in a braided monoidal category $C$, we can always define a local module for $A'$ since we have braiding. Even though there is no canonical braiding and monoidal structure on the category $C_{A'}^{loc}$ of local modules over $A$. So, if local modules are $E_2$ modules in some sense, is it reasonable to say an $E_2$-module over an $E_1$-algebra?",
+  "lean": "theorem main :\n    ∀ (A : C) [MonObj A] [IsCommMonObj A] (M : C) [ModObj A M],\n      (β_ A M).hom ≫ (β_ M A).hom ≫ ModObj.smul (M := A) (X := M) =\n        ModObj.smul (M := A) (X := M) ↔\n      Nonempty (E2ModuleStructure A M (ModObj.smul (M := A) (X := M)))",
+  "solution": {
+    "problem_id": "mo-449605",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250053",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:34:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:50:11Z"
+}

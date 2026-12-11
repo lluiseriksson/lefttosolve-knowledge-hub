@@ -1,0 +1,37 @@
+{
+  "id": "mo-330274",
+  "title": "Formally smooth algebra of a field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/330274",
+  "module": "OMAStatements.S_mo_330274",
+  "file": "statements/mo-330274.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330274.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field of characteristic zero and $R$ a local $k$-algebra. By Stacks \\tag 00TX, if we assume that $R$ is of finite type, then the $R$ is smooth over $k$ if and only if $\\Omega_{R/k}$ is free. I'm wondering if the analogous statement is true for formal smoothness, i.e is the formal smoothness of $R$ over $k$ equivalent to the freeness of $\\Omega_{R/k}$?\n\nMy solution would be to use Stacks project 031I. We choose a polynomial ring P and a surjection $P\\rightarrow R$ and denote by $J$ the kernel of $P\\rightarrow R$. Then we have to show that the sequence \n$ (*) \\ J/J^2 \\rightarrow \\Omega_{P/k}\\otimes_P R \\rightarrow \\Omega_{R/k} \\rightarrow 0$\nis left exact and splits. If we can show that it is left exact, then by the projectivity of $\\Omega_{R/k}$, we are done. By Stacks 00S2, we know that \n$ 0 \\rightarrow H_1(L_{R/k}) \\rightarrow J/J^2 \\rightarrow \\Omega_{P/k}\\otimes_P R$. In http://www1.mat.uniroma1.it/people/manetti/dispense/defosing.pdf, it is writen (page 20, Def 9.2), that if $R$ is dg-algebra, and $M$ an $R$-dg-module ( and $k$ of characteristic zero!), then \n$H_i(L_{R/k}\\otimes_R M)=\\text{Tor}_i^R(L_{R/k},M)$.\nIf we assume that $R$ is a dg-algebra, then for $i=1$ …",
+  "lean": "theorem main :\n    ∀ (k : Type*) [Field k] [CharZero k]\n      (R : Type*) [CommRing R] [IsLocalRing R] [Algebra k R],\n      Algebra.FormallySmooth k R ↔ Module.Free R (KaehlerDifferential k R)",
+  "solution": {
+    "problem_id": "mo-330274",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250106",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:39:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:49:56Z"
+}
