@@ -1,0 +1,36 @@
+{
+  "id": "mo-219810",
+  "title": "Is there an elementary proof of the polar factorization theorem for vector-valued function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/219810",
+  "module": "OMAStatements.S_mo_219810",
+  "file": "statements/mo-219810.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219810.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have recently learned the polar factorization theorem for vector-valued functions due to Brenier. Namely, given a probability space $(X,\\mu)$ and a bounded domain $\\Omega\\subset \\mathbb{R}^n$ with the normalized Lebesgue measure (i.e. $\\mathcal{L}^n(\\Omega)=1$). Then there is a \"polar factorization'' for a function $u\\colon X\\to \\mathbb{R}^n$ such that $u(x)=\\nabla \\phi(s(x))$ (with very less regularity), where $s\\colon X\\to \\Omega$ is measure-preserving, and $\\phi\\colon \\Omega\\to \\mathbb{R}$ is convex. \n\nBrenier, Yann, Polar factorization and monotone rearrangement of vector-valued functions, Comm. Pure Appl. Math. 44 (1991), no. 4, 375-417. \n\nThe proof I know uses the theory of optimal transportation, for instance can be found in\n\nAn elementary proof of the polar factorization of vector-valued functions. (English summary) Arch. Rational Mech. Anal. 128 (1994), no. 4, 381-399. \n\nSince I am not very familiar with this field, I wonder whether there is some other known proof for this result. In particular, I am also interested in possible extensions of this result, say if we add more restrictions on $u$, can we conclude in the decomposition we have better regularity for $\\phi$, …",
+  "lean": "theorem main : ∀ (X : Type) [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]\n    (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    [MeasurableSpace E] [BorelSpace E] [CompleteSpace E]\n    (Ω : Set E), IsOpen Ω → IsConnected Ω → Bornology.IsBounded Ω → Convex ℝ Ω →\n    volume Ω = 1 → ∀ u : X → E, Integrable u μ →\n    ∃ (s : X → E) (φ : E → ℝ), (∀ x, s x ∈ Ω) ∧\n      MeasurePreserving s μ (volume.restrict Ω) ∧ ConvexOn ℝ Ω φ ∧\n      ∀ᵐ x ∂μ, HasGradientAt φ (u x) (s x)",
+  "solution": {
+    "problem_id": "mo-219810",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "deepseek/deepseek-v4.1-flash",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247443",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T23:15:41.546184+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:04:32Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-138698",
+  "title": "strong order property in continuous logic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/138698",
+  "module": "OMAStatements.S_mo_138698",
+  "file": "statements/mo-138698.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-138698.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering what is the accepted version of the strong order property in continuous logic.\n\nThe definition for classical logic is as follows:\n$T$ has SOP$_n$ (for $n\\geq 3$) if there is a formula $\\varphi(x,y)$ (where $x$ and $y$ are tuples of the same length) and a sequence $(a_i)_{i<\\omega}$ (in some large model of $T$) such that\n\n• $\\varphi(a_i,a_j)$ holds for all $i<j$;\n\n• $\\neg\\exists x_1\\ldots x_n(\\varphi(x_1,x_2)\\wedge\\ldots\\wedge\\varphi(x_{n-1},x_n)\\wedge\\varphi(x_n,x_1))$.\n\nThe most direct guess for continuous logic would be to just replace \"$\\varphi(x,y)$ holds\" with \"$\\varphi(x,y)=0$\".\n\n$T$ has SOP$_n$ (for $n\\geq 3$) if there is a formula $\\varphi(x,y)$ (where $x$ and $y$ are tuples of the same length) and a sequence $(a_i)_{i<\\omega}$ (in some large model of $T$) such that\n\n• $\\varphi(a_i,a_j)=0$ for all $i<j$;\n\n• $\\inf_{x_1,\\ldots,x_n}\\max\\{\\varphi(x_1,x_2),\\ldots,\\varphi(x_{n-1},x_n),\\varphi(x_n,x_1)\\}>0$.\n\nI am concerned that is translation is too direct and not \"approximate\" enough. Although it does admit the same characterization as in classical logic of being able to make directed cycles out of the 2-type of an indiscernible sequence:\n\nThe following are …",
+  "lean": "theorem main :\n    ∀ {A : Type u} [Nonempty A] {F : ℕ → Type v}\n      (val : ∀ {m}, F m → (Fin m → A) → Set.Icc (0 : ℝ) 1),\n    Saturated val →\n    ∀ (n : ℕ) (hn : 3 ≤ n) (φ : A → A → Set.Icc (0 : ℝ) 1)\n      (edge : Fin n → F n),\n    (∀ i x, val (edge i) x = φ (x i) (x (finRotate n i))) →\n    ((∃ a : ℕ → A, (∀ i j, i < j → (φ (a i) (a j) : ℝ) = 0) ∧\n        ¬ ∃ x : Fin n → A, ∀ i, (φ (x i) (x (finRotate n i)) : ℝ) = 0) ↔\n     (∃ a : ℕ → A, (∀ i j, i < j → (φ (a i) (a j) : ℝ) = 0) ∧\n        0 < sInf (Set.range (cycleMax (show 0 < n by omega) φ))))",
+  "solution": {
+    "problem_id": "mo-138698",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247449",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T23:15:39.865995+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:04:35Z"
+}

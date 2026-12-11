@@ -1,0 +1,36 @@
+{
+  "id": "mo-219179",
+  "title": "If $M$ is a globally symmetric space, do we need it to be compact to prove that all the critical submanifolds in $\\Lambda M$ are nondegenerate?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/219179",
+  "module": "OMAStatements.S_mo_219179",
+  "file": "statements/mo-219179.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219179.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In \"The free loop space of globally symmetric spaces\" by Ziller, he proves the following theorem:\n\n Theorem 2. For a globally symmetric space the critical submanifolds in $\\Lambda M$ are all nondegenerate. \n\nHere, $\\Lambda M$ denotes the free loop space. He heavily implies that compactness of $M$ is not needed on his remark:\n\n Remarks. 1) Theorem 2 has been proved by Bott for the loop space with fixed end points $\\Omega (M,p,q)$ of a compact manifold $M$. (...) This fact also follows from our proof but Bott takes a slightly different argument which uses compactness of $M$.\n\nThe fact is: for Theorem $2$, he (apparently) uses the fact that all critical submanifolds are of type $I_0(M).c%$, where $c$ is a closed geodesic. This (again, apparently) follows from the observations on section $1.3.$ But in this section, he mentions clearly that : \"We will assume $M$ is compact\".\n\nSince the arguments used to prove are based on Lie Algebra/Lie Groups theory, which I don't have much acquaintance with, I can't say for sure that he does not use compactness of $M$ to arrive at the fact needed. Hence, my question is:\n\nIsn't compactness necessary for the proof of Theorem $2$?",
+  "lean": "theorem main :\n    ∀ [FiniteDimensional ℝ E] [T2Space M] [SecondCountableTopology M]\n      [ConnectedSpace M] [IsManifold (Model E) ∞ M] (g : Metric (E := E) (M := M))\n      (s : M → M → M), IsGlobalSymmetry g s →\n      ∀ (c : ℝ → M), IsGeodesic (E := E) s c → Function.Periodic c 1 →\n      ∀ (Y : ℝ → TangentBundle (Model E) M), IsJacobiField s c Y →\n        Function.Periodic Y 1 → IsTangentToIsometryOrbit g c Y",
+  "solution": {
+    "problem_id": "mo-219179",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252968",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:49:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:04:04Z"
+}

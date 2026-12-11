@@ -1,0 +1,37 @@
+{
+  "id": "mo-443702",
+  "title": "Minimum induced subtree cover number of a graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/443702",
+  "module": "OMAStatements.S_mo_443702",
+  "file": "statements/mo-443702.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443702.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For an arbitrary simple finite graph $G$, without multiple edges between any two nodes and without any loop, the minimum induced subtree cover number, which is denoted by $stc(G)$, is defined to be the minimum number of induced sub-trees of $G$ without any edge intersection that cover the whole graph $G$;e.g, contains all edges of $G$. Let $E(G)$ denotes the number of edges of the graph $G$. It is easy to see that $$1\\leq stc(G)\\leq |E(G)|.$$\n\nMy question is:\nFor a random graph $G(p)$ with $n$ vertices and the probability of $p$ for existence an edge between two arbitrary nodes, what is the $stc(G(p))$ approximately?\n\nSome minor observation based on the paper:\nhttps://arxiv.org/pdf/2506.02801\n\n• The maximum induced subtree in $(,)$ has size $O(logn)$ with high probability.\n\n• Thus, to cover all edges ($≈n^2p/2$), we need about $≈n^2p/logn$ such trees.",
+  "lean": "theorem main : ∀ (p : Set.Icc (0 : ℝ) 1), 0 < p.val → p.val < 1 →\n    ∃ c C : ℝ, 0 < c ∧ c ≤ C ∧\n      Tendsto (fun n : ℕ => (SimpleGraph.binomialRandom (Fin n) p)\n        {G | c * (p.val * (n : ℝ)^2 / Real.log n) ≤ (stc G : ℝ) ∧\n          (stc G : ℝ) ≤ C * (p.val * (n : ℝ)^2 / Real.log n)})\n        atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-443702",
+    "handle": "jh005479-sudo",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182132#proofs/mo-443702.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:53:54.657331+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:03:52Z"
+}

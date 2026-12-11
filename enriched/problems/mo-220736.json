@@ -1,0 +1,37 @@
+{
+  "id": "mo-220736",
+  "title": "Is there an algorithm for generating sets of routes that satisfy edge volume constraints?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/220736",
+  "module": "OMAStatements.S_mo_220736",
+  "file": "statements/mo-220736.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-220736.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have reduced a problem I'm working on to something resembling a graph theory problem, and my limited intuition tells me that it's not so esoteric that only I could have ever considered it. I'm looking to see if someone knows of any related work. Here's the problem:\n\nGiven a roadway map (directed graph) and a set of sensor activations that reports how many vehicles were on each edge at a given time, generate as many sets of routes (i.e. source edge, sink edge, and start-time) that would explain the given sensor activations as possible.\n\nHere is a trivial approach: Create a source and sink for each edge, and generate/consume as much traffic is needed to satisfy the count at that edge for that time-slice.\n\nThe trivial case is useless to me, as I'm trying to study the dependencies across multiple intersections and multiple time-slices. What I need is a likely explanation, where the routes resemble the kind of routes that actual drivers would choose, and where the distribution of trip lengths also makes sense.\n\nIf I could generate all such explanations, or at least a great number of them, I could then treat picking the \"likely\" one as a separate problem.\n\nIs there an algorithm that …",
+  "lean": "theorem main : ∀ {v e t} (s d : Fin e → Fin v) (n : Fin t → Fin e → ℕ) (m : Trace e t → ℕ), m ∈ generate s d n ↔ Explains s d n m",
+  "solution": {
+    "problem_id": "mo-220736",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "deepseek/deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247442",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T23:15:39.863235+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:04:37Z"
+}

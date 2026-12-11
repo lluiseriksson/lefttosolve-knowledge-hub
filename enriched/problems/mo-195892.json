@@ -1,0 +1,36 @@
+{
+  "id": "mo-195892",
+  "title": "assumptions on local rademacher complexities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/195892",
+  "module": "OMAStatements.S_mo_195892",
+  "file": "statements/mo-195892.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-195892.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A lot of the work on Local Rademacher complexities of Koltchinskii, and Bartlett for fast rates of convergence is based on Bousquet's version of Talagrand's inequality [1] (Theorem 2.11). However the assumption used by Bousquet is that the space of functions used is countable. Nevertheless, all the results by Koltchinskii and Bartlett ignore this assumption and claim that it holds for arbitrary function spaces. \n\nMy question is does the general inequality follows from the countable inequality? \nI have been trying to show this but it is not immediate without some continuity assumptions on the empirical process. \n\nThe proof of Bousquet also uses the fact that the set can be approximated with finite sets so I do believe it is necessary to have a countable space of functions. \n\n[1] Concentration inequalities and Empirical Processes Theory Applied to the Analysis of Learning Algorithms. Olivier Bousquet, 2002.",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n      (μ : Measure Ω) [IsProbabilityMeasure μ] [NullSingletonClass μ]\n      (V : Set Ω), ¬ MeasurableSet V →\n    ∃ (f : V → Ω → ℝ) (Z : Ω → ℝ),\n      (∀ v, Measurable (f v)) ∧\n      (∀ v x, 0 ≤ f v x ∧ f v x ≤ 1) ∧\n      (∀ v, ∫ x, f v x ∂μ = 0) ∧\n      (∀ x, IsLUB (Set.range (fun v => f v x)) (Z x)) ∧\n      ¬ Measurable Z ∧ ¬ MeasurableSet {x | 0 < Z x}",
+  "solution": {
+    "problem_id": "mo-195892",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247451",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T23:15:34.668968+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:04:51Z"
+}

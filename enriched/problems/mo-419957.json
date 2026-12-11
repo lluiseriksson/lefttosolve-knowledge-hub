@@ -1,0 +1,36 @@
+{
+  "id": "mo-419957",
+  "title": "Does the theorem in Sobolev spaces hold on the subset?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/419957",
+  "module": "OMAStatements.S_mo_419957",
+  "file": "statements/mo-419957.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419957.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here are some notations:\n\n• $W^{1,2}(\\mathbb{R}^N)=H^1(\\mathbb{R}^N)=\\{ u\\in L^2(\\mathbb{R}^N) \\,|\\,\\nabla u\\in L^2(\\mathbb{R}^N) \\}$\n\n• $D^{1,2}(\\mathbb{R}^N)=\\{ u\\in L^6(\\mathbb{R}^N) \\,|\\, \\nabla u\\in L^2(\\mathbb{R}^N) \\}$\n\n• $D_r(\\mathbb{R}^N)=\\{ u\\in H^1(\\mathbb{R}^N) \\,|\\, u(x)=f(|x|) \\}$\n\n• $H_r(\\mathbb{R}^N)=\\{ u\\in H^1(\\mathbb{R}^N) \\,|\\, u(x)=f(|x|) \\}$\n\nTheorem 3.1.5 $\\;\\;$ For every $u\\in D^{1,2}(\\mathbb{R}^N)$, $u\\geq 0$, there exists $u^*\\in D_r$, $u^*\\geq 0$.\n$$\n\\begin{split}\n\\int\\limits_{\\Bbb R^N}|\\nabla u^*|^2dx & \\leq \\int\\limits_{\\Bbb R^N}|\\nabla u|^2dx \\quad &\\text{ and}\\\\\n\\int\\limits_{\\Bbb R^N}|u^*|^pdx &= \\int\\limits_{\\Bbb R^N}|u|^pdx & \\text{ for all } p>1\n\\end{split}\n$$\nThese properties imply of course that if $u\\in H^1(\\mathbb{R}^N)$ then $u^*\\in H_r$.\n\nCan we change the integral interval of the Theorem 3.1.5 from the whole set to a subset $\\Omega$?\n$$\n\\|f\\|_{L^q(\\mathbb{R}^n)} = \\|f\\|_{L^q(\\Omega)}\\text{ and }\\|f\\|_{W^{1,p}\\,(\\Omega)} = \\|f\\|_{W^{1,p}\\,(\\mathbb{R}^n)}$$ in the spaces $L_p$ and $W^{1,p}$.\n\nI know these two norms are the same on the whole set and the subset. Then whether the equation about the integral in Theorem 3.1.5 still holds on the …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ Ω : Set (E n), MeasurableSet Ω →\n      ∀ (u : E n → ℝ) (G : E n → E n →L[ℝ] ℝ),\n        MemLp u 6 volume → MemLp G 2 volume → HasWeakDerivative u G →\n        (∀ᵐ x ∂volume, 0 ≤ u x) →\n        ∃ (v : E n → ℝ) (H : E n → E n →L[ℝ] ℝ),\n          MemLp v 2 volume ∧ MemLp H 2 volume ∧ HasWeakDerivative v H ∧\n          (∀ᵐ x ∂volume, 0 ≤ v x) ∧\n          (∃ f : ℝ → ℝ, v =ᵐ[volume] fun x => f ‖x‖) ∧\n          energy Ω H ≤ energy Ω G ∧ ∀ p : ℝ, 1 < p → moment Ω v p = moment Ω u p",
+  "solution": {
+    "problem_id": "mo-419957",
+    "handle": "KamiueYuika",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180542#proofs/mo-419957.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:45:46.723234+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:03:56Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-502111",
+  "title": "Faithful localization functors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/502111",
+  "module": "OMAStatements.S_mo_502111",
+  "file": "statements/mo-502111.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-502111.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A reflective localization is a functor $F: C\\rightarrow D$ that has a fully faithful right adjoint $G$; this is equivalent to the counit $\\epsilon: FG \\rightarrow Id_D$ of $F-G$ being an isomorphism.\nI am wondering if there are any reflective localizations that are themselves faithful, but possibly not fully faithful. By the discussion here Properties of functors and their adjoints, this is equivalent to the unit $\\eta: Id_C \\rightarrow GF$ being a point-wise monomorphism; in the $\\infty$-categorical setting, this means that for any objects $c, c'$ of $C$, $Hom_C(c,c') \\rightarrow Hom_C(c, GF(c'))$ is an inclusion of components of spaces.\n\nQuestion 1: are there any examples of adjunctions $F,G$ (that are not adjoint equivalences) so that the unit is faithful and the counit is fully faithful?\n\nIf such examples exist, then ideally one would want a criterion to guarantee such a condition. For example, if $w$ is a set of morphisms in a presentable category $C$, then the localization $C\\rightarrow C[w^{-1}]$ is reflective.\n\nQuestion 2: Given a presentable category $C$ and a set of morphisms $w$ in $C$, is there a criterion on $w$ so that $C\\rightarrow C[w^{-1}]$ is faithful, i.e. has …",
+  "lean": "theorem main :\n    (∀ {C D : Type*} [Category C] [Category D] {L : C ⥤ D} {R : D ⥤ C}\n      (_ : L ⊣ R) [R.Full] [R.Faithful],\n      L.Faithful ↔ ∀ X : C, ∃ (Y : D) (f : X ⟶ R.obj Y), Mono f) ∧\n    (∃ R : Type ⥤ TopCat.{0}, Nonempty ((forget TopCat.{0}) ⊣ R) ∧\n      (forget TopCat.{0}).Faithful ∧ R.Full ∧ R.Faithful ∧ ¬ (forget TopCat.{0}).Full)",
+  "solution": {
+    "problem_id": "mo-502111",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247425",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T23:15:37.105983+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:04:43Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-307035",
+  "title": "Unique factorisation of prime geodesics?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/307035",
+  "module": "OMAStatements.S_mo_307035",
+  "file": "statements/mo-307035.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307035.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In T. Sunada's 1985 paper ``Riemannian coverings and isospectral manifolds'', it is noted that for a compact Riemannian manifold $M$, prime (closed and non self-intersecting) geodesics behave like primes in a number field. \n\nThat is, given a finite normal (i.e. ``Galois'') cover $M\\to N$ of Riemannian manifolds, the preimage of prime geodesic $\\mathfrak{p}$ in $N$ is a disjoint union $\\mathfrak{P}_1,...,\\mathfrak{P}_k$ of prime geodesics in $M$. The degree $f_i$ of the covering map $\\mathfrak{P}_i\\to \\mathfrak{p}$ of circles should be thought of as the inertia degree of $\\mathfrak{P}_i/\\mathfrak{p}$, and the Frobenius $\\sigma_{\\mathfrak{P}_i}\\in \\text{Deck}(M/N)$ acts on $\\mathfrak{P}_i$ by a $1/f_i$ rotation. Note $[M:N]=\\sum f_i$. Other similar properties also hold, for instance there is also a Chebatorev density theorem.\n\nMy question is: is there an analogue of unique factorisation of ideals in this context? \n\nI don't know what the right analogue of a non-prime ideal is here: perhaps $\\mathfrak{p}^2$ should be $\\mathfrak{p}$, but the geodesic loops round twice, but I can't think of the right definition for $I$ in general.",
+  "lean": "theorem main : ∀ {X M : Type*} (φ : ℝ → X → X) (π : X → M),\n    (∀ x, φ 0 x = x) → (∀ s t x, φ (s+t) x = φ s (φ t x)) →\n    ∀ w : X → ℕ, (∀ t x, w (φ t x) = w x) →\n    (∃ S : Finset (PrimeOrbit φ π), ∀ x, w x ≠ 0 → ∃ p ∈ S, x ∈ p.val) →\n    ∃! c : PrimeOrbit φ π →₀ ℕ, ∀ x, passage c x = w x",
+  "solution": {
+    "problem_id": "mo-307035",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247450",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T23:15:39.009969+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:04:40Z"
+}

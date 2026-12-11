@@ -1,0 +1,36 @@
+{
+  "id": "Erdos10.erdos_10.variants.gallagher.R1.H2",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 8,
+  "ref": null,
+  "module": "OMAReductions.R_Erdos10_erdos_10_variants_gallagher_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/Erdos10.erdos_10.variants.gallagher.R1.H2.lean",
+  "parent": "Erdos10.erdos_10.variants.gallagher",
+  "reduction": "Erdos10.erdos_10.variants.gallagher.R1",
+  "statement": "let v := fun j : ℕ => if (2*j+1).Prime then Real.log (2*j+1 : ℕ)/2 else 0\n  let s : Multiset ℕ → ℕ := fun t : Multiset ℕ => (t.map (fun i : ℕ => 2^i)).sum\n  ∀ δ : ℝ, 0<δ → ∃ k : ℕ, ∀ᶠ N : ℕ in atTop,\n    ∃ Q : Finset (Multiset ℕ), ∃ a : Multiset ℕ → ℝ,\n      (∀ t ∈ Q, 0 ≤ a t ∧ t.card ≤ k ∧ (s t : ℝ) ≤ δ*N) ∧\n      (∑ t ∈ Q, a t)=1 ∧\n      (∑ j ∈ range N, (∑ t ∈ Q, a t * (if s t ≤ j then v (j-s t) else 0))^2) ≤ (1+δ)*N",
+  "lean": "",
+  "solution": {
+    "problem_id": "Erdos10.erdos_10.variants.gallagher.R1.H2",
+    "handle": "krumaleksandrov-hub",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182295#reductions/Erdos10.erdos_10.variants.gallagher.R1.H2.R2.lean#closed",
+    "points": 0,
+    "contributors": [
+      "krumaleksandrov-hub"
+    ],
+    "created_at": "2026-12-11T11:55:46.420516+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:04:54Z"
+}

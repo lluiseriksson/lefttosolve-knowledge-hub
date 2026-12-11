@@ -1,0 +1,36 @@
+{
+  "id": "mo-219929",
+  "title": "What useful admissible rules does ZFC have beyond the deduction theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/219929",
+  "module": "OMAStatements.S_mo_219929",
+  "file": "statements/mo-219929.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219929.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm interested in formal proof verification, and one of the surprisingly difficult parts of this is dealing with proofs by contradiction. The issue is that the final step of such proofs is typically \"if not P is a theorem, then false is a theorem,\" an inference rule in a Hilbert-like system, and Hilbert systems typically do not have \"second order inference rules\". To make this work, we need some version of the deduction theorem to derive \"not P entails false\", from which we can then derive P. This can be a pain in the neck if not done at the meta level (see http://us.metamath.org/mpegif/mmdeduction.html, for example).\n\nNow, the deduction theorem is an admissible metatheorem; it proves that proofs exist, though the construction of the proofs is unwieldy. My question is: are there other such metatheorems (for standard first order, second order, or ZFC) whose addition is known to make proofs in Hilbert-like systems more flexible?",
+  "lean": "theorem main : ∀ {R : Type} (T G : Set (Formula R)) (p q : Formula R),\n    (Derives T (insert p G) q →\n      Derives T (insert (.imp p .bot) G) q → Derives T G q) ∧\n    (∀ x, Fresh x G → x ∉ q.fv → Derives T G (.ex x p) →\n      Derives T (insert p G) q → Derives T G q)",
+  "solution": {
+    "problem_id": "mo-219929",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247500",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T23:23:37.852177+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:04:12Z"
+}

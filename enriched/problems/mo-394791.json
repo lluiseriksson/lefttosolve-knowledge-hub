@@ -1,0 +1,36 @@
+{
+  "id": "mo-394791",
+  "title": "Shifted lattices and the discriminant group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/394791",
+  "module": "OMAStatements.S_mo_394791",
+  "file": "statements/mo-394791.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm studying a geometrical problem where an (even, negative-definite) lattice $L$ arises. Roughly, as an intersection pairing for curves on a surface. In fact, the problem naturally leads me to consider the shifted lattices $L + a$. In principle, you can certainly shift by any fractional vector $a \\in L \\otimes_{\\mathbb{Z}} \\mathbb{Q}$. But it turns out that I only ever have to shift by elements in the discriminant group, i.e. $a \\in L^{*}/L$. I didn't require this, it came naturally from the geometry.\n\nMoreover, the geometry tells me to consider a shifted lattice for each orbit of $L^{*}/L$ under the action of the isometry group of $L$. So the problem somehow spans all possible shifted lattices of this type, up to isometry.\n\nBasically, I am looking for some context. Is there a structural or theoretical reason why one \"should\" shift by elements of the discriminant group as opposed to some general fractional vector? Like might this be hinting at something, or are these special kinds of shifted lattices that show up in other areas of math? One idea is that the discriminant group somehow measures non-unimodularity. Unimodular lattices show up in a closely related problem, so maybe …",
+  "lean": "theorem main : ∀ {V : Type*} [AddCommGroup V] [Module ℚ V]\n    (B : V →ₗ[ℚ] V →ₗ[ℚ] ℚ) (L : AddSubgroup V),\n    (∀ x y, B x y = B y x) → (∀ x ∈ L, ∀ y ∈ L, Integral (B x y)) →\n    (∀ x ∈ L, EvenIntegral (B x x)) → ∀ a : V,\n    ((∀ y ∈ L, Integral (B a y)) ↔\n      ∀ x ∈ translated L a, ∀ y ∈ L, Integral (B x y)) ∧\n    ((∀ y ∈ L, Integral (B a y)) ↔\n      ∀ x ∈ translated L a, EvenIntegral (B x x - B a a)) ∧\n    (∀ b, translated L a = translated L b ↔ b - a ∈ L) ∧\n    (∀ T : V ≃ₗ[ℚ] V, (∀ x, T x ∈ L ↔ x ∈ L) →\n      T '' translated L a = translated L (T a))",
+  "solution": {
+    "problem_id": "mo-394791",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247460",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T23:20:10.801819+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:04:24Z"
+}

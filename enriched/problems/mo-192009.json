@@ -1,0 +1,36 @@
+{
+  "id": "mo-192009",
+  "title": "Eigenvalues of the Casimir (Laplace) operator on noncompact semi simple Lie groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/192009",
+  "module": "OMAStatements.S_mo_192009",
+  "file": "statements/mo-192009.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-192009.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ denote a noncompact semi-simple Lie group of real rank $1$ and let $K$ be a maximal compact subgroup.\nThe Casimir (Laplace-Beltrami) operator acts by scalar on every irreducible representation of $G$. Thus every irreducible representation of $G$, which occures in the decomposition of the regular representation on $L^2(G/K)$ gives an eigenvalue of the Casimir (Laplace) operator on $L^2(G/K)$.\n\nMy questions:\n\n1.) Is it right, that only representations $(\\pi,V)$ does occur in the decomposition for which the space $V_{\\pi}^K=\\{v\\in V : \\pi(k)v=v\\ \\forall k\\in K\\}$ is not zero? (I know it can only have dimension one or zero).\n\n2.) Is it right, that the discrete series representations do not gives eigenvalues? If yes, how to show that the space $V_{\\pi}^K$ is zero if $\\pi$ is out of the discrete series?\n\nMany thanks in advance.",
+  "lean": "theorem main : ∀ {E G : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    [Group G] [TopologicalSpace G] [T2Space G] [SecondCountableTopology G]\n    [IsTopologicalGroup G] [LocallyCompactSpace G] [ChartedSpace E G]\n    [LieGroup (𝓘(ℝ, E)) ((⊤ : ENat) : WithTop ENat) G] [MeasurableSpace G] [BorelSpace G],\n    letI : LieGroup (𝓘(ℝ, E)) (minSmoothness ℝ 3) G",
+  "solution": {
+    "problem_id": "mo-192009",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252932",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:49:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:03:40Z"
+}

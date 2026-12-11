@@ -1,0 +1,37 @@
+{
+  "id": "mo-497272",
+  "title": "Solution space of linear and quadratic equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/497272",
+  "module": "OMAStatements.S_mo_497272",
+  "file": "statements/mo-497272.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497272.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote $x=[x_{1},x_{2},\\cdots,x_{n}]\\in\\mathbb{R}^{nd}$, where $x_{i}\\in\\mathbb{R}^{d}$ for $i=1,2\\cdots,n$. Suppose a matrix $A\\in\\mathbb{R}^{k\\times n}$,$B=A\\otimes I_{d}\\in\\mathbb{R}^{kd\\times nd}$ where $I_{d}$ is the unity matrix. And $x$ solves the linear equation:\n$Ax=0$ subject to $||x_{1}||=||x_{2}||=\\cdots=||x_{n}||>0$, where $||\\cdot||$ is the standard 2-norm on Euclidean space. One can observe that if $x^{\\ast}$ is a solution satisfying the norm constraints, for any constant $c\\neq 0$, and orthogonal matrix $R\\in\\mathcal{O}(d)$, $cRx^{\\ast}$ is also a solution satisfying constraints. This means if there exist feasible solutions, the solution space is a manifold obtained as the union of orbits of some specific solutions. The solution manifold may be disconnected. I wonder whether there exist some theorical results about the number of connect components? Perhaps some interesting topological results exist. Furthermore, to characterize the solution manifold, is there some numerical efficient way in time complexity? Up to now, I can only come up with semi-definite programming method. Can this method ensure find all points on disconnect components?",
+  "lean": "theorem main :\n    (∀ (k n d : ℕ) (A : Matrix (Fin k) (Fin n) ℝ), 0 < n → 0 < d →\n      Nonempty (ConnectedComponents (solutions d A) ≃\n        ConnectedComponents (orientedGrams d A))) ∧\n    (∃ (k n d : ℕ) (A : Matrix (Fin k) (Fin n) ℝ), 0 < n ∧ 0 < d ∧\n      (∃ G, gramFeasible A G) ∧ (solutions d A) = ∅)",
+  "solution": {
+    "problem_id": "mo-497272",
+    "handle": "mrcoven94",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247462",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T23:20:13.026816+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:04:19Z"
+}

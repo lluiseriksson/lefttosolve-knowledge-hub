@@ -1,0 +1,36 @@
+{
+  "id": "mo-106381",
+  "title": "Bousfield Lattices for which Minimal Objects Coproduct to Sphere Object",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/106381",
+  "module": "OMAStatements.S_mo_106381",
+  "file": "statements/mo-106381.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-106381.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it known what conditions we require of a stable homotopy category to have $\\langle S\\rangle = \\coprod\\limits_{\\mathbb{N}}\\langle K(n)\\rangle$, where $\\langle K(n)\\rangle$ is some minimal Bousfield class? That is, more specifically, in which cases can we say that Proposition 3.7.5 of Hovey, Palmieri and Strickland's \"Axiomatic Stable Homotopy Theory\" applies?",
+  "lean": "theorem main :\n    ∀ {M : Type*} [CommMonoidWithZero M] [Nontrivial M]\n      (wedge : (ℕ → M) → M),\n      (∀ (f : ℕ → M) (z : M), wedge f * z = 0 ↔ ∀ n, f n * z = 0) →\n    ((∃ f : ℕ → M, (∀ n, Atom (f n)) ∧\n        ∀ z : M, wedge f * z = 0 ↔ 1 * z = 0) ↔\n      ((∃ f : ℕ → M, (∀ n, Atom (f n)) ∧\n          ∀ a : M, Atom a → ∃ n, BLe a (f n) ∧ BLe (f n) a) ∧\n       (∀ x : M, x ≠ 0 → ∃ a : M, Atom a ∧ BLe a x) ∧\n       (∀ a : M, Atom a → a * a ≠ 0)))",
+  "solution": {
+    "problem_id": "mo-106381",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "deepseek/deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247455",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T23:20:10.958558+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:04:21Z"
+}
