@@ -1,0 +1,36 @@
+{
+  "id": "mo-487032",
+  "title": "Zariski's main theorem + Raynaud-Gruson’s platification",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/487032",
+  "module": "OMAStatements.S_mo_487032",
+  "file": "statements/mo-487032.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487032.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $X\\to Y$ is a quasi-finite map of finite presentation between qcqs schemes and $U\\subseteq X$ is open such that $U\\to Y$ is flat, then we have the following two results:\n\n• Raynaud-Gruson’s platification: there is a $U$-admissible blow-up $Y’\\to Y$ such that the strict transform of $X$ is flat over $Y’$\n\n• Zariski's main theorem: $X\\to Y$ factors as an open immersion $X\\to Y$ and a finite morphism $Y’\\to Y$\n\nMy question is the following: is it possible to combine those two results and say something like “a quasi-finite map can be refined by a flat map and a finite map”, i.e. make the admissible blow-up in 1. finite?",
+  "lean": "theorem main :\n    ∀ (X Y : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]\n      [CompactSpace Y] [QuasiSeparatedSpace Y] (f : X ⟶ Y)\n      [LocallyQuasiFinite f] [LocallyOfFinitePresentation f] [QuasiCompact f]\n      [QuasiSeparated f] (U : X.Opens), Flat (U.ι ≫ f) →\n    ∃ (Y' : Scheme.{u}) (b : Y' ⟶ Y) (I : Y.IdealSheafData),\n      LocallyOfFinitePresentation I.subschemeι ∧\n      Disjoint (f '' (U : Set X)) (I.support : Set Y) ∧\n      IsBlowUp b I ∧ IsFinite b ∧ FlatStrictTransform f b I",
+  "solution": {
+    "problem_id": "mo-487032",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254552",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T18:26:38.241234+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:40:31Z"
+}

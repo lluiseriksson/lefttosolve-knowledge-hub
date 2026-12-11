@@ -1,0 +1,36 @@
+{
+  "id": "mo-498443",
+  "title": "Entire nonvanishing characteristic function implies quasi-infinite divisibility?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/498443",
+  "module": "OMAStatements.S_mo_498443",
+  "file": "statements/mo-498443.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498443.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A probability distribution $\\mu$ is defined to be quasi-infinitely divisible if there are infinitely divisible distributions $\\nu_1, \\nu_2$ such that $\\mu*\\nu_1=\\nu_2$. If $\\mu$ has entire characteristic function, then it is possible to choose $\\nu_1,\\nu_2$ that do as well. So if there's a $z\\in\\mathbb C$ where the characteristic function of $\\mu$ vanishes so does the characteristic function of $\\nu_2$, so for any $n\\in\\mathbb N$, $0=\\varphi_{\\nu_2}(z)=\\varphi_{\\kappa}(z)^n$ is a zero of order at least $n$, contradicting the holomorphicity of $\\varphi_{\\nu_2}$.\n\nLindner, Pan, and Sato (theorem 8.1) prove that for distributions supported on $\\mathbb Z$ the following converse is true: if the characteristic function of a probability distribution does not vanish in $\\mathbb R$ then the distribution is quasi-infinitely divisible.\n\nThey also show (example 3.3) a characteristic function which is nonvanishing but does not correspond to a quasi-infinitely divisible distribution. The characteristic function is not holomorphic near the origin.\n\nIs this other converse true? If a probability distribution has entire nonvanishing (in the entire $\\mathbb C$) characteristic function then it is …",
+  "lean": "theorem main : ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ],\n    (∃ F : ℂ → ℂ, Differentiable ℂ F ∧ (∀ z, F z ≠ 0) ∧ ∀ t : ℝ, F t = charFun μ t) →\n    IsQuasiInfinitelyDivisible μ",
+  "solution": {
+    "problem_id": "mo-498443",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254663",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T18:33:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:40:21Z"
+}

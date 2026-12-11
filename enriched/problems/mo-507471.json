@@ -1,0 +1,37 @@
+{
+  "id": "mo-507471",
+  "title": "Asymptotic behavior of an alternating multidimensional harmonic sum series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/507471",
+  "module": "OMAStatements.S_mo_507471",
+  "file": "statements/mo-507471.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507471.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivation: As a personal side project I have been working with an inclusion-exclusion formulation that is counting weighted powers $x^a$ between consecutive squares $[n^2, (n+1)^2]$. The function $f(x)$ however involves a lot of floor functions and so as an intermediate step I am seeking to approximate it with $f_a(x)$ (simply $f(x)$ without the floor function) and show that $f_a(x) \\sim \\frac{n}{\\log(n)}$. This is very much a work in progress so any advice is greatly appreciated and apologies for any typos.\n\nGoal:\n\n• A proof that $f_a(x) \\sim \\frac{n}{\\log(n)} > 0$ as I understand the $f_a(x)$ is easier to work with.\n\n• A proof that $f(x) > 0$.\n\nThe formulation of $f(x)$ is as below:\n\n\\begin{equation}\nf(x) = (2x + 1) - \\sum\\limits_{m=2}^{\\log_2((x+1)^2)}\\frac{(-1)^{m}}{m}\\sum\\limits_{k_1 \\ldots k_{m-1} \\leq (x+1)^2, k_i \\geq 2 }^{} \\left \\lfloor \\frac{(x+1)^2}{k_1 \\ldots k_{m-1}} \\right \\rfloor - \\left \\lfloor \\frac{x^2}{k_1 \\ldots k_{m-1}} \\right \\rfloor\n\\end{equation}\n\nThis formulation is bulky and I haven’t made much progress approximating its behavior so below is an “approximation” of $f(x)$ which I am calling $f_a(x)$.\n\n\\begin{equation}\nf_a(x) = (2x + 1) - …",
+  "lean": "theorem main :\n    Asymptotics.IsEquivalent Filter.atTop approximateSum\n      (fun x : ℕ => (x : ℝ) / Real.log (x : ℝ)) ∧\n    (∀ x : ℕ, 0 < exactSum x)",
+  "solution": {
+    "problem_id": "mo-507471",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254670",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T18:33:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:40:10Z"
+}

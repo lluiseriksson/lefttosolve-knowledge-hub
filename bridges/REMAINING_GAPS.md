@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-11T18:28:33Z` (Cycle #693).
+Updated `2026-12-11T18:41:32Z` (Cycle #694).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -54,6 +54,8 @@ Updated `2026-12-11T18:28:33Z` (Cycle #693).
   - Open step: `Erdos881.erdos_881.R1.H2`
 - **`oeis-a375215`** (1 open steps remaining; repos: affine-subspace-exact-q8, all-r-bollobas-nikiforov-mehler, erdos-222-two-squares-gap-barriers, spherical-khintchine-all-d, x0-11-eichler-shimura-barriers, affine-subspace-exact-q7)
   - Open step: `oeis-a375215.R1.H2`
+- **`mo-154562`** (1 open steps remaining; repos: parity-entropy-code-tensorization-v3, higher-order-self-convolution-bh-sets, quantum-unitary-channel-entanglement-antidistinguishability, algebraic-entropy-gauge-cmi-v2, all-cut-bosonic-ppt-balls-radical-law, all-r-bollobas-nikiforov-mehler)
+  - Open step: `mo-154562.R1.H2`
 - **`mo-425944`** (1 open steps remaining; repos: non-tracial-petz-harmonic-rigidity-many-body-ising-collapse, discrete-integral-hardy-carleman-hilbert-opial-geometry, convex-body-affine-volume-geometry, erdos-634-congruent-triangle-cuts, exact-projective-incidence-triangle-centers-conic-geometry, all-r-lorentz-kkt-hamming-turan)
   - Open step: `mo-425944.R1.H2`
 - **`opg-multicolour-erdos-hajnal-conjecture`** (1 open steps remaining; repos: erdos-107-happy-ending-chirotope-barriers, erdos-101-four-collinear-barriers, erdos-1053-multiperfect-smoothness-barriers, erdos-1056-factorial-congruences, erdos-1159-projective-blocking-caps, erdos-12-divisibility-barriers)
@@ -62,18 +64,16 @@ Updated `2026-12-11T18:28:33Z` (Cycle #693).
   - Open step: `mo-244828.R1.H3`
 - **`mo-259626`** (1 open steps remaining; repos: exact-eigenvalue-localization-spread-polynomial-root-geometry, extremal-polynomial-approximation-geometry, algebraic-entropy-gauge-cmi-v2, lattice-gauge-block-coercivity-v2, polynomial-decomposition-reconfig-certificates-v2, quantum-cloning-estimation-geometry)
   - Open step: `mo-259626.R1.H1`
-- **`arxiv-2010.10326`** (1 open steps remaining; repos: ym-entropic-ricci-cycles-exact-order, biased-graph-lorentzian-wall-chasm, entropic-ricci-complete-graph-potts, graph-operator-snf-duality-v2, hypercube-edge-khitting-q3-hierarchy, hypercube-edge-punctured-q3)
-  - Open step: `arxiv-2010.10326.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `178` steps solved in last 24h (`275` total solved steps)
-- **`Erdos1052.erdos_1052`**: `102` steps solved in last 24h (`4557` total solved steps)
+- **`Erdos1052.erdos_1052`**: `104` steps solved in last 24h (`4560` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `75` steps solved in last 24h (`285` total solved steps)
 - **`Erdos114.erdos_114`**: `73` steps solved in last 24h (`104` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `63` steps solved in last 24h (`273` total solved steps)
 - **`Erdos107.erdos_107`**: `46` steps solved in last 24h (`624` total solved steps)
 - **`oeis-a344146`**: `45` steps solved in last 24h (`45` total solved steps)
-- **`Erdos396.erdos_396`**: `43` steps solved in last 24h (`1110` total solved steps)
+- **`Erdos396.erdos_396`**: `42` steps solved in last 24h (`1110` total solved steps)
 - **`Erdos101.erdos_101`**: `26` steps solved in last 24h (`1426` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `24` steps solved in last 24h (`1067` total solved steps)
 - **`Erdos19.erdos_19`**: `21` steps solved in last 24h (`92` total solved steps)
@@ -86,6 +86,8 @@ Updated `2026-12-11T18:28:33Z` (Cycle #693).
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `7` steps solved in last 24h (`77` total solved steps)
 - **`Constant14.c14_lower_bound`**: `7` steps solved in last 24h (`13` total solved steps)
 - **`oeis-a350520`**: `7` steps solved in last 24h (`10` total solved steps)
+- **`Arxiv.2607.06396.alon_tarsi_short_cycle_cover`**: `6` steps solved in last 24h (`11` total solved steps)
+- **`Arxiv.2610.08796.exists_isPolyTime_bayesNash`**: `6` steps solved in last 24h (`28` total solved steps)
 - **`arxiv-2402.01471`**: `6` steps solved in last 24h (`79` total solved steps)
 - **`Erdos542.erdos_542.variants.only_two`**: `6` steps solved in last 24h (`10` total solved steps)
 - **`OeisA83753.conjecture`**: `6` steps solved in last 24h (`6` total solved steps)
@@ -95,5 +97,3 @@ Updated `2026-12-11T18:28:33Z` (Cycle #693).
 - **`oeis-a047949`**: `6` steps solved in last 24h (`12` total solved steps)
 - **`oeis-a185091`**: `6` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a348319`**: `5` steps solved in last 24h (`6` total solved steps)
-- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `5` steps solved in last 24h (`100` total solved steps)
-- **`mo-510979`**: `5` steps solved in last 24h (`5` total solved steps)

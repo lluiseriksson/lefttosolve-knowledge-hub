@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a010915",
+  "title": "A010915: Pisot sequence E(6,16), a(n) = floor( a(n-1)^2/a(n-2) + 1/2 ).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 16,
+  "points": 27,
+  "ref": "https://oeis.org/A010915",
+  "module": "OMAStatements.S_oeis_a010915",
+  "file": "statements/oeis-a010915.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a010915.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured not to satisfy a linear recurrence.",
+  "lean": "theorem main :\n    ¬ ∃ (d : ℕ) (c : Fin d → ℚ) (N : ℕ), 1 ≤ d ∧\n      ∀ n, N ≤ n → (a (n + d) : ℚ) = ∑ i : Fin d, c i * a (n + i)",
+  "solution": {
+    "problem_id": "oeis-a010915",
+    "handle": "Mapika",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166544",
+    "points": 27,
+    "contributors": null,
+    "created_at": "2026-12-11T18:31:11.933466+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a010915.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ N d : ℕ, ∃ s ≥ N, ∀ j < d, Even (a (s+j))"
+    },
+    {
+      "id": "oeis-a010915.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ N : ℕ, ∃ t ≥ N, Odd (a t)"
+    }
+  ],
+  "enriched_utc": "2026-12-11T18:40:24Z"
+}

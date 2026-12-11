@@ -1,0 +1,36 @@
+{
+  "id": "mo-453739",
+  "title": "The definition of the determinant of a coherent sheaf",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453739",
+  "module": "OMAStatements.S_mo_453739",
+  "file": "statements/mo-453739.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453739.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $ X $ be a smooth (projective) variety and $ \\mathcal{F} $ a torsion-free coherent sheaf of rank $ r $ on $ X $. The determinant $ \\det \\mathcal{F} $ can be defined by\n\n(1) $ \\det \\mathcal F := ( \\wedge^r \\mathcal{F} )^{\\vee \\vee} $. Here the double dual denotes the reflexive hull of the rank $ 1 $ sheaf $ \\wedge^r \\mathcal{F} $ and therefore is a line bundle (as $ X $ is smooth).\n\n(2) $ \\det \\mathcal F := \\bigotimes_j (-1)^j \\det E^j $ for a finite length resolution $ E^{\\bullet} $ of $ \\mathcal{F} $ by locally free sheaves. Here the notation $ (-1)^j \\det E^j $ just means $ \\det E^j $ for even $ j $ and $ (\\det E^j)^{\\vee} $ for odd $ j $. The determinant computed this way can be shown to be independent of the chosen complex $ E^{\\bullet} $.\n\nAre these two definitions the same? And if yes, why? I have been going crazy over this point!",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] (X : Scheme.{u}) [IsIntegral X]\n    (p : X ⟶ Spec (CommRingCat.of k)) [Smooth p] [IsSeparated p] [QuasiCompact p]\n    (F : X.Modules) [F.IsFinitePresentation] (r : ℕ)\n    (hTF : IsTorsionFree F) (hRank : HasGenericRank F r)\n    (C : ChainComplex (X.Modules) ℕ) (aug : C.X 0 ≅ F)\n    (hExact : ∀ j, C.ExactAt j)\n    (n : ℕ) (hBound : ∀ j : ℕ, n ≤ j → Limits.IsZero (C.X (j + 1)))\n    (ranks : ℕ → ℕ) (hFree : ∀ j : ℕ, j < n → HasLocalRank (C.X (j + 1)) (ranks j)),\n    Nonempty (dual (dual (exterior F r)) ≅ resolutionDet (fun j => C.X (j + 1)) ranks n)",
+  "solution": {
+    "problem_id": "mo-453739",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254677",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T18:33:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:40:19Z"
+}

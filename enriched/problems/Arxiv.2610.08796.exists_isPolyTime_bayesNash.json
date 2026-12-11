@@ -1,0 +1,360 @@
+{
+  "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash",
+  "title": "Computing Bayes–Nash equilibria in Bayesian simple security games",
+  "source": "arXiv papers",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Computer Science",
+    "Game Theory & Economics"
+  ],
+  "tags": [],
+  "difficulty": 59,
+  "fame": 50,
+  "points": 59,
+  "ref": "https://arxiv.org/pdf/2610.08796#page=1",
+  "module": "FormalConjectures.Arxiv.«2610.08796».BayesianSecurityGames",
+  "file": "FormalConjectures/Arxiv/2610.08796/BayesianSecurityGames.lean",
+  "line": 113,
+  "proofFile": "proofs/Arxiv.2610.08796.exists_isPolyTime_bayesNash.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Can one deterministic polynomial-time algorithm compute an exact Bayes–Nash equilibrium\nfor every Bayesian simple security game?",
+  "lean": "theorem exists_isPolyTime_bayesNash :\n    ∃ solve : GameInput → EquilibriumOutput,\n      IsPolyTime solve ∧ ∀ (g : GameInput), g.Valid → g.IsBayesNash (solve g)",
+  "solution": {
+    "problem_id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash",
+    "handle": "paynebrowning",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/20270#closed",
+    "points": 6,
+    "contributors": [
+      "paynebrowning"
+    ],
+    "created_at": "2026-12-11T18:22:48.607205+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∃ mask : GameInput → List Bool × List Bool × List (List Bool), IsPolyTime mask ∧ ∀ g : GameInput, g.Valid →\n    let positive (t : Fin g.numTargets) := (mask g).1[t.val]?.getD false = true\n    let belowOne (t : Fin g.numTargets) := (mask g)."
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ mask : GameInput → List Bool × List Bool × List (List Bool), IsPolyTime mask →\n  ∃ exactMask : GameInput → List Bool × List Bool × List (List Bool), IsPolyTime exactMask ∧ ∀ g : GameInput, g.Valid →\n    let positive (t : Fin g.numTargets)"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∃ M : GameInput × ℚ → (List Bool × List Bool) × List (List Bool), IsPolyTime M ∧\n  ∀ g lam, g.Valid →\n    let c (e : EquilibriumOutput) (j : Fin g.numTargets) := e.1[j.val]?.getD 0\n    let p (e : EquilibriumOutput) (i : Fin g.numTypes) (j :"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∃ E : (GameInput × ((List Bool × List Bool) × List (List Bool))) × ℕ → ℚ × ℚ,\n    IsPolyTime E ∧ ∀ g m, g.Valid →\n    let u (x : Fin g.numTargets → ℚ) (i : Fin g.numTypes) (j : Fin g.numTargets) :=\n      (1-x j)*(g.attackerPayoff i j).1+x j"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (M : GameInput × ℚ → (List Bool × List Bool) × List (List Bool))\n    (E : (GameInput × ((List Bool × List Bool) × List (List Bool))) × ℕ → ℚ × ℚ),\n    IsPolyTime M → IsPolyTime E → IsPolyTime (fun z : GameInput × ℚ =>\n      let a (j : Fin"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∃ otSweep : (ℕ × List ℚ × List ℚ × List (ℕ × ℕ × ℕ) × ℚ) → ℚ × List ℚ,\n    IsPolyTime otSweep ∧\n    ∀ (nR : ℕ) (buys sites : List ℚ) (bids : List (ℕ × ℕ × ℕ)) (T : ℚ),\n      let E := Fin bids.length\n      let b (i : E) := (bids.get i).1; le"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "let I := (GameInput × ℚ) × List (List (List ℕ))\n  ∃ (gr : GameInput × ℚ → ℕ) (bd : I → ℕ × List ℚ × List ℚ × List (ℕ × ℕ × ℕ) × ℚ)\n    (ex : I × (ℚ × List ℚ) → List ℚ × List (List (ℕ × ℕ))),\n  IsPolyTime gr ∧ IsPolyTime bd ∧ IsPolyTime ex ∧"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H3.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (build : (GameInput × ℚ) × List (List (List ℕ)) → ℕ × List ℚ × List ℚ × List (ℕ × ℕ × ℕ) × ℚ)\n    (otSweep : (ℕ × List ℚ × List ℚ × List (ℕ × ℕ × ℕ) × ℚ) → ℚ × List ℚ)\n    (extract : ((GameInput × ℚ) × List (List (List ℕ))) × (ℚ × List ℚ)"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H2.R2.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∃ (perturb : (List Bool × List (List ℚ × ℚ)) → (List Bool × List (List ℚ × ℚ)) × (ℚ × ℚ))\n    (round : (List Bool × List (List ℚ × ℚ)) × List ℚ → List ℚ),\n    IsPolyTime perturb ∧ IsPolyTime round ∧\n    ∀ (d : List Bool) (cons : List (List "
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H2.R2.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∃ ellip : (List Bool × List (List ℚ × ℚ)) × (ℚ × ℚ) → List ℚ,\n    IsPolyTime ellip ∧\n    ∀ (d : List Bool) (cons : List (List ℚ × ℚ)) (δ R : ℚ),\n      0 < δ → 0 < R →\n      (∀ r ∈ cons, r.1.length = d.length) →\n      (∃ x₀ : List ℚ, x₀.leng"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H2.R2.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (perturb : (List Bool × List (List ℚ × ℚ)) → (List Bool × List (List ℚ × ℚ)) × (ℚ × ℚ))\n    (ellip : (List Bool × List (List ℚ × ℚ)) × (ℚ × ℚ) → List ℚ)\n    (round : (List Bool × List (List ℚ × ℚ)) × List ℚ → List ℚ),\n    IsPolyTime pertu"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∃ (perturb : (ℕ × List (List ℚ × ℚ)) → (ℕ × List (List ℚ × ℚ)) × (ℚ × ℚ))\n    (round : (ℕ × List (List ℚ × ℚ)) × List ℚ → List ℚ),\n    IsPolyTime perturb ∧ IsPolyTime round ∧\n    ∀ (n : ℕ) (cons : List (List ℚ × ℚ)),\n      (∀ r ∈ cons, r.1."
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∃ ellip : (ℕ × List (List ℚ × ℚ)) × (ℚ × ℚ) → List ℚ,\n    IsPolyTime ellip ∧\n    ∀ (n : ℕ) (cons : List (List ℚ × ℚ)) (δ R : ℚ),\n      0 < δ → 0 < R →\n      (∀ r ∈ cons, r.1.length = n) → (n = 0 ∨ cons ≠ []) →\n      (∃ x₀ : List ℚ, x₀.lengt"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (perturb : (ℕ × List (List ℚ × ℚ)) → (ℕ × List (List ℚ × ℚ)) × (ℚ × ℚ))\n    (ellip : (ℕ × List (List ℚ × ℚ)) × (ℚ × ℚ) → List ℚ)\n    (round : (ℕ × List (List ℚ × ℚ)) × List ℚ → List ℚ),\n    IsPolyTime perturb → IsPolyTime ellip → IsPolyTi"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ (perturb : (ℕ × List (List ℚ × ℚ)) → (ℕ × List (List ℚ × ℚ)) × (ℚ × ℚ))\n    (round : (ℕ × List (List ℚ × ℚ)) × List ℚ → List ℚ),\n    IsPolyTime perturb ∧ IsPolyTime round ∧\n    ∀ (n : ℕ) (cons : List (List ℚ × ℚ)),\n      (∀ r ∈ cons, r.1."
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ ellip : (ℕ × List (List ℚ × ℚ)) × (ℚ × ℚ) → List ℚ,\n    IsPolyTime ellip ∧\n    ∀ (n : ℕ) (cons : List (List ℚ × ℚ)) (δ R : ℚ),\n      0 < δ → 0 < R →\n      (∀ r ∈ cons, r.1.length = n) → (n = 0 ∨ cons ≠ []) →\n      (∃ x₀ : List ℚ, x₀.lengt"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H2.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (perturb : (ℕ × List (List ℚ × ℚ)) → (ℕ × List (List ℚ × ℚ)) × (ℚ × ℚ))\n    (ellip : (ℕ × List (List ℚ × ℚ)) × (ℚ × ℚ) → List ℚ)\n    (round : (ℕ × List (List ℚ × ℚ)) × List ℚ → List ℚ),\n    IsPolyTime perturb → IsPolyTime ellip → IsPolyTi"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∃ lpSolve : List Bool × List (List ℚ × ℚ) → List ℚ,\n    IsPolyTime lpSolve ∧\n    ∀ (d : List Bool) (cons : List (List ℚ × ℚ)),\n      (∃ x : List ℚ, x.length = d.length ∧\n        ∀ r ∈ cons, (∑ j : Fin d.length, r.1[j.val]?.getD 0 * x[j.val]"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H2.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∃ (build : GameInput × (List Bool × List Bool × List (List Bool)) →\n      List Bool × List (List ℚ × ℚ))\n    (dec : GameInput × List ℚ → EquilibriumOutput),\n    IsPolyTime build ∧ IsPolyTime dec ∧\n    ∀ (g : GameInput) (S : List Bool × List"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H2.R2.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (build : GameInput × (List Bool × List Bool × List (List Bool)) →\n      List Bool × List (List ℚ × ℚ))\n    (lpSolve : List Bool × List (List ℚ × ℚ) → List ℚ)\n    (dec : GameInput × List ℚ → EquilibriumOutput),\n    IsPolyTime build → IsPol"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∃ dec : GameInput × ℚ → Bool,\n    IsPolyTime dec ∧\n    ∀ (g : GameInput) (lam : ℚ), g.Valid →\n      (dec (g, lam) = true ↔\n        ∃ e : EquilibriumOutput,\n          let cov (t : Fin g.numTargets) := e.1[t.val]?.getD 0\n          let row (θ "
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∃ p : Polynomial ℕ,\n    ∀ g : GameInput, g.Valid →\n      let M : ℕ := 2 ^ p.eval (BitstringEncoding.bitEncode g).length\n      let isEq (lam : ℚ) (e : EquilibriumOutput) : Prop :=\n        let cov (t : Fin g.numTargets) := e.1[t.val]?.getD 0\n"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H3.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ {α : Type} [BitstringEncoding α] (dec : α × ℚ → Bool) (p : Polynomial ℕ),\n    IsPolyTime dec →\n    ∃ search : α → ℚ, IsPolyTime search ∧\n      ∀ (x : α) (q : ℚ),\n        let M : ℕ := 2 ^ p.eval (BitstringEncoding.bitEncode x).length\n     "
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∃ lp : ℕ × List (List ℚ × ℚ) → List ℚ,\n    IsPolyTime lp ∧\n    ∀ (n : ℕ) (cons : List (List ℚ × ℚ)),\n      (∀ r ∈ cons, r.1.length = n) → (n = 0 ∨ cons ≠ []) →\n      (∃ y : List ℚ, y.length = n ∧\n        ∀ r ∈ cons, (∑ j : Fin n, r.1[j.val]"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∃ (eta : GameInput → ℚ)\n    (patLP : GameInput × List ℚ → ℕ × List (List ℚ × ℚ))\n    (decode : GameInput × List ℚ → EquilibriumOutput),\n    IsPolyTime eta ∧ IsPolyTime patLP ∧ IsPolyTime decode ∧\n    ∀ (g : GameInput), g.Valid →\n      0 < e"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∃ (grid : GameInput × ℚ → ℕ)\n    (sweep : (GameInput × ℚ) × List (List (List ℕ)) → List ℚ × List (List (ℕ × ℕ))),\n    IsPolyTime grid ∧ IsPolyTime sweep ∧\n    ∀ (g : GameInput) (η : ℚ), g.Valid → 0 < η →\n      let G := grid (g, η)\n      1 ≤"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ (Good : GameInput → EquilibriumOutput → Prop)\n    (lp : ℕ × List (List ℚ × ℚ) → List ℚ)\n    (eta : GameInput → ℚ)\n    (patLP : GameInput × List ℚ → ℕ × List (List ℚ × ℚ))\n    (decode : GameInput × List ℚ → EquilibriumOutput)\n    (grid : G"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∃ lpSolve : (ℕ × List (List ℚ × ℚ)) → List ℚ,\n    IsPolyTime lpSolve ∧\n    ∀ (n : ℕ) (cons : List (List ℚ × ℚ)),\n      (∀ r ∈ cons, r.1.length = n) → (n = 0 ∨ cons ≠ []) →\n      (∃ x : List ℚ, x.length = n ∧\n        ∀ r ∈ cons, (∑ j : Fin n"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∃ bP : (GameInput × ℚ) × List ℚ → ℕ × List (List ℚ × ℚ),\n    IsPolyTime bP ∧\n    ∀ (g : GameInput) (lam : ℚ) (x : List ℚ), g.Valid →\n      let lp := bP ((g, lam), x)\n      let cov (t : Fin g.numTargets) := x[t.val]?.getD 0\n      let uA (θ :"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (bP : (GameInput × ℚ) × List ℚ → ℕ × List (List ℚ × ℚ))\n    (lpSolve : ℕ × List (List ℚ × ℚ) → List ℚ),\n    IsPolyTime bP → IsPolyTime lpSolve →\n    IsPolyTime (fun z : (GameInput × ℚ) × List ℚ =>\n      List.ofFn fun θ : Fin z.1.1.numType"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∃ C : GameInput × ℚ → List ℚ,\n    IsPolyTime C ∧\n    ∀ (g : GameInput) (lam : ℚ), g.Valid →\n      (∃ e : EquilibriumOutput,\n        let cov (t : Fin g.numTargets) := e.1[t.val]?.getD 0\n        let row (θ : Fin g.numTypes) := e.2[θ.val]?.get"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∃ P : (GameInput × ℚ) × List ℚ → List (List ℚ),\n    IsPolyTime P ∧\n    ∀ (g : GameInput) (lam : ℚ) (x : List ℚ), g.Valid →\n      (∃ p : List (List ℚ),\n        let cov (t : Fin g.numTargets) := x[t.val]?.getD 0\n        let row (θ : Fin g.num"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (C : GameInput × ℚ → List ℚ) (P : (GameInput × ℚ) × List ℚ → List (List ℚ)),\n    IsPolyTime C → IsPolyTime P → IsPolyTime (fun x => (C x, P (x, C x)))"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∃ lpSolve : (ℕ × List (List ℚ × ℚ)) → List ℚ,\n    IsPolyTime lpSolve ∧\n    ∀ (n : ℕ) (cons : List (List ℚ × ℚ)),\n      (∃ x : List ℚ, x.length = n ∧\n        ∀ r ∈ cons, (∑ j : Fin n, r.1[j.val]?.getD 0 * x[j.val]?.getD 0) ≤ r.2) →\n      (lp"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∃ bC bP : GameInput × (List Bool × List Bool × List (List Bool)) → ℕ × List (List ℚ × ℚ),\n    IsPolyTime bC ∧ IsPolyTime bP ∧\n    ∀ (g : GameInput) (S : List Bool × List Bool × List (List Bool)), g.Valid →\n      let lpC := bC (g, S)\n      l"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (bC bP : GameInput × (List Bool × List Bool × List (List Bool)) → ℕ × List (List ℚ × ℚ))\n    (lpSolve : ℕ × List (List ℚ × ℚ) → List ℚ),\n    IsPolyTime bC → IsPolyTime bP → IsPolyTime lpSolve →\n    IsPolyTime (fun x : GameInput × (List Bo"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ (Λ : GameInput → ℚ) (F : GameInput × ℚ → EquilibriumOutput),\n    IsPolyTime Λ → IsPolyTime F → IsPolyTime (fun g => F (g, Λ g))\n\n/-- Fixed-threshold (LTU matching) equilibrium solver: from a valid game and an achievable\ndefender marginal-"
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∃ F : GameInput × ℚ → EquilibriumOutput,\n    IsPolyTime F ∧\n    ∀ (g : GameInput) (lam : ℚ), g.Valid →\n      (∃ e : EquilibriumOutput,\n        let cov (t : Fin g.numTargets) := e.1[t.val]?.getD 0\n        let row (θ : Fin g.numTypes) := e.2["
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∃ Λ : GameInput → ℚ,\n    IsPolyTime Λ ∧\n    ∀ g : GameInput, g.Valid →\n      ∃ e : EquilibriumOutput,\n        let cov (t : Fin g.numTargets) := e.1[t.val]?.getD 0\n        let row (θ : Fin g.numTypes) := e.2[θ.val]?.getD []\n        let atk ("
+    },
+    {
+      "id": "Arxiv.2610.08796.exists_isPolyTime_bayesNash.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ {α β γ : Type} [BitstringEncoding α] [BitstringEncoding β] [BitstringEncoding γ]\n    (f : α → β) (h : α × β → γ),\n    IsPolyTime f → IsPolyTime h → IsPolyTime (fun x => h (x, f x))\n\n/-- From an exact equilibrium pattern, an equilibrium ca"
+    }
+  ],
+  "enriched_utc": "2026-12-11T18:40:34Z"
+}

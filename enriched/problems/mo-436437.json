@@ -1,0 +1,36 @@
+{
+  "id": "mo-436437",
+  "title": "Gauge-natural lifts of principal connections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/436437",
+  "module": "OMAStatements.S_mo_436437",
+  "file": "statements/mo-436437.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436437.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P=(P,\\pi,M,G)$ be a principal fibre bundle and $\\omega$ a principal connection on it. If $\\lambda:G\\times S\\rightarrow S$ is a smooth left action of $G$ on a manifold $S$, the associated fibre bundle $P_{\\lambda,S}$ may be constructed, and as it is well-known, there is a canonically induced connection $\\omega_{\\lambda,S}$ on $P_{\\lambda,S}$.\n\nNow the question is the following. Assuming $P$ and $\\omega$ are given as above, $\\Gamma$ is a symmetric (torsionless) principal connection on $LM$ (the bundle of linear frames over $M$), and $W^{r,s}P$ is the order $(r,s)$ gauge-natural prolongation of $P$, is there a unique principal connection induced on $W^{r,s}P$ from the data of $(\\Gamma,\\omega)$?\n\nIntuitively, I'd say yes, and I seem to remember reading about it, but flipping through KMS (Natural Operations in Differential Geometry) I did not seem to find anything about this, so I might have remembered wrong.\n\nA particular case I am interested in is the following: The affine bundle $\\mathcal C(P)\\rightarrow M$ of principal connections on $P$ is a $W^{1,1}P$-associated bundle. If $(\\Gamma,\\omega)$ induces a unique connection on $\\mathcal C(P)$, then it becomes possible to take the …",
+  "lean": "theorem main : ∀ (n : ℕ) (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] (G : Type*) [Group G] [TopologicalSpace G] [T2Space G]\n    [SecondCountableTopology G] [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]\n    (r s : ℕ), r ≤ s →\n    ∃! lift : ∀ U : Opens (Coordinates n), LocalConnections E U → LiftCoefficients E r s U,\n      IsGaugeNatural G lift",
+  "solution": {
+    "problem_id": "mo-436437",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254553",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T18:22:44.699429+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:40:00Z"
+}

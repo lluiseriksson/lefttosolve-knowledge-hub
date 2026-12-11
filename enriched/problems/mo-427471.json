@@ -1,0 +1,37 @@
+{
+  "id": "mo-427471",
+  "title": "Conormal distributions and the wave front set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/427471",
+  "module": "OMAStatements.S_mo_427471",
+  "file": "statements/mo-427471.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427471.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth closed manifold and $Y$ a regular submanifold. For all conormal distributions at $Y$ on $X$, their wave front set is contained in the conormal bundle of $Y$. Is the reciprocal true? In another way, is this a characteristic property of conormal distributions?",
+  "lean": "theorem main :\n    ∀ (n k : ℕ) (X : Type u) (Y : Type v)\n      [TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [CompactSpace X]\n      [ChartedSpace (Coord n) X] [IsManifold (Model n) ∞ X]\n      [TopologicalSpace Y] [T2Space Y] [SecondCountableTopology Y]\n      [ChartedSpace (Coord k) Y] [IsManifold (Model k) ∞ Y]\n      (i : Y → X), Manifold.IsSmoothEmbedding (Model k) (Model n) ∞ i →\n      ∀ u : DensityDistribution (n := n) (X := X),\n        (∀ (x : X) (ξ : Coord n), InWaveFront u x ξ → InConormalBundle (k := k) i x ξ) →\n        IsConormal (k := k) i u",
+  "solution": {
+    "problem_id": "mo-427471",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254568",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T18:26:40.814814+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:40:14Z"
+}

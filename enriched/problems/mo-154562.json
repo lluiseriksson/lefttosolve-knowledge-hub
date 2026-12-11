@@ -1,0 +1,53 @@
+{
+  "id": "mo-154562",
+  "title": "Maximizing Renyi entropy for a certain channel",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/154562",
+  "module": "OMAStatements.S_mo_154562",
+  "file": "statements/mo-154562.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154562.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The channel under consideration is $T = A + B$, where $A$ and $B$ take on values in $\\{0, 1\\}$ according to a probability mass function. Let (joint) random vector $(A_1, A_2,\\ldots, A_n)$ be denoted as $A^n$. Addition is performed in $Z$ as opposed to $Z_2$. Let $H_\\alpha(X)$ denote the Renyi entropy of order $\\alpha$ for (discrete) probability distribution $X$ (http://en.wikipedia.org/wiki/Renyi_entropy). In this problem, $0 < \\alpha < 1$. The problem is to maximize $H_\\alpha(A_1+B_1, A_2+B_2, \\ldots, A_n+B_n)$ over all joint distributions $A^n$ and $B^n$ subject to the constraint that $A^n$ is independent of $B^n$ (all random variables take on values in $\\{0, 1\\}$). The conjecture is that the maximum occurs at $A_i$, $B_j$ all uniformly (and independently) distributed on $\\{0, 1\\}$, i.e $H_\\alpha(A_1+B_1, A_2+B_2, \\ldots, A_n+B_n) \\leq nH_\\alpha([0.25, 0.5, 0.25])$. \n\nFor $n = 1$, a smoothing argument gives the result. Computer simulations suggest that the result is true for $n = 2$ and $n = 3$ (higher n is difficult to simulate). Computer code also confirms that smoothing arguments do not work for $n = 2$. For now, I am just focusing on $n = 2$. An equivalent (more explicit) …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (α : ℝ), 0 < α → α < 1 →\n      ∀ p q : (Fin n → Fin 2) → ℝ, IsMassFunction p → IsMassFunction q →\n        (∑ z : Fin n → Fin 3, sumMass p q z ^ α) ≤\n          (((1 / 4 : ℝ) ^ α) + ((1 / 2 : ℝ) ^ α) + ((1 / 4 : ℝ) ^ α)) ^ n",
+  "solution": {
+    "problem_id": "mo-154562",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254651",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T18:31:11.402279+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-154562.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ n α, Classical.choose (nearOne n) < α → α < 1 →\n    ∀ p q : (Fin n → Fin 2) → ℝ,\n      ((∀ x, 0 ≤ p x) ∧ ∑ x, p x = 1) →\n      ((∀ x, 0 ≤ q x) ∧ ∑ x, q x = 1) →\n      (∑ z : Fin n → Fin 3,\n        (∑ ab ∈ Finset.univ.filter (fun ab : (Fin"
+    },
+    {
+      "id": "mo-154562.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ n α, 0 < α → α ≤ Classical.choose (nearOne n) →\n    ∀ p q : (Fin n → Fin 2) → ℝ,\n      ((∀ x, 0 ≤ p x) ∧ ∑ x, p x = 1) →\n      ((∀ x, 0 ≤ q x) ∧ ∑ x, q x = 1) →\n      (∑ z : Fin n → Fin 3,\n        (∑ ab ∈ Finset.univ.filter (fun ab : (Fin"
+    }
+  ],
+  "enriched_utc": "2026-12-11T18:39:56Z"
+}

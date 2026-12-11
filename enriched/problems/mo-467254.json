@@ -1,0 +1,36 @@
+{
+  "id": "mo-467254",
+  "title": "About pushforward of a sheaf of divisor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467254",
+  "module": "OMAStatements.S_mo_467254",
+  "file": "statements/mo-467254.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467254.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a normal variety over an algebraically closed field of arbitrary characteristic, $f:X'\\to X$ a log resolution, $L$ a Cartier divisor on $X$, and suppose $L\\sim_{\\mathbb{Q},f}E$, where $E$ is an effective $f$-exeptional divisor. Under the condition that\n$$ f_*\\mathcal{O}_{X'}(-L)=\\mathcal{O}_{X'}(-f_*L),$$\n(which is equivalent to $f_*\\mathcal{O}_{X'}(-L)$ is a reflexive sheaf on $X$), can we prove $\\left\\lfloor E \\right\\rfloor=0$?\n\nIndeed, the converse that if $\\left\\lfloor E \\right\\rfloor=0$, then $ f_*\\mathcal{O}_{X'}(-L)=\\mathcal{O}_{X'}(-f_*L)$ is Lemma 7.30 in [Kol13], and if we assume $L\\sim_f E$, then the assertion is trivial. How to prove the assertion if we only assume $\\mathbb{Q}$-linear equivalence, not just linear equivalence?\n\nI believe there is a proof of that in [Fuj85], but it is unpublished, and I am unable to read this paper.\n\n[Fuj85]: T. Fujita, “A relative version of Kawamata-Viehweg vanishing theorem”, unpublished manuscript, Univ. of Tokyo.\n\n[Kol13]: J. Kollár, \"Singularities of the minimal model program\", Cambridge Tracts in Mathematics,\nvol. 200, Cambridge University Press, Cambridge, (2013)",
+  "lean": "theorem main :\n    ∀ {k : Type u} [Field k] [IsAlgClosed k]\n    {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of k))\n    [IsIntegral X] [IsIntegral Y] [LocallyOfFiniteType sX] [QuasiCompact sX] [IsSeparated sX]\n    (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x))\n    (f : Y ⟶ X) (hf : IsLogResolution sX f),\n    letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX\n    letI : IsProper f := hf.proper\n    letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian f\n    ∀ (L : WeilDivisor Y ℤ) (E : WeilDivisor Y ℚ),\n      IsCartier L →\n      (∀ p, 0 ≤ E p) →\n      (∀ p, E p ≠ 0 → Exceptional f p) →\n      RelativelyQLinearlyEquivalent f hf.genericPointEq L E →\n      PushforwardMatches f hf.genericPointEq L →\n      ∀ p : PrimeDivisor Y, ⌊E p⌋ = (0 : ℤ)",
+  "solution": {
+    "problem_id": "mo-467254",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254629",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T18:31:10.909317+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:40:27Z"
+}
