@@ -1,0 +1,37 @@
+{
+  "id": "mo-336405",
+  "title": "Invariance under diffeomorphisms of the Hajlasz-Sobolev spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/336405",
+  "module": "OMAStatements.S_mo_336405",
+  "file": "statements/mo-336405.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336405.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this post it was shown that if $\\Omega$ and $\\Omega'$ are diffeomorphic non-empty open domains in some Euclidean space then the corresponding local Sobolev spaces are diffeomorphic with diffeomorphism given by the corresponding composition operator\n$$\nf \\mapsto f\\circ \\phi\n,\n$$\nwhere $\\phi:\\Omega\\rightarrow \\Omega'$ is a diffeomorphism; with the diffeomorphism again being the composition operator?\n\nThe key point here is not the existence of a diffeomorphism between these Banach spaces, which is obvious, but that it is given by the composition operator.\n\nLet $\\mu$ be a measure on a free Carnot group $G$.\n\nI'm wondering, since any free Carnot group $G$ is diffeomorphic to some Euclidean space, then is it true that the Hajlasz-Sobolev space $H_s^p(G;\\mu)$ is diffeomorphic to the Hajlasz-Sobolev space $H_s^p(\\mathbb{R}^d;\\nu)$ where $\\nu$ is induced by the (postulated) diffeomorphism?",
+  "lean": "theorem main :\n    InHajlasz (fun n m => Real.sqrt |height n - height m|) radius ∧\n      ∀ γ : ℝ → EuclideanSpace ℝ (Fin 3), DifferentiableAt ℝ γ 0 →\n        ¬ InHajlasz (fun n m => dist (γ (height n)) (γ (height m))) radius",
+  "solution": {
+    "problem_id": "mo-336405",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246735",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:12:09.306825+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:39:25Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-347680",
+  "title": "Lorentzian (=Minkowskian) Hadwiger-Nelson problem: is the chromatic number finite?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/347680",
+  "module": "OMAStatements.S_mo_347680",
+  "file": "statements/mo-347680.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347680.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background: Some years ago, I collected a number of thoughts and partial results (which, based on Soifer's Mathematical coloring book, I believed were new) on the Hadwiger-Nelson problem in a note that I then submitted for publication. The referee pointed to me that many of my results had been obtained previously by G. Eric Moorhouse (of U. Wyoming) in a much earlier note that he never published but made available online. The referee encouraged me to still do something with my own note but, while I tried to figure out how to salvage it it, Aubrey de Grey made a decisive progress on the lower bound in the H-N problem which rendered most of my remaining results uninteresting or irrelevant, so I gave up on this publication. However, there remains one question which I raised in my note (see §6), which I hoped to draw attention to, and which I will now ask here (perhaps in the hope that, like everything else in this note, it has been studied and closed by someone else):\n\n Consider the (undirected) graph whose vertices are the points of $\\mathbb{R}^2$, with an edge between $(x,y)$ and $(x',y')$ whenever $(x'-x)^2 - (y'-y)^2 = 1$. Let $\\chi_{\\mathrm{L}}$ (possibly $+\\infty$) be its …",
+  "lean": "theorem main : ∀ (n : ℕ) (c : ℝ × ℝ → Fin n),\n    ∃ p q : ℝ × ℝ, (q.1 - p.1) ^ 2 - (q.2 - p.2) ^ 2 = 1 ∧ c p = c q",
+  "solution": {
+    "problem_id": "mo-347680",
+    "handle": "fisherTURBOSACADO",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167863",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:04:06.176957+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:39:35Z"
+}

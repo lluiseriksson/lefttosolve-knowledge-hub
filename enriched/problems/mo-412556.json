@@ -1,0 +1,37 @@
+{
+  "id": "mo-412556",
+  "title": "A variant of the elliptope relaxation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/412556",
+  "module": "OMAStatements.S_mo_412556",
+  "file": "statements/mo-412556.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412556.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a p.s.d. matrix $A$, one may want to find:\n$$\n\\max_x x^t A x \\mbox{ such that } x \\mbox{ has entries }1 \\mbox{ or } {-1}.\n$$\nThis hard problem has a well known relaxation based on the so called elliptope:\n$$\n\\max_C \\mbox{trace }CA \\mbox{ such that } C \\mbox{ is p.s.d. and has its diagonal entries equal to }1.\n$$\nThis relaxation is polynomial time solvable and approximates the initial problem up to a constant factor (this fact is equivalent to the little Grothendieck theorem).\n\nThe question is whether a similar relaxation exists for the problem:\n\n$$\n\\max_{x,y} x^t A y \\mbox{ such that } x \\mbox{ and } y \\mbox{ have entries } 1 \\mbox{ or } {-1}.\n$$\n\nHere $A$ is a general square matrix.",
+  "lean": "theorem main :\n    0 < krivineConst ∧\n    (∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ),\n      0 ≤ bilinMax A ∧\n      (∃ x y : Fin n → ℝ, IsSignVec x ∧ IsSignVec y ∧ x ⬝ᵥ A.mulVec y = bilinMax A) ∧\n      (∃ C : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ,\n        IsElliptope C ∧ (C * blockSym A).trace = elliptopeRelax (blockSym A)) ∧\n      (blockSym A).IsHermitian ∧\n      bilinMax A ≤ elliptopeRelax (blockSym A) ∧\n      elliptopeRelax (blockSym A) ≤ krivineConst * bilinMax A ∧\n      (∃ r : ℝ, 0 ≤ r ∧\n        (blockSym A + r • (1 : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)).PosSemidef ∧\n        (∀ C : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ, IsElliptope C →\n          (C * (blockSym A + r • (1 : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ))).trace =\n            (C * blockSym A).trace + (2 * (n : ℝ)) * r) ∧\n        elliptopeRelax (blockSym A) =\n          elliptopeRelax (blockSym A + r • (1 : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)) -\n            (2 * (n : ℝ)) * r))",
+  "solution": {
+    "problem_id": "mo-412556",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250649",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:28:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:40:06Z"
+}

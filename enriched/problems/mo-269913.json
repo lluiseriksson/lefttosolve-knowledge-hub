@@ -1,0 +1,36 @@
+{
+  "id": "mo-269913",
+  "title": "volume entropy and Hausdoff dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/269913",
+  "module": "OMAStatements.S_mo_269913",
+  "file": "statements/mo-269913.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269913.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In relation to this question: Relation between volume entropy and Hausdorff dim of limit set?\n\nGiven a metric space $Z$ and a hyperbolic approximation $X := hyp_{r_0}(Z)$ (as defined for example here). \n\nI noticed the following correspondence (for $x_0 \\in X$):\n\n$$ \\lim_{r \\to \\infty} \\frac{1}{r} \\log_{1/r_0}(vol(B_r(x_0))) = \\dim_H(Z).$$\n\nIs this generally true? Does this follow from the answer in the linked question?",
+  "lean": "theorem main :\n    ∀ (Z : Type) [MetricSpace Z] (r₀ : ℝ), 0 < r₀ → r₀ ≤ 1 / 6 →\n      ∀ (V : ℤ → Set Z), (∀ k : ℤ, IsMaxSep (r₀ ^ k) (V k)) → ∀ x₀ : Vert V,\n        Tendsto (fun R : ℝ => ENNReal.ofReal ((1 / R) * Real.logb (1 / r₀) (vol r₀ V x₀ R)))\n          atTop (𝓝 (dimH (Set.univ : Set Z)))",
+  "solution": {
+    "problem_id": "mo-269913",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246441",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:52:43.906558+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:39:50Z"
+}

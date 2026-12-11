@@ -1,0 +1,36 @@
+{
+  "id": "mo-246900",
+  "title": "Are real polynomial maps regular in the sense of Gabrielov?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/246900",
+  "module": "OMAStatements.S_mo_246900",
+  "file": "statements/mo-246900.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-246900.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\varphi: X\\to Y$ an real analytic map of real analytic manifolds\nand $x\\in X$. Let us write $\\mathcal O_{X,x}$ for the algebra of germs at $x$ of real analytic functions on $X$ and $ \\widehat{\\mathcal O}_{X,x}$ for the the algebra of formal power series at $x$. Similarly we use $\\mathcal O_{Y,\\varphi(x)}$ and $ \\widehat{\\mathcal O}_{Y,\\varphi(x)}$ for the corresponding algebras at $\\varphi(x)\\in Y$. The map $\\varphi$ induces algebra morphisms $\\varphi_x^*: \\mathcal O_{Y,\\varphi(x)}\\to \\mathcal O_{X,x}$ and its Taylor expansion $\\widehat{\\varphi}_x^*: \\widehat{\\mathcal O}_{Y,\\varphi(x)}\\to \\widehat{\\mathcal O}_{X,x}$. \n\nA. Gabrielov uses the following three notions of rank of $\\varphi$ at $x$:\n\\begin{align}\n&r_1(x)=\\mbox{rank of the Jacobian of $\\varphi$ at a generic point nearby $x$},\\\\\n&r_2(x)=\\dim(\\widehat{\\mathcal O}_{Y,\\varphi(x)}/\\ker \\widehat{\\varphi}_x^*),\\\\\n&r_3(x)=\\dim(\\mathcal O_{Y,\\varphi(x)}/\\ker \\varphi_x^*).\n\\end{align}\nOne observes $r_1(x)\\le r_2(x)\\le r_3(x)$. The map $\\varphi$ is said to be regular in the sense of Gabrielov at $x$ if $r_1(x)=r_3(x)$, i.e., the three ranks coincide. It is said to be regular in the sense of Gabrielov if it has this property at …",
+  "lean": "theorem main :\n    ∀ (n m : ℕ) (p : Fin m → MvPolynomial (Fin n) ℝ) (x : Fin n → ℝ),\n      (genericJacobianRank p x : WithBot ℕ∞) =\n        ringKrullDim\n          (analyticGermSubring (polynomialMap p x) ⧸ RingHom.ker (polynomialPullback p x))",
+  "solution": {
+    "problem_id": "mo-246900",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246818",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:27:08.185691+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:39:22Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-302342",
+  "title": "Distribution of longest run locations in a random string",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/302342",
+  "module": "OMAStatements.S_mo_302342",
+  "file": "statements/mo-302342.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302342.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let x be a random n-bit string, and let $I ={i_1,i_2,...,i_n}$ be the starting indexes of the longest 0-runs of x, sorted in decreasing order (so $i_1$ is the starting index of the longest (~$\\log n$) 0-run, and ties are broken by lexicographic order). Note that the entropy of $I$ is at most $H(I) <= n$ bits (since $I$ is determined by $x$ and $H(x)=n$). What I'm trying to show is that \"most\" of this entropy is actually concentrated on a rather small number of indices with \"large\" entropy. More precisely, is it true that there is a subset $S \\subseteq I$, $|S|=n/poly\\log(n)$, s.t $H(S) > |S|*h$ , where $h >= \\log^{\\epsilon}n$ or even $h =\\Omega(\\log(\\log(n)$)). \n\nNote $H(i_1) = \\log n$ by symmetry. The intuition is that $i_2,\\ldots, ,i_{\\Omega(\\sqrt{\\log n)}}$ are determined by $i_1$ since there's a gap of at least ~$\\Omega(\\sqrt{\\log n)}$ between the first and second longest 0-runs. Then there's another discontinuous \"random jump\" to the next non-overlapping run, etc. \n\nWould appreciate if anyone can point out relevant references.. Thanks!",
+  "lean": "theorem main :\n    (∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,\n      0 < count n ∧ ∃ select : (Fin n → Bool) → Finset (Fin n),\n        (∀ w, (select w).card = count n) ∧\n        (∀ w, count n ≤ (starts w (threshold n)).card →\n          select w ⊆ starts w (threshold n)) ∧\n        c * (count n : ℝ) * Real.logb 2 (Real.logb 2 (n : ℝ)) ≤ entropy select) ∧\n    (∀ (n k : ℕ) (select : (Fin n → Bool) → Finset (Fin n)),\n      (∀ w, (select w).card = k) → entropy select ≤ Real.logb 2 (n.choose k : ℝ))",
+  "solution": {
+    "problem_id": "mo-302342",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246729",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T22:12:02.924345+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:39:27Z"
+}

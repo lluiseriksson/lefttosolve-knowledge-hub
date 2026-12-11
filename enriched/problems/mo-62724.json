@@ -1,0 +1,36 @@
+{
+  "id": "mo-62724",
+  "title": "Infinite Galois correspondence \"according to Artin\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/62724",
+  "module": "OMAStatements.S_mo_62724",
+  "file": "statements/mo-62724.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-62724.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ever since Artin's lectures on Galois Theory one knows how to set up and derive the usual Galois correspondence in the finite(-dimensional) case using just a bit of elementary Linear Algebra, and without first introducing and employing the conditions of \"normality\" and \"separability\" of the finite field extension being considered. To be sure, if not only for applications, these conditions have to be considered later on, but the fact remains how elegantly the actual correspondence may be derived, by assuming the small field to be the fixed field corresponding to a finite subgroup of the automorphism group of the large field. By the introduction of the Krull- (or finite) topology the Galois correspondence may be stated and proven in the infinite algebraic case, as is well-known, but all presentations I know of either define infinite Galois extensions of fields as algebraic, normal and separable, and/or prove the main results using these conditions. For years I've been wondering whether there exist equally slick presentations of infinite Galois theory using the fact that the small field should correspond to a compact subgroup of the large field's automorphism group, without taking …",
+  "lean": "theorem main : ∀ (L : Type*) [Field L] (H : Subgroup (L ≃+* L)),\n    PointwiseCompact L H →\n    let K := FixedPoints.subfield H L\n    IsGalois K L ∧\n      (∀ g : L ≃ₐ[K] L, g.toRingEquiv ∈ H) ∧\n      Nonempty (IntermediateField K L ≃o\n        (ClosedSubgroup (L ≃ₐ[K] L))ᵒᵈ)",
+  "solution": {
+    "problem_id": "mo-62724",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246490",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:52:44.907068+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:39:47Z"
+}

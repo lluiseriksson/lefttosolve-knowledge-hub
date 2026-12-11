@@ -1,0 +1,36 @@
+{
+  "id": "mo-436689",
+  "title": "Given a totally ordered system of Banach spaces, can we we always change the norms to get isometric embeddings?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/436689",
+  "module": "OMAStatements.S_mo_436689",
+  "file": "statements/mo-436689.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a real vector space $V$ which is the union of a totally ordered family of vector subspaces $V=\\bigcup_{i\\in I} V_i$. By that I mean that we assume that $(I,\\leq)$ is a totally ordered set and that $V_i\\subseteq V_j$ whenever $i \\leq j$.\n\nFurthermore, assume that on each $V_i$ there is a norm $\\|\\cdot\\|_{i}$ turning it into a Banach space. And lastly, assume that for each $i\\leq j$ the inclusion from $V_i$ to $V_j$ is a topological embedding.\n\nMy question is:\n\nIs it always possible to change the norms $\\|\\cdot\\|_{i}$ to equivalent norms $\\|| \\cdot |\\|_i$ such that the inclusion maps become isometric embeddings instead of only topological ones ?\n\nMy thoughts so far:\n\nIf $I$ consists only of two elements $I=\\{1,2\\}$, then this is always possible: I found two essentially different approaches here:\nThe hard way: Keep the norm on $V_1$ and adjust the norm on $V_2$ such that the inclusion is an isometric embedding. This is a bit tricky but always posible.\n\nThe easy way: Keep the norm on $V_2$ and restrict it to $V_1$ to obtain a new norm on $V_1$. It is equivalent to the given norm on $V_1$ since we assumed that the inclusion is a topological embedding.\n\nBoth methods work.\n\nMore …",
+  "lean": "theorem main :\n    ∃ (V : Type 1) (_ : AddCommGroup V) (_ : Module ℝ V)\n      (I : Type 1) (_ : LinearOrder I) (U : I → Submodule ℝ V) (hU : Monotone U),\n      (∀ x : V, ∃ i, x ∈ U i) ∧\n      ∃ norms : ∀ i, StageNorm (U i),\n        (∀ i, (norms i).complete) ∧\n        (∀ i j (hij : i ≤ j), equivalentOn (norms i).value\n          (fun x => (norms j).value (Submodule.inclusion (hU hij) x))) ∧\n        ¬ ∃ newNorms : ∀ i, StageNorm (U i),\n          (∀ i, equivalentOn (norms i).value (newNorms i).value) ∧\n          ∀ i j (hij : i ≤ j) (x : U i),\n            (newNorms j).value (Submodule.inclusion (hU hij) x) = (newNorms i).value x",
+  "solution": {
+    "problem_id": "mo-436689",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246900",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:31:53.400432+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:39:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-387554",
+  "title": "Validity of $\\ln z=\\frac{\\pi}{\\operatorname{AGP}(\\theta_2^2(1/z),\\theta_3^2(1/z))}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/387554",
+  "module": "OMAStatements.S_mo_387554",
+  "file": "statements/mo-387554.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387554.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definitions\n\nFor the definitions of $\\operatorname{AGP}$ and $\\operatorname{AGO}$, see here or here. $\\theta_2(z)$ and $\\theta_3(z)$ are defined as follows:\n$$\\theta_2(z)=\\sum_{n=-\\infty}^\\infty z^{(n+1/2)^2},$$\n$$\\theta_3(z)=\\sum_{n=-\\infty}^\\infty z^{n^2}$$\nwhere $z\\in\\mathbb{C}$ and $|z|\\lt 1$.\n\nProblem\n\nDue to Brent (pages 38 and 48), we have the following \"formula\":\n$$\\ln z=\\frac{\\pi}{\\operatorname{AGP}(\\theta_2^2(1/z),\\theta_3^2(1/z))}$$\nwhere $z\\in\\mathbb{C}\\setminus (-\\infty ,0]$ and $|z|\\gt 1$. It is based on Sasaki and Kanada's formula which is essentially the same, but less general:\n$$\\ln x=\\frac{\\pi}{\\operatorname{AGP}(\\theta_2^2(1/x),\\theta_3^2(1/x))}$$\nwhere $x\\in\\mathbb{R}$ and $x\\gt 1$.\n\nSasaki and Kanada's formula is fine, but Brent's formula turns out to be very problematic. For example, it works for $z=-1-2i$, but doesn't seem to work for $z=-0.4+i$ and $z=0.4+i$. All these complex numbers are greater than $1$ in absolute value and they don't lie on $(-\\infty ,0]$.\n\nTo be specific, on page 48 Brent writes\n\nThe theory that we outlined for the $\\operatorname{AGM}$ iteration and $\\operatorname{AGM}$ algorithms for $\\log (z)$ can be extended without problems to …",
+  "lean": "theorem main : ∀ z : ℂ, z ∈ Complex.slitPlane → 1 < ‖z‖ → z ∉ validitySquare →\n    ∃ m : ℂ, IsAGP (theta₂ (1 / z) ^ 2) (theta₃ (1 / z) ^ 2) m ∧\n      m ≠ 0 ∧ Complex.log z = (Real.pi : ℂ) / m",
+  "solution": {
+    "problem_id": "mo-387554",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250650",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:28:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:40:03Z"
+}

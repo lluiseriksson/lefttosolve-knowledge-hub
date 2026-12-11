@@ -1,0 +1,37 @@
+{
+  "id": "mo-512386",
+  "title": "Number of terms of discriminant of general polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512386",
+  "module": "OMAStatements.S_mo_512386",
+  "file": "statements/mo-512386.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512386.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a formula for the number of terms of the discriminant of a polynomial $f=a_0X^n+\\dots+ a_n$ with $n \\in\\mathbb{N}$? More precisely: Let $D_f \\in \\mathbb{Z}[a_0,\\dots,a_n]$ be the discriminant of $f$. Then $D_f = \\sum_{|\\alpha|=2n-2} \\lambda_\\alpha a^\\alpha$ with $\\alpha \\in \\mathbb{N}_0^{n+1}$ and $a = (a_0,\\dots,a_n)$. What is the cardinality $\\gamma_n$ of $\\{\\alpha \\in \\mathbb{N}_0^{n+1} \\mid \\lambda_\\alpha \\neq 0\\ \\}$?\n\nObviously $\\gamma_n \\leq \\binom{3n-2}{2n-2}$.\n\nBetter, it is\n$$\\gamma_n \\leq \\#\\{\\alpha \\in \\mathbb{N}_0^n \\ | \\ \\alpha_1 + 2\\alpha_2 + \\dots + n\\alpha_n = 2\\binom{n}{2}\\}.$$\n\nEven a bit better\n$$\\gamma_n \\leq \\#\\{\\alpha \\in \\mathbb{N}_0^n \\ | \\ |\\alpha| \\leq 2n-2 \\text{ and } \\alpha_1 + 2\\alpha_2 + \\dots + n\\alpha_n = 2\\binom{n}{2}\\}.$$\n\nA little better\n$$\\gamma_n \\leq \\#\\{\\alpha \\in \\mathbb{N}_0^n \\ | \\ |\\alpha| \\leq 2n-2 \\text{ and } \\alpha_1 + 2\\alpha_2 + \\dots + n\\alpha_n = 2\\binom{n}{2} \\text{ and } (\\alpha_n = 0 \\implies \\alpha_{n-1}\\geq 2)\\}.$$\n\nWe have $\\gamma_1 = 1$, $\\gamma_2 = 2$, $\\gamma_3 = 5$, $\\gamma_4 = 16$, $\\gamma_5 = 59$, $\\gamma_6 = 246$, $\\gamma_7 = 1103$.\n\nFurther, is there any use of $\\gamma_n$?",
+  "lean": "theorem main :\n    (∀ n : ℕ, 1 ≤ n → monomialCount n = countFormula n) ∧\n    List.map monomialCount [1, 2, 3, 4, 5, 6, 7] = [1, 2, 5, 16, 59, 246, 1103]",
+  "solution": {
+    "problem_id": "mo-512386",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246832",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:27:08.189929+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:39:19Z"
+}

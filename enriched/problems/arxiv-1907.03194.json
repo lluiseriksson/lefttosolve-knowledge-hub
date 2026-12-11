@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1907.03194",
+  "title": "Graph decompositions in projective geometries",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1907.03194",
+  "module": "OMAStatements.S_arxiv_1907_03194",
+  "file": "statements/arxiv-1907.03194.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1907.03194.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Supported by multiple examples, we conjecture the existence of infinite families of $Γ$-decompositions over a finite field that can be obtained by suitably labeling the vertices of $Γ$ with the elements of a Singer difference set.\n\nLet PG$(\\mathbb{F}_q^v)$ be the $(v-1)$-dimensional projective space over $\\mathbb{F}_q$ and let $Γ$ be a simple graph of order ${q^k-1\\over q-1}$ for some $k$. A 2$-(v,Γ,λ)$ design over $\\mathbb{F}_q$ is a collection $\\cal B$ of graphs (\\textit{blocks}) isomorphic to $Γ$ with the following properties: the vertex set of every block is a subspace of PG$(\\mathbb{F}_q^v)$; every two distinct points of PG$(\\mathbb{F}_q^v)$ are adjacent in exactly $λ$ blocks. This new definition covers, in particular, the well known concept of a 2$-(v,k,λ)$ design over $\\mathbb{F}_q$ corresponding to the case that $Γ$ is complete. In this work of a foundational nature we illustrate how difference methods allow us to get concrete non-trivial examples of $Γ$-decompositions over $\\mathbb{F}_2$ or $\\mathbb{F}_3$ for which $Γ$ is a cycle, a path, a prism, a generalized Petersen graph, or a Moebius ladder. In particular, we will discuss in detail the special and very hard case that $Γ$ is complete and $λ=1$, i.e., the Steiner 2-designs over a finite field. Also, we briefly touch the new topic of near resolvable 2-$(v,2,1)$ …",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [Fintype K] (q v i : ℕ),\n      Fintype.card K = q →\n      let k := qInteger q (v - 1)\n      1 ≤ i → i ≤ qInteger q (v - 2) →\n      ∀ adj : Fin k → Fin k → Bool,\n        (∀ u, adj u u = false) →\n        (∀ u w, adj u w = adj w u) →\n        (∀ u, (Finset.univ.filter fun w => adj u w = true).card = q * i) →\n        ∃ (D : Finset (ZMod (qInteger q v))) (f : Fin k → ZMod (qInteger q v)),\n          IsSingerSet K v q D ∧ Function.Injective f ∧ (∀ u, f u ∈ D) ∧\n          ∀ δ : ZMod (qInteger q v), δ ≠ 0 → edgeDifferenceCount adj f δ = i",
+  "solution": {
+    "problem_id": "arxiv-1907.03194",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246660",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T22:08:23.850794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:39:33Z"
+}

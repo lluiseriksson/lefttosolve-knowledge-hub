@@ -1,0 +1,37 @@
+{
+  "id": "mo-378886",
+  "title": "Algebraic rigidity in the automorphism group of the Cantor set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/378886",
+  "module": "OMAStatements.S_mo_378886",
+  "file": "statements/mo-378886.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378886.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let C be a Cantor set (middle third). Now we know that C is a totally disconnected compact topological space with the natural topology (i.e., $C=\\{0,1\\}^{\\mathbb{N}}$). Let G:=Homeo(C) be the set of all homeomorphisms of the Cantor space C. Then G is a topological group with the usual compact-open topology. We know (by an old result of Anderson) that G is a simple group. Therefore $G\\cong Inn(G)$. My question is: what is the full automorphism group (denoted by $Aut(G)$) of G? Is it possible to prove that for every automorphism $\\phi\\in Aut(G)$ there exists $f\\in G$ such that $\\phi(g)=fgf^{-1}$ for all $g\\in G$?\n\nThank you very much in advance.",
+  "lean": "theorem main :\n    ∀ φ : G ≃* G, ∃! h : G, ∀ g : G, φ g = h * g * h⁻¹",
+  "solution": {
+    "problem_id": "mo-378886",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246662",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:08:25.167566+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:39:30Z"
+}

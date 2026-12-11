@@ -1,0 +1,36 @@
+{
+  "id": "mo-346534",
+  "title": "When the square root of integral operator becomes also integral operator (with continuous kernel)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/346534",
+  "module": "OMAStatements.S_mo_346534",
+  "file": "statements/mo-346534.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346534.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact metric space and $\\mu$ be strictly positive Borel measure on $X$. Let $T:L^2(X,\\mu)\\rightarrow L^2(X,\\mu)$ be a self-adjoint, compact, and positive operator on the Hilbert space $L^2(X,\\mu)$ with continuous kernel $K:X\\times X\\rightarrow\\mathbb{R}$. In other words,\n$$Tf(x)=\\int_X K(x,y)f(y) d\\mu(y)$$\nfor any $x\\in X$ and $f\\in L^2(X,\\mu)$. My question is the following one.\n\nQ1: It is known that there exist the unique square root operator $T^{1/2}$ of $T$. Then, this $T^{1/2}$ is also an integral operator with some continuous kernel $K':X\\times X\\rightarrow\\mathbb{R}$?\n\nSince I am not an expert of operator theory, maybe this is not research level question. But at least I could not find any literature answer this.\n\nMy guess is, probably the answer is false. But I could not come up with any counterexamples.\n\nQ2: If the answer is false, then what is counterexample?\n\nQ3: By adding some mild conditions, are we able to make the statement true?",
+  "lean": "theorem main :\n    ∀ (X : Type) [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]\n      (μ : Measure X) [IsFiniteMeasure μ] [μ.IsOpenPosMeasure]\n      (T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ) (K : X → X → ℝ),\n      T.IsPositive → IsCompactOperator T → Continuous (fun p : X × X => K p.1 p.2) →\n      (∀ f : Lp ℝ 2 μ, (T f : X → ℝ) =ᵐ[μ] fun x => ∫ y, K x y * f y ∂μ) →\n      ∀ S : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ, S.IsPositive → S ∘L S = T →\n        ∃ K' : X → X → ℝ, Continuous (fun p : X × X => K' p.1 p.2) ∧\n          ∀ f : Lp ℝ 2 μ, (S f : X → ℝ) =ᵐ[μ] fun x => ∫ y, K' x y * f y ∂μ",
+  "solution": {
+    "problem_id": "mo-346534",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246520",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:52:47.891385+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:39:38Z"
+}
