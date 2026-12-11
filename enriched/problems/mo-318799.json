@@ -1,0 +1,36 @@
+{
+  "id": "mo-318799",
+  "title": "Closed Kaehler--Einstein surfaces are complex ball quotients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/318799",
+  "module": "OMAStatements.S_mo_318799",
+  "file": "statements/mo-318799.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-318799.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a closed Kaehler manifold of real dimension 4 endowed with a Kaehler--Einstein metric of negative curvature. Is it true that $X$ is isomorphic, as a Kaehler manifold, to a quotient of a complex ball?",
+  "lean": "theorem main :\n    ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace Model X]\n      [IsManifold (𝓘(ℂ, Model)) ⊤ X] [T2Space X] [SecondCountableTopology X]\n      [CompactSpace X] [ConnectedSpace X] (g : KahlerMetric X),\n      HasNegativeEinsteinConstant g → IsBallQuotient g",
+  "solution": {
+    "problem_id": "mo-318799",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253749",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:58:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:04:53Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-488915",
+  "title": "On the the complement of the union of principal orbits having zero Riemannian volume for proper isometric Lie group actions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/488915",
+  "module": "OMAStatements.S_mo_488915",
+  "file": "statements/mo-488915.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488915.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let the Lie group $G$ act isometrically and properly (but not necessarily freely) on the complete Riemannian manifold $M.$\n\nWe know that the union of the principal orbits, denoted by $M^*$ here, is open and dense in $M,$ which is part of the principal orbit theorem. But since open and dense subsets don't necessarily have full measures (meaning their complement have zero measure), how can we show (if true!) that $M^*$ has full Riemannian measure/volume, meaning that the set theoretic complement $M\\setminus M^*$ has zero Riemannian volume. It feels like it should follow from some dimensional argument, but I can't still quite pinpoint it, since it can happen that the compliment of $M^*$ is an uncountable union of non-principal, lower dimensional (hence zero measure) orbits and their uncountable union may still have a positive measure.\n\nIf there are example where $M^*$ doesn't always have full Riemannian volume, are there any special cases or characterizations where it does have full volume?\n\nI must admit that I'm aware that my question may be elementary to the researchers having taken the time to read the topic, but it's not my specialty, nor did I spend time to read a few chapters …",
+  "lean": "theorem main : ∀ {d n : ℕ} (G M : Type*)\n    [Group G] [TopologicalSpace G] [T2Space G] [SecondCountableTopology G]\n    [ChartedSpace (Model d) G] [LieGroup 𝓘(ℝ, Model d) ∞ G]\n    [EMetricSpace M] [SecondCountableTopology M] [CompleteSpace M]\n    [ChartedSpace (Model n) M] [IsManifold 𝓘(ℝ, Model n) ∞ M]\n    [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, Model n) x)]\n    [IsContMDiffRiemannianBundle 𝓘(ℝ, Model n) ∞ (Model n)\n      (fun x : M ↦ TangentSpace 𝓘(ℝ, Model n) x)]\n    [IsRiemannianManifold 𝓘(ℝ, Model n) M]\n    [MulAction G M] [ContMDiffSMul 𝓘(ℝ, Model d) 𝓘(ℝ, Model n) ∞ G M]\n    (_ : IsProperMap (fun p : G × M ↦ (p.1 • p.2, p.2)))\n    (_ : ∀ g : G, Isometry (fun x : M ↦ g • x)),\n    RiemannianVolumeNull (n := n) (PrincipalLocus G M)ᶜ",
+  "solution": {
+    "problem_id": "mo-488915",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44501#proofs/mo-488915.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T15:48:51.450742+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:04:48Z"
+}

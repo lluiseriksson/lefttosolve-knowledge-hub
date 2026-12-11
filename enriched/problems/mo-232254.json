@@ -1,0 +1,53 @@
+{
+  "id": "mo-232254",
+  "title": "Groups with special character degrees",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/232254",
+  "module": "OMAStatements.S_mo_232254",
+  "file": "statements/mo-232254.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232254.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group of order $p_1^{a_1}\\times p_2^{a_2}\\times\\cdots \\times p_n^{a_n}$. Is there any classification for simple groups such that for each $i$, $p_i^{a_i}$ is an irreducible character degree of $G$?\n\nAny comments or hints is highly appreciated.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 5 ≤ n →\n      (HasSylowDegrees (alternatingGroup (Fin n)) ↔ n = 5 ∨ n = 6)) ∧\n    (∀ (F : Type) [Field F] [Fintype F],\n      let q := Fintype.card F\n      4 ≤ q →\n      (HasSylowDegrees (Matrix.ProjectiveSpecialLinearGroup (Fin 2) F) ↔\n        q ∈ ({4, 5, 7, 8, 9, 17} : Finset ℕ)))",
+  "solution": {
+    "problem_id": "mo-232254",
+    "handle": "shanyao114",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/64014#proofs/mo-232254.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:42:14.426969+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-232254.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "(OMA.S_mo_232254.HasSylowDegrees (alternatingGroup (Fin 5)) ∧\n    OMA.S_mo_232254.HasSylowDegrees (alternatingGroup (Fin 6))) ∧\n  (∀ (F : Type) [Field F] [Fintype F],\n    let q := Fintype.card F\n    4 ≤ q →\n    (OMA.S_mo_232254.HasSylowDegr"
+    },
+    {
+      "id": "mo-232254.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ n : ℕ, 7 ≤ n → ¬ OMA.S_mo_232254.HasSylowDegrees (alternatingGroup (Fin n))"
+    }
+  ],
+  "enriched_utc": "2026-12-11T16:04:51Z"
+}
