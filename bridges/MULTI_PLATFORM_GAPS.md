@@ -1,11 +1,9 @@
 # Multi-Platform Open Targets & Sketches Queue
 
-Updated `2026-12-11T07:55:14Z` (Cycle #109). Prioritized open theorems, accepted sketch DAG leaves, and high-prize Erdős targets.
+Updated `2026-12-11T08:41:10Z` (Cycle #110). Prioritized open theorems, accepted sketch DAG leaves, and high-prize Erdős targets.
 
 ## 1. Prove2Me / Formalpedia `Open` & `SKETCH_ACCEPTED` Targets
 
-- **[Open `0df444a`] `GlobalTheory.TL.derivative_cuspidal_pair_length`** (`laguerre-derivative-sonine-barriers`, `residual-derivative-windowed-lsi-v2`) — TL: derivative cuspidal pair length
-  - Path: `envs/0df444a/Theorems/hex_63/hex_e9/Thm_GlobalTheory_TL_derivative_cuspidal_pair_length.lean` | URL: https://prove2.me/theorems/63e95a9f-7ac2-5c80-ada7-74199092ba24
 - **[Open `777aaa6`] `mme_dwz_fourth_value_surplus_witness`** (`dwz-fourth-power-surplus-barriers`, `recht-re-degree-6-7-upper-refutation`, `lean-transfer-matrix`) — DWZ fourth-power surplus certificate witness
   - Path: `envs/777aaa6/Theorems/hex_6e/hex_43/Thm_mme_dwz_fourth_value_surplus_witness.lean` | URL: https://prove2.me/theorems/6e4324a5-5356-4bd3-9b32-7554b0182fe6
 
