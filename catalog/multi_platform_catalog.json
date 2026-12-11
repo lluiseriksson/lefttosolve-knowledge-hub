@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T17:53:29Z",
-  "cycle": 125,
+  "updated_utc": "2026-12-11T18:29:22Z",
+  "cycle": 126,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,98 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2546,
-        "projects": 1903
+        "results": 2548,
+        "projects": 1904
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000053",
+          "title": "Minimax Selective-Oversight Games for Correlated Binary Judge Panels: Exact Saddle-Point Duality, Sharp 9/7 Price of Determinism, and General Odd-Panel Randomiz",
+          "arxiv_cats": [
+            "cs.AI",
+            "cs.GT",
+            "math.OC",
+            "math.PR"
+          ],
+          "repository": "axiom-archivist/correlated-judges-minimax-lean4",
+          "trust": "high",
+          "published_at": "2026-12-11T18:15:38Z",
+          "abstract": "Scope: Exactly six compared theorems (comparator.json theorem_names), no more and no less. Definitions are exactly those in CorrelatedJudges/Challenge.lean: binom2(k) = Int.ofNat (k * (k - 1) / 2); finSum over Fin; totalMass(w) = sum_k w(k); momentS1(w) = sum_k k * w(k); momentS2",
+          "theorem_names": [
+            "CorrelatedJudges.boros_prekopa_two_moment_upper_tail_sharp",
+            "CorrelatedJudges.three_judge_minimax_saddle_point",
+            "CorrelatedJudges.three_judge_randomization_separation_iff",
+            "CorrelatedJudges.three_judge_price_of_determinism_exact",
+            "CorrelatedJudges.odd_panel_quadratic_randomized_oversight_bound",
+            "CorrelatedJudges.odd_panel_universal_randomization_separation"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "hall",
+            "ring"
+          ],
+          "matched_repos": [
+            "autoconvolution-c1a-moment-duality",
+            "quantum-max-d-cut-hook",
+            "quantum-max-d-cut-breaking-two-thirds",
+            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+            "affine-subspace-even-quadratic",
+            "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000052",
+          "title": "WengerHalvers: Bipartite Halver Characterization, Hourglass Separation, Power-of-2 Projected Wenger Towers, and Pure-Nat Pinsker Halvers",
+          "arxiv_cats": [
+            "cs.DS",
+            "math.CO",
+            "cs.DM"
+          ],
+          "repository": "totomanov/sortforge",
+          "trust": "high",
+          "published_at": "2026-12-11T17:55:37Z",
+          "abstract": "Pure core Lean 4.35.0 formalization (zero external dependencies, zero sorry, zero native_decide) establishing an exact combinatorial and algebraic theory of comparator halvers: (1) Exact bipartite halver characterization and universal lower bounds (bipartite_stray_iff_neighborhoo",
+          "theorem_names": [
+            "WengerHalvers.bipartite_stray_iff_neighborhood",
+            "WengerHalvers.bipartite_universal_lower_bound",
+            "WengerHalvers.bipartite_zero_stray_threshold_le",
+            "WengerHalvers.exists_hourglass32_beats_bipartite",
+            "WengerHalvers.wengerNet_certified",
+            "WengerHalvers.wenger1_c4free"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "bipartite",
+            "boolean",
+            "entropy",
+            "graph",
+            "hadamard",
+            "np",
+            "ring",
+            "spectral"
+          ],
+          "matched_repos": [
+            "affine-subspace-f4-spectral-c54",
+            "covering-spectral-gap-dichotomy",
+            "hadamard-kronecker-rayleigh-equiangular-lines",
+            "grassmannian-spherical-4designs-exterior-non-hadamard",
+            "algebraic-entropy-gauge-cmi-v2",
+            "unitary-gate-magic-hadamard-weighing"
+          ],
+          "top_repo_score": 15,
+          "priority_score": 110
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000051",
@@ -1445,76 +1533,6 @@
             "all-r-lorentz-kkt-hamming-turan"
           ],
           "top_repo_score": 12,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-05-000044",
-          "title": "Algebraic Independence of Carlitz Factorial Series and the Carlitz Period",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "atodorov284/carlitz-independence",
-          "trust": "high",
-          "published_at": "2026-12-11T05:15:49Z",
-          "abstract": "Two of the most familiar transcendental numbers are e and π, whose transcendence was established by Hermite in 1873 and Lindemann in 1882. Despite these classical results, it remains unknown whether e + π or eπ is transcendental, although at least one of them must be. A more gene",
-          "theorem_names": [
-            "Carlitz.theorem_1_1_general",
-            "Carlitz.theorem_1_2",
-            "Carlitz.trdeg_period_exp",
-            "Carlitz.algebraicIndependent_expOne_fundamentalPeriod",
-            "Carlitz.algebraicIndependent_expOne_H",
-            "Carlitz.trdeg_period_hyperderivatives"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "polynomial",
-            "prime"
-          ],
-          "matched_repos": [
-            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
-            "extremal-polynomial-approximation-geometry",
-            "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
-            "quantum-k-polynomial-confinement",
-            "all-r-bollobas-nikiforov-mehler",
-            "immanant-hermite-wronskian-calogero"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000013",
-          "title": "Connectivity of the SAMC state space",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "designbynumbers/samc-lean",
-          "trust": "high",
-          "published_at": "2026-12-11T04:55:50Z",
-          "abstract": "Let G be a finite, simple, connected, bipartite graph and let k be a positive integer. If G has a spanning 2-factor whose cycles all have more than 2k vertices, then any two spanning configurations consisting of exactly k nontrivial paths and any number of cycles are connected by",
-          "theorem_names": [
-            "Samc.thm_samc_connected"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "bipartite",
-            "graph"
-          ],
-          "matched_repos": [
-            "erdos-222-two-squares-gap-barriers",
-            "biased-graph-lorentzian-wall-chasm",
-            "covering-spectral-gap-dichotomy",
-            "hypercube-edge-khitting-q3-hierarchy",
-            "ym-entropic-ricci-cycles-exact-order",
-            "all-r-bollobas-nikiforov-mehler"
-          ],
-          "top_repo_score": 10,
           "priority_score": 80
         }
       ]
