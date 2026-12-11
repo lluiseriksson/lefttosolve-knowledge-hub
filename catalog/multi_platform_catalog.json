@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T17:19:27Z",
-  "cycle": 124,
+  "updated_utc": "2026-12-11T17:53:29Z",
+  "cycle": 125,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,46 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2545,
-        "projects": 1902
+        "results": 2546,
+        "projects": 1903
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000051",
+          "title": "The Erdős–Rado partition relation 𝔠 → (ω + n, 4)³₂ (Erdős Problem 70)",
+          "arxiv_cats": [
+            "math.LO",
+            "math.CO"
+          ],
+          "repository": "nyapicom/erdos70-erdos-rado",
+          "trust": "high",
+          "published_at": "2026-12-11T17:31:20Z",
+          "abstract": "A formal proof that for every finite n ≥ 2, every 2-colouring of the 3-element subsets of the reals has a red subset of order type ω + n or a blue subset of 4 elements, stated as erdos_70.variants.erdos_rado in google-deepmind/formal-conjectures. The proof follows Erdős and Rado ",
+          "theorem_names": [
+            "Erdos70ErdosRado.erdos_rado"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "colouring",
+            "erdos",
+            "erdős",
+            "ring"
+          ],
+          "matched_repos": [
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-723-projective-plane-kernels",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 89
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000050",
@@ -1479,40 +1515,6 @@
             "all-r-bollobas-nikiforov-mehler"
           ],
           "top_repo_score": 10,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000012",
-          "title": "Erdős Problem 1033: a triangle of degree sum more than 99n/68 in every graph with more than n²/4 edges, for every n",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "ukniusanqian-alt/erdos1033-k3-lean",
-          "trust": "high",
-          "published_at": "2026-12-11T04:38:13Z",
-          "abstract": "Lean 4 / Mathlib proof of a lower bound for a problem of Bollobás and Erdős. Let h(n) be the largest number such that every graph on n vertices with more than n²/4 edges contains a triangle whose vertex degrees sum to at least h(n). Fan (1988) proved h(n) ≥ (21/16) n. This projec",
-          "theorem_names": [
-            "Erdos1033.erdos_1033.variants.lower_99_68",
-            "Erdos1033.erdos_1033.variants.lower_99_68_of_triangle"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "graph"
-          ],
-          "matched_repos": [
-            "erdos-222-two-squares-gap-barriers",
-            "turan-power-sum-c42",
-            "erdos-1-sum-distinct-n9",
-            "erdos-634-congruent-triangle-cuts",
-            "biased-graph-lorentzian-wall-chasm",
-            "entropic-ricci-complete-graph-potts"
-          ],
-          "top_repo_score": 11,
           "priority_score": 80
         }
       ]
