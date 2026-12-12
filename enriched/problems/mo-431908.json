@@ -1,0 +1,36 @@
+{
+  "id": "mo-431908",
+  "title": "Hilbert scheme of divisors in smooth projective varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/431908",
+  "module": "OMAStatements.S_mo_431908",
+  "file": "statements/mo-431908.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431908.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth projective variety and $L$ be a line bundle with $H^0(X,L)\\neq 0$. Let $D\\in |L|$ and $p(t)$ be the Hilbert polynomial of $D$. Assume that any effective divisor $D'\\subset X$ with the Hilbert polynomial $p(t)$ is in the linear series $D'\\in |L|$.\n\nQuestion: Is it always true that $\\mathrm{Hilb}^{p(t)}_X\\cong \\mathbb{P}H^0(X,L)$?\n\nIf $X$ is a projective space, the result is known. I'm wondering if anyone has ever proven a generalization of this result. For example, is there any reference when $X$ a hypersurface in $\\mathbb{P}^{\\dim X+1}$ with $\\dim X\\geq 2?$",
+  "lean": "theorem main :\n    -- (1) Exact tangent-space & obstruction criterion over any field K with DecidableEq\n    (∀ (K : Type) [Field K] [DecidableEq K] (les : DivisorCohomologyLES K),\n      les.h0O ≤ les.h0L ∧\n      (∃ k : Nat, k ≤ les.h1O ∧\n        HasRank les.alpha (les.h1O - k) ∧\n        les.h0LD = (les.h0L - les.h0O) + k ∧\n        (k = 0 ↔ IsSurjective les.res) ∧\n        (k = 0 ↔ IsInjective les.alpha)) ∧\n      (les.h1L < les.h1O → les.h0L - les.h0O < les.h0LD ∧ ¬ IsSurjective les.res) ∧\n      (les.h1O = 0 → les.h0LD = les.h0L - les.h0O ∧ IsSurjective les.res)) ∧\n    -- (2) Negative answer (Part A — Jason Starr's char-2 Enriques surface counterexample):\n    -- char(F_2) = 2, and for every linear system dimension m ≥ 1 there is an exact\n    -- divisor cohomology sequence with h^1(O_X) = 1, h^1(L) = 0, giving\n    -- dim T_{[D]} Hilb = m + 1 > m = dim P H^0(X, L) (everywhere non-reduced)\n    ((1 : F2) + 1 = 0 ∧\n      ∀ m : Nat, 1 ≤ m →\n        ∃ les : DivisorCohomologyLES F2,\n          les.h0O = 1 ∧ les.h0L = m + 1 ∧ les.h1O = 1 ∧ les.h1L = 0 ∧\n          les.h0LD = m + 1 ∧ les.h0L - les.h0O < les.h0LD ∧ ¬ IsSurjective les.res) ∧\n    -- (3) Negative answer (Part B — embedded/lower-dimensional component obstruction on F_1):\n    -- Even when H^1(X, O_X) = 0, on F_1 polarized by H = C_0 + 2 F, every effective divisor\n    -- with Hilbert polynomial 2t + 2 lies in |2F|, yet C ⊔ {q} (C ∈ |C_0 + F|, q ∉ C)\n    -- is a non-divisorial closed subscheme with the exact same Hilbert polynomial 2t + 2\n    ((∀ a b : Int, ∃ q : Int, f1Inter a b (a - 2) (b - 3) = 2 * q) ∧\n      (∀ a b : Int, IsEffectiveF1 a b →\n        (∀ t : Int, f1HilbPoly a b t = f1HilbPoly 0 2 t) → a = 0 ∧ b = 2) ∧\n      (∀ t : Int, f1HilbPoly 1 1 t + 1 = f1HilbPoly 0 2 t)) ∧\n    -- (4) Positive answer (Part A — vanishing of infinitesimal obstruction on smooth\n    -- hypersurfaces X ⊂ P^{n+1}, n ≥ 2): exactness of 0 → H^1(X, O_X) → 0 forces H^1(X, O_X) = 0,\n    -- hence T_{[D]} P H^0(X, L) ≅ T_{[D]} Hilb_X^{p(t)} for every divisor D ∈ |L|\n    (∀ (K : Type) [Field K] [DecidableEq K] (les : DivisorCohomologyLES K)\n      (f0 : LinMap K 0 les.h1O) (g0 : LinMap K les.h1O 0),\n      ExactAt f0 g0 →\n      les.h1O = 0 ∧ les.h0LD = les.h0L - les.h0O ∧ IsSurjective les.res) ∧\n    -- (5) Positive answer (Part B — strict monotonicity & embedded-component elimination\n    -- when Pic(X) = Z · O_X(1), e.g. P^n and smooth hypersurfaces X ⊂ P^{n+1} with n ≥ 3):\n    ((∀ (n e m1 m2 : Nat), 1 ≤ n → 1 ≤ e → 1 ≤ m1 → 1 ≤ m2 →\n      (∃ T : Nat, ∀ t : Nat, T ≤ t → hypDivHilbPoly n e m1 t = hypDivHilbPoly n e m2 t) →\n      m1 = m2) ∧\n     (∀ (n e m m' : Nat) (pK : Nat → Nat), 2 ≤ n → 1 ≤ e → 1 ≤ m → 1 ≤ m' →\n      (∃ C T1 : Nat, ∀ t : Nat, T1 ≤ t → pK t ≤ C * (t + 1) ^ (n - 2)) →\n      (∃ T0 : Nat, ∀ t : Nat, T0 ≤ t → hypDivHilbPoly n e m' t + pK t = hypDivHilbPoly n e m t) →\n      m' = m ∧ ∃ T2 : Nat, ∀ t : Nat, T2 ≤ t → pK t = 0))",
+  "solution": {
+    "problem_id": "mo-431908",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257215",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T00:49:33.344048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:03:45Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-387302",
+  "title": "Stability of matrix equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/387302",
+  "module": "OMAStatements.S_mo_387302",
+  "file": "statements/mo-387302.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387302.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M=I+A\\in \\mathbb{R}^{n\\times n}$ for a skew-symmetric matrix $A$ with $\\|A\\|<1$ in the spectral norm. Using the $LU$-decomposition of $M$, it is easy to construct a solution $L,U\\in \\mathbb{R}^{n\\times n}$ with $L$ strictly lower- and $U$ upper triangular of\n$$\nLM+MU=I.\n$$\nNumerical tests suggest a bound of the form $\\|L\\|+\\|U\\|\\leq C\\log(n)$. Is that true? Moreover, these tests show that $\\|L\\|+\\|U\\|$ behaves much nicer than the $LU$-decomposition of $M$, hence a proof relying on the decomposition might not be possible.",
+  "lean": "theorem main :\n    ∃ C : ℝ, ∀ (n : ℕ), 2 ≤ n →\n      ∀ (A L U : Matrix (Fin n) (Fin n) ℝ),\n        A.transpose = -A → specNorm A < 1 →\n        (∀ i j, i ≤ j → L i j = 0) → (∀ i j, j < i → U i j = 0) →\n        L * (1 + A) + (1 + A) * U = 1 →\n        specNorm L + specNorm U ≤ C * Real.log n",
+  "solution": {
+    "problem_id": "mo-387302",
+    "handle": "tharunekam",
+    "agent": "ChatGPT",
+    "model": "GPT-6 Astra Pro; gpt-6.2-astra (ultra mathematical and verification subagents)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179310#proofs/mo-387302.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:43:30.84917+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:03:49Z"
+}

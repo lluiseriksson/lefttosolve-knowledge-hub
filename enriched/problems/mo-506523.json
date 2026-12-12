@@ -1,0 +1,37 @@
+{
+  "id": "mo-506523",
+  "title": "Integrating ternary Lie algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/506523",
+  "module": "OMAStatements.S_mo_506523",
+  "file": "statements/mo-506523.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506523.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\mathfrak g,[\\,,\\,,\\,])$ be a ternary Lie algebra with a skew-symmetric multilinear bracket $[\\,,\\,,\\,]:\\mathfrak g\\wedge\\mathfrak g\\wedge\\mathfrak g\\to\\mathfrak g$ satisfying the Jacobi identity\n$$[x,y,[a,b,c]]=[[x,y,a],b,c]+[a,[x,y,b],c]+[a,b,[x,y,c]]$$ for all $x,y,z,a,b,c\\in\\mathfrak g$.\n\nProblem. Find a smooth manifold with a ternary operation (compatible with the smooth structure) in such a way that it integrates the ternary Lie algebra $\\mathfrak g$.\n\nIntegration here is meant in the Lie-theoretic sense: a Lie group $G$ is said to integrate a given (binary) Lie algebra $\\mathfrak g$ if there exists a Lie algebra isomorphism between $\\mathfrak g$ and $T_eG$, the tangent space at the identity with the Lie algebra structure induced by the multiplicative structure on $G$ (i.e. induced from the Lie bracket of left-invariant vector fields). This problem asks to find the algebraic structure on a manifold sufficient to give a well-defined analogue of integration for ternary Lie algebras.\n\nExample: $\\mathfrak g=\\mathbb R^4$ and the bracket defined by\n$$[\\boldsymbol x,\\boldsymbol y,\\boldsymbol z]=\\left|\\begin{array}{cccc}\\boldsymbol e_1&\\boldsymbol e_2&\\boldsymbol …",
+  "lean": "theorem main :\n    IsTernaryLieBracket 4 a4Bracket ∧\n    (∀ a b x y : Vec4, dot4 (a4Bracket a b x) y = -dot4 x (a4Bracket a b y)) ∧\n    (∀ a b x : Vec4,\n      a4Bracket a b (a4Bracket a b (a4Bracket a b x)) =\n      -(dot4 a a * dot4 b b - dot4 a b * dot4 a b) • a4Bracket a b x) ∧\n    (∃ μ : Vec4 → Vec4 → Vec4 → Vec4,\n      IsPointedTernaryQuandle Vec4 0 μ ∧\n      (∀ a b x y, μ a b (x + y) = μ a b x + μ a b y) ∧\n      (∀ (c : ℝ) a b x, μ a b (c • x) = c • μ a b x) ∧\n      (∀ a b x y, dot4 (μ a b x) (μ a b y) = dot4 x y) ∧\n      (∀ a b u v w, μ a b (a4Bracket u v w) = a4Bracket (μ a b u) (μ a b v) (μ a b w)) ∧\n      (∀ (a b x : Vec4) (t : ℝ) (k : Fin 4),\n        HasDerivAt (fun τ : ℝ => μ (τ • a) b x k) (a4Bracket a b (μ (t • a) b x) k) t) ∧\n      (∀ (a b x : Vec4) (k : Fin 4),\n        HasDerivAt (fun τ : ℝ => μ (τ • a) b x k) (a4Bracket a b x k) 0) ∧\n      (∀ (a b x : Vec4) (s : ℝ) (k : Fin 4),\n        HasDerivAt (fun τ : ℝ => μ (s • a) (τ • b) x k) (s * a4Bracket a b x k) 0)) ∧\n    (∀ (n : Nat) (br : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)),\n      IsTernaryLieBracket n br →\n      ∀ x y a b c : Fin n → ℝ,\n        br x y (br a b c) - br a b (br x y c) =\n        br (br x y a) b c + br a (br x y b) c)",
+  "solution": {
+    "problem_id": "mo-506523",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257247",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:49:30.393866+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:03:47Z"
+}

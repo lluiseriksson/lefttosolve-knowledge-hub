@@ -1,0 +1,36 @@
+{
+  "id": "mo-260117",
+  "title": "Character Theory for quaternionic representations of finite groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/260117",
+  "module": "OMAStatements.S_mo_260117",
+  "file": "statements/mo-260117.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260117.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a nice character Theory for quaternionic representations of finite groups? \n\nBy this I mean a description of the number of Quaternionic representations of a finite group in terms of Conjugacy classes/ equivalence classes of elements in G of some sort, in analogy with the real character theory in terms of conjugacy classes of real elements?",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharZero k],\n      -- Part 1: Frobenius-Schur classification for arbitrary finite groups\n      (∀ (G : Type v) [Group G] [Fintype G]\n          (V : Type u) [AddCommGroup V] [Module k V] [FiniteDimensional k V]\n          (ρ : Representation k G V),\n        frobeniusSchurIndicator ρ =\n          (Module.finrank k (invSymBilinSubmodule ρ) : k) -\n          (Module.finrank k (invAltBilinSubmodule ρ) : k)) ∧\n      (∀ (G : Type v) [Group G] [Fintype G]\n          (V : Type u) [AddCommGroup V] [Module k V] [FiniteDimensional k V]\n          (ρ : Representation k G V) [ρ.IsIrreducible],\n        (frobeniusSchurIndicator ρ = 1 ∨\n          frobeniusSchurIndicator ρ = 0 ∨\n          frobeniusSchurIndicator ρ = -1) ∧\n        (frobeniusSchurIndicator ρ = 1 ↔ IsOrthogonalRep ρ) ∧\n        (frobeniusSchurIndicator ρ = -1 ↔ IsQuaternionicRep ρ) ∧\n        (frobeniusSchurIndicator ρ = 0 ↔ IsComplexRep ρ) ∧\n        Module.finrank k (invBilinSubmodule ρ) ≤ 1) ∧\n      (∀ (G : Type v) [CommGroup G] [Fintype G]\n          (V : Type u) [AddCommGroup V] [Module k V] [FiniteDimensional k V]\n          (ρ : Representation k G V) [ρ.IsIrreducible],\n        ¬ IsQuaternionicRep ρ) ∧\n      (∀ (G : Type v) [Group G] [Fintype G]\n          (V : Type u) [AddCommGroup V] [Module k V] [FiniteDimensional k V]\n          (ρ : Representation k G V) [ρ.IsIrreducible],\n        Odd (Fintype.card G) → ¬ IsQuaternionicRep ρ) ∧\n      -- Part 2: Brauer's Permutation Lemma, involution identity, and exact quaternionic count\n      (∀ (G : Type v) [Group G] [Fintype G] (S : CompleteIrrepSystem k G),\n        letI := S.fintypeι\n        orthCount S + quatCount S + complexCount S = Fintype.card S.ι ∧\n        Fintype.card S.ι = Nat.card (ConjClasses G) ∧\n        orthCount S + quatCount S = realConjClassCount G ∧\n        (∑ i : S.ι, systemFSIndicator S i * (systemDim S i : k) =\n          (involutionCount G : k)) ∧\n        ((2 * quatCount S : k) =\n          (realConjClassCount G : k) -\n          (Nat.card G : k)⁻¹ * ∑ g : G, ∑ i : S.ι, systemChar S i (g * g))) ∧\n      -- Part 3: Character-table-equivalence obstruction (D₈ vs. Q₈)\n      (∃ (G₁ G₂ : Type) (_ : Group G₁) (_ : Fintype G₁) (_ : Group G₂) (_ : Fintype G₂)\n          (S₁ : CompleteIrrepSystem k G₁) (S₂ : CompleteIrrepSystem k G₂),\n        Fintype.card G₁ = 8 ∧ Fintype.card G₂ = 8 ∧\n        realConjClassCount G₁ = 5 ∧ realConjClassCount G₂ = 5 ∧\n        HasIsomorphicCharacterTable S₁ S₂ ∧\n        quatCount S₁ = 0 ∧ quatCount S₂ = 1)",
+  "solution": {
+    "problem_id": "mo-260117",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity4",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257202",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:49:36.43456+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:03:41Z"
+}

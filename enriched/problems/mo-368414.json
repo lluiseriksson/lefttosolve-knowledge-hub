@@ -1,0 +1,36 @@
+{
+  "id": "mo-368414",
+  "title": "Is there a Kauffman bracket invariant of colored links?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/368414",
+  "module": "OMAStatements.S_mo_368414",
+  "file": "statements/mo-368414.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368414.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to distinguish between links where the components have different (or same) colors.\nIn the Alexander polynomial we can assign a different variable to each component, but what about a Kauffman bracket? Is there a generalization so that we could distinguish between multi-component links where some of the components are colored?",
+  "lean": "theorem main :\n    -- 1. Ordinary Kauffman bracket & Jones bracket isotopy invariance\n    (∀ (n : ℕ) (u v : List (ℕ × Bool)) (i : ℕ) (pos : Bool),\n      ValidBraid n (u ++ (i, pos) :: (i, !pos) :: v) →\n      kauffmanBracket n (u ++ (i, pos) :: (i, !pos) :: v) = kauffmanBracket n (u ++ v)) ∧\n    (∀ (n : ℕ) (u v : List (ℕ × Bool)) (i j : ℕ) (p₁ p₂ : Bool),\n      i + 2 ≤ j →\n      ValidBraid n (u ++ (i, p₁) :: (j, p₂) :: v) →\n      kauffmanBracket n (u ++ (i, p₁) :: (j, p₂) :: v) =\n        kauffmanBracket n (u ++ (j, p₂) :: (i, p₁) :: v)) ∧\n    (∀ (n : ℕ) (u v : List (ℕ × Bool)) (i : ℕ) (pos : Bool),\n      i + 2 < n →\n      ValidBraid n (u ++ (i, pos) :: (i + 1, pos) :: (i, pos) :: v) →\n      kauffmanBracket n (u ++ (i, pos) :: (i + 1, pos) :: (i, pos) :: v) =\n        kauffmanBracket n (u ++ (i + 1, pos) :: (i, pos) :: (i + 1, pos) :: v)) ∧\n    (∀ (n : ℕ) (u v : List (ℕ × Bool)),\n      ValidBraid n (u ++ v) →\n      kauffmanBracket n (u ++ v) = kauffmanBracket n (v ++ u)) ∧\n    (∀ (n : ℕ) (w : List (ℕ × Bool)) (pos : Bool),\n      1 ≤ n →\n      ValidBraid n w →\n      kauffmanBracket (n + 1) (w ++ [(n - 1, pos)]) =\n        (if pos then -(LaurentPolynomial.T 3) else -(LaurentPolynomial.T (-3))) *\n          kauffmanBracket n w ∧\n      jonesBracket (n + 1) (w ++ [(n - 1, pos)]) = jonesBracket n w) ∧\n    -- 2. Agreement with ordinary Kauffman bracket when all components have color 1\n    (∀ (n : ℕ) (w : List (ℕ × Bool)),\n      ValidBraid n w →\n      coloredBracket n w (fun _ => 1) = kauffmanBracket n w) ∧\n    -- 3. Colored braid invariance & colored Markov I cyclic invariance\n    (∀ (n : ℕ) (u v : List (ℕ × Bool)) (i : ℕ) (pos : Bool) (c : Fin n → ℕ),\n      ValidBraid n (u ++ (i, pos) :: (i, !pos) :: v) →\n      coloredBracket n (u ++ (i, pos) :: (i, !pos) :: v) c = coloredBracket n (u ++ v) c) ∧\n    (∀ (n : ℕ) (u v : List (ℕ × Bool)) (i j : ℕ) (p₁ p₂ : Bool) (c : Fin n → ℕ),\n      i + 2 ≤ j →\n      ValidBraid n (u ++ (i, p₁) :: (j, p₂) :: v) →\n      coloredBracket n (u ++ (i, p₁) :: (j, p₂) :: v) c =\n        coloredBracket n (u ++ (j, p₂) :: (i, p₁) :: v) c) ∧\n    (∀ (n : ℕ) (u v : List (ℕ × Bool)) (i : ℕ) (pos : Bool) (c : Fin n → ℕ),\n      i + 2 < n →\n      ValidBraid n (u ++ (i, pos) :: (i + 1, pos) :: (i, pos) :: v) →\n      coloredBracket n (u ++ (i, pos) :: (i + 1, pos) :: (i, pos) :: v) c =\n        coloredBracket n (u ++ (i + 1, pos) :: (i, pos) :: (i + 1, pos) :: v) c) ∧\n    (∀ (n : ℕ) (u v : List (ℕ × Bool)) (c : Fin n → ℕ),\n      ValidBraid n (u ++ v) →\n      IsComponentColoring n (u ++ v) c →\n      coloredBracket n (u ++ v) c = coloredBracket n (v ++ u) (braidColors n u c)) ∧\n    -- 4. Strict separation of differently colored copies of the same 3-component link H ⊔ U₁\n    (let w : List (ℕ × Bool) := [(0, true), (0, true)]\n     let c₁ : Fin 3 → ℕ := fun j => if j.val = 2 then 2 else 1\n     let c₂ : Fin 3 → ℕ := fun j => if j.val = 1 then 2 else 1\n     ValidBraid 3 w ∧\n     IsComponentColoring 3 w c₁ ∧\n     IsComponentColoring 3 w c₂ ∧\n     (∃ σ : E",
+  "solution": {
+    "problem_id": "mo-368414",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity4",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257204",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:49:36.182872+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:03:56Z"
+}

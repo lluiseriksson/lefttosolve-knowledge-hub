@@ -1,0 +1,36 @@
+{
+  "id": "mo-360130",
+  "title": "Local acyclicity with respect to a sheaf",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/360130",
+  "module": "OMAStatements.S_mo_360130",
+  "file": "statements/mo-360130.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360130.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand the definition 2.12 in SGA 4.5, chapter 7. The multitute of localizations confuses me, as I still do not understand very basic algebraic geometric notions.\n\nTo get some understanding, I tried to prove the following: \n\nIf $X\\xrightarrow[]{id} X$ is locally acyclic with respect to $\\mathcal{F}$, then $\\mathcal{F}$ is locally constant.\n\nIs this true? If yes, could you provide an explicit proof to help me?",
+  "lean": "theorem main :\n    ∀ (X : Scheme.{u}) [IsNoetherian X] (A : Type u) [Ring A] [IsNoetherianRing A],\n      CoefficientCondition X A → ∀ (F : Sheaf X.smallEtaleTopology (ModuleCat.{u} A)),\n        IsIdentityLocallyAcyclic F → IsEtaleLocallyConstant F",
+  "solution": {
+    "problem_id": "mo-360130",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/43896#proofs/mo-360130.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:24:06.991678+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:04:14Z"
+}

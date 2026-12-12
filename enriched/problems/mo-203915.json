@@ -1,0 +1,37 @@
+{
+  "id": "mo-203915",
+  "title": "Are curves over imperfect fields defined over a smaller field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/203915",
+  "module": "OMAStatements.S_mo_203915",
+  "file": "statements/mo-203915.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-203915.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be regular projective curve defined over a field $K$. Let $K/L$ be a totally inseparable finite extension. Does there exist a regular projective curve $C'$ over $L$ such that that the pullback of $C'$ to $K$ is birational to $C$?\n\nThe answer is obviously no, in fact I think it's obvious that any curve can't be defined over a field smaller than its field of moduli in the moduli space of curves. But this isn't true. Take the curve over $\\mathbb F_p(t)$ ($p\\neq 3$) defined by:\n\n$y^p-y = x^3+tx$\n\nThen that curve is birational to the curve defined by:\n\n$y^p-y =x^{3 p^n} + t^{p^n} x^{p^n}$\n\nwhich is defined over $\\mathbb F_p(t^{p^n})$, because, by Artin-Schreier theory, they both represent the same cover of $\\mathbb A^1$. But it's easy to see that the curve over $\\mathbb F_p(t)$ corresponds to a non-isotrivial family of smooth curves and hence is defined in the moduli space of curves by a finite degree subfield of $\\mathbb F_p(t)$. (The way I see it is by observing that the monodromy of the cohomology sheaf of this family of curves isn't finite.)\n\nOf course the problem is that the moduli space of smooth curves is a Deligne-Mumford stack but the moduli space of regular curves is …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (R : Type) [CommRing R] [CharP R p] (t : R) (n : ℕ) (x : R),\n      let f : R := x ^ 3 + t * x\n      let S : R := ∑ i ∈ Finset.range n, f ^ (p ^ i)\n      (∀ y : R, y ^ p - y = f →\n          (y + S) ^ p - (y + S) = x ^ (3 * p ^ n) + t ^ (p ^ n) * x ^ (p ^ n)) ∧\n      (∀ Y : R, Y ^ p - Y = x ^ (3 * p ^ n) + t ^ (p ^ n) * x ^ (p ^ n) →\n          (Y - S) ^ p - (Y - S) = f)",
+  "solution": {
+    "problem_id": "mo-203915",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44078#proofs/mo-203915.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:24:13.826529+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:04:12Z"
+}

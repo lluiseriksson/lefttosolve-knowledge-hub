@@ -1,0 +1,36 @@
+{
+  "id": "mo-235496",
+  "title": "Log-concavity of difference of theta functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/235496",
+  "module": "OMAStatements.S_mo_235496",
+  "file": "statements/mo-235496.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235496.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My knowledge on theta functions is limited, but I suspect that this is a quite challenging question. The 3rd Jacobian Theta function is given by\n\\begin{equation}\n\\theta_3(z,q)\\,=\\,\\sum\\limits_{n=-\\infty}^{\\infty}\\,q^{n^2}\\,e^{2niz}\\,=\\, 1 + 2\\sum\\limits_{n=1}^{\\infty}\\,q^{n^2}\\,\\cos(2nz).\n\\end{equation}\n\nFor $q\\in(0,1)$, $x\\in(l,h)\\subset\\mathbb{R}$, and $\\delta =h-l$ let\n\\begin{equation}\nf(x) = \\theta_3\\left(\\frac{x\\pi}{\\delta 2},q\\right) - \\theta_3\\left(\\frac{(x-2h)\\pi}{\\delta 2},q\\right).\n\\end{equation}\n\nI am trying to prove that $f(x)$ is log-concave, i.e. that\n\\begin{equation}\nf''(x)\\,f(x) \\leq f'(x)^2.\n\\end{equation}\n\nA big number of identities related to theta functions can be found here:\nhttp://mathworld.wolfram.com/JacobiThetaFunctions.html.\n\nAny help, or lead on existing results that could potentially be useful would be greatly appreciated.",
+  "lean": "theorem main :\n    ∀ q l h : ℝ, 0 < q → q < 1 → l < h →\n      ∀ x ∈ Set.Ioo l h,\n        let f := thetaDifference l h q\n        deriv (deriv f) x * f x ≤ (deriv f x) ^ 2",
+  "solution": {
+    "problem_id": "mo-235496",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193284",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:49:33.813456+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:04:00Z"
+}

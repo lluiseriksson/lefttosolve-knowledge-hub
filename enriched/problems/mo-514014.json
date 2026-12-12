@@ -1,0 +1,37 @@
+{
+  "id": "mo-514014",
+  "title": "Maximal compact open subgroups of projective unitary groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/514014",
+  "module": "OMAStatements.S_mo_514014",
+  "file": "statements/mo-514014.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514014.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\SU{SU}$In Section 3.11 of \"Reductive groups over local fields\" (Tits 1979), Tits explicitly describes representatives for the $2$ conjugacy classes of maximal parahoric subgroups of the group $\\SU(n, 1; L/K)$ for $L/K$ a quadratic extension of nonarchimedean local fields. Take $n=2$. When $L/K$ is ramified and the residue characteristic is 2, he gives the following lattices\n\\begin{align*}\n \\mathcal{L}_0 &= \\mathcal{O}_L \\oplus \\mathcal{O}_L \\oplus \\lambda\\,\\mathcal{O}_L \\\\ \n \\mathcal{L}_1 &= \\frac{1}{\\pi}\\,\\mathcal{O}_L \\oplus \\mathcal{O}_L \\oplus \\lambda\\,\\mathcal{O}_L \n\\end{align*}\nwhere $\\pi$ is a uniformizer for the extension and a specific $\\lambda \\in L$ (in particular, not a unit). The conjugacy classes, he says, are the stabilizers in $\\SU(2, 1; L/K)$ of these lattices. When I worked out the details of his construction for the group $\\SU(2, 1; \\mathbb{Q}_2(i))$, I got the values $\\pi = 1+i$ and $\\lambda = \\frac{-1-i}{2}$. Unless I'm mistaken, neither of the stabilizers for these lattices are $\\SU(2, 1; \\mathbb{Q}_2(i))$-conjugate to $\\SU(2, 1; \\mathbb{Z}_2[i])$. I was under the impression that this was one of the maximal parahoric subgroups for this …",
+  "lean": "theorem main :\n    (Qi.add lam lam.conj = Qi.neg Qi.one ∧\n      (∀ z : Qi, isInt2 (Qi.mul z lamInv) ↔ isInt2 (Qi.mul z pi)) ∧\n      (∀ g : Mat3, inSU H_J g → (stabs inL1 g ↔ isIntMat g)) ∧\n      (∃ U Uinv : Mat3,\n        isIntMat U ∧ isIntMat Uinv ∧\n        matDet U = Qi.one ∧\n        matMul U Uinv = matId ∧ matMul Uinv U = matId ∧\n        matMul (matConjT U) (matMul H_diag U) = H_J ∧\n        ∀ g : Mat3,\n          (inSU H_J g ∧ stabs inL1 g) ↔\n            (inSU H_diag (matMul U (matMul g Uinv)) ∧\n              isIntMat (matMul U (matMul g Uinv))))) ∧\n    ((∀ v : Vec3, inL0 v → isRatInt2 (hermForm H_J v v).re ∧ (hermForm H_J v v).im = 0) ∧\n      (∀ v : Vec3, inStd v → inL0 v) ∧ (∃ v : Vec3, inL0 v ∧ ¬ inStd v) ∧\n      (∀ v : Vec3, inL0 v → inL1 v) ∧ (∃ v : Vec3, inL1 v ∧ ¬ inL0 v) ∧\n      (∃ g : Mat3, inSU H_J g ∧ stabs inL0 g ∧ ¬ stabs inL1 g) ∧\n      (∃ g : Mat3, inSU H_J g ∧ stabs inL1 g ∧ ¬ stabs inL0 g)) ∧\n    ((∀ (g : Mat3) (μ : ℚ), inGU H_J g μ → ∃ c : Qi, c ≠ Qi.zero ∧ inU H_J (matScale c g)) ∧\n      (∀ (g : Mat3) (c : Qi), inSU H_J g → matScale c g = matId →\n        c.norm = 1 ∧ Qi.mul (Qi.mul c c) c = Qi.one) ∧\n      (∀ g : Mat3, inU H_J g →\n        ((∃ c : Qi, inSU H_J (matScale c g)) ↔\n          ∃ w : Qi, w.norm = 1 ∧ Qi.mul (Qi.mul w w) w = matDet g))) ∧\n    (∃ g : Mat3,\n      inU H_J g ∧ isIntMat g ∧ stabs inStd g ∧ stabs inL0 g ∧ stabs inL1 g ∧\n      ∀ c : Qi, ¬ inSU H_J (matScale c g)) ∧\n    (∃ g : Mat2,\n      inU2 g ∧\n      (∃ c : Qi, c.norm = 1 ∧ mat2Mul g g = mat2Scale c mat2Id) ∧\n      stabs2 inIwahori2 g ∧\n      ¬ stabs2 inStd2 g ∧\n      ∀ c : Qi, ¬ inSU2 (mat2Scale c g))",
+  "solution": {
+    "problem_id": "mo-514014",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity4",
+    "model": "gemini-4-hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257250",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T00:49:34.459577+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:03:44Z"
+}

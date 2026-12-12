@@ -1,0 +1,37 @@
+{
+  "id": "mo-406799",
+  "title": "HNN-extension of the orbifold fundamental group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/406799",
+  "module": "OMAStatements.S_mo_406799",
+  "file": "statements/mo-406799.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406799.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma$ be a discrete subgroup of $\\operatorname{PSL}_2(\\mathbb{R})$. I know that $\\mathbb{H}^2/\\Gamma$ has an orbifold structure. Let $\\gamma$ be a non-separating closed curve. If $\\Gamma$ has no torsion, we can write $\\Gamma$ as an HNN-extension of the fundamental group of the complement of $\\gamma$. Is there a similar result if $\\Gamma$ does have torsion? Do you have any reference?",
+  "lean": "theorem main :\n    (∀ (H : Type) [Group H] (A B : Subgroup H) (φ : A ≃* B),\n      ∃ ι : H →* HNNGroup H A B φ,\n        (∀ h : H, ι h = PresentedGroup.of (some h)) ∧\n        Function.Injective ι ∧\n        (∀ a : A, hnnStable φ * ι a.1 * (hnnStable φ)⁻¹ = ι (φ a).1)) ∧\n    (∀ (g' k : ℕ) (m : Fin k → ℕ), (∀ j : Fin k, 2 ≤ m j) →\n      let u := cutLeft g' k m\n      let v := cutRight g' k m\n      HasInfiniteOrder u ∧\n      HasInfiniteOrder v ∧\n      ∃ (φ : Subgroup.closure ({u} : Set (CutOrbifoldGroup g' k m)) ≃*\n             Subgroup.closure ({v} : Set (CutOrbifoldGroup g' k m)))\n        (cutToOrb : CutOrbifoldGroup g' k m →* OrbifoldGroup g' k m)\n        (e : OrbifoldGroup g' k m ≃*\n             HNNGroup (CutOrbifoldGroup g' k m)\n               (Subgroup.closure {u}) (Subgroup.closure {v}) φ),\n        (φ ⟨u, Subgroup.subset_closure rfl⟩).1 = v ∧\n        (∀ x : CutGen g' k,\n          cutToOrb (PresentedGroup.of x) = PresentedGroup.of (cutToOrbGen x)) ∧\n        Function.Injective cutToOrb ∧\n        (∀ h : CutOrbifoldGroup g' k m,\n          e (cutToOrb h) = PresentedGroup.of (some h)) ∧\n        e (PresentedGroup.of .b0) = hnnStable φ ∧\n        (∀ j : Fin k,\n          HasExactOrder (PresentedGroup.of (rels := orbRels g' k m) (.c j)) (m j)))",
+  "solution": {
+    "problem_id": "mo-406799",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257207",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:49:32.442595+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:04:02Z"
+}

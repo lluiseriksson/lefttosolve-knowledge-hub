@@ -1,0 +1,36 @@
+{
+  "id": "mo-104661",
+  "title": "triangle group representation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/104661",
+  "module": "OMAStatements.S_mo_104661",
+  "file": "statements/mo-104661.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-104661.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G_{\\alpha,\\beta,\\gamma}$ be a hyperbolic triangle group. Then $G$ has a following presentation.\n$G=\\langle a, b; a^{\\alpha}, b^{\\beta}, c^{\\gamma}, abc\\rangle, \\alpha, \\beta, \\gamma \\geq 2$.\nSuppose that $G_{\\alpha,\\beta,\\gamma}$ is a finite index subgroup of some other hyperbolic triangle group $G_{\\alpha_{1},\\beta_{1},\\gamma_{1}}$.Suppose that $\\Gamma$ is a subgroup of $SL(3,\\mathbb{R})$ isomorphic to $G_{\\alpha,\\beta,\\gamma}$.\nThen is it true that there exists a group $\\Gamma_{1}$ in $SL(3,\\mathbb{R})$ which is isomorphic to $G_{\\alpha_{1},\\beta_{1},\\gamma_{1}}$ and contains $\\Gamma$ as a finite index subgroup?\nIs there any counterexample or some condition that this happens? What happens in $SL(2, \\mathbb{R})$?",
+  "lean": "theorem main : OvergroupExists 3 ∧ OvergroupExists 2",
+  "solution": {
+    "problem_id": "mo-104661",
+    "handle": "samuelkahessay",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257284",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:53:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:03:54Z"
+}
