@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-11T23:53:43Z` (Cycle #716).
+Updated `2026-12-12T00:06:21Z` (Cycle #717).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -68,8 +68,8 @@ Updated `2026-12-11T23:53:43Z` (Cycle #716).
 ## Top Active Reduction Trees (Last 24h Surge)
 
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `177` steps solved in last 24h (`275` total solved steps)
+- **`Erdos114.erdos_114`**: `91` steps solved in last 24h (`136` total solved steps)
 - **`Erdos1052.erdos_1052`**: `77` steps solved in last 24h (`4575` total solved steps)
-- **`Erdos114.erdos_114`**: `67` steps solved in last 24h (`112` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `67` steps solved in last 24h (`293` total solved steps)
 - **`oeis-a344146`**: `45` steps solved in last 24h (`45` total solved steps)
 - **`Erdos107.erdos_107`**: `30` steps solved in last 24h (`640` total solved steps)
@@ -79,9 +79,9 @@ Updated `2026-12-11T23:53:43Z` (Cycle #716).
 - **`oeis-a263979`**: `15` steps solved in last 24h (`60` total solved steps)
 - **`oeis-a202750`**: `15` steps solved in last 24h (`15` total solved steps)
 - **`Erdos1020.erdos_1020`**: `14` steps solved in last 24h (`20` total solved steps)
-- **`Erdos396.erdos_396`**: `13` steps solved in last 24h (`1114` total solved steps)
+- **`Erdos396.erdos_396`**: `13` steps solved in last 24h (`1116` total solved steps)
 - **`Arxiv.2607.06396.alon_tarsi_short_cycle_cover`**: `11` steps solved in last 24h (`17` total solved steps)
-- **`Erdos101.erdos_101`**: `10` steps solved in last 24h (`1426` total solved steps)
+- **`Erdos101.erdos_101`**: `9` steps solved in last 24h (`1426` total solved steps)
 - **`Green14.W_3_15`**: `9` steps solved in last 24h (`138` total solved steps)
 - **`Erdos1095.erdos_1095.variants.lower_solved`**: `8` steps solved in last 24h (`10` total solved steps)
 - **`BealConjecture.beal_conjecture`**: `8` steps solved in last 24h (`31` total solved steps)

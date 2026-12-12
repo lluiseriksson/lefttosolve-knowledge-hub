@@ -1,0 +1,36 @@
+{
+  "id": "mo-456561",
+  "title": "Is it always possible to find a conjugate optical function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/456561",
+  "module": "OMAStatements.S_mo_456561",
+  "file": "statements/mo-456561.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456561.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Optical functions (functions with null gradients) and double null foliations (foliations of a spacetime by two related optical functions) play a large roll in modern mathematical relativity research. Various properties about them (beyond initial definitions) seem hard to come by such as existence and regularity, and is often the subject of pages buried in advanced monographs.\n\nIs there a clear answer to the following question: given an optical function $u$ defined on a (subset of) a globally hyperbolic spacetime $(M, g)$, does there always exist a conjugate optical function v?\n\nHere, a conjugate optical function $v$ is taken to mean an optical function $v$ having the property that\n$$\ng(\\nabla v, \\nabla u) < 0.\n$$\nThis essentially ensures that $v$ gives an \"appreciably different\" foliation of the spacetime.\n\nNote that, given such an optical function $u$, we can always* choose a \"conjugate\" vector field $\\underline L$ such that, say, $g(L, \\underline L) = -2$. The question is whether this $\\underline L$ can be identified as the gradient of some function.\n\n*Always, if we have the setup of, for example, a C-K spacetime, but I guess I'm not sure of the exact conditions that guarantee …",
+  "lean": "theorem main :\n    ∀ [FiniteDimensional ℝ E] [T2Space M] [SecondCountableTopology M] [ConnectedSpace M],\n      1 < Module.finrank ℝ E →\n      ∀ g : SpacetimeMetric E M, GloballyHyperbolic g →\n      ∀ U : Set M, IsOpen U →\n      ∀ (u : M → ℝ) (Gu : ∀ p : M, TangentSpace (𝓘(ℝ, E)) p),\n        OpticalGradient g U u Gu →\n        ∃ (v : M → ℝ) (Gv : ∀ p : M, TangentSpace (𝓘(ℝ, E)) p),\n          OpticalGradient g U v Gv ∧ ∀ p ∈ U, g.form p (Gv p) (Gu p) < 0",
+  "solution": {
+    "problem_id": "mo-456561",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256907",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:53:15.674804+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:05:07Z"
+}

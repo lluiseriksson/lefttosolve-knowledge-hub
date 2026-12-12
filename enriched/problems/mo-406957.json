@@ -1,0 +1,36 @@
+{
+  "id": "mo-406957",
+  "title": "Is this principle of internalization of external injections inconsistent?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/406957",
+  "module": "OMAStatements.S_mo_406957",
+  "file": "statements/mo-406957.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406957.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Working in bi-sorted FOL, where lower cases stand for sets and upper cases for classes; add all axioms of ZF written completely in lower case, and add an axiom of Extensionality over all classes, and the following axioms:\n\n$\\forall x \\ \\exists Y: Y=x$\n\n$\\forall X \\ \\forall Y: X \\in Y \\to \\exists z: z=X$\n\n$\\forall \\vec{Z} \\ \\exists X \\ \\forall y \\ (y \\in X \\iff \\phi(y, \\vec{Z}))$; if $\\phi(y, \\vec{Z})$ is a formula not using $``X\"$.\n\nDefine $V$ as the class of all sets.\n\nIs there a clear inconsistency with the following principle?\n\nDefine recursively: $J_0``x = J(x) \\\\ J_{n+1} `` x= \\{J_n`` y \\mid y \\in x \\}$\n\nInternalization schema:$n=1,2,... \\\\ \\forall \\text { infinite } x,y \\ \\exists J \\ ( J: x \\rightarrowtail y \\land \\forall s: J_n ``s \\in V )$\n\nWhere: $\\text {infinite}(x) \\iff \\neg \\exists \\alpha \\in \\mathbb \\omega_0 \\exists f (f: x \\rightarrowtail \\{\\beta \\mid \\beta < \\alpha\\})$; $``↣\"$ is short for \"injection\"",
+  "lean": "theorem main :\n    ¬ ∃ (S C : Type u) (M : ClassModel S C),\n      SatisfiesZF M.setMem ∧ SatisfiesClassAxioms M ∧ SatisfiesInternalization M",
+  "solution": {
+    "problem_id": "mo-406957",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256826",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T23:41:23.9302+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:05:10Z"
+}

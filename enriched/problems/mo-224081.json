@@ -1,0 +1,53 @@
+{
+  "id": "mo-224081",
+  "title": "Beaumont - Pierce Principal theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/224081",
+  "module": "OMAStatements.S_mo_224081",
+  "file": "statements/mo-224081.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224081.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In book R. Göbel, P. Hill, Wolfgang \"Abelian Group Theory and Related Topics\", I found next Beaumont -Pierce Principal theorem: Any torsion-free ring $R$ of finite rank is quasi-equal to $S\\oplus N$, where $N$ is nilradical, and $S$ is subring of $R$.\n\nMy question is: is $R$ need to be commutative in this theorem. If \"No\", what nilradical mean for noncimmutative rings?",
+  "lean": "theorem main : ∀ (R : Type u) [NonUnitalRing R],\n    (∀ (n : ℤ) (x : R), n • x = 0 → n = 0 ∨ x = 0) →\n    Module.rank ℤ R < Cardinal.aleph0 →\n    ∃ S : NonUnitalSubring R,\n      (∀ x ∈ S, x ∈ nilRadical R → x = 0) ∧\n      ∃ n : ℕ, 0 < n ∧ ∀ r : R, ∃ s ∈ S, ∃ t ∈ nilRadical R, n • r = s + t",
+  "solution": {
+    "problem_id": "mo-224081",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256970",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:57:08.329823+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-224081.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (R : Type) [NonUnitalRing R] (A : Type) [CommRing A] [IsReduced A]\n    (e : R ≃+* ↥(Matrix.blockTriangularSubalgebra A A (id : Fin 2 → Fin 2))),\n    (∀ x : R, x ∈ nilRadical R ↔\n      Matrix.diag (↑(e x) : Matrix (Fin 2) (Fin 2) A) = 0) ∧"
+    },
+    {
+      "id": "mo-224081.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (R : Type) [NonUnitalRing R],\n    (∀ (A : Type) [CommRing A] [IsReduced A],\n      IsEmpty (R ≃+* ↥(Matrix.blockTriangularSubalgebra A A (id : Fin 2 → Fin 2)))) →\n    (∀ (n : ℤ) (x : R), n • x = 0 → n = 0 ∨ x = 0) →\n    Module.rank ℤ R < C"
+    }
+  ],
+  "enriched_utc": "2026-12-12T00:05:13Z"
+}

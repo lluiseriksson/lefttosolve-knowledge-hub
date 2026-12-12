@@ -1,0 +1,36 @@
+{
+  "id": "mo-423024",
+  "title": "Using Rauch comparison theorem to get a comparison of two metric",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423024",
+  "module": "OMAStatements.S_mo_423024",
+  "file": "statements/mo-423024.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423024.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Picture below is from Topping's Lectures on the Ricci flow. I've been stuck by the red line about two months. In fact, I asked it on ME two months ago. To describe the problem more precisely, considering Riemannian manifold $(M,g)$, I denote\n$$\nN^r\\gamma =\\{(\\gamma(t),v): v\\in T_{\\gamma(t)}M, v\\bot_g \\gamma'(t), |v|<r\\}\n$$\nwhere $\\gamma$ is a geodesic. Then the map $u$ is\n$$\nu:N^r\\gamma\\rightarrow \\mathcal N^r\\gamma~~~~u(\\gamma(t),v) = \\exp_{\\gamma(t)} v\n$$\nwhere $\\mathcal N^r\\gamma$ is the subset of $M$ consisting of all points within a distance $r$ of $\\gamma$. For proving the red line, I need to prove that\n$$\nu^*g (\\omega,\\omega)\\le 4G(\\omega,\\omega)~~~\\forall z\\in N^r\\gamma, \\omega\\in T_z(N^r\\gamma)\n$$\nObviously, $u^*g(\\omega,\\omega) = g(du_z(\\omega), du_z(\\omega))$. For calculate $du_z(\\omega)$ and explain $G$, I roughly use the following local coordinate of $M$. The point $p\\in M$ is presented as\n$$\np=(x_1,...,x_n)~~~\\text{and}~~~\\gamma(t) = (t,0,...,0)~~~\\text{and}~~~\\gamma'\\bot_g \\frac{\\partial }{\\partial x_i} (i=2,...,n)\n$$\nTherefore, the point of $z\\in N^r\\gamma$ can be presented as\n$$\nz=(\\gamma(t_z), \\sum_{i=2}^n z_i \\frac{\\partial}{\\partial x_i} )\n$$\nSo, $\\omega\\in …",
+  "lean": "theorem main :\n    ∃ r₀ : ℝ, 0 < r₀ ∧ r₀ ≤ 1 ∧\n    ∀ (n : ℕ) (M : Type u) [TopologicalSpace M] [ChartedSpace (Euc n) M]\n      [IsManifold (Model n) ∞ M] [T2Space M] [CompactSpace M]\n      (g : Metric n M) (cov : Connection n M) (exp : TangentBundle (Model n) M → M),\n      IsLeviCivita g cov → IsExponential cov exp → CurvatureBound g cov →\n      ∀ (L : ℝ), 0 < L → ENNReal.ofReal L = 2 * injectivityRadius g exp →\n        injectivityRadius g exp < ENNReal.ofReal Real.pi →\n      ∀ (γ : ℝ → M), IsGeodesic cov γ → Function.Periodic γ L →\n        (∀ t, g.inner (γ t) (velocity γ t) (velocity γ t) = 1) →\n      ∀ r : ℝ, 0 < r → r ≤ r₀ →\n      ∀ (V W : (t : ℝ) → TangentSpace (Model n) (γ t)),\n        IsParallelNormal g cov γ V → IsParallelNormal g cov γ W →\n      ∀ t a : ℝ, g.inner (γ t) (V t) (V t) < r ^ 2 →\n        pullbackEnergy g exp γ V W t a ≤ 4 * (a ^ 2 + g.inner (γ t) (W t) (W t))",
+  "solution": {
+    "problem_id": "mo-423024",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256955",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T23:53:17.388416+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:05:03Z"
+}

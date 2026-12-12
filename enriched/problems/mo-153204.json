@@ -1,0 +1,37 @@
+{
+  "id": "mo-153204",
+  "title": "A potential definition of weak $\\omega$-categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/153204",
+  "module": "OMAStatements.S_mo_153204",
+  "file": "statements/mo-153204.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-153204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was inspired by the Homotopy Type Theory Book.\n\n Might we define a weak $\\omega$-category as described below?\n\n Is any similar approach already considered in the literature?\n\nLet $\\def\\Ob{{\\rm Ob}\\,} \\Ob\\mathcal C$ be a set [class] with partial functions $\\def\\dom{\\rm dom} \\def\\cod{\\rm cod} \\dom,\\cod$ defined on a subset $\\mathcal C'\\subseteq\\Ob\\mathcal C$ (i.e. $\\dom,\\cod:\\mathcal C'\\to\\Ob\\mathcal C$). We write of course $f:A\\to B$ for $\\dom(f)=A,\\ \\cod(f)=B$ and elements of $\\mathcal C'$ are also called arrows. \n\nWe require a composition of consecutive arrows and identity arrows, satisfying associativity and unit constraintments with coherence isomorphisms such that the coherence diagrams commute up to equivalence. \n\n(Objects $A$ and $B$ are equivalent if there is a binary tree of objects $X_{\\bf t}$ and arrows $f_{\\bf t}$, ${\\bf t}\\in\\{0,1\\}^*$ such that \n$X_0=A,\\ \\ X_1=B,\\ \\ \\ f_{{\\bf t}0}:X_{{\\bf t}0}\\to X_{{\\bf t}1},\\ \\ \nf_{{\\bf t}1}:X_{{\\bf t}1}\\to X_{{\\bf t}0}$\nwhere objects $X_{{\\bf t}00},\\ X_{{\\bf t}01},\\ X_{{\\bf t}10},\\ X_{{\\bf t}11}$ are defined to be $f_{{\\bf t}1}\\circ f_{{\\bf t}0} $, $\\ 1_{X_{{\\bf t}0}}$,\n$f_{{\\bf t}0}\\circ f_{{\\bf t}1} $, $\\ 1_{X_{{\\bf …",
+  "lean": "theorem main :\n    -- (1) Cumulative isNCell, exact coinductive unfolding, symmetry, and reflexivity of TreeEquiv\n    ((∀ (C : SingleSortedGlobular) (n k : Nat) (x : C.Ob),\n        k ≤ n → isNCell C n x → isNCell C k x) ∧\n      (∀ (C : SingleSortedCat) (A B : C.Ob),\n        Nonempty (TreeEquiv C A B) ↔\n          ∃ (f : Hom C.toSingleSortedGlobular A B) (g : Hom C.toSingleSortedGlobular B A),\n            Nonempty (TreeEquiv C (C.comp g f).val (C.id A).val) ∧\n            Nonempty (TreeEquiv C (C.comp f g).val (C.id B).val)) ∧\n      (∀ (C : SingleSortedCat) (A B : C.Ob),\n        Nonempty (TreeEquiv C A B) → Nonempty (TreeEquiv C B A)) ∧\n      (∀ (C : SingleSortedCat),\n        (∀ x : C.Ob, (C.comp (C.id x) (C.id x)).val = (C.id x).val) →\n        ∀ A : C.Ob, Nonempty (TreeEquiv C A A))) ∧\n    -- (2) Faithful embedding of every graded strict ω-category\n    (∀ G : GradedStrictOmega,\n      (∃ W : SingleSortedWeakOmega, W.toSingleSortedCat = ofGradedCat G) ∧\n      (∀ (k n : Nat) (c : G.Cell n), isNCell (ofGradedGlob G) k ⟨n, c⟩ ↔ k ≤ n)) ∧\n    -- (3) Untyped single-sorted dimension pathologies (cyclic collapse + mixed-dimension arrow)\n    ((∃ (W : SingleSortedWeakOmega) (x : W.Ob) (hx : W.IsArrow x),\n        W.dom x hx = x ∧ W.cod x hx = x ∧\n        ∀ n : Nat, isNCell W.toSingleSortedGlobular n x) ∧\n      (∃ (C : SingleSortedGlobular) (A B : C.Ob),\n        Nonempty (Hom C A B) ∧ C.IsArrow A ∧ ¬ C.IsArrow B)) ∧\n    -- (4) Non-contractibility of TreeEquiv (B(ℤ/2)) & Pentagon / Stasheff K_5 coherence separation\n    ((∃ T1 T2 : TreeEquiv (ofGradedCat deloopZ2) ⟨0, ()⟩ ⟨0, ()⟩, T1 ≠ T2) ∧\n      (¬ Nonempty (TreeEquiv trunc2Z2Cat\n        (.cell2 false (pentagonPath1Bit true true true false))\n        (.cell2 false (pentagonPath2Bit true true true false)))) ∧\n      (∃ (W : SingleSortedWeakOmega) (A B D E F : W.Ob)\n        (k : Hom W.toSingleSortedGlobular E F) (h : Hom W.toSingleSortedGlobular D E)\n        (g : Hom W.toSingleSortedGlobular B D) (f : Hom W.toSingleSortedGlobular A B),\n        (W.comp (W.assoc k h (W.comp g f)) (W.assoc (W.comp k h) g f)).val ≠\n          (W.comp (W.hcomp (W.id k.val) (W.assoc h g f))\n            (W.comp (W.assoc k (W.comp h g) f) (W.hcomp (W.assoc k h g) (W.id f.val)))).val ∧\n        stasheffK5Lhs true true true true false ≠ stasheffK5Rhs true true true true false))",
+  "solution": {
+    "problem_id": "mo-153204",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256956",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T23:53:15.97525+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:05:05Z"
+}

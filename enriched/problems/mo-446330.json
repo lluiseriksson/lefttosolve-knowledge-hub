@@ -1,0 +1,37 @@
+{
+  "id": "mo-446330",
+  "title": "A Question about an article by Birman, Series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/446330",
+  "module": "OMAStatements.S_mo_446330",
+  "file": "statements/mo-446330.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446330.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Birman and Series in their article GEODESICS WITH BOUNDED INTERSECTION NUMBER ON\nSURFACES ARE SPARSELY DISTRIBUTED proved that the set of points on a hyperbolic surface (possibly with boundary) belonging to complete geodesics with at most $k$ self intersections are nowhere dense and of Hausdorff dimension $1$.\n\nIn section two of this article, they introduce non-exceptional geodesics relative to a fundamental region $R$, which are the complete geodesics that don't pass through the vertices of the fundamental region $R$ or don't have self intersections on the vertices. They claim that we can take $3$ fundamental regions so that any simple complete geodesic is non-exceptional relative to at least one of them.\n\nI was trying to justify this part for myself, and I wasn't successful. Could it be possible for someone to help me prove this part.",
+  "lean": "theorem main :\n    ∀ (U : Set ℍ) (Γ : Subgroup (ℍ ≃ᵢ ℍ)), IsCompactHyperbolicSurfaceCover U Γ →\n    ∃ R : Fin 3 → GeodesicPolygon,\n      (∀ i, IsFundamentalRegion U Γ (R i)) ∧\n      Function.Injective (fun i => (R i).carrier) ∧\n      ∀ L : Set ℍ, IsSimpleCompleteGeodesic U Γ L → ∃ i, IsNonexceptional Γ L (R i)",
+  "solution": {
+    "problem_id": "mo-446330",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256841",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T23:49:59.919728+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:05:15Z"
+}
