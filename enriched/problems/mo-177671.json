@@ -1,0 +1,37 @@
+{
+  "id": "mo-177671",
+  "title": "Is there any research of universal algebras axiomatized by non-Horn clauses?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/177671",
+  "module": "OMAStatements.S_mo_177671",
+  "file": "statements/mo-177671.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177671.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Horn clause in the language of a universal algebra is a disjunction of equations and of at most one inequality\n(\"equation\" and \"inequality\" are the terms used by A.Horn in his paper \"On sencences which are true of direct unions of algebras\", Journal of Symbolic Logic, 1951, 16(1), 14-21.). Quasi-identities and, in particular, identities are (equivalent to) Horn clauses, and the classes of algebras I know are axiomatized only by these.\n\nIs there any research of interesting classes of algebras axiomatized by non-Horn clauses? I believe, the algebraic methods and structures used in such research, would be useful in algebraization of set theory. Currently, there is an \"Algebraic set theory\" (AST) in category theory presentation, according to which two operations are foundational for set theory. I am working on a presentation of set theory with one binary foundational operation playing the role of membership relationship as discussed in this question. I doubt, that AST can be presented with axioms only in Horn clause form, and I am quite sure some the axioms in my approach cannot be so presented. \n\nFor example, I seriously doubt that the axiom of \"atomicity\" in this question of mine, …",
+  "lean": "theorem main :\n    ¬ ctClause.SourceHorn ∧\n    (∀ (G : Type) [Group G], ctClause.Models G ↔ CT G) ∧\n    (∀ (G : Type) [Group G], Abelian G → CT G) ∧\n    (∀ (G H : Type) [Group G] [Group H] [Nontrivial G] [Nontrivial H],\n      CT (G × H) ↔ Abelian G ∧ Abelian H)",
+  "solution": {
+    "problem_id": "mo-177671",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258586",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:39:27.446421+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:56Z"
+}

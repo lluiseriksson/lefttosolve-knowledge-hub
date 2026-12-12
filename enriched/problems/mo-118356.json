@@ -1,0 +1,37 @@
+{
+  "id": "mo-118356",
+  "title": "Conjugation of homogeneous spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/118356",
+  "module": "OMAStatements.S_mo_118356",
+  "file": "statements/mo-118356.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-118356.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth irreducible algebraic variety\nover the field of complex numbers ${\\mathbb{C}}$.\nLet $x\\in X({\\mathbb{C}})$.\nLet $\\tau$ be an automorphism of ${\\mathbb{C}}$ (not necessarily continuous),\nand let $\\tau X$ denote the $\\tau$-conjugated ${\\mathbb{C}}$-variety obtained from $X$ by transport of structure\n(i.e. by action of $\\tau$ on the coefficients of equations defining $X$).\nWe consider the topological fundamental groups $\\pi_1(X({\\mathbb{C}}),x)$ and $\\pi_1((\\tau X)({\\mathbb{C}}),\\tau x)$.\n\nIn the papers of Serre, Exemples de variétés projectives conjuguées non homéomorphes,\nC. R. Acad. Sci. Paris 258 (1964), 4194–4196,\n and of Milne and Suh,\nNonhomeomorphic conjugates of connected Shimura varieties,\n one can find examples of $X$ and $\\tau$ such that\n$\\pi_1((\\tau X)({\\mathbb{C}}),\\tau x)$ and $\\pi_1(X({\\mathbb{C}}),x)$ are not isomorphic.\nThe authors conclude that in these cases the topological spaces $(\\tau X)({\\mathbb{C}})$ and $X({\\mathbb{C}})$ are not homeomorphic.\n\nIn my very recent preprint with Cyril Demarche\n(excuse me for advertising my own work!) we consider the following situation.\nLet $X=G/H$, where $G$ is a connected linear algebraic group over …",
+  "lean": "theorem main :\n    ∃ (H₅₅ Γ₄ Γ₅ : Grp),\n      IsH55Grp H₅₅ ∧\n      IsGammaGrp Γ₄ 4 ∧\n      IsGammaGrp Γ₅ 5 ∧\n      (∃ x y : H₅₅.Carrier, H₅₅.mul x y ≠ H₅₅.mul y x) ∧\n      (∃ (ι₄ : Int → Γ₄.Carrier) (π₄ : GrpHom Γ₄ H₅₅), IsCentralZExt Γ₄ H₅₅ ι₄ π₄) ∧\n      (∃ (ι₅ : Int → Γ₅.Carrier) (π₅ : GrpHom Γ₅ H₅₅), IsCentralZExt Γ₅ H₅₅ ι₅ π₅) ∧\n      IsEmpty (GrpIso Γ₄ Γ₅) ∧\n      (∀ (Space : Type) (π₁ : Space → Grp) (Equiv : Space → Space → Prop),\n        (∀ X Y : Space, Equiv X Y → Nonempty (GrpIso (π₁ X) (π₁ Y))) →\n        ∀ X Y : Space, π₁ X = Γ₄ → π₁ Y = Γ₅ → ¬ Equiv X Y)",
+  "solution": {
+    "problem_id": "mo-118356",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258709",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T03:42:16.788225+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:47:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-251909",
+  "title": "How does one compute the Chern classes of the dual sheaf from the Chern class of the original sheaf?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/251909",
+  "module": "OMAStatements.S_mo_251909",
+  "file": "statements/mo-251909.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-251909.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth projective 4-fold (over $\\mathbb{C}$). Let $Z \\subset X$ be a codimension two subscheme. Let $I_{Z}$ denote the ideal sheaf of \n$Z$. How does one compute the Chern classes of $I_Z^{\\vee}$ from those of \n$I_{Z}$, where $I_Z^{\\vee}$ denotes the dual of $I_{Z}$. \n\nNote that (unlike vector bundles), it is not necessarily true that if $F$ \nis a torsion free sheaf, \n$$ c_{k}(F^{\\vee}) = (-1)^k c_k(F). $$\nAs an example, let $I_{p}$ denote the ideal sheaf of a point on a surface $S$. \nThe double dual of $I_p$ is the structure sheaf $\\mathcal{O}_{S}$, which has zero Chern classes. But $c_2(I_p)$ is non zero. Hence, I was wondering, what is the general procedure to compute the Chern class of the dual sheaf, if we know the Chern classes of the original Sheaf. \n\nThe specific example that I have in mind is to apply it to the case where $I$ is the ideal sheaf of the diagonal inside $\\mathbb{CP}^2 \\times \\mathbb{CP}^2$.",
+  "lean": "theorem main :\n    (∀ (R : CRing),\n      (∀ a : Chern4 R, chernMul (chernOne R) a = a) ∧\n      (∀ a b : Chern4 R, chernMul a b = chernMul b a) ∧\n      (∀ a b c : Chern4 R, chernMul (chernMul a b) c = chernMul a (chernMul b c)) ∧\n      (∀ a : Chern4 R, chernMul a (chernInv a) = chernOne R) ∧\n      (∀ a : Chern4 R, chernDual (chernDual a) = a) ∧\n      (∀ a b : Chern4 R, chernDual (chernMul a b) = chernMul (chernDual a) (chernDual b)) ∧\n      (∀ res : List (Chern4 R),\n        chernAltProd (res.map chernDual) = chernDual (chernAltProd res)) ∧\n      (∀ (res exts : List (Chern4 R)) (cFdual : Chern4 R),\n        chernMul cFdual (chernInv (chernAltProd exts)) = chernAltProd (res.map chernDual) →\n        cFdual = chernMul (chernDual (chernAltProd res)) (chernAltProd exts)) ∧\n      (∀ (res : List (Chern4 R)) (cFdual : Chern4 R),\n        chernMul cFdual (chernInv (chernAltProd ([] : List (Chern4 R)))) =\n          chernAltProd (res.map chernDual) →\n        cFdual = chernDual (chernAltProd res))) ∧\n    (∀ (E : FourTermExact),\n      (∀ a : E.A, a = E.zA) →\n      (∀ d : E.D, d = E.zD) →\n      (∀ b₁ b₂ : E.B, E.g b₁ = E.g b₂ → b₁ = b₂) ∧\n      (∀ c : E.C, ∃ b : E.B, E.g b = c)) ∧\n    (∀ (R : CRing) (cIZ cExt1 : Chern4 R),\n      chernMul (chernOne R) (chernInv cExt1) = chernDual cIZ →\n      cExt1 = chernInv (chernDual cIZ)) ∧\n    (∃ (R : CRing) (toChow : R.Carrier → ChowP2P2) (ofChow : ChowP2P2 → R.Carrier),\n      (∀ x, toChow (ofChow x) = x) ∧\n      (∀ x, ofChow (toChow x) = x) ∧\n      ofChow chowZero = R.zero ∧\n      ofChow chowOne = R.one ∧\n      (∀ x y, ofChow (chowAdd x y) = R.add (ofChow x) (ofChow y)) ∧\n      (∀ x, ofChow (chowNeg x) = R.neg (ofChow x)) ∧\n      (∀ x y, ofChow (chowMul x y) = R.mul (ofChow x) (ofChow y)) ∧\n      let u : ChowP2P2 := chowAdd h1 (chowAdd h2 h2)\n      let cE1 : Chern4 R := ⟨ofChow (chowNeg u), ofChow diagClass, R.zero, R.zero⟩\n      let cE2 : Chern4 R := ⟨ofChow (chowNeg u), R.zero, R.zero, R.zero⟩\n      let cID : Chern4 R := chernAltProd [cE1, cE2]\n      let cExt1 : Chern4 R :=\n        ⟨R.zero, ofChow (chowNeg diagClass), ofChow c3IDiag, ofChow c4Ext1Diag⟩\n      cID = ⟨R.zero, ofChow diagClass, ofChow c3IDiag, ofChow c4IDiag⟩ ∧\n      chernMul (chernDual cID) cExt1 = chernOne R ∧\n      chernOne R ≠ chernDual cID)",
+  "solution": {
+    "problem_id": "mo-251909",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258697",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:42:22.47626+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:53Z"
+}

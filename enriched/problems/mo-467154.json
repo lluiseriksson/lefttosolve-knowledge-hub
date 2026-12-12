@@ -1,0 +1,36 @@
+{
+  "id": "mo-467154",
+  "title": "Regularity of exponential map for $C^{2,\\alpha}$ Riemannian metrics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/467154",
+  "module": "OMAStatements.S_mo_467154",
+  "file": "statements/mo-467154.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467154.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $g$ be a $C^{2,\\alpha}$ Riemannian metric and $0<\\alpha<1$. Would the exponential map $\\mathrm{exp}_p$ be $C^{1,\\alpha}$ as the point $p$ varies?\n\nSince $\\mathrm{exp}_p$ is defined by the geodesic equation, the question relates smooth dependence of the geodesic equation\n$$\n\\frac{d^2 f^s}{dr^2} + \\Gamma^s_{ij} \\frac{d f^i}{dr} \\frac{d f^j}{dr}=0\n$$\nwhere the Christoffel symbol $\\Gamma^s_{ij}\\in C^{1,\\alpha}$.\n\nI understand that from a general ODE theory, if the coefficient is Lipschitz continuous, then the solution is Lipschitz continuous in the initial conditions (while the smooth dependence fails for $C^{0,\\alpha}$ coefficients). Thus, one can conclude Lipschitz continuous of $\\mathrm{exp}_p$ in $p$. Can it actually be $C^{1,\\alpha}$ though?",
+  "lean": "theorem main :\n    ∀ [FiniteDimensional ℝ E] [T2Space M] [SecondCountableTopology M]\n      [IsManifold 𝓘(ℝ, E) ∞ M],\n    ∀ (α : ℝ≥0), 0 < α → α < 1 →\n    ∀ (g : MetricField E M), IsHolderRiemannianMetric α g →\n    ∃ exp : TangentBundle 𝓘(ℝ, E) M → M,\n      (∀ (p : M) (v : TangentSpace 𝓘(ℝ, E) p) (γ : ℝ → M),\n        IsTimeOneGeodesic g p v γ → exp ⟨p, v⟩ = γ 1) ∧\n      ∀ e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M, ∀ w : E,\n        let v : (p : M) → TangentSpace 𝓘(ℝ, E) p :=\n          fun p => chartVelocity e.toPartialEquiv (e p) w\n        ContMDiffOneHolderOn (E := E) α (fun p => exp ⟨p, v p⟩)\n          {p ∈ e.source | ∃ γ, IsTimeOneGeodesic g p (v p) γ}",
+  "solution": {
+    "problem_id": "mo-467154",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258652",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:39:26.577444+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:41Z"
+}

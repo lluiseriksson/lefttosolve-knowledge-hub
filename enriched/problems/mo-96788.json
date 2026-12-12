@@ -1,0 +1,36 @@
+{
+  "id": "mo-96788",
+  "title": "semisolvable hopf algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/96788",
+  "module": "OMAStatements.S_mo_96788",
+  "file": "statements/mo-96788.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-96788.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have stumbled upon the definitions of upper and lower semisolvability for Hopf algebras in the paper on classification of semisimple Hopf algebras of certain dimension.\n\nAnd I have two questions:\n\n1) Is upper semisolvability and lower are equivalent for finite dimensional semisimple Hopf algebras?\n\n2) How well does semisolvability define a semisimple finite dimensional Hopf algebra? Can we deduce how comultiplication acts on different elements of our algebra if the algebra is semisolvable?\n\nThanks!",
+  "lean": "theorem main : ∀ (A : FiniteHopf.{u, v} k),\n    IsSemisimpleRing A.carrier → (UpperSemisolvable A ↔ LowerSemisolvable A)",
+  "solution": {
+    "problem_id": "mo-96788",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258615",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:31:51.109386+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:47:21Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-263525",
+  "title": "Blow-up and the Chow group of zero cycles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/263525",
+  "module": "OMAStatements.S_mo_263525",
+  "file": "statements/mo-263525.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263525.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\tilde{X}\\to X$ be a blow-up of a variety $X$ (over an algebraically closed field). \n\nIs it true that the Chow group of zero cycles of $\\tilde{X}$ is isomorphic to that of $X$? What if $X$ is a smooth variety?",
+  "lean": "theorem main :\n    -- (1) Smooth blow-up: Fulton's exact sequence at k = 0 forces CH_0(X̃) ≃ CH_0(X)\n    (∀ (CHZ CHE CHX CHXt : AbGroup) (D : BlowupZeroCycleData CHZ CHE CHX CHXt),\n      (∀ x, D.piPush.toFun (D.piPull.toFun x) = x) ∧\n      (∀ y, D.piPull.toFun (D.piPush.toFun y) = y) ∧\n      (∀ x1 x2, D.piPull.toFun x1 = D.piPull.toFun x2 → x1 = x2) ∧\n      (∀ y, ∃ x, D.piPull.toFun x = y)) ∧\n    -- (2) Graded blow-up direct sum index check: all summands vanish at k = 0, not at k ≥ 1\n    ((∀ r i : Nat, 2 ≤ r → 1 ≤ i → i ≤ r - 1 → (0 : Int) - (i : Int) < 0) ∧\n     (∀ r k : Nat, 2 ≤ r → 1 ≤ k → 0 ≤ (k : Int) - 1)) ∧\n    -- (3) Projective cone CH_0(X) ≃ Z via ruling equivalence\n    (∀ (P : Type) (v : P),\n      (∀ c : ZeroCycle P, ConeRatEquiv v c [(cycleDeg c, v)]) ∧\n      (∀ c1 c2 : ZeroCycle P, ConeRatEquiv v c1 c2 ↔ cycleDeg c1 = cycleDeg c2)) ∧\n    -- (4) Smooth plane curve genus: g = 0 for d ∈ {1, 2}, g ≥ 1 for all d ≥ 3\n    ((∀ d : Nat, 1 ≤ d → (planeCurveGenus d = 0 ↔ d = 1 ∨ d = 2)) ∧\n     (∀ d : Nat, 3 ≤ d → 1 ≤ planeCurveGenus d)) ∧\n    -- (5) Singular cone counterexample for d ≥ 3: Z ⊕ (Z/2Z)^{2g} does not embed into Z\n    -- and π_* has nontrivial kernel; for d ∈ {1, 2} (g = 0), π_* is a bijection\n    ((∀ d : Nat, 3 ≤ d →\n        (¬ ∃ f : (Int × (Fin (2 * planeCurveGenus d) → Bool)) → Int,\n          (∀ x y, f (pic2TorsionAdd (planeCurveGenus d) x y) = f x + f y) ∧\n          (∀ x y, f x = f y → x = y)) ∧\n        (∃ t : Int × (Fin (2 * planeCurveGenus d) → Bool),\n          t ≠ pic2TorsionZero (planeCurveGenus d) ∧ t.1 = 0 ∧\n          pic2TorsionAdd (planeCurveGenus d) t t = pic2TorsionZero (planeCurveGenus d))) ∧\n     (∀ d : Nat, d = 1 ∨ d = 2 →\n        (∀ x y : Int × (Fin (2 * planeCurveGenus d) → Bool), x.1 = y.1 → x = y) ∧\n        (∀ m : Int, ∃ x : Int × (Fin (2 * planeCurveGenus d) → Bool), x.1 = m)))",
+  "solution": {
+    "problem_id": "mo-263525",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258708",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:42:22.66177+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:39Z"
+}

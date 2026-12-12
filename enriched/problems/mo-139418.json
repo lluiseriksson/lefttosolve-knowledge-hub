@@ -1,0 +1,36 @@
+{
+  "id": "mo-139418",
+  "title": "Question about constructing an admissible ideal of a quiver of an algebra with the aid of a computer",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/139418",
+  "module": "OMAStatements.S_mo_139418",
+  "file": "statements/mo-139418.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139418.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an algebraically closed field and $A$ a finite-dimensional, basic, connected $k$-algebra. Then $A$ is Morita-equivalent to a quotient of a path algebra $kQ/I$ and $I$ is an admissible ideal. \n\nI have the following question:\n\n Is there an algorithmic / computational method (maybe already implemented in a CAS(?)), that is able to compute a basis of $I=$ ker $\\varphi$ in terms of paths of the quiver of the algebra $A$?\n\nThank you very much.",
+  "lean": "theorem main :\n    ∀ {k A : Type*} [Field k] [Ring A] [Algebra k A] {D : Nat}\n      (G : BasicGabrielDatum k A D),\n      let phi : PathAlgebra k G.Q → A := evalPathAlg G.e G.x\n      let I : PathAlgebra k G.Q → Prop := fun f => phi f = 0\n      -- (1) phi is a surjective k-algebra homomorphism and I = ker(phi) is an admissible ideal.\n      (phi 0 = 0 ∧\n       (∀ f g, phi (f + g) = phi f + phi g) ∧\n       (∀ (c : k) f, phi (c • f) = c • phi f) ∧\n       phi (pathOne k G.Q) = 1 ∧\n       (∀ f g, phi (pathMul f g) = phi f * phi g) ∧\n       (∀ a : A, ∃ f : PathAlgebra k G.Q, phi f = a) ∧\n       IsAdmissibleIdeal I) ∧\n      -- (2) Finite truncation decomposition: I = (I cap kQ_{<m}) oplus R_Q^m.\n      ((∀ f : PathAlgebra k G.Q, I f →\n          ∃! fg : PathAlgebra k G.Q × PathAlgebra k G.Q,\n            I fg.1 ∧ InTruncated G.m fg.1 ∧ InArrowIdealPow G.m fg.2 ∧ f = fg.1 + fg.2) ∧\n       (∀ f1 f2 : PathAlgebra k G.Q,\n          I f1 → InTruncated G.m f1 → InArrowIdealPow G.m f2 → I (f1 + f2))) ∧\n      -- (3) Vertex-pair Pierce block decomposition of I cap kQ_{<m}, supported in lengths [2, m).\n      (∀ f : PathAlgebra k G.Q, InTruncated G.m f →\n        (I f ↔ ∀ u w : Fin G.Q.numVerts, I (pierceBlock u w f)) ∧\n        (I f → ∀ p : QuiverPath G.Q, f p ≠ 0 → 2 ≤ p.path.length ∧ p.path.length < G.m)) ∧\n      -- (4) Constructive matrix-kernel isomorphism and explicit uniform k-basis of I in terms of paths.\n      ((∀ c : Fin (pathsLt G.Q G.m).length → k,\n          InMatrixKernel G c ↔ (I (combPaths G.Q G.m c) ∧ InTruncated G.m (combPaths G.Q G.m c))) ∧\n       (∀ c1 c2 : Fin (pathsLt G.Q G.m).length → k,\n          combPaths G.Q G.m c1 = combPaths G.Q G.m c2 → c1 = c2) ∧\n       (∀ f : PathAlgebra k G.Q, I f → InTruncated G.m f →\n          ∃ c : Fin (pathsLt G.Q G.m).length → k,\n            InMatrixKernel G c ∧ combPaths G.Q G.m c = f)) ∧\n      -- (5) Explicit finite uniform basis B_0 of I cap kQ_{<m} with s + D = N, extending to a\n      --     k-basis of all of I and yielding a finite two-sided ideal generating set of I.\n      (∃ (s : Nat) (B0 : Fin s → PathAlgebra k G.Q),\n        s + D = (pathsLt G.Q G.m).length ∧\n        (∀ t : Fin s, I (B0 t) ∧ InTruncated G.m (B0 t) ∧\n          (∃ u w : Fin G.Q.numVerts, pierceBlock u w (B0 t) = B0 t)) ∧\n        (∀ f : PathAlgebra k G.Q, I f → InTruncated G.m f →\n          ∃! c : Fin s → k,\n            f = ((List.finRange s).map fun t => c t • B0 t).sum) ∧\n        (∀ f : PathAlgebra k G.Q, I f →\n          ∃! cf : (Fin s → k) × PathAlgebra k G.Q,\n            InArrowIdealPow G.m cf.2 ∧\n            f = ((List.finRange s).map fun t => cf.1 t • B0 t).sum + cf.2) ∧\n        (∀ f : PathAlgebra k G.Q,\n          I f ↔ InTwoSidedIdealGen\n            (fun g => (∃ t : Fin s, g = B0 t) ∨\n                      (∃ p : QuiverPath G.Q, p ∈ pathsOfLength G.Q G.m ∧ g = Finsupp.single p 1))\n            f))",
+  "solution": {
+    "problem_id": "mo-139418",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258694",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:42:22.611434+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:49Z"
+}

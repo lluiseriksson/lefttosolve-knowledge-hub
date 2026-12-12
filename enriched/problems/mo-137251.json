@@ -1,0 +1,36 @@
+{
+  "id": "mo-137251",
+  "title": "Structure of fundamental groups arising from smooth projective morphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/137251",
+  "module": "OMAStatements.S_mo_137251",
+  "file": "statements/mo-137251.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-137251.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:X\\to B$ be a smooth projective morphism of complex algebraic varieties.\n\nIf $f$ is of relative dimension zero, i.e., $f$ is a finite etale cover, then the image of the topological fundamental group of $X$ in the topological fundamental group $\\pi_1(B)$ of $B$ is of finite index.\n\nWhat is $f$ is of relative dimension one? What are the properties of the morphism $f_*:\\pi_1(X)\\to \\pi_1(B)$? Is it always surjective?\n\nWhat if $f$ is of relative dimension $n$?\n\nI am especially interested in the case where $f$ is non-isotrivial and $B$ is a curve.",
+  "lean": "theorem main :\n    (∀ M : SmoothProjMorphism, HasExactIndex M.fStar M.fiberCompCount) ∧\n    (∀ M : SmoothProjMorphism, IsSurjective M.fStar ↔ M.fiberCompCount = 1) ∧\n    (∀ (M : SmoothProjMorphism) (sStar : GrpHom M.pi1B M.pi1X),\n      (∀ γ : M.pi1B.Carrier, M.fStar.toFun (sStar.toFun γ) = γ) →\n      IsSurjective M.fStar ∧ M.fiberCompCount = 1 ∧\n      ∀ x : M.pi1X.Carrier, ∃ y : M.pi1F.Carrier,\n        M.pi1X.mul (M.iStar.toFun y) (sStar.toFun (M.fStar.toFun x)) = x) ∧\n    (∀ (g h : SmoothProjMorphism) (heq : g.pi1B = h.pi1X),\n      g.fiberCompCount = 1 →\n      let fStar := grpHomComp h.fStar (heq ▸ g.fStar)\n      (∀ γ : h.pi1B.Carrier,\n        (∃ x : g.pi1X.Carrier, fStar.toFun x = γ) ↔ (∃ b : h.pi1X.Carrier, h.fStar.toFun b = γ)) ∧\n      HasExactIndex fStar h.fiberCompCount) ∧\n    (∀ (n d : Nat), 2 ≤ d →\n      ∃ M : SmoothProjMorphism,\n        M.relDim = n ∧ M.fiberCompCount = d ∧\n        ¬ IsSurjective M.fStar ∧ HasExactIndex M.fStar d)",
+  "solution": {
+    "problem_id": "mo-137251",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258692",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T03:42:22.808058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:25Z"
+}

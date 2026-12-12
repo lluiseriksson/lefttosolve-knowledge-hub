@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2306.07378",
+  "title": "Isomonodromic and isospectral deformations of meromorphic connections: the $\\mathfrak{sl}_2(\\mathbb{C})$ case",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2306.07378",
+  "module": "OMAStatements.S_arxiv_2306_07378",
+  "file": "statements/arxiv-2306.07378.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2306.07378.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This result solves the issue left opened in \\cite{BertolaHarnadHurtubise2022} in the case of $\\mathfrak{sl}_2(\\mathbb{C})$.\n\nWe consider non-twisted meromorphic connections in $\\mathfrak{sl}_2(\\mathbb{C})$ and the associated symplectic Hamiltonian structure. In particular, we provide explicit expressions of the Lax pair in the geometric gauge supplementing previous results where explicit formulas have been obtained in the oper gauge. Expressing the geometric Lax matrices requires the introduction of specific Darboux coordinates for which we provide the explicit Hamiltonian evolutions. These expressions allow to build bridges between the isomonodromic deformations and the isospectral ones. More specifically, we propose an explicit change of Darboux coordinates to obtain isospectral coordinates for which Hamiltonians match the spectral invariants. This result solves the issue left opened in \\cite{BertolaHarnadHurtubise2022} in the case of $\\mathfrak{sl}_2(\\mathbb{C})$.",
+  "lean": "theorem main :\n    -- Part 1: Explicit SL₂(ℂ) gauge transformation from geometric gauge to oper gauge\n    (∀ (a β c : ℂ → ℂ) (z : ℂ),\n      β z ≠ 0 →\n      DifferentiableAt ℂ a z →\n      DifferentiableAt ℂ β z →\n      DifferentiableAt ℂ (deriv β) z →\n      matDet (operGauge a β z) = 1 ∧\n      matAdd (matMul (matMul (operGauge a β z) (sl2 (a z) (β z ^ 2) (c z)))\n          (matAdj (operGauge a β z)))\n        (matMul (matDeriv (operGauge a β) z) (matAdj (operGauge a β z))) =\n        operMat (operPotential a β c z)) ∧\n    -- Part 2: Zero-curvature gauge covariance & isospectral conservation of `-det L`\n    (∀ (G Gz Gt Gzt L Lt M Mz : Mat2),\n      matDet G = 1 →\n      let Ginv := matAdj G\n      let Ltilde := matAdd (matMul (matMul G L) Ginv) (matMul Gz Ginv)\n      let Mtilde := matAdd (matMul (matMul G M) Ginv) (matMul Gt Ginv)\n      let dGinv_t := matSmul (-1) (matMul (matMul Ginv Gt) Ginv)\n      let dGinv_z := matSmul (-1) (matMul (matMul Ginv Gz) Ginv)\n      let Ltilde_t := matAdd\n        (matAdd (matAdd (matMul (matMul Gt L) Ginv) (matMul (matMul G Lt) Ginv))\n          (matMul (matMul G L) dGinv_t))\n        (matAdd (matMul Gzt Ginv) (matMul Gz dGinv_t))\n      let Mtilde_z := matAdd\n        (matAdd (matAdd (matMul (matMul Gz M) Ginv) (matMul (matMul G Mz) Ginv))\n          (matMul (matMul G M) dGinv_z))\n        (matAdd (matMul Gzt Ginv) (matMul Gt dGinv_z))\n      matAdd (matSub Ltilde_t Mtilde_z) (matComm Ltilde Mtilde) =\n        matMul (matMul G (matAdd (matSub Lt Mz) (matComm L M))) Ginv) ∧\n    (∀ (a b c m₁ m₂ m₃ : ℂ → ℂ) (t : ℂ),\n      DifferentiableAt ℂ a t →\n      DifferentiableAt ℂ b t →\n      DifferentiableAt ℂ c t →\n      matDeriv (fun s => sl2 (a s) (b s) (c s)) t =\n        matComm (sl2 (m₁ t) (m₂ t) (m₃ t)) (sl2 (a t) (b t) (c t)) →\n      deriv (fun s => -matDet (sl2 (a s) (b s) (c s))) t = 0) ∧\n    -- Part 3: Kirillov–Kostant–Souriau Lie–Poisson bracket on sl₂(ℂ)* in Darboux coordinates\n    (∀ (H q p : ℂ),\n      q ≠ 0 →\n      let af : ℂ → ℂ → ℂ := fun x y => -x * y\n      let bf : ℂ → ℂ → ℂ := fun x _ => x\n      let cf : ℂ → ℂ → ℂ := fun x y => (H - x ^ 2 * y ^ 2) / x\n      poissonBracket af bf q p = bf q p ∧\n      poissonBracket af cf q p = -cf q p ∧\n      poissonBracket bf cf q p = 2 * af q p ∧\n      af q p ^ 2 + bf q p * cf q p = H) ∧\n    -- Part 4: Spectral curve Cayley–Hamilton identity & canonical Darboux bridge to isospectral flow\n    (∀ (a b c : ℂ),\n      matMul (sl2 a b c) (sl2 a b c) = matSmul (-matDet (sl2 a b c)) matOne) ∧\n    (∀ (α : ℂ) (q p : ℂ → ℂ) (t : ℂ),\n      α ≠ 0 →\n      DifferentiableAt ℂ q t →\n      DifferentiableAt ℂ p t →\n      let Qf : ℂ → ℂ → ℂ := fun _ y => -y / α\n      let Pf : ℂ → ℂ → ℂ := fun x y => y ^ 2 + α * x\n      poissonBracket Qf Pf (q t) (p t) = 1 ∧\n      -matDet (sl2 (p t) 1 (α * q t)) = Pf (q t) (p t) ∧\n      ((deriv q t = 2 * p t ∧ deriv p t = -α) ↔\n        (deriv (fun s => Qf (q s) (p s)) t = 1 ∧\n         deriv (fun s => Pf (q s) (p s)) t = 0)))",
+  "solution": {
+    "problem_id": "arxiv-2306.07378",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258703",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-12T03:42:22.723852+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:45Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-416314",
+  "title": "Chern number for curves in a toric variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/416314",
+  "module": "OMAStatements.S_mo_416314",
+  "file": "statements/mo-416314.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416314.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $X$ is a non-singular toric variety that is the closure of the complex torus $X^\\circ \\simeq T_{\\mathbb C}$. Let $Y_1,\\dots, Y_N$ be the closures of codimension one $T_{\\mathbb C}$-orbits, so that $X$ is the union $X^\\circ \\cup Y_1 \\cup \\dots \\cup Y_N$.\n\nLet $u: \\mathbb P^1 \\to X$ be a holomorphic curve that intersects $X^\\circ$, and therefore intersects each of the divisors $Y_1,\\dots,Y_N$ at isolated points.\nI would like to see a proof of the fact that the first Chern number $c_1(u^*TX)$ is the sum of the intersection numbers of $u$ with the divisors $Y_1,\\dots,Y_N$.",
+  "lean": "theorem main :\n    ∀ {n : ℕ} {X : Type*} [TopologicalSpace X] [T2Space X]\n      [MulAction (Torus n) X] (V : SmoothToricVariety n X) (u : ProjectiveLine → X),\n      IsHolomorphicCurve V u →\n      (∃ p, u p ∈ orbit (n := n) V.identityPoint) →\n      firstChernNumber V u =\n        ∑ᶠ D : boundaryDivisors V, intersectionNumber V u D.val",
+  "solution": {
+    "problem_id": "mo-416314",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258610",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:31:47.38276+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:47:06Z"
+}

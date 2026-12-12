@@ -1,0 +1,36 @@
+{
+  "id": "mo-499865",
+  "title": "Lyndon-Hochschild-Serre spectral sequence for chain complexes of projective $G$-modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499865",
+  "module": "OMAStatements.S_mo_499865",
+  "file": "statements/mo-499865.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499865.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $1 \\to N \\to G \\to Q \\to 1$ be an extension of groups. I need a version of the Lyndon-Hochschild-Serre spectral sequence that works for arbitrary bounded below chain complexes of projective $\\mathbb ZG$-modules. Going through Chapter VII of Brown's group cohomology book and copying the proof of the usual LHS spectral sequence, I believe the following is true. Let $P_\\bullet$ be a chain complex of projective $\\mathbb ZG$-modules and let $M$ be an arbitrary $\\mathbb ZG$-module. Then there is a convergent spectral sequence\n$$\nH_p(Q ; H_q(i^!P_\\bullet; M)) \\Longrightarrow H_{p+q}(P_\\bullet; M)\n$$\nwhere $i^! P_\\bullet$ denotes the restriction of $P_\\bullet$ to a chain complex of projective $\\mathbb ZN$-modules. If $P_\\bullet$ is a resolution of $\\mathbb Z$, then this clearly returns the LHS spectral sequence, though I am worried that the acyclicity of $P_\\bullet$ is needed somewhere in the argument.\n\nIs this correct? And if so, I was wondering if anyone knows a reference for this type of spectral sequence. I was also thinking it should be a special case of the Grothendieck spectral sequence corresponding to the composition of two functors. My guess would be that the functors …",
+  "lean": "theorem main :\n    ∀ (N G Q : Type u) [Group N] [Group G] [Group Q]\n      (i : N →* G) (π : G →* Q) (_ : Function.Injective i)\n      (surj : Function.Surjective π) (_ : i.range = π.ker)\n      (P : ChainComplex (Rep Integers.{u} G) ℤ) (M : Rep Integers.{u} G)\n      (b : ℤ) (_ : ∀ n < b, IsZero (P.X n)) (_ : ∀ n, Projective (P.X n)),\n    ∃ E : HomologicalSpectralSequence.{u},\n      (∀ (p : ℕ) (q : ℤ),\n        Nonempty ((E.page 2 (le_refl 2)).X (p, q) ≅\n          groupHomology ((quotientComplex π surj P M).homology q) p)) ∧\n      ConvergesTo E b (fun n => (coefficientComplex P M).homology n)",
+  "solution": {
+    "problem_id": "mo-499865",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258651",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:39:25.482906+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:17Z"
+}

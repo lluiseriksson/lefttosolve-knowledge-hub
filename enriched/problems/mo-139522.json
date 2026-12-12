@@ -1,0 +1,37 @@
+{
+  "id": "mo-139522",
+  "title": "Rough structure of the double coset space/Graph bijections up to automorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/139522",
+  "module": "OMAStatements.S_mo_139522",
+  "file": "statements/mo-139522.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139522.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am dealing with bijective maps $\\pi:\\Gamma_1\\to \\Gamma_2$ between two graphs with the same number of vertices $N=O(10)$.\nThe graphs have a significant automorphism group (these are disconnected graphs with multiple identical connected components,\nand each connected component also has an automorphism group of its own). These automorphisms induce equivalence relations\nbetween $\\pi$'s.\nI am computing a sum $\\sum_\\pi f(\\pi)$ where the function $f$ is constant on each equivalence class of $\\pi$'s.\nThe function $f$ is expensive to evaluate, so I want to group equivalent terms in this sum to have fewer terms to deal with.\n\nSo I need to divide all maps $\\pi$ into a small number of groups $P_i$ so that within each $P_i$ the maps are equivalent up to \napplying the graph automorphisms. For each $P_i$ I need to know a representative, and its cardinality $n_i$ (so that $\\sum n_i=N!$).\nNow, I imagine that finding the minimal possible number of $P_i$'s is a hard problem (this would be the problem of understanding \nthe structure of double coset space $G_1\\backslash S_N/G_2$, where $G_i$ are the automorphism groups of $\\Gamma_i$.)\n\nBut in practice I don't need the full classification of …",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] [DecidableEq V] (A B : SimpleGraph V), ∃ (I : Type) (_ : Fintype I) (rep : I → Equiv.Perm V) (n : I → ℕ),\n (∀ p, ∃! i, ∃ g : AutPair A B, move g (rep i) = p) ∧\n (∀ i, n i = Nat.card {p // ∃ g : AutPair A B, move g (rep i) = p}) ∧\n (∀ i, n i = (Nat.card (B ≃g B) * Nat.card (A ≃g A)) / Nat.card {g : AutPair A B // move g (rep i) = rep i}) ∧\n (∑ i, n i) = (Fintype.card V).factorial ∧\n ∀ (M : Type) [AddCommMonoid M] (f : Equiv.Perm V → M), (∀ g : AutPair A B, ∀ p, f (move g p) = f p) → (∑ p, f p) = ∑ i, n i • f (rep i)",
+  "solution": {
+    "problem_id": "mo-139522",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258562",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:31:48.518315+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:35Z"
+}

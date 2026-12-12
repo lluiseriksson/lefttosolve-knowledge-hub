@@ -1,0 +1,36 @@
+{
+  "id": "mo-219204",
+  "title": "When is the base change map for Ext an isomorphism?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/219204",
+  "module": "OMAStatements.S_mo_219204",
+  "file": "statements/mo-219204.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the first section of Altman and Kleiman's paper \"Compactifying the Picard scheme\", a base change map for Ext sheaves is defined. I am interested in knowing when this map is an isomorphism.\n\nI recall the setting of the paper, so that nobody is forced to click on the link.\n\nThey start with a finitely presented morphism of schemes $f:X\\to S$ and two locally finitely presented $\\mathcal O_X$-modules $I,F$. Given a morphism $g:T\\to S$ and a quasi-coherent $\\mathcal O_T$-module $M$, they are able to define base change maps $$b^q(M):\\mathscr Ext^q(I,F)\\otimes_SM\\to \\mathscr Ext^q_{X_T}(I_T,F\\otimes_SM)$$ under the additional assumption that $I$ is $S$-flat if $q\\geq 1$ and $f$ is flat if $q\\geq 2$.\n\nQuestion. When is $b^q(k(s))$ an isomorphism for all $s\\in S$?\n\nNow, I am not sure I am interpreting Theorem 1.9 in the paper correctly, but part (i) seems to imply that if $b^q(k(s))$ is surjective at $x\\in X_s$ then it is in fact an isomorphism.\nHowever, even if this was true, checking stalk surjectivity of all the maps in question does not seem to be very immediate to me. Is there some condition on the data $(I,F,f)$ which allows to conclude all $b^q(k(s))$ are isomorphisms? (We can of …",
+  "lean": "theorem main :\n    (∀ {S : CommRing} (K : CochainComplex S) {M N : Mod S} (φ : ModHom M N) (q : Nat) (x : (tensorProdMod (cohomologyMod K q) M).carrier),\n      (compHom (cohomologyBaseChangeFunctor K φ q) (baseChangeMap K M q)).toFun x =\n      (compHom (baseChangeMap K N q) (tensorMap (idHom (cohomologyMod K q)) φ)).toFun x) ∧\n    (∀ {S : CommRing} (K : CochainComplex S) (M : Mod S),\n      IsFlat M → ∀ q : Nat, IsBijective (baseChangeMap K M q)) ∧\n    (∀ {S : CommRing} (K : CochainComplex S) (q : Nat),\n      Nonempty (SplitSES (cocycleIncl K q) (dToCoboundary K q)) →\n      Nonempty (Retraction (coboundaryIncl K (q + 1))) →\n      ∀ (M : Mod S), IsBijective (baseChangeMap K M q)) ∧\n    (∀ {S : CommRing} (K : CochainComplex S) (M : Mod S) (q : Nat),\n      ((∀ u v, (tensorMap (cocycleIncl K q) (idHom M)).toFun u =\n          (tensorMap (cocycleIncl K q) (idHom M)).toFun v → u = v) →\n        ∀ x y, (baseChangeMap K M q).toFun x = (baseChangeMap K M q).toFun y → x = y) ∧\n      ((∀ w : (cocycleMod (baseChangeComplex K M) q).carrier,\n          ∃ u : (tensorProdMod (cocycleMod K q) M).carrier,\n            (tensorMap (cocycleIncl K q) (idHom M)).toFun u = w.val) →\n        ∀ y, ∃ x, (baseChangeMap K M q).toFun x = y) ∧\n      ((∀ y : (K.obj (q + 1)).carrier, y = (K.obj (q + 1)).zero) →\n        IsBijective (baseChangeMap K M q))) ∧\n    (IsBijective (baseChangeMap mulTwoComplex zMod2Mod 1) ∧\n      ¬ (∀ y, ∃ x, (baseChangeMap mulTwoComplex zMod2Mod 0).toFun x = y))",
+  "solution": {
+    "problem_id": "mo-219204",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258706",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:42:22.647418+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:47:11Z"
+}

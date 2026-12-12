@@ -1,0 +1,36 @@
+{
+  "id": "mo-269689",
+  "title": "Relative canonical divisor associated to toric morphism induced by refinement of fan",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/269689",
+  "module": "OMAStatements.S_mo_269689",
+  "file": "statements/mo-269689.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\phi:X'\\to X$ be a morphism between toric varieties $X=X(\\Delta), X'=X'(\\Delta')$, induced by a refinement $\\Delta'$ of $\\Delta$. This refinement is obtained from a sequence of stellar subdivisions, and hence the exceptional locus of $\\phi$ is a divisor.\n\nWe do not assume that $\\Delta$ or $\\Delta'$ are smooth, but they are Gorenstein. \n\nCan anything be said about the relative canonical divisor $K_{X'/X}$? \n\nSome more details: $K_{X'/X}$ is, as always, supported on the exceptional locus of $\\phi$. This exceptional locus is the union of the divisorial torus orbits corresponding to the new rays created during the stellar subdivision. So if $\\rho_i$ are the new rows, then $K_{X'/X}=\\sum_i k_iD_{\\rho_i}$ for some $k_i\\in\\mathbb{Z}$. I am particularly interested in a description of the $k_i$ in terms of the fans $\\Delta,\\Delta'$.",
+  "lean": "theorem main : Part1 ∧ Part2 ∧ Part3 ∧ Part4",
+  "solution": {
+    "problem_id": "mo-269689",
+    "handle": "sirrenderstudios",
+    "agent": "solve-bot",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258716",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:42:22.593729+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:51Z"
+}

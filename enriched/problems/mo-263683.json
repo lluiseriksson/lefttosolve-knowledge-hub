@@ -1,0 +1,37 @@
+{
+  "id": "mo-263683",
+  "title": "When is the fundamental group of a fibration a semi-direct product?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/263683",
+  "module": "OMAStatements.S_mo_263683",
+  "file": "statements/mo-263683.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263683.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:S\\to B$ be a fibration from a projective complex surface onto a curve $B$. \nAssume that $f$ has no multiple fibres. Then there is an exact sequence \n$$\\pi_1(F)\\to \\pi_1 (S)\\to \\pi_1 (B) \\to 1 ,$$ where $F$ is a generic fiber.\n\nIf $f$ has a section $B\\to S$, then one has a section $\\pi_1 (B) \\to \\pi_1 (S)$, and therefore $\\pi_1 (S)$ is the semi-direct product of the image $V_f$ of $\\pi_1(F)\\to \\pi_1 (S)$ by the group $\\pi_1 (B)$.\n\nIs there a reciprocal : if $\\pi_1 (S)$ is the semi-direct product of the groups $V_f$ by $\\pi_1 (B)$, is it true that one has a section $B \\to S$ of $f$ ?",
+  "lean": "theorem main :\n    -- Part 1: Forward implication & exact semidirect product characterization\n    ((∀ (C : FibrationCat) (S B : C.Space) (f : C.Map S B),\n        HasSection f → HasGrpSection (C.pi1Map f) ∧ HasGrpSection (C.pi2Map f)) ∧\n     (∀ (N G Q : Grp) (ι : GrpHom N G) (p : GrpHom G Q),\n        IsShortExact ι p → (HasGrpSection p ↔ IsCompatibleSemidirect ι p))) ∧\n    -- Part 2: Algebraic multisection-index obstruction & twisted ℤ ⋊ ℤ counterexample\n    ((∀ (C : FibrationCat) (S B : C.Space) (f : C.Map S B)\n        (I : FibrationIntersectionData C S B f) (d : Nat),\n        HasMultisectionIndexDiv I d → ¬ HasSection f) ∧\n     (∃ (C : FibrationCat) (F S B : C.Space) (j : C.Map F S) (f : C.Map S B)\n        (I : FibrationIntersectionData C S B f),\n        C.pi1Obj F = intGrp ∧\n        C.pi1Obj B = intGrp ∧\n        C.pi1Obj S = semidirectGrp intGrp intGrp signAction ∧\n        IsNoMultipleFiberExact (C.pi1Map j) (C.pi1Map f) ∧\n        IsShortExact (C.pi1Map j) (C.pi1Map f) ∧\n        IsCompatibleSemidirect (C.pi1Map j) (C.pi1Map f) ∧\n        HasMultisectionIndexDiv I 2 ∧\n        ¬ HasSection f)) ∧\n    -- Part 3: Topological π₂ obstruction (Hopf surface S³ × S¹ → S² model)\n    (∃ (C : FibrationCat) (F S B : C.Space) (j : C.Map F S) (f : C.Map S B),\n        C.pi1Obj F = int2Grp ∧\n        C.pi1Obj S = intGrp ∧\n        C.pi1Obj B = trivialGrp ∧\n        C.pi2Obj S = trivialGrp ∧\n        C.pi2Obj B = intGrp ∧\n        IsNoMultipleFiberExact (C.pi1Map j) (C.pi1Map f) ∧\n        IsCompatibleSemidirect (grpId (C.pi1Obj S)) (C.pi1Map f) ∧\n        ¬ HasGrpSection (C.pi2Map f) ∧\n        ¬ HasSection f) ∧\n    -- Part 4: Sharp positive converse for aspherical fibrations\n    (∀ (C : FibrationCat) (S B : C.Space) (f : C.Map S B) (V : Grp) (ι : GrpHom V (C.pi1Obj S)),\n        IsAsphericalTarget S B →\n        IsShortExact ι (C.pi1Map f) →\n        IsCompatibleSemidirect ι (C.pi1Map f) →\n        HasSection f)",
+  "solution": {
+    "problem_id": "mo-263683",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258699",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:42:22.691165+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:27Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-47619",
+  "title": "Decomposition group vs Galois group of completed extension for height > 1 primes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/47619",
+  "module": "OMAStatements.S_mo_47619",
+  "file": "statements/mo-47619.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-47619.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume\n\n• Let $R$ be a Noetherian normal excellent domain, $F$ its field of fractions.\n\n• Let $S$ be a finite $R$-algebra, $L$ its field of fractions.\n\n• $L/F$ a (finite) Galois extension\n\n• $S$ normal in $L$\n\n• Suppose $P$ is a prime in $S$ (but not necessarily height 1), $p$ the prime below in $R$.\n\nThe notion of a decomposition group $D(P/p)$ makes sense.\n\nNow take $\\widehat{R_p}$ and $\\widehat{S_P}$ ($p$-adic and $P$-adic completion of the local rings at $P$, $p$ respectively). By normality (and excellence) both are domains. Let $\\hat{L}$ and $\\hat{F}$ denote the corresponding fields of fractions. This is a finite field extension (hopefully Galois...)\n\n• it seems to me the standard proof for Dedekind domains actually carries over and shows that the natural map $D(P/p) \\rightarrow Aut(\\hat{L}/\\hat{F})$ is an isomorphism. I cannot find any reference, so I am feeling a bit suspicious...\n\n• does every pair $P/p$ of primes admit a pair of height 1 primes $V/v$ such that they have the same decomposition groups $D(P/p)=D(V/v)$?",
+  "lean": "theorem main :\n    ∀ (R : Type u) (S : Type v) (F : Type w) (L : Type z)\n    [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R]\n    [CommRing S] [IsDomain S] [IsIntegrallyClosed S] [Algebra R S] [Module.Finite R S]\n    [Field F] [Field L] [Algebra R F] [IsFractionRing R F] [Algebra S L] [IsFractionRing S L]\n    [Algebra F L] [FiniteDimensional F L] [IsGalois F L] [Algebra R L]\n    [IsScalarTower R F L] [IsScalarTower R S L]\n    (hR : Excellent R) (p : Ideal R) [p.IsPrime] (P : Ideal S) [P.IsPrime]\n    (hp : p = P.comap (algebraMap R S))\n    [IsDomain (LocalCompletion (Localization.AtPrime p))]\n    [IsDomain (LocalCompletion (Localization.AtPrime P))],\n    let A := LocalCompletion (Localization.AtPrime p)\n    let B := LocalCompletion (Localization.AtPrime P)\n    let f := completedInclusion p P hp\n    ∃ hf : Function.Injective f,\n      letI : Algebra (FractionRing A) (FractionRing B) :=\n        (IsFractionRing.map (K := FractionRing A) (L := FractionRing B) hf).toAlgebra\n      ∃ e : decompositionGroup R S F L P ≃* (FractionRing B ≃ₐ[FractionRing A] FractionRing B),\n        ∀ σ x, e σ (algebraMap B (FractionRing B) x) =\n          algebraMap B (FractionRing B) (completedAction R S F L P σ x)",
+  "solution": {
+    "problem_id": "mo-47619",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258614",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:31:49.919093+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:15Z"
+}

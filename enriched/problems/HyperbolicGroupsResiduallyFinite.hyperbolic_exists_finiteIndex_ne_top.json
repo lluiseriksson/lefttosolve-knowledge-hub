@@ -1,0 +1,144 @@
+{
+  "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top",
+  "title": "Residual finiteness of hyperbolic groups — hyperbolic exists finiteIndex ne top",
+  "source": "Other",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 43,
+  "fame": 50,
+  "points": 36,
+  "ref": "https://shpilrain.ccny.cuny.edu/gworld/problems/probhyp.html",
+  "module": "FormalConjectures.Other.HyperbolicGroupsResiduallyFinite",
+  "file": "FormalConjectures/Other/HyperbolicGroupsResiduallyFinite.lean",
+  "line": 73,
+  "proofFile": "proofs/HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does every nontrivial hyperbolic group have a proper subgroup of finite index?\n\nThis is Problem (H1)(b) in [BMS]. The trivial group has no proper subgroup, so we assume that\n$G$ is nontrivial.\n\nNo. By [KaWi00] (see `hyperbolic_residuallyFinite_iff_exists_finiteIndex_ne_top`), this problem\nis equivalent to `hyperbolic_residuallyFinite`, which was disproved in [OAI26a].",
+  "lean": "theorem hyperbolic_exists_finiteIndex_ne_top :\n    ¬ ∀ (G : Type) [Group G] [Group.IsHyperbolic G] [Nontrivial G],\n      ∃ H : Subgroup G, H ≠ ⊤ ∧ H.FiniteIndex",
+  "solution": {
+    "problem_id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top",
+    "handle": "yuka30240",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/21600#closed",
+    "points": 2,
+    "contributors": [
+      "nijv",
+      "samuelkahessay"
+    ],
+    "created_at": "2026-12-12T03:39:05.670025+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top.R3.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (A : Type) [Group A], (∀ (a : A) (n : ℕ), 0 < n → a ^ n = 1 → a = 1) →\n    (∃ K : Subgroup A, K.FiniteIndex ∧ IsCyclic K) → ∀ a b : A, a*b = b*a"
+    },
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top.R3.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (G : Type) [Group G] [Group.IsHyperbolic G],\n    (∀ (g : G) (n : ℕ), 0 < n → g ^ n = 1 → g = 1) →\n    ∀ (H : Subgroup G), (¬ ∃ K : Subgroup H, K.FiniteIndex ∧ IsCyclic K) →\n    ∀ (x : G) (a b : H), a*b ≠ b*a →\n      ∃ (Q : Type) (_ : Grou"
+    },
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top.R3.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∃ (A : Type) (_ : Group A) (_ : Group.IsHyperbolic A),\n    (∀ (a : A) (n : ℕ), 0 < n → a ^ n = 1 → a = 1) ∧ ¬ Group.ResiduallyFinite A"
+    },
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top.R3.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (A : Type) [Group A] [Group.IsHyperbolic A],\n    Group.IsHyperbolic (Monoid.CoprodI (fun _ : Fin 2 => A))"
+    },
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top.R3.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (A : Type) [Group A], (∀ (a : A) (n : ℕ), 0 < n → a ^ n = 1 → a = 1) →\n    ∀ (g : Monoid.CoprodI (fun _ : Fin 2 => A)) (n : ℕ), 0 < n → g ^ n = 1 → g = 1"
+    },
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (A : Type) [Group A] [Group.IsHyperbolic A] (a : A), a≠1 →\n  (∀ (F : Type) [Group F] [Finite F] (f : A →* F), f a=1) →\n  ∃ (C : Type) (_ : Group C) (_ : Group.IsHyperbolic C) (_ : Nontrivial C)\n    (n : ℕ) (P : Group.Generators C (Fin n))"
+    },
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (C : Type) [Group C] [Group.IsHyperbolic C] [Nontrivial C]\n    (n : ℕ) (P : Group.Generators C (Fin n)) (h : FreeGroup (Fin n ⊕ Fin n) →* C),\n    Function.Injective h →\n    (∀ g x : C, g∉h.range → x∈h.range → g*x*g⁻¹∈h.range → x=1) →\n    "
+    },
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∃ (G : Type) (_ : Group G) (_ : Group.IsHyperbolic G),\n    (∀ (g : G) (n : ℕ), 0 < n → g ^ n = 1 → g = 1) ∧\n    ∃ i : FreeGroup (Fin 2) →* G, Function.Injective i ∧\n      ∀ (F : Type) [Group F] [Finite F] (u : G →* F) (j : Fin 2),\n        u"
+    },
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (G : Type) [Group G] [Group.IsHyperbolic G],\n    (∀ (g : G) (n : ℕ), 0 < n → g ^ n = 1 → g = 1) →\n    ∀ i : FreeGroup (Fin 2) →* G, Function.Injective i →\n      ∃ (Q : Type) (_ : Group Q) (_ : Group.IsHyperbolic Q) (_ : Nontrivial Q)\n    "
+    },
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "¬ ∀ (A : Type) [Group A] [Group.IsHyperbolic A], Group.ResiduallyFinite A"
+    },
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (A : Type) [Group A] [Group.IsHyperbolic A]\n    (V R : Type) [Finite V] [Finite R] (tag : R → Fin 32 → V) (letter : R → Fin 32 → A),\n    (∀ r, Function.Injective (tag r)) →\n    (∀ r s j k u v, j ≠ k → tag r j = tag s u → tag r k = tag s v"
+    },
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "¬ ∀ (A : Type) [Group A] [Group.IsHyperbolic A], Group.ResiduallyFinite A\n\n/-- The normal-generation property of the Kapovich–Wise amalgam for an element `a ≠ 1`. -/"
+    },
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_exists_finiteIndex_ne_top.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (A : Type) [Group A] [Group.IsHyperbolic A] (a : A), a ≠ 1 →\n  ∃ (K : Type) (_ : Group K) (_ : Group.IsHyperbolic K) (_ : Nontrivial K),\n    Subgroup.normalClosure {x : K | ∃ f : A →* K, f a = x} = ⊤"
+    }
+  ],
+  "enriched_utc": "2026-12-12T03:47:00Z"
+}

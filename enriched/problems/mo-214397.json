@@ -1,0 +1,36 @@
+{
+  "id": "mo-214397",
+  "title": "Concentration of spectral norm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/214397",
+  "module": "OMAStatements.S_mo_214397",
+  "file": "statements/mo-214397.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-214397.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_{ij}$ be independent (but not identically distributed) real-valued random variables for $1\\leq i\\leq j\\leq n.$ Let $X$ be the symmetric matrix whose entries are given by $X_{ij}.$ Let \n\\begin{eqnarray}\nA & = \\big|\\big|X\\big|\\big|~, \\\\\nB & = \\mathbb{E}\\big|\\big|X\\big|\\big|~, \\\\\nC & = \\big|\\big|\\mathbb{E}X\\big|\\big|~.\n\\end{eqnarray}\n\nConcentration of measure typically quantifies the deviation $|A-B|.$ I am interested in general results that quantify the deviation $|A-C|.$ Please make any assumptions you need. I am trying to understand the main techniques that help in this problem.\n\nEDIT: Specifically, suppose that $X_{ij}$ are non-negative with means $0 < \\mathbb{E}X_{ij}<1.$ What kinds of bounds on the tail distribution of these random variables can help prove a bound on the deviation $|A-C|.$ For instance, a bound on the variance of each $X_{ij}$ or a sub-Gaussian bound on the tail of $X_{ij}.$",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω]\n    (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n    (n : ℕ) (X : Ω → Matrix (Fin n) (Fin n) ℝ),\n    (∀ i j, MeasureTheory.MemLp (fun ω => X ω i j) 2 μ) →\n    ∀ t : ℝ, 0 < t →\n    μ.real {ω | t ≤ |‖Matrix.toEuclideanCLM (𝕜 := ℝ) (n := Fin n) (X ω)‖ -\n      ‖Matrix.toEuclideanCLM (𝕜 := ℝ) (n := Fin n) (fun i j => ∫ ω, X ω i j ∂μ)‖|} ≤\n    (∑ i, ∑ j, ProbabilityTheory.variance (fun ω => X ω i j) μ) / t ^ 2",
+  "solution": {
+    "problem_id": "mo-214397",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258585",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T03:31:48.743802+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:33Z"
+}

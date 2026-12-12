@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.13771",
+  "title": "A class of parabolic reaction-diffusion systems governed by spectral fractional Laplacians : Analysis and numerical simulations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.13771",
+  "module": "OMAStatements.S_arxiv_2502_13771",
+  "file": "statements/arxiv-2502.13771.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.13771.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Furthermore, we present some numerical simulations to address a theoretical question that remains open to date.\n\nIn this paper, we prove the global-in-time existence of strong solutions to a class of fractional parabolic reaction-diffusion systems set in a bounded open subset of $\\mathbb{R}^N$. The diffusion operators are of the form $u_i \\mapsto d_i (-Δ)_{Sp}^{s_i} u_i$, where $0 < s_i < 1$. The operator $(-Δ)_{Sp}^{s}$ stands for the commonly called spectral fractional Laplacian. Moreover, the nonlinear reaction terms are assumed to fulfill natural structural conditions that ensure the nonnegativity of the solutions and provide uniform control of the total mass. We establish the global existence of strong solutions under the assumption that the nonlinearities exhibit at most polynomial growth. Our results extend previous results obtained when the diffusion operators are of the form $u_i \\mapsto d_i (-Δ)^s u_i$, where $(-Δ)^s$ denotes the widely known regional fractional Laplacian. Furthermore, we present some numerical simulations to address a theoretical question that remains open to date.",
+  "lean": "theorem main :\n    -- Part 1: Symmetry, semigroup composition, and fractional Poincaré coercivity of (-Δ)_Sp^s\n    (∀ (M : ℕ) (lam u v : Fin M → ℝ) (s s₁ s₂ lamMin : ℝ),\n      (∀ k, 0 < lam k) →\n      0 < lamMin → (∀ k, lamMin ≤ lam k) →\n      0 < s → s < 1 →\n      modeDot (specFracLap lam s u) v = modeDot u (specFracLap lam s v) ∧\n      specFracLap lam s₁ (specFracLap lam s₂ u) = specFracLap lam (s₁ + s₂) u ∧\n      lamMin ^ s * modeNormSq u ≤ fracEnergy lam s u) ∧\n    -- Part 2: Fractional heat semigroup PDE, exact energy dissipation, and exponential L² decay\n    (∀ (M : ℕ) (lam u₀ : Fin M → ℝ) (d s lamMin : ℝ),\n      0 < d → 0 < s → s < 1 →\n      0 < lamMin → (∀ k, lamMin ≤ lam k) →\n      (∀ (k : Fin M) (t : ℝ),\n        HasDerivAt (fun τ => fracHeatSemigroup lam d s τ u₀ k)\n          (-d * specFracLap lam s (fracHeatSemigroup lam d s t u₀) k) t) ∧\n      (∀ t : ℝ,\n        HasDerivAt (fun τ => (1 / 2 : ℝ) * modeNormSq (fracHeatSemigroup lam d s τ u₀))\n          (-d * fracEnergy lam s (fracHeatSemigroup lam d s t u₀)) t) ∧\n      (∀ t : ℝ, 0 ≤ t →\n        modeNormSq (fracHeatSemigroup lam d s t u₀) ≤\n          Real.exp (-2 * d * lamMin ^ s * t) * modeNormSq u₀)) ∧\n    -- Part 3: Multi-species weighted total mass control (dissipative & linear-growth regimes)\n    (∀ (m : ℕ) (a : Fin m → ℝ) (mass mass' : Fin m → ℝ → ℝ) (K₁ K₂ : ℝ),\n      (∀ (i : Fin m) (t : ℝ), HasDerivAt (mass i) (mass' i t) t) →\n      (∀ t : ℝ, 0 ≤ t →\n        ∑ i : Fin m, a i * mass' i t ≤ K₁ * weightedMass a mass t + K₂) →\n      (K₁ = 0 → K₂ = 0 →\n        ∀ t : ℝ, 0 ≤ t → weightedMass a mass t ≤ weightedMass a mass 0) ∧\n      (0 < K₁ →\n        ∀ t : ℝ, 0 ≤ t →\n          weightedMass a mass t ≤\n            Real.exp (K₁ * t) * weightedMass a mass 0 +\n              (K₂ / K₁) * (Real.exp (K₁ * t) - 1))) ∧\n    -- Part 4: Duhamel strong-solution representation & global-in-time L² energy control\n    (∀ (M : ℕ) (lam : Fin M → ℝ) (u u' F : Fin M → ℝ → ℝ) (d s lamMin C : ℝ),\n      0 < d → 0 < s → s < 1 →\n      0 < lamMin → (∀ k, lamMin ≤ lam k) →\n      (∀ (k : Fin M) (t : ℝ), HasDerivAt (u k) (u' k t) t) →\n      (∀ k : Fin M, Continuous (F k)) →\n      (∀ (k : Fin M) (t : ℝ), u' k t + d * (lam k) ^ s * u k t = F k t) →\n      (∀ (k : Fin M) (t : ℝ),\n        u k t = Real.exp (-d * (lam k) ^ s * t) * u k 0 +\n          ∫ τ in (0 : ℝ)..t, Real.exp (-d * (lam k) ^ s * (t - τ)) * F k τ) ∧\n      ((∀ t : ℝ, 0 ≤ t → ∑ k : Fin M, u k t * F k t ≤ C * modeNormSq (fun k => u k t)) →\n        ∀ t : ℝ, 0 ≤ t →\n          modeNormSq (fun k => u k t) ≤\n            Real.exp (2 * (C - d * lamMin ^ s) * t) * modeNormSq (fun k => u k 0)))",
+  "solution": {
+    "problem_id": "arxiv-2502.13771",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258700",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-12T03:42:22.862313+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:23Z"
+}

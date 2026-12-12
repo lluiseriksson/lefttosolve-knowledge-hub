@@ -1,0 +1,37 @@
+{
+  "id": "mo-30306",
+  "title": "Spectral decomposition for an arbitrary linear combination of position and momentum operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/30306",
+  "module": "OMAStatements.S_mo_30306",
+  "file": "statements/mo-30306.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-30306.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have the Hilbert space L2(Rn) and we have n operators Qi and n operators Pi defined in the usual way by:\n\nQi ψ(q1,q2,...,qn) = qi ψ(q1,q2,...,qn)\n\nPi ψ(q1,q2,...,qn) = -i $\\frac{\\partial}{\\partial q_i}$ ψ(q1,q2,...,qn)\n\nfor i=1,2,...,n. The Q's are the position operators and P's the momentum operators of usual quantum mechanics.\n\nThese each define self-adjoint operators (when restricted to the appropriate domains).\n\nYou can look up in a text book the spectral decomposition of the Qi to find the spectral family of projection operators E(i)x is defined by\n\nE(i)x ψ(q1,q2,...,qn) = ψ(q1,q2,...,qn) if qi < x\nand\nE(i)x ψ(q1,q2,...,qn) = 0\nif qi >= x\n\nWe then have\n\n< ψ1, Qi ψ2 > = $\\int_{-\\infty}^\\infty$ x d < ψ1, E(i)x ψ2 >\n\nwhere <.,.> denotes the inner product in L2(Rn) and the integral is a Riemann-Stieltjes integral.\n\nThe spectral family for the Pi is related to that for the Q's through the n-dimensional Fourier transform F. We have \n\n< ψ1, Pi ψ2 > = $\\int_{-\\infty}^\\infty$ x d < ψ1, F-1 E(i)x F ψ2 >\n= $\\int_{-\\infty}^\\infty$ x d < F ψ1, E(i)x F ψ2 >\n\nThe operators Qi and Pi are very well understood and appear in lots of textbooks. My question concerns taking linear …",
+  "lean": "theorem main :\n    -- Part 1: Explicit unitary chirp gauge reduction `φ = U_{a,b}⁻¹ (b · P) U_{a,b}` for `b ≠ 0`\n    (∀ (n : ℕ) (a b : Fin n → ℝ) (ψ : (Fin n → ℝ) → ℂ) (q : Fin n → ℝ),\n      b ≠ 0 →\n      DifferentiableAt ℝ (fun t : ℝ => ψ (fun i => q i + t * b i)) 0 →\n      chirpUnitaryInv a b (chirpUnitary a b ψ) q = ψ q ∧\n      chirpUnitary a b (chirpUnitaryInv a b ψ) q = ψ q ∧\n      ‖chirpUnitary a b ψ q‖ = ‖ψ q‖ ∧\n      phiOp a b ψ q = chirpUnitaryInv a b (dirMom b (chirpUnitary a b ψ)) q) ∧\n    -- Part 2: Exact unit-modulus generalized eigenfunctions `φ ψ_{a,b,k} = ⟨b, k⟩ ψ_{a,b,k}`\n    (∀ (n : ℕ) (a b k q : Fin n → ℝ),\n      b ≠ 0 →\n      ‖eigenFn a b k q‖ = 1 ∧\n      phiOp a b (eigenFn a b k) q = ((dot b k : ℝ) : ℂ) * eigenFn a b k q) ∧\n    -- Part 3: Spectral projection family axioms & unitary functional calculus `exp(i p(φ))`\n    (∀ (n : ℕ) (v : Fin n → ℝ) (x y : ℝ) (ψ₁ ψ₂ : (Fin n → ℝ) → ℂ) (k : Fin n → ℝ)\n      (p₁ p₂ : ℝ → ℝ),\n      specProj v x (specProj v y ψ₁) k = specProj v (min x y) ψ₁ k ∧\n      starRingEnd ℂ (ψ₁ k) * specProj v x ψ₂ k =\n        starRingEnd ℂ (specProj v x ψ₁ k) * ψ₂ k ∧\n      ‖Complex.exp (((p₁ (dot v k) : ℝ) : ℂ) * Complex.I) * ψ₁ k‖ = ‖ψ₁ k‖ ∧\n      Complex.exp ((((p₁ (dot v k) + p₂ (dot v k)) : ℝ) : ℂ) * Complex.I) * ψ₁ k =\n        Complex.exp (((p₁ (dot v k) : ℝ) : ℂ) * Complex.I) *\n          (Complex.exp (((p₂ (dot v k) : ℝ) : ℂ) * Complex.I) * ψ₁ k)) ∧\n    -- Part 4: Riemann–Stieltjes spectral integral representation in the spectral coordinate\n    (∀ (R : ℝ) (ψ₁ ψ₂ : ℝ → ℂ),\n      Continuous ψ₁ → Continuous ψ₂ →\n      (∀ x : ℝ, HasDerivAt (spectralCDF R ψ₁ ψ₂) (starRingEnd ℂ (ψ₁ x) * ψ₂ x) x) ∧\n      (∫ t in (-R)..R, ((t : ℝ) : ℂ) * (starRingEnd ℂ (ψ₁ t) * ψ₂ t)) =\n        ((R : ℝ) : ℂ) * spectralCDF R ψ₁ ψ₂ R - ∫ x in (-R)..R, spectralCDF R ψ₁ ψ₂ x)",
+  "solution": {
+    "problem_id": "mo-30306",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258707",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T03:42:22.774147+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:20Z"
+}

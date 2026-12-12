@@ -1,0 +1,37 @@
+{
+  "id": "mo-284259",
+  "title": "Homological criterion for existence of a square root of a quadratic differential",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/284259",
+  "module": "OMAStatements.S_mo_284259",
+  "file": "statements/mo-284259.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284259.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact Riemann surface, and let $q \\in K^{\\otimes2}(X)$ be a holomorphic quadratic differential\non $X$. Let $\\Lambda_{q}$ be the sheaf of holomorphic vector fields $\\chi$ satisfying\n$\\mathcal{L}_\\chi q = 0$, where $\\mathcal{L}$ is the Lie derivative. On p. 265-266 of Quadratic differentials and foliations (Acta 142 (1979), 221-274), Hubbard and Masur use the following fact: \n\nIf $q$ is the square of a holomorphic one-form, then \n$H^2(X, \\Lambda_q) = \\mathbb{C}$. Otherwise, $H^2(X, \\Lambda_q)=0$.\n\nHow does one prove this fact?\n\nMore information:\n$X\\setminus q^{-1}(0)$ is covered by flat charts for $q$, i.e. holomorphic charts $(U,z)$ with respect to which\n$q=(dz)^2$. Transitions between these charts are of form $z\\mapsto \\pm z+c$ with $c\\in \\mathbb{C}$.\nIf $(U,z)$ is a flat chart, then $\\Lambda_q(U)$ is the one-dimensional space of constant vector fields $\\left\\{ a \\frac{d}{dz} \\middle| a\\in \\mathbb{C} \\right\\}$.\n(On the other hand, if $U$ contains a zero of $q$, $\\Lambda_q(U)=0$.)\nThe differential $q$ is a square if and only if the bundle of horizontal tangent vectors\n$\\left\\{ a \\frac{d}{dz} \\middle| a\\in \\mathbb{R} \\right\\}$ over $X\\setminus q^{-1}(0)$ is …",
+  "lean": "theorem main : Part1 ∧ Part2 ∧ Part3 ∧ Part4",
+  "solution": {
+    "problem_id": "mo-284259",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258702",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T03:42:22.619153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:47Z"
+}

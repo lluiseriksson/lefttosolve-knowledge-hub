@@ -1,0 +1,37 @@
+{
+  "id": "mo-283962",
+  "title": "Higher Chow groups for complete smooth intersections?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/283962",
+  "module": "OMAStatements.S_mo_283962",
+  "file": "statements/mo-283962.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283962.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a smooth complete intersection of $r$ hypersurfaces of degree $d_{1},\\dots,d_{r}$ in $\\mathbb{P}^{n+r}$ over an algebraic closed field. A classical result of A. Roitman says that the group of zero-cycles of degree zero of $F$ is trivial:\n$$\\text{CH}_{0}^{\\text{deg 0}}(F)=0$$\nif $\\sum d_{i}\\leq n+r$.\n\nNow, for an equidimensional quasi projective scheme $X$, Bloch defines Higher Chow groups, see here for a quick introduction, $\\text{CH}^{q}(X,m)$. Let $q=\\dim F+n$ and consider $\\text{CH}^{q}(F,n)$.\n\nI have the following (very vague) questions:\n\n• What should be the right analogue of the result given by Roitman in this context?\n\n• Are there known results in this direction?\n\nFor example, is $\\ker(\\text{CH}^{q}(F,n)\\to \\text{CH}^{n}(k,n))$ finitely generated? Note that if $n=0$ and $\\sum d_{i}\\leq n+r$, we obtain the above result.\n\nThank you.",
+  "lean": "theorem main :\n    -- (1) Starr's affine line γ_a in Δ_{n+1}(K): simplex membership, closed immersion,\n    -- exact face intersections, and alternating boundary sign\n    (∀ (K : Type) [Field K] (n : Nat) (a : Fin (n + 1) → K),\n      InOpenSimplex n a →\n      (∀ t : K, finSum (starrCurve n a t) = 1) ∧\n      (∀ t1 t2 : K, starrCurve n a t1 ⟨n, by omega⟩ = starrCurve n a t2 ⟨n, by omega⟩ → t1 = t2) ∧\n      (∀ (t : K) (j : Fin (n + 2)), j.1 < n → starrCurve n a t j ≠ 0) ∧\n      (∀ t : K, starrCurve n a t ⟨n, by omega⟩ = 0 ↔ t = 0) ∧\n      (∀ t : K, starrCurve n a t ⟨n + 1, by omega⟩ = 0 ↔ t = 1) ∧\n      starrCurve n a 0 = faceEmbedN n a ∧\n      starrCurve n a 1 = faceEmbedLast n a ∧\n      altSign n + altSign (n + 1) = 0) ∧\n    -- (2) Jason Starr's Proposition: for any strongly A^1-connected X with base point x0,\n    -- CH^{d+n}(π, n) and CH^n(i, n) are inverse isomorphisms (with trivial kernel)\n    (∀ (K : Type) [Field K] (X A : Type) (x0 : X),\n      StronglyA1Connected K X →\n      (∀ c : HigherCycle Unit A, piPush (iPush x0 c) = c) ∧\n      (∀ c : HigherCycle X A, HigherChowEquiv K c (iPush x0 (piPush c))) ∧\n      (∀ c1 c2 : HigherCycle X A, HigherChowEquiv K c1 c2 → piPush c1 = piPush c2) ∧\n      (∀ c : HigherCycle X A, piPush c = [] → HigherChowEquiv K c [])) ∧\n    -- (3) Roitman's Fano complete intersection criterion: -K_F > 0 ↔ ∑ d_i ≤ n + r\n    (∀ (n : Nat) (degs : List Nat),\n      1 ≤ ciAntiKDeg n degs ↔ degSum degs ≤ n + degs.length)",
+  "solution": {
+    "problem_id": "mo-283962",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258695",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T03:42:22.121852+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:46:29Z"
+}

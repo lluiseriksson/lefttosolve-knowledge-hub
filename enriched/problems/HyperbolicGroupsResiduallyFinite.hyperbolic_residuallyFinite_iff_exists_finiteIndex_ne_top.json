@@ -1,0 +1,56 @@
+{
+  "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_residuallyFinite_iff_exists_finiteIndex_ne_top",
+  "title": "Residual finiteness of hyperbolic groups — hyperbolic residuallyFinite iff exists finiteIndex ne top",
+  "source": "Other",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 43,
+  "fame": 50,
+  "points": 43,
+  "ref": "https://shpilrain.ccny.cuny.edu/gworld/problems/probhyp.html",
+  "module": "FormalConjectures.Other.HyperbolicGroupsResiduallyFinite",
+  "file": "FormalConjectures/Other/HyperbolicGroupsResiduallyFinite.lean",
+  "line": 85,
+  "proofFile": "proofs/HyperbolicGroupsResiduallyFinite.hyperbolic_residuallyFinite_iff_exists_finiteIndex_ne_top.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Every hyperbolic group is residually finite if and only if every nontrivial hyperbolic group has a\nproper subgroup of finite index.\n\nThis is the theorem of [KaWi00] that Problems (H1)(a) and (H1)(b) are equivalent.",
+  "lean": "theorem hyperbolic_residuallyFinite_iff_exists_finiteIndex_ne_top :\n    (∀ (G : Type) [Group G] [Group.IsHyperbolic G], Group.ResiduallyFinite G) ↔\n      ∀ (G : Type) [Group G] [Group.IsHyperbolic G] [Nontrivial G],\n        ∃ H : Subgroup G, H ≠ ⊤ ∧ H.FiniteIndex",
+  "solution": {
+    "problem_id": "HyperbolicGroupsResiduallyFinite.hyperbolic_residuallyFinite_iff_exists_finiteIndex_ne_top",
+    "handle": "ihateSAS",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/4597#closed",
+    "points": 2,
+    "contributors": [
+      "OrangeHeadz",
+      "samuelkahessay"
+    ],
+    "created_at": "2026-12-12T03:39:06.520282+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_residuallyFinite_iff_exists_finiteIndex_ne_top.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "(∀ (G : Type) [Group G] [Group.IsHyperbolic G], Group.ResiduallyFinite G) →\n    ∀ (G : Type) [Group G] [Group.IsHyperbolic G] [Nontrivial G],\n      ∃ H : Subgroup G, H ≠ ⊤ ∧ H.FiniteIndex\n\n/-- The converse direction: if every nontrivial hyp"
+    },
+    {
+      "id": "HyperbolicGroupsResiduallyFinite.hyperbolic_residuallyFinite_iff_exists_finiteIndex_ne_top.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "(∀ (G : Type) [Group G] [Group.IsHyperbolic G] [Nontrivial G],\n      ∃ H : Subgroup G, H ≠ ⊤ ∧ H.FiniteIndex) →\n    ∀ (G : Type) [Group G] [Group.IsHyperbolic G], Group.ResiduallyFinite G"
+    }
+  ],
+  "enriched_utc": "2026-12-12T03:46:58Z"
+}
