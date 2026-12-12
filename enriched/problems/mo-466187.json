@@ -1,0 +1,36 @@
+{
+  "id": "mo-466187",
+  "title": "Are there any relations between perverse t-structure (cohomologies) and standard t-structure (cohomologies)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/466187",
+  "module": "OMAStatements.S_mo_466187",
+  "file": "statements/mo-466187.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466187.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading the Corollary 3.2.3. in Exponential motives by J. Fresan and P. Jossen.\n\nThe authors use the following statement in the proof of Corollary 3.2.3: let $C$ be any object in the derived category of constructible sheaves over complex plane. We denote by $^p\\mathcal{H}^n$ the perverse cohomology sheaf, and $\\mathcal{H}^n$ the usual cohomology sheaf. Then we always have\n\n$${ }^p \\mathcal{H}^n(\\Pi(C)) \\cong \\mathcal{H}^{n-1}(\\Pi(C))[1] $$\nwhere $\\Pi$ is the projector. Here $\\Pi$ is an endofunctor on the derived category of perverse sheaves. It's exact for perverse t-structure and takes $\\mathbf{Perv}$ to $\\mathbf{Perv}_0$.\nHow does this equality hold?\n\n$\\textbf{Remark}$: when $C$ is a perverse sheaf, I can prove that the result holds. But it's still not clear why it is true in general.\n\n$\\textbf{Remark}$: as pointed out by R.van Dobben de Bruyn that it's not true in general that $$\\mathcal{H}^0( ^p\\mathcal{H}^0 C) = \\mathcal{H}^0(C),$$\nby considering the case when $C$ is a local system.\n\nOr are there any concrete descriptions of the truncation functors $\\tau^{\\leq 0}$ for the perverse t-structure? Any references will be appreciated.",
+  "lean": "theorem main :\n    ∀ (p : TStructure ConstructibleDerived) (projector : ConstructibleDerived ⥤ ConstructibleDerived),\n      IsPerverseStructure p → IsProjector projector → ProjectorPerverseExact p projector →\n        PervZeroCharacterization p →\n        ∀ (C : ConstructibleDerived) (n : ℤ),\n          Nonempty (perverseCohomology p (projector.obj C) n ≅\n            (inDegreeZero (usualCohomology (projector.obj C).obj (n - 1)))⟦(1 : ℤ)⟧)",
+  "solution": {
+    "problem_id": "mo-466187",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257994",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T02:15:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T02:25:33Z"
+}

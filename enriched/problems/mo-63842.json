@@ -1,0 +1,36 @@
+{
+  "id": "mo-63842",
+  "title": "Convergence of mountain pass solutions of $-\\Delta u+u=u|u|^{p-2}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/63842",
+  "module": "OMAStatements.S_mo_63842",
+  "file": "statements/mo-63842.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-63842.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following equation in $\\mathbb{R}^N, N \\ge 3$:\n$$\n(E) \\quad -\\Delta u +u=|u|^{p-2}u,\n$$\nwhere $2 < p < 2^{*} =2N/(N-2)$.\n\nDenote by $J: H^1(\\mathbb{R}^N) \\to \\mathbb{R}$ the functional that's naturally associated to (E), and by $J_k$ its restriction to $H^1_0(B_k(0))$, $k$ positive integer. Each $J_k$ yields a (non-trivial) mountain pass solution $u_k \\in H^1_0(B_k)$, and the sequence\n$(u_k)$ is uniformly bounded in $H^1(\\mathbb{R}^N)$. We may assume that $u_k$ converges weakly to some $\\bar{u} \\in H^1(\\mathbb{R}^N)$. \n\nQuestion: Is it true that $\\bar{u} \\not\\equiv 0$?",
+  "lean": "theorem main :\n    ∀ (N : ℕ) (p : ℝ), 3 ≤ N → 2 < p → p < 2 * (N : ℝ) / ((N : ℝ) - 2) →\n    ∀ (endpoint : SobolevPair N), endpoint ∈ symmetricBallSpace N 1 →\n    energy p endpoint < 0 →\n    ∀ (u : ℕ → SobolevPair N) (uLim : SobolevPair N),\n      (∀ n, mountainPassSolution p (n + 1) endpoint (u n)) →\n      (∃ C : ℝ, ∀ n, Real.sqrt (sobolevInner (u n) (u n)) ≤ C) →\n      uLim ∈ wholeSpace N →\n      (∀ v ∈ wholeSpace N,\n        Tendsto (fun n => sobolevInner (u n) v) atTop (𝓝 (sobolevInner uLim v))) →\n      uLim.1 ≠ 0",
+  "solution": {
+    "problem_id": "mo-63842",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257997",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T02:15:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T02:25:29Z"
+}
