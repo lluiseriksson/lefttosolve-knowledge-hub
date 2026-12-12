@@ -1,0 +1,36 @@
+{
+  "id": "mo-383283",
+  "title": "Interpolation of embedded Hilbert spaces and intersection",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/383283",
+  "module": "OMAStatements.S_mo_383283",
+  "file": "statements/mo-383283.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383283.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm wondering under what hypothesis it is true a property like\n\n$$[\\mathcal{H}_1\\cap X, \\mathcal{H}_2\\cap X]_{\\theta}=\\mathcal{H}_1\\cap X\\cap [\\mathcal{H}_1, \\mathcal{H_2}]_{\\theta}$$\n\nwhere $\\mathcal{H}_2\\hookrightarrow \\mathcal{H}_1$ are Hilbert spaces contained in a larger Hilbert space $\\mathcal{H}$ with $X\\subset \\mathcal{H}$.\n\nI'm not skilled in interpolation theory, but here is my attemp. In Triebel's book Section 1.17.1 (https://www.sciencedirect.com/bookseries/north-holland-mathematical-library/vol/18) there is a Theorem which read as follows\n\nTheorem 1: Let $\\{A_0, A_1\\}$ be an interpolation couple. Let $B$ be a complemented subspace of $A_0+A_1$ whose projection belongs to $L(\\{A_0, A_1\\}, \\{A_0, A_1\\})$. Let $F$ be an arbitrary interpolation functor. Then $\\{A_0\\cap B, A_1\\cap B\\}$ is also an interpolation couple and\n$$F(\\{A_0\\cap B, A_1\\cap B\\})=F(\\{A_0, A_1\\})\\cap B$$\n\nEDIT: The space $L(\\{A_0, A_1\\}, \\{B_0, B_1\\})$ denotes the set of all linear operators mapping $A_0+A_1$ into $B_0+B_1$ such that their restrictions to $A_k$, $k=0$, $1$ are continuous mappings from $A_k$ into $B_k$.\n\nIn my case, the interpolation couple would be $\\{\\mathcal{H}_2, \\mathcal{H}_1\\}$ and …",
+  "lean": "theorem main :\n    ∀ {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]\n      [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]\n      (i : F →L[ℂ] E), Function.Injective i → ∀ (X : Submodule ℂ E)\n      (P : E →L[ℂ] E) (Q : F →L[ℂ] F),\n      (∀ x, P x ∈ X) → (∀ x ∈ X, P x = x) → (∀ y, P (i y) = i (Q y)) →\n      ∀ θ : ℝ, 0 < θ → θ < 1 →\n        X.subtypeL '' interpolation (intersectionInclusion i X) θ =\n          (X : Set E) ∩ interpolation i θ",
+  "solution": {
+    "problem_id": "mo-383283",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257603",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T01:11:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:16:36Z"
+}

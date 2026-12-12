@@ -1,0 +1,36 @@
+{
+  "id": "mo-275852",
+  "title": "Structure of elliptic curve $y^2 = x^3 - x$ over $\\mathbb{F}_p$ with $p=(a+i)(a-i)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/275852",
+  "module": "OMAStatements.S_mo_275852",
+  "file": "statements/mo-275852.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275852.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I hope this question is good enough for this network.\n\nI am trying to compute the group structure as the title says of $E:y^2=x^3 - x$ over $\\mathbb{F}_p$ with $p\\equiv 1\\bmod 8$ and $p-1$ a square, that is, $p=(a+i)(a-i)=a^2+1$ over $\\mathbb{Z}[i]$. \n\nI just proved that $\\#E(\\mathbb{F}_p)=p + 1 - 2 = p - 1 = a^2$ and in MAGMA it says that as an abstract group for all my examples is isomorphic to $\\mathbb{Z}/(a)\\times \\mathbb{Z}/(a)$. I spent some time but I cannot get more far than the cardinality yet (I thought it was going to be simpler or there is something I am not seeing).\n\nThis curve in this case has CM by $i$ that is, $\\text{End}_{\\mathbb{F}_p}(E)=\\mathbb{Z}[i]$. Another trivial observation is that it has full $2$-torsion, in fact its Mordell-Weil group is isomorphic to $\\mathbb{Z}/(2)\\times\\mathbb{Z}/(2)$ so this group should be a subgroup of $E(\\mathbb{F}_p)$ for all $p>2$, hence $E(\\mathbb{F}_p)$ is not cyclic.\n\nI am using $p\\equiv 1\\bmod 8$ just to fix the cardinality to be always $\\#E(\\mathbb{F}_p)=a^2$.\n\nAny hints will be appreciated, maybe I have to use the Weil Pairing, since it could be easier to prove that $X^a - 1$ splits over $\\mathbb{F}_p[X]$ and use the Weil …",
+  "lean": "theorem main :\n    ∀ (p a : ℕ) [Fact p.Prime], p % 8 = 1 → p = a ^ 2 + 1 →\n      Nonempty ((E p).toAffine.Point ≃+ (ZMod a × ZMod a))",
+  "solution": {
+    "problem_id": "mo-275852",
+    "handle": "dynamicwebpaige",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257466",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T01:03:44.416171+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:16:37Z"
+}

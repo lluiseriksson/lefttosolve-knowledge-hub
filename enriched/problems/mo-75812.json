@@ -1,0 +1,37 @@
+{
+  "id": "mo-75812",
+  "title": "How to estimate isoperimetric constant?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/75812",
+  "module": "OMAStatements.S_mo_75812",
+  "file": "statements/mo-75812.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-75812.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $(X^m, g)$ is a closed Riemannian manifold of dimension $m$ with the following properties,\n\n• There is a constant $\\kappa$ such that $\\kappa r^m \\leq Vol(B(x, r)) \\leq \\kappa^{-1} r^m$\nfor every $r \\in (0,1)$.\n\n• For every $C^1$ function $f$, we have\n$(\\int_X |f|^{\\frac{2m}{m-2}})^{\\frac{m-2}{m}} \\leq C_S (\\int_X |f|^2 + |\\nabla f|^2)$.\n\n• For every $C^1$ function $f$, we have\n$\\int_X |f|^2 \\leq C_P (\\int_X |\\nabla f|^2 + (\\int_X f)^2)$.\n\nCan we say that there is a positive constant $I$ depending only on $m, \\kappa, C_S, C_P$ such that $\\frac{Area(\\partial \\Omega)^m}{Vol(\\Omega)^{m-1}} \\geq I$ for every domain $\\Omega$\nsatisfying $Vol(\\Omega) \\leq \\frac{1}{2} Vol(X)$?",
+  "lean": "theorem main :\n    ∀ (m : ℕ) (_ : 2 < m) (κ C_S C_P : ℝ),\n      ∃ I : ℝ, 0 < I ∧\n        ∀ (X : Type*) [EMetricSpace X] [CompactSpace X] [SecondCountableTopology X]\n          [ChartedSpace (Model m) X] [IsManifold 𝓘(ℝ, Model m) ∞ X]\n          [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, Model m) x)]\n          [IsContMDiffRiemannianBundle 𝓘(ℝ, Model m) ∞ (Model m)\n            (fun x : X => TangentSpace 𝓘(ℝ, Model m) x)]\n          [IsRiemannianManifold 𝓘(ℝ, Model m) X] [MeasurableSpace X] [BorelSpace X],\n          let μ := geometricMeasure m X\n          let Vol := fun s : Set X => (μ s).toReal\n          let gradSq := fun (f : X → ℝ) (x : X) =>\n            ‖mfderiv 𝓘(ℝ, Model m) 𝓘(ℝ, ℝ) f x‖ ^ 2\n          (∀ (x : X) (r : ℝ), 0 < r → r < 1 →\n            κ * r ^ m ≤ Vol (Metric.eball x (ENNReal.ofReal r)) ∧\n              Vol (Metric.eball x (ENNReal.ofReal r)) ≤ κ⁻¹ * r ^ m) →\n          (∀ f : X → ℝ, ContMDiff 𝓘(ℝ, Model m) 𝓘(ℝ, ℝ) 1 f →\n            (∫ x, |f x| ^ (2 * (m : ℝ) / ((m : ℝ) - 2)) ∂μ) ^\n                (((m : ℝ) - 2) / (m : ℝ)) ≤\n              C_S * (∫ x, |f x| ^ 2 + gradSq f x ∂μ)) →\n          (∀ f : X → ℝ, ContMDiff 𝓘(ℝ, Model m) 𝓘(ℝ, ℝ) 1 f →\n            (∫ x, |f x| ^ 2 ∂μ) ≤ C_P *\n              ((∫ x, gradSq f x ∂μ) + (∫ x, f x ∂μ) ^ 2)) →\n          ∀ Ω : Set X, IsOpen Ω → IsConnected Ω → Vol Ω ≤ Vol Set.univ / 2 →\n            ENNReal.ofReal I ≤\n              (geometricMeasure (m - 1) X (frontier Ω)) ^ m /\n                (ENNReal.ofReal (Vol Ω)) ^ (m - 1)",
+  "solution": {
+    "problem_id": "mo-75812",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257506",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T01:06:51.698052+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:16:50Z"
+}

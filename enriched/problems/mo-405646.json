@@ -1,0 +1,36 @@
+{
+  "id": "mo-405646",
+  "title": "Order of factors for unit/counit of duals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/405646",
+  "module": "OMAStatements.S_mo_405646",
+  "file": "statements/mo-405646.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405646.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While working through Categorical quantum mechanics by Abramsky and Coecke, I noticed that their definition of the order of factors for the unit and counit of a dualizable object disagree with the one at the nlab. They cite the 1980 Kelly and Laplaza paper on compact closed categories for their definition, but this paper defines the order of the factors the same way the nlab does. They seem to use their ordering for the remainder of the paper (i.e. defining $f^*$), which makes me wonder\n\nWhat impact does the order of factors have on the contents of their paper? Is there a reason they chose to reverse the ordering?\n\nRight off the bat we end up with the fact that the counit doesn't technically embed the complex numbers on the diagonal of a matrix, and that bra-ket notation looks backwards. Are there any more serious one?",
+  "lean": "theorem main : ∀ {C : Type*} [Category C] [MonoidalCategory C] [SymmetricCategory C]\n    (X D Y E : C) [ExactPairing X D] [ExactPairing Y E],\n    ∃ p : ExactPairing D X, ∃ q : ExactPairing E Y,\n      p.coevaluation' = η_ X D ≫ (β_ X D).hom ∧\n      p.evaluation' = (β_ X D).hom ≫ ε_ X D ∧\n      q.coevaluation' = η_ Y E ≫ (β_ Y E).hom ∧\n      q.evaluation' = (β_ Y E).hom ≫ ε_ Y E ∧\n      ∀ (f : X ⟶ Y) (g : E ⟶ D),\n        ((g ⊗ₘ 𝟙 X) ≫ ε_ X D = (𝟙 E ⊗ₘ f) ≫ ε_ Y E) ↔\n        ((𝟙 X ⊗ₘ g) ≫ p.evaluation' = (f ⊗ₘ 𝟙 E) ≫ q.evaluation')",
+  "solution": {
+    "problem_id": "mo-405646",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257602",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T01:11:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:16:45Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-38335",
+  "title": "Proper sobolev spaces invariant under no-linearities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/38335",
+  "module": "OMAStatements.S_mo_38335",
+  "file": "statements/mo-38335.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-38335.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:H^s\\to H^s$ at least continuous and not necesarily linear. Is there some kind of criterion or condition over $f$ that lets to ensure that $f({H^{s+k}})\\subseteq H^{s+k}$?",
+  "lean": "theorem main : ∀ (k : ℝ), 0 < k → ∀ f : Base → Base, Continuous f →\n  (∀ R : ℝ, ∃ C : ℝ, ∀ u : Base, (Function.support (fun n => u n)).Finite →\n    (∀ A : Finset ℤ, ∑ n ∈ A, energy k u n ≤ R) →\n    ∀ A : Finset ℤ, ∑ n ∈ A, energy k (f u) n ≤ C) →\n  Set.MapsTo f (Higher k) (Higher k)",
+  "solution": {
+    "problem_id": "mo-38335",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257594",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T01:11:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:16:35Z"
+}
