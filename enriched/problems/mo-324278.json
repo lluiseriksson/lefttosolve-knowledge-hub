@@ -1,0 +1,36 @@
+{
+  "id": "mo-324278",
+  "title": "Eigenvalues Sturm-Liouville Operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/324278",
+  "module": "OMAStatements.S_mo_324278",
+  "file": "statements/mo-324278.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324278.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is the eigenvalue decomposition of the Sturm-Liouville operator\n$$\nLf(x)=-f''(x)+h\\sin(x)f'(x),\\quad h>0,\n$$\nwith Neumann boundary conditions $f'(-\\pi)=f'(\\pi)=0$ on the Hilbert space $L^2([-\\pi,\\pi],\\mu_h)$ known? Here $d\\mu_h(x)=Z^{-1}e^{h\\cos x}dx$ and $Z>0$ is chosen such that $\\mu_h$ is a probability measure. I suspect it involves Bessel functions. \n\nN.B. The Sturm-Liouville problem is unitarily equivalent to the Schrödinger operator\n$$\nHf(x)=-f''(x)+\\frac{h}{4}(h\\sin^2(x)-2\\cos(x))f(x)\n$$\non $L^2([-\\pi,\\pi])$.\n\nEdit: By the hint of Sascha, we transform $H$ into a Schrödinger operator with Whittaker-Hill potential. Set $y=x/2$, then\n$$\nHf(y)=-\\frac14 f''(y)+\\left(\\frac{h^2}{8}-\\frac{h^2}{8}\\cos(4y)-\\frac{h}{2}\\cos(2y)\\right)f(y).\n$$\nHence, $4H-h^2/2$ is a Schrödinger operator with Whittaker-Hill potential with parameters $\\alpha=h/2$, $s=1$ (in the convention of the paper by Hemery and Veselov).\n\nIs anything known about the spectral gap of this operator (as noted by Hemery and Veselov, the ground state eigenvalue is (not very surprisingly) $-h^2/2$)?",
+  "lean": "theorem main :\n    ∀ h : ℝ,\n      (∀ (f f' f'' g g' : ℝ → ℝ),\n        (∀ x, HasDerivAt f (f' x) x) →\n        (∀ x, HasDerivAt f' (f'' x) x) →\n        (∀ x, HasDerivAt g (g' x) x) →\n        Continuous f'' →\n        Continuous g' →\n        f' (-Real.pi) = 0 →\n        f' Real.pi = 0 →\n        (∫ x in (-Real.pi)..Real.pi, slOp h f x * g x * slWeight h x) =\n          ∫ x in (-Real.pi)..Real.pi, f' x * g' x * slWeight h x) ∧\n      (∀ (f f' f'' : ℝ → ℝ),\n        (∀ x, HasDerivAt f (f' x) x) →\n        (∀ x, HasDerivAt f' (f'' x) x) →\n        (∀ x, schrodingerOp h (liouvilleMap h f) x =\n          Real.exp ((h / 2) * Real.cos x) * slOp h f x) ∧\n        (Continuous f →\n          (∫ x in (-Real.pi)..Real.pi, (liouvilleMap h f x) ^ 2) =\n            ∫ x in (-Real.pi)..Real.pi, (f x) ^ 2 * slWeight h x)) ∧\n      (∀ (g g' g'' : ℝ → ℝ),\n        (∀ x, HasDerivAt g (g' x) x) →\n        (∀ x, HasDerivAt g' (g'' x) x) →\n        ∀ y, 4 * schrodingerOp h g (2 * y) - (h ^ 2 / 2) * g (2 * y) =\n          whittakerHillOp h (fun t => g (2 * t)) y) ∧\n      ((∀ x, slOp h (fun _ => 1) x = 0) ∧\n       (∀ x, schrodingerOp h (fun t => Real.exp ((h / 2) * Real.cos t)) x = 0) ∧\n       (∀ y, whittakerHillOp h (fun t => Real.exp ((h / 2) * Real.cos (2 * t))) y =\n         -(h ^ 2 / 2) * Real.exp ((h / 2) * Real.cos (2 * y)))) ∧\n      (0 ≤ h →\n        0 < Real.exp (-2 * h) / Real.pi ^ 2 ∧\n        ∀ (f f' f'' : ℝ → ℝ),\n          (∀ x, HasDerivAt f (f' x) x) →\n          (∀ x, HasDerivAt f' (f'' x) x) →\n          Continuous f'' →\n          f' (-Real.pi) = 0 →\n          f' Real.pi = 0 →\n          (∫ x in (-Real.pi)..Real.pi, f x * slWeight h x) = 0 →\n          ((Real.exp (-2 * h) / Real.pi ^ 2) *\n            (∫ x in (-Real.pi)..Real.pi, (f x) ^ 2 * slWeight h x) ≤\n            ∫ x in (-Real.pi)..Real.pi, slOp h f x * f x * slWeight h x) ∧\n          (∀ (lam : ℝ),\n            (∀ x, slOp h f x = lam * f x) →\n            0 < (∫ x in (-Real.pi)..Real.pi, (f x) ^ 2 * slWeight h x) →\n            Real.exp (-2 * h) / Real.pi ^ 2 ≤ lam)) ∧\n      (0 < (∫ x in (-Real.pi)..Real.pi, slWeight h x) ∧\n       (∫ x in (-Real.pi)..Real.pi, Real.cos x * slWeight h x) =\n         h * (∫ x in (-Real.pi)..Real.pi, (Real.sin x) ^ 2 * slWeight h x))",
+  "solution": {
+    "problem_id": "mo-324278",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257177",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:34:21.027953+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:37Z"
+}

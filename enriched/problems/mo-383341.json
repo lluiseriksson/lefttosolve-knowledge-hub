@@ -1,0 +1,37 @@
+{
+  "id": "mo-383341",
+  "title": "A conjecture of Adams on the mod p cohomology of classifying spaces of Lie groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/383341",
+  "module": "OMAStatements.S_mo_383341",
+  "file": "statements/mo-383341.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383341.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper On the mod p cohomology of BPU(p), the authors say that there is a conjecture of J. F. Adams as follows:\n\nConjecture (J. F. Adams) Let $G$ be a compact connected Lie group, and let $p$ be an odd prime. Then the mod $p$ cohomology of $BG$ is detected by elementary abelian $p$-subgroups.\n\nIn other words, the homomorphism\n$$H^*(BG;\\mathbb{F}_p)\\to \\operatorname{invlim}H^*(BE;\\mathbb{F}_p) $$\nwhere the inverse limit is taken over the category of elementary abelian $p$-subgroups is injective. In particular, $E$ runs over elementary abelian $p$ subgroups of $G$.\n\nHowever, I was not able to find the original document containing this conjecture. Is there one?\n\nWhat is the status of this conjecture?",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime →\n    (∀ x : ZMod (p ^ 2), p • x = 0 → x ∈ AddSubgroup.zmultiples (p : ZMod (p ^ 2))) ∧\n    (∀ f : ZMod (p ^ 2) →+ ZMod p, ∀ x ∈ AddSubgroup.zmultiples (p : ZMod (p ^ 2)), f x = 0) ∧\n    (∃ f : ZMod (p ^ 2) →+ ZMod p, f ≠ 0)",
+  "solution": {
+    "problem_id": "mo-383341",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44084#proofs/mo-383341.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:24:25.240244+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:23Z"
+}

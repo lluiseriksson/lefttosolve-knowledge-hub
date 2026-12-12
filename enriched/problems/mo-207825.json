@@ -1,0 +1,37 @@
+{
+  "id": "mo-207825",
+  "title": "Two questions about Whittaker functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/207825",
+  "module": "OMAStatements.S_mo_207825",
+  "file": "statements/mo-207825.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207825.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am watching the video: Modeling p-adic Whittaker functions, Part I. I have two questions about Whittaker functions in the video. \n\nFrom 33:00 to 37:00, it is said that after changing of variables, we have\n\\begin{align}\nW^0(t_{\\lambda}) = \\int_{U} f^0(w_0 u t_{\\lambda}) \\psi^{-1}(u) du = \\int_{\\bar{U}} f^0(\\bar{u}) \\bar{\\psi}^{-1}(t_{\\lambda} \\bar{u} t_{\\lambda}^{-1}) d \\bar{u}. \\quad (1)\n\\end{align} \nI tried to prove this formula by letting $\\bar{u} = w_0 u t_{\\lambda}$. But I didn't get $\\int_{\\bar{U}} f^0(\\bar{u}) \\bar{\\psi}^{-1}(t_{\\lambda} \\bar{u} t_{\\lambda}^{-1}) d \\bar{u}$. How to prove (1)?\n\nI am trying to understand the formula of expressing a Whittaker function as a sum over a crystal. In the case of $SL_2$, $\\bar{u} = \\left( \\begin{matrix} 1 & 0 \\\\ x & 1 \\end{matrix} \\right)$. In the video, it is said that if $x \\in \\mathfrak{o}_F$ (the ring of integers of $F$), then it is done; if $x \\not\\in \\mathfrak{o}_F$, we have a decomposition $\\left( \\begin{matrix} 1 & 0 \\\\ x & 1 \\end{matrix} \\right) = \\left( \\begin{matrix} x^{-1} & 1 \\\\ 0 & x \\end{matrix} \\right) \\left( \\begin{matrix} 0 & -1 \\\\ 1 & x^{-1} \\end{matrix} \\right) $ and spherical vector is constant on \"shells\". …",
+  "lean": "theorem main :\n    ∀ (F : Type) [Field F],\n      (∀ (a u : F), a ≠ 0 →\n        let y := -(a⁻¹ ^ 2) * u\n        matDet (slW0 (F := F)) = 1 ∧\n        matDet (slUpper u) = 1 ∧\n        matDet (slLower y) = 1 ∧\n        matDet (slDiag a) = 1 ∧\n        matMul (slW0 (F := F)) slW0Inv = matId ∧\n        matMul slW0Inv (slW0 (F := F)) = matId ∧\n        matMul (matMul slW0 (slUpper u)) (slDiag a) =\n          matMul (matMul (slDiag a⁻¹) (slLower y)) slW0 ∧\n        matMul (matMul (slDiag a⁻¹) (slLower y)) (slDiag a) = slLower (-u) ∧\n        matMul (matMul slW0 (slUpper u)) slW0Inv = slLower (-u) ∧\n        -(a ^ 2) * y = u) ∧\n      (∀ (x : F), x ≠ 0 →\n        matDet (slBorel x⁻¹ x) = 1 ∧\n        matDet (iwasawaK x) = 1 ∧\n        slLower x = matMul (slBorel x⁻¹ x) (iwasawaK x) ∧\n        ∀ (inO : F → Prop) (χ : F → F) (f0 : Mat2 F → F),\n          inO 0 → inO 1 → inO (-1) →\n          (∀ a u g, a ≠ 0 → f0 (matMul (slBorel a u) g) = χ a * f0 g) →\n          (∀ g k, matDet k = 1 → (∀ i j, inO (k i j)) → f0 (matMul g k) = f0 g) →\n          (inO x → f0 (slLower x) = f0 matId) ∧\n          (inO x⁻¹ → f0 (slLower x) = χ x⁻¹ * f0 matId)) ∧\n      (∀ (q z : F) (n : Nat),\n        shellWhittaker q z n = (1 - q⁻¹ * z) * (∑ k ∈ Finset.range (2 * n + 1), z ^ k) ∧\n        (1 - z) * shellWhittaker q z n = (1 - q⁻¹ * z) * (1 - z ^ (2 * n + 1)) ∧\n        ∀ (α : F), α ≠ 0 →\n          α ^ (2 * n) * shellWhittaker q ((α⁻¹) ^ 2) n =\n            (1 - q⁻¹ * (α⁻¹) ^ 2) * sl2CrystalSum α n)",
+  "solution": {
+    "problem_id": "mo-207825",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257173",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:34:12.6058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:52:14Z"
+}

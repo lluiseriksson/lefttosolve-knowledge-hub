@@ -1,0 +1,36 @@
+{
+  "id": "mo-250782",
+  "title": "Segre Classes of reducible variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/250782",
+  "module": "OMAStatements.S_mo_250782",
+  "file": "statements/mo-250782.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250782.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a singular projective variety $X\\subset \\mathbb{P}^n$ that is reducible with $X=\\bigcup_i X_i$ smooth irreducible components. That is, the irreducible components are smooth but $X$ is singular along the intersections of the $X_i$. \n\nI would like to compute the Segre classes $s_t(X,\\mathbb{P}^n)$. In particular I (optimistically) wonder whether one can obtain these classes in terms of the Segre classes $s_j(X_i,\\mathbb{P}^n)$ of the irreducible componentes. If not, what would I need more to compute $s_t(X,\\mathbb{P}^n)$?",
+  "lean": "theorem main :\n    -- (1) Chow ring commutative ring laws, linear inversion, and Aluffi twist functoriality\n    (∀ (n : Nat) (α β γ : ChowClass n) (d d1 d2 : Int),\n      chowMul α β = chowMul β α ∧\n      chowMul (chowMul α β) γ = chowMul α (chowMul β γ) ∧\n      chowMul (chowOne n) α = α ∧\n      chowMul (chowAdd (chowOne n) (chowSmul d (chowH n))) (chowLinearInv n d) = chowOne n ∧\n      chowTwist n 0 α = α ∧\n      chowTwist n d2 (chowTwist n d1 α) = chowTwist n (d1 + d2) α ∧\n      chowTwist n d (chowMul α β) = chowMul (chowTwist n d α) (chowTwist n d β)) ∧\n    -- (2) Negative answer (Part A): component Segre classes s(X_i, P^n) do NOT determine s(X, P^n)\n    -- Two skew lines vs. two coplanar intersecting lines in P^3\n    (let sL := segreCompleteInt 3 [1, 1]\n     let sSkew := chowAdd sL sL\n     let sInt := segreCompleteInt 3 [1, 2]\n     sSkew ≠ sInt ∧\n     ¬ ∃ F : ChowClass 3 → ChowClass 3 → ChowClass 3, F sL sL = sSkew ∧ F sL sL = sInt) ∧\n    -- (3) Negative answer (Part B): naive inclusion-exclusion fails\n    -- (3a) Leobeth's example of two intersecting lines in P^2 (plus blow-up agreement)\n    (let sL1 := segreHypersurface 2 1\n     let sPt := segreCompleteInt 2 [1, 1]\n     let sUnion := segreHypersurface 2 2\n     sUnion ≠ naiveIE sL1 sL1 sPt ∧\n     sUnion ⟨2, by decide⟩ = -4 ∧\n     naiveIE sL1 sL1 sPt ⟨2, by decide⟩ = -3 ∧\n     blResidualSegre 2 2 (blSmul 2 (strictLineSegre 2)) = sUnion) ∧\n    -- (3b) Universal hypersurface failure in every dimension n ≥ 2\n    (∀ (n : Nat) (hn : 2 ≤ n) (d1 d2 : Int),\n      d1 ≠ 0 → d2 ≠ 0 →\n      segreHypersurface n (d1 + d2) ⟨2, Nat.lt_succ_of_le hn⟩ -\n      naiveIE (segreHypersurface n d1) (segreHypersurface n d2) (segreCompleteInt n [d1, d2])\n        ⟨2, Nat.lt_succ_of_le hn⟩ = -(d1 * d2) ∧\n      segreHypersurface n (d1 + d2) ≠\n      naiveIE (segreHypersurface n d1) (segreHypersurface n d2) (segreCompleteInt n [d1, d2])) ∧\n    -- (4) Negative answer (Part C): even all component AND intersection Segre classes fail\n    -- Aluffi's three coplanar vs. non-coplanar concurrent lines in P^3\n    (let sCoplanar := segreCompleteInt 3 [1, 3]\n     let sNonCoplanar := blResidualSegre 3 2 (blSmul 3 (strictLineSegre 3))\n     sCoplanar ≠ sNonCoplanar ∧\n     sCoplanar ⟨2, by decide⟩ = 3 ∧ sCoplanar ⟨3, by decide⟩ = -12 ∧\n     sNonCoplanar ⟨2, by decide⟩ = 3 ∧ sNonCoplanar ⟨3, by decide⟩ = -10 ∧\n     virtualEuler sCoplanar = 0 ∧ virtualEuler sNonCoplanar = 2) ∧\n    -- (5) Positive answer (Part A): Aluffi's exact residual-divisor formula for hypersurface unions\n    (∀ (n : Nat) (d1 d2 : Int),\n      segreHypersurface n (d1 + d2) = aluffiResidual n d1 (segreHypersurface n d2)) ∧\n    -- (6) Positive answer (Part B): Aluffi-Faber splayed intersection multiplicativity\n    (∀ (n : Nat) (ds1 ds2 : List Int),\n      segreCompleteInt n (ds1 ++ ds2) = chowMul (segreCompleteInt n ds1) (segreCompleteInt n ds2) ∧\n      chowMul (fultonClass (segreCompleteInt n ds1)) (fultonClass (segreCompleteInt n ds2)) =\n        chowMul (chowTangent n) (f",
+  "solution": {
+    "problem_id": "mo-250782",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257178",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T00:34:12.721962+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:52:11Z"
+}

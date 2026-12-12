@@ -1,0 +1,36 @@
+{
+  "id": "mo-401387",
+  "title": "Writing a Taylor series with covariant derivatives (connections)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401387",
+  "module": "OMAStatements.S_mo_401387",
+  "file": "statements/mo-401387.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401387.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A connection of a vector bundle $E$ on a manifold $M$ is a map $d_E: \\Omega^0(E) \\to \\Omega^1(E)$ that extends uniquely to a map $d_E: \\Omega^p(E) \\to \\Omega^{p+1}(E)$ while satisfying\n$$\nd_E(\\omega \\otimes s) = d\\omega \\otimes s + (-1)^p \\omega \\wedge d_Es. (*)\n$$\nThe curvature tensor is defined to be $d_E \\circ d_E.$\n\nNow, in very elementary differential geometry, the curvature (Gaussian or others) can be motivated by second order terms in Taylor series expansion of a parameterisation.\n\nThis leads to the question: can we write a Taylor series or something similar with $d_E$? That would really help understanding curvature.\n\nI know that a perfect Taylor series is not going to work, because the definition $(*)$ takes such a \"strange\" form. But at least, $d_E \\circ d_E$ should be able to capture the \"curved\" part of the second order terms.",
+  "lean": "theorem main :\n    ∀ (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]\n      (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]\n      (A : ConnForm X F), ContDiff ℝ ∞ A →\n      (∀ (p : ℕ) (α : X → X [⋀^Fin p]→L[ℝ] ℝ) (s : X → F) (x : X),\n        DifferentiableAt ℝ α x → DifferentiableAt ℝ s x →\n        extCovDeriv A (tensorSection α s) x =\n          tensorSection (extDeriv α) s x +\n            ((-1 : ℝ) ^ p) • wedgeScalarOneForm α (extCovDeriv A (asZeroForm s)) x) ∧\n      (∀ (f : X → ℝ) (s : X → F) (x : X), ContDiff ℝ ∞ f → ContDiff ℝ ∞ s →\n        extCovDeriv A (extCovDeriv A (asZeroForm (fun y => f y • s y))) x =\n          f x • extCovDeriv A (extCovDeriv A (asZeroForm s)) x) ∧\n      (∀ (s : X → F) (x u v : X), ContDiff ℝ ∞ s →\n        extCovDeriv A (extCovDeriv A (asZeroForm s)) x ![u, v] =\n          covDeriv A u (covDeriv A v s) x - covDeriv A v (covDeriv A u s) x ∧\n        covDeriv A u (covDeriv A v s) x =\n          (2 : ℝ)⁻¹ •\n              (iterCovDeriv A (u + v) 2 s x - iterCovDeriv A u 2 s x - iterCovDeriv A v 2 s x) +\n            (2 : ℝ)⁻¹ • extCovDeriv A (extCovDeriv A (asZeroForm s)) x ![u, v]) ∧\n      ∃ P : X → X → ℝ → (F →L[ℝ] F),\n        (∀ x v : X,\n          IsParallelTransport A x v (P x v) ∧\n          (∀ Q : ℝ → (F →L[ℝ] F), IsParallelTransport A x v Q → Q = P x v) ∧\n          (∀ t : ℝ, ∃ e : F ≃L[ℝ] F, e.toContinuousLinearMap = P x v t)) ∧\n        (∀ (s : X → F) (x v : X) (n : ℕ), ContDiff ℝ ∞ s →\n          P x v 1 (s (x + v)) =\n            (∑ k ∈ Finset.range (n + 1), (Nat.factorial k : ℝ)⁻¹ • iterCovDeriv A v k s x) +\n              (Nat.factorial n : ℝ)⁻¹ •\n                ∫ t in (0 : ℝ)..1,\n                  (1 - t) ^ n • P x v t (iterCovDeriv A v (n + 1) s (x + t • v))) ∧\n        (∀ (s : X → F) (x u v : X), ContDiff ℝ ∞ s →\n          Tendsto\n            (fun ε : ℝ =>\n              ε⁻¹ ^ 2 •\n                (P x (ε • u) 1 (P (x + ε • u) (ε • v) 1 (s (x + ε • u + ε • v))) -\n                  s x - ε • (covDeriv A u s x + covDeriv A v s x)))\n            (𝓝[≠] 0)\n            (𝓝 ((2 : ℝ)⁻¹ • iterCovDeriv A u 2 s x + covDeriv A u (covDeriv A v s) x +\n              (2 : ℝ)⁻¹ • iterCovDeriv A v 2 s x)) ∧\n          Tendsto\n            (fun ε : ℝ =>\n              ε⁻¹ ^ 2 •\n                (P x (ε • u) 1 (P (x + ε • u) (ε • v) 1 (s (x + ε • u + ε • v))) -\n                  P x (ε • v) 1 (P (x + ε • v) (ε • u) 1 (s (x + ε • u + ε • v)))))\n            (𝓝[≠] 0)\n            (𝓝 (extCovDeriv A (extCovDeriv A (asZeroForm s)) x ![u, v])) ∧\n          Tendsto\n            (fun ε : ℝ =>\n              ε⁻¹ ^ 2 •\n                (P x (ε • u) 1 (P (x + ε • u) (ε • v) 1 (s (x + ε • u + ε • v))) -\n                  P x (ε • (u + v)) 1 (s (x + ε • u + ε • v))))\n            (𝓝[≠] 0)\n            (𝓝 ((2 : ℝ)⁻¹ • extCovDeriv A (extCovDeriv A (asZeroForm s)) x ![u, v])))",
+  "solution": {
+    "problem_id": "mo-401387",
+    "handle": "TeranUpchurch",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/48382#proofs/mo-401387.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:26:25.667578+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:52:24Z"
+}

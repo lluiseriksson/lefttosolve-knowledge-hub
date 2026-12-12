@@ -1,0 +1,36 @@
+{
+  "id": "mo-252391",
+  "title": "Equivariant vector bundle structure on the tangent bundle of compact Riemann surfaces with non trivial action on the base space,",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/252391",
+  "module": "OMAStatements.S_mo_252391",
+  "file": "statements/mo-252391.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-252391.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M_{g}$ be the compact Riemann surface with $g\\geq 2$.\nIs there an infinit group $G$ with an equivariant action on the pair $(TM_{g}, M_{g})$ such that the action on the fibers preserves the inner product, moreover there is no a $G$-fixed point on the base space.\nRecall that a $G$-fixed point is a point $p$ with $g.p=p$ for all $g\\in G$.\n\nThis question is a remedy of my previous post bellow\n\nhttps://mathoverflow.net/questions/252271/equivariant-bundle-structure-on-the-tangent-bundle-of-compact-riemann-surfaces",
+  "lean": "theorem main :\n    ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ℂ M]\n    [T2Space M] [SecondCountableTopology M] [CompactSpace M] [ConnectedSpace M]\n    [IsManifold 𝓘(ℂ) ω M] [IsManifold realModel ∞ M]\n    (g : ℕ), 2 ≤ g → HasGenus M g → ∀ (metric : SurfaceMetric M),\n    ∃ (G : Type u) (group : Group G) (_ : Infinite G)\n      (action : OrthogonalTangentAction M metric G),\n      ∀ p : M, ∃ a : G, action.base a p ≠ p",
+  "solution": {
+    "problem_id": "mo-252391",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44365#proofs/mo-252391.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:25:11.611545+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:41Z"
+}

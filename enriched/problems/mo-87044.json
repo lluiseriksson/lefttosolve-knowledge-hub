@@ -1,0 +1,37 @@
+{
+  "id": "mo-87044",
+  "title": "Normality for non-noetherian schemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/87044",
+  "module": "OMAStatements.S_mo_87044",
+  "file": "statements/mo-87044.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-87044.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested to know to what extent the notion of normality makes sense on a non-noetherian scheme.\n\nSpecifically, I can ask the following question: let $\\pi:X\\to Y$ be a formally smooth morphism of schemes.\nAssume that $Y$ is noetherian and normal. Let $U\\subset Y$ be an open subset such that the complement has codimension $\\geq 2$. Let $f$ be a regular function on $\\pi^{-1}(U)$. \n\n$\\mathbf{Question:}$ Is it true that $f$ extends to all of $X$?",
+  "lean": "theorem main :\n    ∀ (X Y : Scheme.{u}) (π : X ⟶ Y) (_ : FormallySmooth π)\n      [IsNoetherian Y] (_ : NormalScheme Y) (U : Y.Opens)\n      (_ : ∀ y : Y, y ∉ U → 2 ≤ Order.coheight y)\n      (f : Γ(X, π ⁻¹ᵁ U)),\n      ∃ g : Γ(X, ⊤), (X.presheaf.map (homOfLE (le_top : π ⁻¹ᵁ U ≤ ⊤)).op) g = f",
+  "solution": {
+    "problem_id": "mo-87044",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/44215#proofs/mo-87044.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T00:25:09.0045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:52:29Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-470826",
+  "title": "Doubly transitive groups in which a point stabilizer has an abelian normal subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470826",
+  "module": "OMAStatements.S_mo_470826",
+  "file": "statements/mo-470826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite doubly transitive group in its action on the set $X$, such that a point stabilizer $G_x$ ($x \\in X$) has an abelian normal subgroup $N_x$.\n\nI have read that if $\\vert N_x \\vert$ is even and $N_x$ acts semi-regularly on $X \\setminus \\{ x \\}$ (Hering, 1972), or if $N_x$ does not act semi-regularly on $X \\setminus \\{ x \\}$ (O'Nan, 1975), such permutation groups are classified without CFSG.\n\nHas there been any progress in the meanwhile on the case where $\\vert X \\vert$ is even, $\\vert N_x \\vert$ is odd and $N_x$ acts semi-regularly on $X \\setminus \\{ x\\}$, again without CFSG ?\n\nWhat about upon assuming the additional condition that $\\vert X \\vert - 1$ is an odd prime power ?",
+  "lean": "theorem main :\n    (∀ (X : Type*) [Fintype X] [DecidableEq X] (G : FinPermGroup X) (x : X)\n        (N : Finset (Equiv.Perm X)),\n      3 ≤ Fintype.card X →\n      IsDoublyTransitive G →\n      IsAbelianNormalInStab G x N →\n      ActsSemiregularlyOff N x →\n      (N.card ∣ Fintype.card X - 1 ∧\n        (Fintype.card X % 2 = 0 → N.card % 2 = 1) ∧\n        (∀ g ∈ G.carrier, g x ≠ x → N ∩ conjSubgroup g N = {1}) ∧\n        Fintype.card X * (N.card - 1) + 1 ≤ G.carrier.card) ∧\n      (ActsRegularlyOff N x →\n        (∀ y : X, y ≠ x →\n          (pointStab G x).card = N.card * (twoPointStab G x y).card ∧\n          N ∩ twoPointStab G x y = {1} ∧\n          ∀ g ∈ twoPointStab G x y,\n            (fixSet g).card = 1 + (N.filter (fun h => g * h * g⁻¹ = h)).card) ∧\n        (∀ g ∈ pointStab G x, (∀ h ∈ N, g * h = h * g) → g ∈ N)) ∧\n      (Fintype.card X % 2 = 0 →\n        (∀ t ∈ G.carrier, t ≠ 1 → t * t = 1 → (fixSet t).card % 2 = 0 ∧ t ∉ N) ∧\n        (ActsRegularlyOff N x →\n          ∀ t ∈ pointStab G x, t ≠ 1 → t * t = 1 → (fixSet t).card ≤ 2 →\n            (fixSet t).card = 2 ∧ ∀ h ∈ N, t * h * t⁻¹ = h⁻¹))) ∧\n    (∀ (K : Type*) [Field K] [Fintype K] [DecidableEq K],\n      Fintype.card K % 2 = 1 →\n      ∃ (G : FinPermGroup (Option K)) (N : Finset (Equiv.Perm (Option K))),\n        Fintype.card (Option K) = Fintype.card K + 1 ∧\n        N.card = Fintype.card K ∧\n        IsDoublyTransitive G ∧\n        IsAbelianNormalInStab G none N ∧\n        ActsRegularlyOff N none ∧\n        ∃ t ∈ pointStab G none, t ≠ 1 ∧ t * t = 1 ∧ (fixSet t).card = 2)",
+  "solution": {
+    "problem_id": "mo-470826",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257168",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:34:15.482058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:39Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-182953",
+  "title": "Non invertibility of certain integral arising from group action",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/182953",
+  "module": "OMAStatements.S_mo_182953",
+  "file": "statements/mo-182953.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182953.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Edit 1: According to the comment of Andreas Cap I revise the integral formula in the question.\n\nEdit 2: I understand from the following post that some part of the previos version of my question has negative answer, so I completely revise the question:\n\nhttps://math.stackexchange.com/questions/1506133/is-there-an-odd-continuous-map-fs2-to-gl2-mathbbc\n\nLet a compact topological group $G$ with invariant measure $\\mu,$ acts on $S^{2}$ and $\\rho$ is a $n$-dimensional unitary irreducible representation of $G$. Let $f:S^{2}\\to M_{n}(\\mathbb{C})$ be a continuous function. is it true to say that:\n\n There exist $x_{0}\\in S^{2}$ such that the following integral is non invertible:\n\n$$ \\int_{G} \\rho(g)f(g^{-1}.x_{0})d\\mu $$\n\nAs another question we ask: Is the following statement, true?\n\n Assume that $\\phi$ is a order $n$ homeomorphism on $S^{4}$ and $\\lambda \\neq 1$ is a quaternion with $\\lambda^{n}=1$.Assume that $f:S^{4}\\to \\mathbb{R}^{4} \\simeq \\mathbb{H}$ is a continuous function. Then there is a point $x_{0}\\in S^{4}$ such that $\\sum_{i=0}^{n-1} \\lambda^{n-i}f(\\phi^{i}(x_{0}))=0$.\n\nNote that the particular case $\\lambda=-1$ and $\\phi=$ The antipodal map is the classical Borsuk-Ulam …",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n      [CompactSpace G] [MeasurableSpace G] [BorelSpace G]\n      [MulAction G SphereTwo] [ContinuousSMul G SphereTwo]\n      (μ : Measure G), μ.IsHaarMeasure →\n    ∀ (n : ℕ) (ρ : G →* Matrix (Fin n) (Fin n) ℂ),\n      0 < n → Continuous ρ →\n      (∀ g, ρ g ∈ Matrix.unitaryGroup (Fin n) ℂ) →\n      (∀ W : Submodule ℂ (Fin n → ℂ),\n        (∀ g v, v ∈ W → (ρ g).mulVec v ∈ W) → W = ⊥ ∨ W = ⊤) →\n    ∀ f : C(SphereTwo, Matrix (Fin n) (Fin n) ℂ),\n      ∃ x : SphereTwo, ¬ IsUnit (∫ g, ρ g * f (g⁻¹ • x) ∂μ)",
+  "solution": {
+    "problem_id": "mo-182953",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257114",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:28:03.898986+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:49Z"
+}

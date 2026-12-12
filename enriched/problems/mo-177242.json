@@ -1,0 +1,37 @@
+{
+  "id": "mo-177242",
+  "title": "Small remarkable matroids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/177242",
+  "module": "OMAStatements.S_mo_177242",
+  "file": "statements/mo-177242.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177242.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Working on phased matroids (a generalization of oriented matroid to the complex case) I've found an interesting formula for computing the inner Tutte group (and, hence, all the Tutte groups) associated to a matroid $M$ with a ground set $\\sharp(E)\\leq7,$ without minors of Fano or dual-Fano type.\n\nI also wrote a sage programme which explitly compute this group. I've already do the computations for the matroids:\n\n$F_{7}^{-},$ $O7,$ $P6,$ $P7,$ $Q6$ $R6.$\n\nIn fact, these are all the matroids with $\\sharp(E)\\leq7$ I've found in the sage library. My questions are the following:\n\n1) Are there some other interesting matroids $M$ with the condition $\\sharp(E)\\leq7$ (without minors of Fano or dual-Fano type)? \n\n2) Maybe this matroids arise from some interesting geometric or topological construction. Could you please explain where these matroids come from?",
+  "lean": "theorem main :\n    (∀ i : Fin 8, IsRankMatroid (sixElementCatalog i) ∧\n      IsSimple (sixElementCatalog i) ∧ IsCosimple (sixElementCatalog i)) ∧\n    (∀ i : Fin 7, Is3Connected (sixElementCatalog i.castSucc)) ∧\n    ¬ Is3Connected rankR6 ∧\n    (∀ i j : Fin 8, i ≠ j → ¬ IsIso (sixElementCatalog i) (sixElementCatalog j)) ∧\n    (∀ r : Finset (Fin 6) → ℕ, IsRankMatroid r → Is3Connected r →\n      ∃ i : Fin 7, IsIso r (sixElementCatalog i.castSucc)) ∧\n    (∀ r : Finset (Fin 6) → ℕ, IsRankMatroid r → IsSimple r → IsCosimple r →\n      ∃ i : Fin 8, IsIso r (sixElementCatalog i)) ∧\n    (rankMK4 = graphicRankK4 ∧\n      IsCircuitHyperplane rankMK4 {1, 4, 5} ∧\n      relaxRank rankMK4 {1, 4, 5} = rankW3 ∧\n      dualRank (uniformRank 2 6) = uniformRank 4 6 ∧\n      IsIso (dualRank (uniformRank 3 6)) (uniformRank 3 6) ∧\n      IsIso (dualRank rankP6) rankP6 ∧\n      IsIso (dualRank rankQ6) rankQ6 ∧\n      IsIso (dualRank rankR6) rankR6 ∧\n      IsIso (dualRank rankW3) rankW3 ∧\n      IsIso (dualRank rankMK4) rankMK4) ∧\n    (IsRankMatroid rankF7 ∧ Is3Connected rankF7 ∧\n      IsCircuitHyperplane rankF7 {2, 4, 5} ∧\n      relaxRank rankF7 {2, 4, 5} = rankF7Minus ∧\n      IsRankMatroid rankF7Minus ∧ Is3Connected rankF7Minus ∧\n      IsRankMatroid (dualRank rankF7Minus) ∧ Is3Connected (dualRank rankF7Minus) ∧\n      ¬ IsIso (dualRank rankF7Minus) rankF7Minus ∧\n      ¬ IsIso rankF7Minus rankF7 ∧\n      ¬ IsIso rankF7Minus (dualRank rankF7) ∧\n      ¬ IsIso (dualRank rankF7Minus) rankF7 ∧\n      ¬ IsIso (dualRank rankF7Minus) (dualRank rankF7))",
+  "solution": {
+    "problem_id": "mo-177242",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257176",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T00:34:18.224759+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:53Z"
+}

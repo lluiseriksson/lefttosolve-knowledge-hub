@@ -1,0 +1,37 @@
+{
+  "id": "mo-278369",
+  "title": "Dimension of affine springer fiber",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/278369",
+  "module": "OMAStatements.S_mo_278369",
+  "file": "statements/mo-278369.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278369.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a few questions with respect to Bezrukavnikov's proof of the dimension formula for affine springer fibers in Fixed point set on affine flag manifolds. The setting is as follows: Let G be a reductive group over $\\mathbb{C}$. Let $F=\\mathbb{C}((t))$ with the valuation that satisfies $\\nu_F(t)=1$, and $\\mathcal{O}=\\mathbb{C}[[t]]$. Let $N\\in g(\\mathcal{O})$ be a regular semisimple nil-element. Let $Z(N)$(resp $z(N))$ be the centralizer of $N$ in $G(F)$(resp $g(F)$). Let $M$ be the lattice of integral elements in $z(N)$, here $x\\in g(F)$ is integral means that for any $Q$ an ad-invarant polynomial of $g$, $Q(x)\\in \\mathcal{O}$. Then \n$$\n\\dim(Z(N)/Z(N)\\cap G(\\mathcal{O}))=\\dim(M/M\\cap g(\\mathcal{O}))=\\frac{1}{2}(\\nu_F(\\det(k|M\\cap g(\\mathcal{O}))-\\nu_F(\\det(k|M)))\n$$\nHere $k$ is the killing form. Why are those two equalities true?",
+  "lean": "theorem main : Part1 ∧ Part2",
+  "solution": {
+    "problem_id": "mo-278369",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257169",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:34:17.92682+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:30Z"
+}

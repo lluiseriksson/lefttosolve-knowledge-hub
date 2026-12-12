@@ -1,0 +1,36 @@
+{
+  "id": "mo-176743",
+  "title": "Symplectic isotopies between small balls?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/176743",
+  "module": "OMAStatements.S_mo_176743",
+  "file": "statements/mo-176743.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-176743.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,\\omega)$ be a connected symplectic manifold, possibly with boundary. Let $g_1, g_2: B(1) \\to X$ be two balls in $X$. Is it true that if $\\delta$ is sufficiently small, then there is an ambient isotopy from $g_1|_{B(\\delta)}$ to $g_2|_{B(\\delta)}$? To be clear, by this I mean a smooth family of symplectic maps $\\Psi_t : X \\to X$ such that $\\Psi_0 = id$ and $\\Psi_1(g_1) = g_0$.\n\nIf this is true, does anyone have a proof or a reference? \n\nThanks.",
+  "lean": "theorem main :\n    ∀ [T2Space X] [SecondCountableTopology X] [ConnectedSpace X] [IsManifold I ∞ X],\n    (Set.range I = Set.univ ∨\n      ∃ ℓ : StandardSpace n →L[ℝ] ℝ, ℓ ≠ 0 ∧ Set.range I = {y | 0 ≤ ℓ y}) →\n    ∀ (form : TwoForm (X := X) I), IsSymplecticForm I form →\n    ∀ (g₁ g₂ : OpenBall n 1 → X),\n    IsSymplecticBallEmbedding I form g₁ → IsSymplecticBallEmbedding I form g₂ →\n    ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 ∧\n      ∀ δ : ℝ, 0 < δ → δ < ε →\n        ∃ Ψ : unitInterval → (X ≃ₘ⟮I, I⟯ X),\n          ContMDiff ((𝓡∂ 1).prod I) I ∞ (fun tx : unitInterval × X => Ψ tx.1 tx.2) ∧\n          (∀ t, IsSymplectomorphism I form (Ψ t)) ∧\n          (∀ x, Ψ 0 x = x) ∧\n          ∀ x : OpenBall n 1, (x : StandardSpace n) ∈ Metric.ball 0 δ →\n            Ψ 1 (g₁ x) = g₂ x",
+  "solution": {
+    "problem_id": "mo-176743",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44727#proofs/mo-176743.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:25:30.0263+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:52:27Z"
+}

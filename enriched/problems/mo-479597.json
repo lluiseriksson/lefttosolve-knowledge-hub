@@ -1,0 +1,36 @@
+{
+  "id": "mo-479597",
+  "title": "Lifting maps on the spectral sequence of a double complex to the derived category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/479597",
+  "module": "OMAStatements.S_mo_479597",
+  "file": "statements/mo-479597.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479597.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question\n\nThe differentials on the $(r+1)$th page of a spectral sequence are maps on the cohomologies of the complexes on $r$th page. So, between two adjacent complexes $K^\\bullet,L^\\bullet$ on the $r$th page, we have (maybe shifted, depending on indexing conventions) maps $H^n(K^\\bullet)\\to H^n(L^\\bullet)$. Are these maps induced by a map $K^\\bullet\\to L^\\bullet$ in the derived category?\n\n\"Evidence\"\n\nI think this might be true because, roughly, maps in this spectral sequence can be constructed via snake lemma/connecting map type arguments, and at least for a SES of complexes $0\\to A^\\bullet \\to B^\\bullet \\to C^\\bullet \\to 0$, the connecting map $\\delta^n: H^n(C^\\bullet) \\to H^n(A^\\bullet[1])$ lifts to a map in the derived category $\\delta: C^\\bullet \\to A^\\bullet[1]$.\n\nThere's an affirmative answer to the question at least for $r=0$. If we call $(C^{\\bullet,\\bullet},d_\\rightarrow,d_\\uparrow)$ our double complex and $({}_{\\uparrow}E_r^{\\bullet,\\bullet},d_r)$ our spectral sequence (where $d_r: E_r^{p,q}\\to E_r^{p+r,q-r+1}$), then the maps\n$$d_1: E_1^{p,q} \\to E_1^{p+1,q}$$\nare exactly\n$$H^p(d_\\rightarrow): H^p(C^{p,\\bullet}).$$",
+  "lean": "theorem main : ∀ (A : Type u) [Category.{v} A] [Abelian A]\n    [HasDerivedCategory.{max u v} A] (B : DoubleComplex A),\n    (∀ p : ℤ, lifts (B.X p) (B.X (p + 1))\n      (fun n => HomologicalComplex.homologyMap (B.d p (p + 1)) n)) ∧\n    ∀ (r : ℤ) (hr : 1 ≤ r) (x : ℤ × ℤ), lifts\n      (((columnSpectralSequence B).page r hr).restriction (strandEmbedding r x))\n      ((targetStrand B hr x)⟦(1 : ℤ)⟧)\n      (nextPageMaps B hr x)",
+  "solution": {
+    "problem_id": "mo-479597",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43815#proofs/mo-479597.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:23:55.373147+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:46Z"
+}

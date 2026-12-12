@@ -1,0 +1,36 @@
+{
+  "id": "mo-241592",
+  "title": "Characteristics of $c$-vectors of acyclic cluster algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/241592",
+  "module": "OMAStatements.S_mo_241592",
+  "file": "statements/mo-241592.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-241592.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Speyer and Thomas's work, Acyclic Cluster Algebras Revisited the characteristics of $c$-vectors of cluster algebras with the $B$-matrix of the initial seed acyclic are given in Theorem 1.4. Do we have similar results for acyclic cluster algebra in general (i.e. The $B$-matrix of some seed is acyclic but the $B$-matrix of the original seed might not)?\n\nIn particular I'm interested in the case where the original $B$-matrix is induced by the cyclic quiver of $n$ vertices.",
+  "lean": "theorem main :\n    (∀ {n : Nat} (B₀ : Fin n → Fin n → Int) (hskew : IsSkewSymm B₀),\n      (∀ (C : Fin n → Fin n → Int) (k : Fin n),\n        IsSkewSymm (mutateB B₀ k) ∧\n        mutateB (mutateB B₀ k) k = B₀ ∧\n        mutateC (mutateB B₀ k) (mutateC B₀ C k) k = C) ∧\n      (∀ (ks : List (Fin n)),\n        IsSignCoherentSeq B₀ (idMat n) ks →\n        let res := mutateSeq B₀ (idMat n) ks\n        matMul (matMul (matTranspose res.2) B₀) res.2 = res.1 ∧\n        (∃ G : Fin n → Fin n → Int,\n          matMul res.2 G = idMat n ∧ matMul G res.2 = idMat n) ∧\n        (∀ (j : Fin n) (d : Int), (∀ i : Fin n, d ∣ res.2 i j) → d ∣ 1)) ∧\n      (∀ (ks₁ ks₂ : List (Fin n)),\n        IsSignCoherentSeq B₀ (idMat n) ks₁ →\n        IsSignCoherentSeq B₀ (idMat n) ks₂ →\n        let r₁ := mutateSeq B₀ (idMat n) ks₁\n        let r₂ := mutateSeq B₀ (idMat n) ks₂\n        ∃ T Tinv : Fin n → Fin n → Int,\n          matMul T Tinv = idMat n ∧\n          matMul Tinv T = idMat n ∧\n          matMul r₁.2 T = r₂.2 ∧\n          matMul (matMul (matTranspose T) r₁.1) T = r₂.1)) ∧\n    (∀ (n : Nat) (hn : 3 ≤ n),\n      ∃ ks : List (Fin n),\n        IsSignCoherentSeq (cycleB n) (idMat n) ks ∧\n        let res := mutateSeq (cycleB n) (idMat n) ks\n        IsAcyclic res.1 ∧\n        (∀ i j : Fin n, res.2 i j = -1 ∨ res.2 i j = 0 ∨ res.2 i j = 1) ∧\n        matMul (matMul (matTranspose res.2) (bgzCartan n)) res.2 = cartanOfB res.1) ∧\n    (∀ (n : Nat) (hn : 3 ≤ n) (a : Fin n) (l : Nat),\n      1 ≤ l → l < n →\n      ∀ (sgn : Int), (sgn = 1 ∨ sgn = -1) →\n      ∃ (ks : List (Fin n)) (j : Fin n),\n        ks.length ≤ l ∧\n        IsSignCoherentSeq (cycleB n) (idMat n) ks ∧\n        (∀ i : Fin n, (mutateSeq (cycleB n) (idMat n) ks).2 i j = sgn * cyclicArcVec n a l i)) ∧\n    (∀ (n : Nat) (hn : 3 ≤ n),\n      cycleQuadForm (Nat.lt_of_lt_of_le (by decide) hn) (fun _ => 1) = 0 ∧\n      (∀ (v : Fin n → Int), (∀ i : Fin n, v i = 0 ∨ v i = 1) →\n        (cycleQuadForm (Nat.lt_of_lt_of_le (by decide) hn) v = 1 ↔\n          ∃ (a : Fin n) (l : Nat), 1 ≤ l ∧ l < n ∧ v = cyclicArcVec n a l)) ∧\n      (∀ (v : Fin n → Int), (∀ i : Fin n, v i = 0 ∨ v i = -1) →\n        (cycleQuadForm (Nat.lt_of_lt_of_le (by decide) hn) v = 1 ↔\n          ∃ (a : Fin n) (l : Nat), 1 ≤ l ∧ l < n ∧\n            v = fun i => -(cyclicArcVec n a l i))))",
+  "solution": {
+    "problem_id": "mo-241592",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257179",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:34:12.983795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:52:08Z"
+}

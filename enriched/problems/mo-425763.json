@@ -1,0 +1,37 @@
+{
+  "id": "mo-425763",
+  "title": "Class of finite quotient affine space in Grothendieck ring of varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/425763",
+  "module": "OMAStatements.S_mo_425763",
+  "file": "statements/mo-425763.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425763.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group acting linearly on affine space $\\mathbb{A}^n_k$ over $k = \\mathbb{C}$. Since the action is linear, it can be extended to an action of $\\operatorname{GL}_n(\\mathbb{C})$, which is connected, and therefore the induced action on cohomology $H_c^k(\\mathbb{A}^n_k;\\mathbb{Z})$ must be trivial. In particular, this shows that the Hodge–Deligne polynomials of $\\mathbb{A}_k^n$ and the GIT quotient $\\mathbb{A}_k^n \\;//\\; G$ both equal $(uv)^n \\in \\mathbb{Z}[u, v]$.\n\nNow, a more general invariant than the Hodge–Deligne polynomial is the class of a variety in the Grothendieck ring of varieties $\\operatorname{K}(\\operatorname{Var}_k)$.\nMy question is: is it true that\n\n$$\n[\\mathbb{A}^n_k \\;//\\; G] \\overset{?}{=} [\\mathbb{A}^n_k]\n$$\n\nin $\\operatorname{K}(\\operatorname{Var}_k)$ (with still $k = \\mathbb{C}$)? I can show this equality for $G$ abelian, but have not yet found a counterexample for $G$ non-abelian. Furthermore, I have seen examples (Saltman) of a finite group $G$ acting on $\\mathbb{A}_k^n$ such that the quotient is not a rational variety, but I'm not sure if that yields a counterexample here.\n\nEdit: apparently (see Jason Starr's comment) the answer is no in …",
+  "lean": "theorem main : ∀ n : ℕ, Nonempty (MvPolynomial (Fin n) ℂ ≃ₐ[ℂ] invariants n)",
+  "solution": {
+    "problem_id": "mo-425763",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44086#proofs/mo-425763.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:24:31.28575+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:27Z"
+}

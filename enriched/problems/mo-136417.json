@@ -1,0 +1,37 @@
+{
+  "id": "mo-136417",
+  "title": "Is the fundamental group of a maximal subfactor always $\\mathbb{R}_{+}^{*}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/136417",
+  "module": "OMAStatements.S_mo_136417",
+  "file": "statements/mo-136417.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-136417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The fundamental group $\\mathcal{F}(N \\subset M)$ of a unital inclusion of II$_{1}$ factors $N \\subset M$ is defined as : $\\mathcal{F}(N \\subset M) =\\{t >0 \\ | \\ (N \\subset M)^{t} \\simeq (N \\subset M) \\} $ (see BNP)\n\nExamples:\n\n• It's $\\mathbb{R}_{+}^{*}$ for every finite index finite depth irreducible hyperfinite subfactor (see [BNP, p262])\n\n• It's trivial for uncountably many subfactors of the form $R^{\\mathbb{Z}_{2}} \\subset R⋊\\mathbb{Z}_{3}$ ([BNP])\n\nA subfactor $N \\subset M $ is maximal if it admits no non-trivial intermediate subfactors $N \\subset P \\subset M $.\n\nExamples:\n\n• Every $2$-supertransitive subfactors: $A_{n}$-subfactor, Haagerup subfactor...\n\n• Every group-subgroup subfactor $(R^{G} \\subset R^{H})$ such that $(H \\subset G)$ is a maximal subgroup\n\n(i.e. $\\pi_{H}(G)$ is a primitive permutation group with $\\pi_{H} : G \\to S_{X}$ canonical for $X = G/H$).\n\nIs the fundamental group of a maximal subfactor always\n$\\mathbb{R}_{+}^{*}$ ?\n\nRemark : For being relevant, we need to restrict to factors with full fundamental group. And for being reasonable, we can start by inclusion of hyperfinite II$_{1}$ factors. Next, we could enlarge to every factors with full fundamental …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G],\n    (Nontrivial G ∧ ∀ H : Subgroup G, H = ⊥ ∨ H = ⊤) ↔\n      ∃ p : ℕ, p.Prime ∧ Nonempty (G ≃* Multiplicative (ZMod p))",
+  "solution": {
+    "problem_id": "mo-136417",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44164#proofs/mo-136417.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:24:47.601548+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:51Z"
+}

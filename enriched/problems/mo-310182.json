@@ -1,0 +1,37 @@
+{
+  "id": "mo-310182",
+  "title": "Seminaire Henri Cartan: Eilenberg-Maclane spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/310182",
+  "module": "OMAStatements.S_mo_310182",
+  "file": "statements/mo-310182.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-310182.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider Theorem 1 on page 11-09 of Seminaire Henri Cartan 7e annee: 1954/1955. The theorem is about a homomorphism $f:H(X)\\rightarrow H_*(K(\\pi,n);\\mathbb{Z})$, where $X$ is a differential graded algebra over $\\mathbb{Z}$ described earlier in the same section. The theorem states that $f$ is an epimorshism, and gives a description of the kernal of $f$ for each $p$-primary component.\n\nIt seems to me that the homomorphism $f$ is always an isomorphism, given what the theorem says. Is this really the case? If so, why is it not stated explicitly? If not, could you give an example that f is not injective?",
+  "lean": "theorem main :\n    ∀ (r : ℕ) (summand : Fin r → CyclicSummand),\n      (∀ i p e, summand i = .primary p e → p.Prime ∧ 1 ≤ e) →\n      ∀ (n : ℕ), 1 ≤ n → ∀ (d : ℕ), Function.Bijective (comparison summand n d)",
+  "solution": {
+    "problem_id": "mo-310182",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/44110#proofs/mo-310182.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:24:38.092427+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:52:32Z"
+}

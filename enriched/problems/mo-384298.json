@@ -1,0 +1,37 @@
+{
+  "id": "mo-384298",
+  "title": "Is there a finite depth irreducible subfactor of prime index and not group-subgroup?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/384298",
+  "module": "OMAStatements.S_mo_384298",
+  "file": "statements/mo-384298.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384298.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $N \\subset M$ be a finite depth unital inclusion of II$_1$ factors. By Theorem 3.2 in this paper (Bisch, 1994), if the index $|M:N|$ is integer then for any intermediate subfactor $N \\subset P \\subset M$, $|M:P|$ and $|P:N|$ are also integer. In particular, if $|M:N|$ is prime then there is no proper intermediate (maximal subfactor).\n\nA finite group subfactor remembers the group but a finite group-subgroup subfactor does not always remember the (core-free) inclusion of groups (Kodiyalam-Sunder, 2000). This paper (Izumi, 2002) provides a group-theoretical characterization of isomorphic group-subgroup subfactors. It is easy to see from this characterization that a maximal group-subgroup subfactor remembers the (core-free) inclusion, because the intersection of a core-free maximal subgroup with an abelian normal subgroup is trivial (see here).\n\nA core-free inclusion of finite groups is the same thing than a transitive permutation group, and in the maximal case, replace transitive by primitive. Obviously, at prime degree, a transitive permutation group is always primitive.\n\nSo the number of maximal group-subgroup subfactors (up to dual) of index $n$ is exactly the number of …",
+  "lean": "theorem main :\n    (∀ (G : Type) [Group G] [Finite G] (H A : Subgroup G), IsCoatom H → H.normalCore = ⊥ →\n      A.Normal → (∀ a ∈ A, ∀ b ∈ A, a * b = b * a) → H ⊓ A = ⊥) ∧\n    (∀ (G X : Type) [Group G] [MulAction G X], MulAction.IsPretransitive G X →\n      (Nat.card X).Prime → MulAction.IsPreprimitive G X)",
+  "solution": {
+    "problem_id": "mo-384298",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44085#proofs/mo-384298.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:24:26.446953+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:25Z"
+}

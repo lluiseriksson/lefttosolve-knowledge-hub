@@ -1,0 +1,36 @@
+{
+  "id": "mo-168082",
+  "title": "Cohomological dimension of the category of sheaves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/168082",
+  "module": "OMAStatements.S_mo_168082",
+  "file": "statements/mo-168082.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-168082.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an $n$-dimensional manifold. Then for any sheaf $\\mathcal{F}$ on $X$, the cohomology $H^i(X; \\mathcal{F})$ vanishes for $i > n$. \n\nLet $k$ be a field, and let $\\mathrm{Shv}_k(X)$ be the category of sheaves of $k$-vector spaces on $X$. If $\\underline{k} \\in \\mathrm{Shv}_k(X)$ is the constant sheaf, then the previous assertion states that $\\mathrm{Ext}^i(\\underline{k}, \\mathcal{F}) = 0$ for $i > n$ for any $\\mathcal{F} \\in \\mathrm{Shv}_k(X)$. More generally, if $U \\subset X$ is an open subset, then the lower-shriek image $\\underline{k}_U$ (i.e., $j_!( \\underline{k})$ if $j: U \\to X$ is the inclusion) has the property that $\\mathrm{Ext}^i(\\underline{k}_U, \\mathcal{F}) = H^i(U; \\mathcal{F}) = 0$ for $i > n$. \n\nI think this means that the cohomological dimension of the category $\\mathrm{Shv}_k(X)$ is at most $n +1$: a generating set of injections in $\\mathrm{Shv}_k(X)$ consists of the maps $\\underline{k}_U \\to \\underline{k}_V$, for $U \\subset V$, whose cokernels have (by the above claim) projective dimension $\\leq n+1$. \n\nCan this be improved? Is the cohomological dimension of $\\mathrm{Shv}_k(X)$ actually $n$?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (k : Type u) [Field k] (X : Type u) [TopologicalSpace X]\n      [Nonempty X] [T2Space X] [SecondCountableTopology X]\n      [ChartedSpace (EuclideanSpace ℝ (Fin n)) X],\n      HasCohomologicalDimension (TopCat.Sheaf (ModuleCat.{u} k) (TopCat.of X)) n",
+  "solution": {
+    "problem_id": "mo-168082",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/45025#proofs/mo-168082.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:25:38.810807+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:52:26Z"
+}

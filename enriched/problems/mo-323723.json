@@ -1,0 +1,37 @@
+{
+  "id": "mo-323723",
+  "title": "May the heat kernel of a connection Laplacian vanish?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/323723",
+  "module": "OMAStatements.S_mo_323723",
+  "file": "statements/mo-323723.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323723.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a Riemannian manifold and $E \\to M$ be a Hermitian bundle. If $\\nabla$ is a Hermitian connection on $E$, one may define the Laplacian $L = \\nabla^* \\nabla$, and then consider its Friedrichs extension, that we shall also denote $L$. The \"heat\" semigroup $t \\mapsto \\exp(-tL)$ has a smooth \"heat\" kernel $h$ such that $h(t,x,y) : E_x \\to E_y$ is a linear map for every $(t, x, y) \\in (0, \\infty) \\times M \\times M$ (where $E_x$ is the fiber over $x \\in M$).\n\n • Is it possible that $h(t,x,y) = 0$ for some $(t,x,y)$?\n\n • If yes, is it possible that $h(t,x,y) = 0$ for some $(t,x) \\in (0, \\infty) \\times M$ and $y$ in some open subset $U_{t,x}$?\n\nI am mostly interested in the case $E = M \\times \\mathbb C$ and $\\nabla = \\mathrm d + A \\wedge$ (with $A$ an imaginary $1$-form).\n\nI know that the answer is negative for the \"usual\" Laplace-Beltrami operator (corresponding to $A=0$), but the proof of this makes use of the parabolic maximum principle, which in turn depends on $h$ having real (in fact non-negative) values. When $A$ is imaginary, though, $h$ may take complex values, and most techniques from the case $A=0$ are lost.",
+  "lean": "theorem main :\n    ∃ (n k : ℕ) (M : Type) (_ : TopologicalSpace M) (_ : ChartedSpace (Coordinates n) M)\n      (_ : T2Space M) (_ : SecondCountableTopology M) (_ : ConnectedSpace M)\n      (_ : IsManifold (Model n) ∞ M)\n      (g : ContMDiffRiemannianMetric (Model n) ∞ (Coordinates n) (Tangent (n := n) (M := M)))\n      (E : M → Type) (_ : TopologicalSpace (TotalSpace (ModelFiber k) E))\n      (_ : ∀ x, NormedAddCommGroup (E x)) (_ : ∀ x, InnerProductSpace ℝ (E x))\n      (_ : ∀ x, InnerProductSpace ℂ (E x)) (_ : ∀ x, IsScalarTower ℝ ℂ (E x))\n      (_ : FiberBundle (ModelFiber k) E) (_ : VectorBundle ℝ (ModelFiber k) E)\n      (_ : VectorBundle ℂ (ModelFiber k) E)\n      (_ : ContMDiffVectorBundle ∞ (ModelFiber k) E (Model n))\n      (_ : IsContMDiffRiemannianBundle (Model n) ∞ (ModelFiber k) E)\n      (cov : Connection (n := n) (k := k) (E := E))\n      (_ : CovariantDerivative.ContMDiffCovariantDerivative cov ∞),\n      letI : MeasurableSpace M := borel M\n      ∃ (μ : Measure M) (h : Kernel E) (t : ℝ) (x y : M),\n        0 < k ∧ IsRiemannianVolume g μ ∧ IsHermitianConnection cov ∧\n          IsFriedrichsHeatKernel g cov μ h ∧ 0 < t ∧ h t x y = 0",
+  "solution": {
+    "problem_id": "mo-323723",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44214#proofs/mo-323723.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:25:06.878664+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:15Z"
+}

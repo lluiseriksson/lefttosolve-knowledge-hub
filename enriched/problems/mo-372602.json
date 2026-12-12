@@ -1,0 +1,37 @@
+{
+  "id": "mo-372602",
+  "title": "Area preserving diffeomorphisms of surfaces with only hyperbolic periodic points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/372602",
+  "module": "OMAStatements.S_mo_372602",
+  "file": "statements/mo-372602.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a (probably very naive question) about area-preserving maps of surfaces.\n\nDoes there exist a Hamiltonian diffeomorphism\n$$ f: \\Sigma \\to \\Sigma $$\nof a symplectic surface (real dimension $2$), possibly with boundary $\\partial \\Sigma$, such that $f|_{\\partial \\Sigma} = id$, and such that all periodic points of $f$ in the interior of $\\Sigma$ are hyperbolic in the sense if $x$ is a periodic point, i.e. $f^n(x) = x$, then $d(f^n): T_x\\Sigma \\to T_x\\Sigma$ has no eigenvalues on the unit circle?\n\nIf one exists, what is a simple construction of such an $f$?",
+  "lean": "theorem main :\n    ∃ (H : ℝ × ℝ → ℝ) (Φ : ℝ → (ℝ × ℝ) → (ℝ × ℝ))\n      (f : (ℝ × ℝ) → (ℝ × ℝ)),\n      H = (fun p => p.2) ∧ Φ = (fun t p => (p.1 + t, p.2)) ∧ f = Φ 1 ∧\n      (∀ p, Φ 0 p = p) ∧ (∀ s t p, Φ s (Φ t p) = Φ (s + t) p) ∧\n      (∀ t, ContDiff ℝ ⊤ (Φ t)) ∧\n      (∀ t p, ∃ u : ℝ × ℝ, HasDerivAt (fun s => Φ s p) u t ∧\n        ∀ v : ℝ × ℝ, u.1*v.2 - u.2*v.1 = fderiv ℝ H (Φ t p) v) ∧\n      (∀ p : ℝ × ℝ, ∀ n : ℕ, 0 < n → (f^[n]) p ≠ p)",
+  "solution": {
+    "problem_id": "mo-372602",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257115",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:28:02.694825+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:52:21Z"
+}

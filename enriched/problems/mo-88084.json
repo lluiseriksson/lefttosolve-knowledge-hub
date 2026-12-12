@@ -1,0 +1,37 @@
+{
+  "id": "mo-88084",
+  "title": "Relations among Hodge classes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/88084",
+  "module": "OMAStatements.S_mo_88084",
+  "file": "statements/mo-88084.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-88084.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\pi : C_g \\to M_g$ be the universal curve over the moduli stack of genus $g$ curves. Let $\\omega_\\pi$ be the relative canonical bundle. Then $\\mathbb{H} := \\pi_\\ast \\omega_\\pi$ is a rank $g$ vector bundle, and it is called the Hodge bundle. Its $i$-th Chern class $c_i(\\mathbb{H})$ is denoted by $\\lambda_i$. These classes are called Hodge classes.\n\n I'd like to know: What are the (known) polynomial relations among the $\\lambda_i$'s? Is there an exhaustive list?\n\nA simple basic relation is $\\lambda_1^2 = 2\\lambda_2$. I can derive this as follows:\n\nBy Grothendieck-Riemann-Roch, we have $ch(\\pi_! \\omega_\\pi) = ch(\\mathbb{H})-1 = \\pi_\\ast ( ch(\\omega_\\pi) \\cdot td(\\omega_\\pi^\\vee))$. By a simple calculation, the degree 3 (if you use Chow groups) (degree 6 if you use cohomology) term of $ch(\\omega_\\pi) \\cdot td(\\omega_\\pi^\\vee)$ is zero. Thus the degree 2 term $ch_2(\\mathbb{H})$ of the left hand side is zero. We also have $c_2(\\mathbb{H}) = \\frac{ch_1(\\mathbb{H})^2}{2} - ch_2(\\mathbb{H})$, hence we conclude $2c_2(\\mathbb{H}) = ch_1(\\mathbb{H})^2 = c_1(\\mathbb{H})^2$.",
+  "lean": "theorem main : Part1 ∧ Part2 ∧ Part3 ∧ Part4",
+  "solution": {
+    "problem_id": "mo-88084",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257182",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:34:17.602494+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:59Z"
+}

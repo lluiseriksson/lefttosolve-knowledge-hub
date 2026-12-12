@@ -1,0 +1,36 @@
+{
+  "id": "mo-395954",
+  "title": "How big a box can you wrap with a given polygon?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/395954",
+  "module": "OMAStatements.S_mo_395954",
+  "file": "statements/mo-395954.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395954.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: Given a convex polygonal region, how does one find the box (rectangular parallelopiped) of maximum volume that can be wrapped with this region? While wrapping, if needed, some portions of the polygon could overlap.\n\nPossible variants to this question: replace box with say, sphere, cylinder or any other specific type of 3D object; replace volume with say, surface area.\n\nAnother Aspect: In https://erikdemaine.org/wrapping/, is stated: \" if we can choose the piece of paper to be a thin rectangle, we can wrap a polyhedron with arbitrarily little wastage of paper: the amount of double coverage can be reduced to as close to zero as desired\". Guess the definition of wrapping can be modified to exclude such 'winding wraps'.\n\nExample: Once winding wraps are excluded, if we consider a given triangle and try to find the largest sphere that can be wrapped by it, where should should we place largest sphere on triangle and wrap? The incenter is a natural guess but am doubtful.\n\nAdding at bit on July 18th, 2021:\n\nOne can further ask the general question about the highest volume/surface area general convex polyhedron or convex body that can be wrapped by a given polygon - how to …",
+  "lean": "theorem main :\n    (∀ a b c A : ℝ, 0 < a → 0 < b → 0 < c → 0 < A → boxSurface a b c ≤ A →\n      (boxVolume a b c) ^ 2 ≤ (A / 6) ^ 3 ∧\n      ((boxVolume a b c) ^ 2 = (A / 6) ^ 3 ↔\n        a = Real.sqrt (A / 6) ∧ b = Real.sqrt (A / 6) ∧ c = Real.sqrt (A / 6))) ∧\n    ((2 * Real.sqrt 2) ^ 2 = 8 ∧\n      (∀ x y : ℝ, inCubeNet x y → inTiltedSquare x y) ∧\n      (∀ u v : ℝ, |u| ≤ 1 / 2 → |v| ≤ 1 / 2 →\n        inCubeNet (2 - u) v ∨\n        inCubeNet (-2 - u) v ∨\n        inCubeNet u (2 - v) ∨\n        inCubeNet u (-2 - v))) ∧\n    ((∀ a b c ε : ℝ, 0 < a → 0 < b → 0 < c → 0 < ε →\n        ∃ (w : ℝ) (N M : ℕ), 0 < w ∧ 1 ≤ N ∧ 1 ≤ M ∧\n          c ≤ (N : ℝ) * w ∧ a ≤ (M : ℝ) * w ∧\n          stripWrapArea a b w N M < boxSurface a b c + ε) ∧\n      (∀ A ε : ℝ, 0 < A → 0 < ε →\n        ∃ (s w : ℝ) (N M : ℕ), 0 < s ∧ 0 < w ∧ 1 ≤ N ∧ 1 ≤ M ∧\n          s ≤ (N : ℝ) * w ∧ s ≤ (M : ℝ) * w ∧\n          stripWrapArea s s w N M ≤ A ∧\n          (A / 6) * Real.sqrt (A / 6) - ε < boxVolume s s s)) ∧\n    (∀ a b c d_a d_b d_c : ℝ, IsTriangle a b c →\n      0 ≤ d_a → 0 ≤ d_b → 0 ≤ d_c →\n      a * d_a + b * d_b + c * d_c = 2 * heronArea a b c →\n      min d_a (min d_b d_c) ≤ inradius a b c ∧\n      (min d_a (min d_b d_c) = inradius a b c ↔\n        d_a = inradius a b c ∧ d_b = inradius a b c ∧ d_c = inradius a b c)) ∧\n    ((∀ a b c : ℝ, IsTriangle a b c →\n        3 * Real.sqrt 3 * (inradius a b c) ^ 2 ≤ heronArea a b c ∧\n        (3 * Real.sqrt 3 * (inradius a b c) ^ 2 = heronArea a b c ↔ a = b ∧ b = c)) ∧\n      (∀ M : ℝ, 0 < M →\n        ∃ a b c : ℝ, IsTriangle a b c ∧ M * (inradius a b c) ^ 2 < heronArea a b c))",
+  "solution": {
+    "problem_id": "mo-395954",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257170",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:34:17.727095+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:56Z"
+}

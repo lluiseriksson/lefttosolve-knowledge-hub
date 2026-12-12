@@ -1,0 +1,37 @@
+{
+  "id": "mo-267581",
+  "title": "High dimensional analogue of Ramanujan's pi formula",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/267581",
+  "module": "OMAStatements.S_mo_267581",
+  "file": "statements/mo-267581.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267581.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question below comes to my mind when I am trying to explore something related to the formulas found by Jesus Guillera:\n\na)Generalized hypergeometric function \n\n$${}_3 F_2\\left(\\begin{matrix}1/4& 3/4& 1/2\\\\1& 1\\end{matrix};\\cdots\\right)$$\n\nis related to the Dwork family\n\n$x_1^4+x_2^4+x_3^4+x_4^4=4\\lambda x_1x_2x_3x_4$ through Picard-Fuchs equation;\n\nb)Certain $\\lambda$ corresponds to singular K3 surfaces, which has been given in the note of N. Elkies and M. Schutt. They calculated all possible rational $\\mu,\\mu=\\lambda^4$ that the corresponding surface is a singular K3 surface(with highest possible Picard number 20), and almost all the numerical values appear in Ramanujan's 1914 paper on $1/\\pi$(formulas (35)-(44));\n\nc)J. Guillera has already given certain formulas(formula (92)(93)(94) in W. Zudilin's paper) on $1/\\pi^2$ related to\n\n$${}_5 F_4\\left(\\begin{matrix}1/6& 2/6& 3/6& 4/6& 5/6\\\\1& 1&1&1\\end{matrix};\\cdots\\right)$$\n\nand their Dwork family should be\n\n$x_1^6+x_2^6+x_3^6+x_4^6+x_5^6+x_6^6=6\\lambda x_1x_2x_3x_4x_5x_6$. Similarly, certain rational $\\mu,\\mu=\\lambda^6$ correspond to Guillera's formulas;\n\nQuestion: It might be a vague question, but is there any \"singular\" …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → ∀ l : ℂ,\n    (∃ x : Fin n → ℂ, x ≠ 0 ∧ ∑ i, x i ^ n = n * l * ∏ i, x i ∧\n      ∀ i, (n : ℂ) * x i ^ (n - 1) = n * l * ∏ j ∈ Finset.univ.erase i, x j) ↔ l ^ n = 1",
+  "solution": {
+    "problem_id": "mo-267581",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44079#proofs/mo-267581.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:24:15.632696+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:51:44Z"
+}
