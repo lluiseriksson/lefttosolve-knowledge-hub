@@ -1,0 +1,36 @@
+{
+  "id": "mo-475824",
+  "title": "Isogeny of compact Lie group with central circle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/475824",
+  "module": "OMAStatements.S_mo_475824",
+  "file": "statements/mo-475824.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475824.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $G$ is a connected, compact Lie group and $S^1 \\subset G$ is a central subgroup. Can I write $G$ as a quotient of a product group $$G=(S^1 \\times H)/Z$$\n\nwhere the $S^1$ factor maps onto the circle group $S^1 \\subset G$, $Z \\subset S^1 \\times H$ is a finite subgroup which maps faithfully to the $S^1$ factor, and $H$ another compact Lie group?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (G : Type u) [Group G] [TopologicalSpace G] [T2Space G]\n      [ChartedSpace (EuclideanSpace ℝ (Fin n)) G] [LieGroup (𝓡 n) ∞ G]\n      [CompactSpace G] [ConnectedSpace G] (i : Circle →* G),\n    ContMDiff (𝓡 1) (𝓡 n) ∞ i → Function.Injective i → i.range ≤ Subgroup.center G →\n    ∃ (m : ℕ) (H : Type u) (groupH : Group H) (topologyH : TopologicalSpace H),\n      letI := groupH\n      letI := topologyH\n      ∃ chartH : ChartedSpace (EuclideanSpace ℝ (Fin m)) H,\n        letI := chartH\n        T2Space H ∧ LieGroup (𝓡 m) ∞ H ∧ CompactSpace H ∧\n          ∃ q : Circle × H →* G,\n            ContMDiff ((𝓡 1).prod (𝓡 m)) (𝓡 n) ∞ q ∧\n            Function.Surjective q ∧\n            Finite q.ker ∧\n            Function.Injective (fun z : q.ker => (z : Circle × H).1) ∧\n            (q.comp (MonoidHom.inl Circle H)).range = i.range",
+  "solution": {
+    "problem_id": "mo-475824",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257680",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T01:28:34.59041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T01:39:04Z"
+}
