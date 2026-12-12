@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-12T03:23:37Z",
-  "cycle": 141,
+  "updated_utc": "2026-12-12T04:00:01Z",
+  "cycle": 142,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,78 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2574,
+        "results": 2576,
         "projects": 1922
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-12-000014",
+          "title": "Disproof of the Invariant Subspace Problem on Separable Complex Hilbert Space",
+          "arxiv_cats": [
+            "math.FA"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-12T03:39:22Z",
+          "abstract": "Formal Lean 4 disproof of the Hilbert-space Invariant Subspace Problem (`InvariantSubspaceProblem.Invariant_subspace_problem` in google-deepmind/formal-conjectures). The compared Challenge.lean theorem establishes the bare negated universal `¬ ∀ (H : Type) ...`; internally, Invar",
+          "theorem_names": [
+            "InvariantSubspaceProblem.Invariant_subspace_problem"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "hall",
+            "hilbert",
+            "operator"
+          ],
+          "matched_repos": [
+            "affine-subspace-cubic-universal-quarter-c55",
+            "linear-arboricity-forest-barriers",
+            "affine-subspace-exact-q8",
+            "affine-subspace-f4-spectral-c54",
+            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+            "exact-shapiro-cyclic-sums-karamata-muirhead-aczel-vasc-geometry"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 92
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-12-000013",
+          "title": "Proof of Erdős Problem 1189 Part (iii) (Maximum Reciprocal Sum of Irreducible Covering Sets)",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-12T03:23:07Z",
+          "abstract": "Unconditional Lean 4 proof of Erdos1189.erdos_1189.parts.iii from google-deepmind/formal-conjectures, establishing that maxReciprocalSum k = Theta(log k) over irreducible covering sets of size k, with concrete witness erdos_1189.parts.iii.answer k = Real.log k.",
+          "theorem_names": [
+            "Erdos1189.erdos_1189.parts.iii"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "ring"
+          ],
+          "matched_repos": [
+            "erdos-911-size-ramsey-barriers",
+            "erdos-1-sum-distinct-n9",
+            "erdos-12-divisibility-barriers",
+            "turan-power-sum-c42",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-12-000012",
@@ -1426,78 +1494,6 @@
           ],
           "top_repo_score": 8,
           "priority_score": 89
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000042",
-          "title": "Ohba's Conjecture (Noel–Reed–Wu) and Shitov's Upper Bound for the Černý Conjecture",
-          "arxiv_cats": [
-            "math.CO",
-            "cs.FL"
-          ],
-          "repository": "ChironTheCentaur/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-11T14:50:57Z",
-          "abstract": "Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of two major combinatorial theorems whose statements match `google-deepmind/formal-conjectures` @ `5df6107b116f` verbatim, with zero custom hypotheses and standard axioms only: (1) `OhbaConjecture.ohba_conjec",
-          "theorem_names": [
-            "OhbaConjecture.ohba_conjecture",
-            "CernyConjecture.shitov_upper_bound"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "colouring",
-            "extremal",
-            "graph",
-            "hall",
-            "polynomial",
-            "ring"
-          ],
-          "matched_repos": [
-            "entropic-ricci-complete-graph-potts",
-            "extremal-polynomial-approximation-geometry",
-            "hl-maximal-c47-upper",
-            "ym-d4-all-lengths-zero-straddling-osrp",
-            "erdos-222-two-squares-gap-barriers",
-            "quantum-xy-extremal"
-          ],
-          "top_repo_score": 13,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000041",
-          "title": "Upper bounds for multicolour Ramsey numbers",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "gdahia/MulticolourRamsey",
-          "trust": "qualified",
-          "published_at": "2026-12-11T14:28:21Z",
-          "abstract": "Lean 4 formalization of the main results of Paul Balister, Béla Bollobás, Marcelo Campos, Simon Griffiths, Eoin Hurley, Robert Morris, Julian Sahasrabudhe and Marius Tiba, Upper bounds for multicolour Ramsey numbers (J. Amer. Math. Soc. 39 (2026), 765–780): for r >= 2 colors, del",
-          "theorem_names": [
-            "SimpleGraph.ramseyNumber_le_exp_mul_pow'",
-            "SimpleGraph.exists_eventually_ramseyNumber_fin_two_le_exp_mul_pow'"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "graph",
-            "ramsey"
-          ],
-          "matched_repos": [
-            "all-r-bollobas-nikiforov-mehler",
-            "c89c-ramsey-k6-bilinear-refinement",
-            "jsp-000455-induced-ramsey",
-            "all-cut-bosonic-ppt-balls-radical-law",
-            "all-r-lorentz-kkt-hamming-turan",
-            "bent-laplacian-ramsey-k8"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 74
         }
       ]
     },
