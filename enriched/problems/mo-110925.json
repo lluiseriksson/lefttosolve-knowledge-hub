@@ -1,0 +1,37 @@
+{
+  "id": "mo-110925",
+  "title": "Endomorphisms of degree d on a sphere with infinite fibers on a dense subset",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/110925",
+  "module": "OMAStatements.S_mo_110925",
+  "file": "statements/mo-110925.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-110925.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S^n$ be the sphere of dimension $n$. In order to construct a map $f:S^n\\rightarrow S^n$ of degree $d\\geq 2$ one has the following construction: Let $K$ be the complement of $d$ \ndisjoint n-dimensional open discs in $S^n$. Then collapsing $K$ to a point we find that \n$S^n/K\\simeq \\bigvee _{i=1}^d S^n$. Identifying (choosing a homemomorphism) each of the sphere in the disjoint union with $S^n$ (with the approriate orientation), the composition of the two maps\n$$\nS^n\\rightarrow \\bigvee _{i=1}^d S^n \\rightarrow S^n,\n$$\ngives us a map $\\phi_d:S^{n}\\rightarrow S^n$ of degree $d$. \n\nIn general, if $f:S^n\\rightarrow S^n$ is a map of degree $d$ and $x\\in S^{n}$ is such that the fiber $f^{-1}(x)$ is finite, then one has from excision theorem that \n$$\n\\sum_{y\\in f^{-1}(x)} deg_f(y)=d.\n$$\n\nQ1: How would you construct a (continuous) map $f:S^n\\rightarrow S^n$ of degree $d$ such that on a dense subset of points $X\\subseteq S^{n}$ one has that for every $x\\in X$ that the fiber $f^{-1}(x)$ is infinite?\n\nQ2: Having a map $f$ as in Q1 and a point $x\\in X$, is it possible to take some kind natural average sum over the local degrees of the elements of $f^{-1}(x)$ in such a way that the sum …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n → ∀ d : ℕ, 2 ≤ d →\n      ∃ f : TopCat.sphere.{0} n ⟶ TopCat.sphere.{0} n,\n        ((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) n).obj\n          (ModuleCat.of ℤ ℤ)).map f =\n            d • 𝟙 (((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) n).obj\n              (ModuleCat.of ℤ ℤ)).obj (TopCat.sphere.{0} n)) ∧\n        ∃ X : Set (TopCat.sphere.{0} n), Dense X ∧\n          ∀ x ∈ X, Set.Infinite {y : TopCat.sphere.{0} n | f y = x}",
+  "solution": {
+    "problem_id": "mo-110925",
+    "handle": "samuelkahessay",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258207",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T02:39:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T02:48:50Z"
+}

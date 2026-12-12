@@ -1,0 +1,37 @@
+{
+  "id": "mo-307342",
+  "title": "Support of a microlocal defect measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/307342",
+  "module": "OMAStatements.S_mo_307342",
+  "file": "statements/mo-307342.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307342.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to complete the proof of the Theorem 6.1 in the notes https://www.math.u-psud.fr/~nb/articles/coursX.pdf, which ensures, under certain conditions, that the support of the microlocal defect measure is a union of curves of the type $s \\mapsto \\left(x(s), \\frac{\\xi(s)}{|\\xi(s)|}\\right)$. \n\nI am not able to prove two statements in the proof, being them:\n\n1) d'où, pour $s$ assez petit de sorte que $a \\circ \\phi_s$ est définie sur tout $\\Omega \\times S^{d-1}$.\n\n1) $\\textbf{whence, for $s$ small enough so that $a\\circ \\phi_s$ is defined on all $\\Omega \\times S^{d-1}$.}$\n\n2) Il en résulte que le support de $\\mu$ est invariant par la projection de flot $\\phi_s$ sur la sphère unité, donc est une union de projetées de courbes bicaractéristiques de $q$, ou encore de $p$, puisque $q=|\\xi|^{1-m}p$.\n\n2) $\\textbf{ It follows the support of $\\mu $ is invariant by the projection of the flux $ \\phi_s $ on}$ $\\textbf{the unit sphere, thus it is a union union of projected curves}$ $\\textbf{bicharacteristics of $ q $}$, or still, of $ p $, since $ q = | \\xi |^{1-m} p $.\n\nThe second statement can be rewritten as: Let $(x_0,\\xi_0) \\in \\operatorname{supp} \\mu$ and consider $s \\in I \\mapsto …",
+  "lean": "theorem main :\n    ∀ {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}, IsOpen Ω →\n    ∀ (m : ℝ) (p : Phase d → ℝ), DifferentiableOn ℝ p (phaseSet Ω) →\n    ∀ (P : HamiltonFlow Ω p) (Q : HamiltonFlow Ω (reduced m p)), Q.radial →\n    ∀ (F : CosphereFlow m Q) (μ : Measure (Cosphere Ω)),\n    [IsFiniteMeasureOnCompacts μ] → (∀ x ∈ μ.support, p x.val = 0) →\n    testInvariance F.toLocalFlow μ →\n    zeroExtension F.toLocalFlow ∧\n    (∀ z ∈ phaseSet Ω, hamiltonian (reduced m p) z =\n      radialWeight m z • hamiltonian p z + p z • hamiltonian (radialWeight m) z) ∧\n    (∀ I γ, bicharacteristic Ω p I γ → ∀ t₀ ∈ I,\n      changesTime Ω (reduced m p) (fun z => (radialWeight m z)⁻¹) I γ t₀) ∧\n    (∀ I γ, bicharacteristic Ω (reduced m p) I γ → ∀ t₀ ∈ I,\n      changesTime Ω p (radialWeight m) I γ t₀) ∧\n    (∀ z ∈ phaseSet Ω, p z = 0 → projectedOrbit P z = projectedOrbit Q z) ∧\n    (∀ t (x : Cosphere Ω), (t, x) ∈ F.dom →\n      (F.map (t, x) ∈ μ.support ↔ x ∈ μ.support)) ∧\n    propagates (reduced m p) μ.support ∧ propagates p μ.support ∧\n    μ.support = projectedUnion Q μ.support ∧ μ.support = projectedUnion P μ.support",
+  "solution": {
+    "problem_id": "mo-307342",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258187",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T02:36:06.93343+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T02:48:46Z"
+}

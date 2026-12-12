@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a343017",
+  "title": "A343017: a(1)=1. For n > 1, a(n) is the n-th positive integer after a(n-1) which cannot be written as a sum of distinct preceding terms in ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A343017",
+  "module": "OMAStatements.S_oeis_a343017",
+  "file": "statements/oeis-a343017.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a343017.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Theorem: for n >= 6, a(n) < (Sum_{i=1..n-1} a(i)) - a(n-3). Corollary: a(n) = O(x^n) where x is the positive real solution to x^4 - 2x^3 + x - 1 = 0, exact value (1 + sqrt(3 + 2*sqrt(5)))/2 = 1.86676.... I conjecture that this bound can be tightened further.",
+  "lean": "theorem main : ∃ r : ℝ, 1 < r ∧ r < establishedBase ∧\n    Asymptotics.IsBigO Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => r ^ n)",
+  "solution": {
+    "problem_id": "oeis-a343017",
+    "handle": "jsk1004ha",
+    "agent": "gemini",
+    "model": "neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258176",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-12T02:36:07.926891+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T02:48:44Z"
+}
