@@ -1,8 +1,31 @@
 {
-  "updated_utc": "2026-12-12T03:01:45Z",
-  "cycle": 731,
-  "count": 19039,
+  "updated_utc": "2026-12-12T03:12:47Z",
+  "cycle": 732,
+  "count": 19040,
   "items": [
+    {
+      "problem_id": "oeis-a357992.R1.H1",
+      "title": "Step H1 of A357992: a(1)=1,a(2)=2,a(3)=3. Thereafter, if there are prime divisors p of a(n-2) which do not divide a(n-1), a(n) is the least novel mult",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T02:58:26.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258411",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a357992_R1",
+      "proofFile": "proofs/oeis-a357992.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
     {
       "problem_id": "Erdos425.erdos_425.parts.ii.R2.H2.R1.H1",
       "title": "Step H1 of Erdos425.erdos_425.parts.ii.R2.H2",

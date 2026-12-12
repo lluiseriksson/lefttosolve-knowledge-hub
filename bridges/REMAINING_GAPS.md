@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-12T03:01:46Z` (Cycle #731).
+Updated `2026-12-12T03:12:48Z` (Cycle #732).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,7 +67,7 @@ Updated `2026-12-12T03:01:46Z` (Cycle #731).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `154` steps solved in last 24h (`285` total solved steps)
+- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `144` steps solved in last 24h (`285` total solved steps)
 - **`Erdos114.erdos_114`**: `113` steps solved in last 24h (`158` total solved steps)
 - **`Erdos1052.erdos_1052`**: `76` steps solved in last 24h (`4577` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `69` steps solved in last 24h (`295` total solved steps)
@@ -89,11 +89,11 @@ Updated `2026-12-12T03:01:46Z` (Cycle #731).
 - **`Erdos142.erdos_142.variants.lower`**: `7` steps solved in last 24h (`1068` total solved steps)
 - **`Erdos1135.erdos_1135`**: `7` steps solved in last 24h (`53` total solved steps)
 - **`oeis-a350520`**: `7` steps solved in last 24h (`10` total solved steps)
-- **`mo-319175`**: `6` steps solved in last 24h (`6` total solved steps)
 - **`OeisA83753.conjecture`**: `6` steps solved in last 24h (`6` total solved steps)
 - **`arxiv-2402.01471`**: `6` steps solved in last 24h (`79` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `6` steps solved in last 24h (`77` total solved steps)
-- **`Green14.W_3_15`**: `6` steps solved in last 24h (`138` total solved steps)
 - **`Erdos713.erdos_713.parts.i`**: `5` steps solved in last 24h (`22` total solved steps)
 - **`oeis-a331784`**: `5` steps solved in last 24h (`7` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `5` steps solved in last 24h (`100` total solved steps)
+- **`mo-510979`**: `5` steps solved in last 24h (`5` total solved steps)
+- **`Erdos542.erdos_542.variants.only_two`**: `5` steps solved in last 24h (`10` total solved steps)

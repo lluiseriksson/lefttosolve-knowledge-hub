@@ -1,6 +1,6 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-12T03:01:46Z` (Cycle #731). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-12T03:12:48Z` (Cycle #732). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
 ## Domain: `algebra_complexity_coding_info` (9267 enriched items)
 
@@ -52,8 +52,10 @@ Updated `2026-12-12T03:01:46Z` (Cycle #731). Each entry includes the Lean 4 theo
   - Repos: `all-cut-bosonic-ppt-balls-radical-law`, `all-r-bollobas-nikiforov-mehler`, `all-r-lorentz-kkt-hamming-turan`, `jrs-antidistinguishability-all-n` | Detail: `enriched/problems/oeis-a185005.json`
   - Lean: `theorem main : ∀ n : ℕ, 1 ≤ n → ∀ x : ℕ, ramanujanPrime (3 * n) ≤ x → n ≤ cnt x`
 
-## Domain: `analytic_number_theory_arithmetic` (5438 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (5439 enriched items)
 
+- **`oeis-a357992.R1.H1`** (`step` / `proof`, 2026-12-12) — Step H1 of A357992: a(1)=1,a(2)=2,a(3)=3. Thereafter, if there are prime divisors p of a(n-2) which do not divide a(n-1), a(n) is the least novel mult
+  - Repos: none | Detail: `enriched/problems/oeis-a357992.R1.H1.json`
 - **`Erdos425.erdos_425.parts.ii.R2.H2.R1.H1`** (`step` / `proof`, 2026-12-12) — Step H1 of Erdos425.erdos_425.parts.ii.R2.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos425.erdos_425.parts.ii.R2.H2.R1.H1.json`
 - **`arxiv-2604.17847.R1.H2.R1.H3.R1.H3.R1.H2`** (`step` / `proof`, 2026-12-12) — Step H2 of arxiv-2604.17847.R1.H2.R1.H3.R1.H3
@@ -96,9 +98,6 @@ Updated `2026-12-12T03:01:46Z` (Cycle #731). Each entry includes the Lean 4 theo
   - Repos: `erdos-107-happy-ending-chirotope-barriers`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/erdos-796.R1.H1.json`
 - **`oeis-a088628.R1.H1`** (`step` / `proof`, 2026-12-12) — Step H1 of A088628: Smallest prime using all the digits of first n numbers. If necessary, extra digits can be used.
   - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `all-cut-bosonic-ppt-balls-radical-law`, `all-r-bollobas-nikiforov-mehler`, `all-r-lorentz-kkt-hamming-turan` | Detail: `enriched/problems/oeis-a088628.R1.H1.json`
-- **`mo-408047`** (`pending` / `disproof`, 2026-12-12) — Non-vanishing criterion of the Hom space of induced representation of p-adic groups?
-  - Repos: `plucker-grassmannian-exterior-square-two-qubit-magic`, `erdos-222-two-squares-gap-barriers`, `grassmannian-spherical-4designs-exterior-non-hadamard`, `heat-kernel-fermions-induced-gravity-v2` | Detail: `enriched/problems/mo-408047.json`
-  - Lean: `theorem main :     ∀ {F : Type*} [NontriviallyNormedField F] [IsUltrametricDist F]       [LocallyCompactSpace F] [CharZero F] (n : ℕ) (χ χ' : Fin n → Character F),       (∃ T : (pr`
 
 ## Domain: `erdos_combinatorics_graphs` (3833 enriched items)
 
