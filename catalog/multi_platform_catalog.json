@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-12T00:30:39Z",
-  "cycle": 136,
+  "updated_utc": "2026-12-12T01:05:59Z",
+  "cycle": 137,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,75 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2563,
-        "projects": 1917
+        "results": 2565,
+        "projects": 1918
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-12-000003",
+          "title": "Written on the Wall II - Conjecture 392f (Minimum Degree at Least 2)",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "n1ghtr1der365/wowii-392f",
+          "trust": "high",
+          "published_at": "2026-12-12T00:45:24Z",
+          "abstract": "A complete, self-contained Lean 4 proof of Written on the Wall II Conjecture 392f for all finite simple graphs G with minimum degree at least 2: gamma_2(G) <= mu(G) + mu(G[N(A_2)]) + |{v : |N(v) cap N(A_delta)| = 1}|. The proof includes a self-contained formalization of the Tutte",
+          "theorem_names": [
+            "WrittenOnTheWallII.GraphConjecture392f.conjecture392f.variants.minDegree_ge_two"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph"
+          ],
+          "matched_repos": [
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
+            "entropic-ricci-complete-graph-potts",
+            "erdos-lovasz-tihany-4-5-alpha-3-lean4",
+            "hypercube-two-parity-conjecture",
+            "lovasz-theta-triangle-free-thresholds",
+            "all-cut-bosonic-ppt-balls-radical-law"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-12-000002",
+          "title": "Schweinsberg's criterion for a Λ-coalescent to come down from infinity",
+          "arxiv_cats": [
+            "math.PR",
+            "q-bio.PE"
+          ],
+          "repository": "cenozoic-works/rhone-theory",
+          "trust": "high",
+          "published_at": "2026-12-12T00:24:59Z",
+          "abstract": "This entry formalizes Schweinsberg's necessary and sufficient condition for a Λ-coalescent to come down from infinity, in its finite-sample form. For a finite measure Λ on [0, 1], let γ_b be the rate at which the number of blocks decreases when there are b blocks, and consider th",
+          "theorem_names": [
+            "Rhone.Coalescent.lambda_semigroup_kernel_uniform_tightness",
+            "Rhone.Coalescent.lambda_reciprocalCriterion_of_tight_tails",
+            "Rhone.Coalescent.reciprocal_decreaseRate_lebesgue_tsum_eq_top"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "group"
+          ],
+          "matched_repos": [
+            "iterated-sum-product-dimension-v2",
+            "lattice-gauge-block-coercivity-v2",
+            "char2-self-reciprocal-kloosterman-v2",
+            "chebyshev-block-sensitivity-bounds",
+            "geometric-markov-modulo-fixed-points-v2",
+            "heat-kernel-induced-gravity-v2"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 71
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-12-000001",
@@ -1423,72 +1488,6 @@
           ],
           "top_repo_score": 7,
           "priority_score": 86
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000031",
-          "title": "Edge-disjoint Hamilton cycles in near-bipartite graphs (Csaba–Kühn–Lo–Osthus–Treglown, Theorem 1.3.8)",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "jtraverso/cklot-bipartite-hamilton-decompositions",
-          "trust": "high",
-          "published_at": "2026-12-11T11:03:30Z",
-          "abstract": "A Lean 4 / Mathlib proof of Theorem 1.3.8 of Csaba–Kühn–Lo–Osthus–Treglown, Proof of the 1-factorization and Hamilton decomposition conjectures (Memoirs AMS 244, 2016; arXiv:1401.4159), the near-bipartite case of their Hamilton cycle results (CKLOT.theorem138 : CKLOT.Theorem138).",
-          "theorem_names": [
-            "CKLOT.theorem138"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "bipartite",
-            "graph"
-          ],
-          "matched_repos": [
-            "ym-entropic-ricci-cycles-exact-order",
-            "eulerian-bipartite-c4-packing",
-            "biased-graph-lorentzian-wall-chasm",
-            "entropic-ricci-stars-bipartite-sqrtlog",
-            "hypercube-edge-khitting-q3-hierarchy",
-            "jsp-000853-set-mappings"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000030",
-          "title": "Erdos Problem 750: Independent Sets in Graphs of Infinite Chromatic Number",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "XLHsy/palomar-proofs",
-          "trust": "high",
-          "published_at": "2026-12-11T10:34:54Z",
-          "abstract": "Lean 4 formalization of two known bounds for Erdos Problem 750. For each real epsilon > 0, there is a graph of infinite chromatic number in which every nonempty finite set of m vertices contains an independent set of size at least m/2 - epsilon*m. The other theorem states the sam",
-          "theorem_names": [
-            "Erdos750.erdos_750.variants.c_gt_quarter",
-            "Erdos750.erdos_750.variants.epsilon"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "chromatic",
-            "erdos",
-            "graph"
-          ],
-          "matched_repos": [
-            "erdos-911-size-ramsey-barriers",
-            "erdos-222-two-squares-gap-barriers",
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
-            "jsp-000656-list-chromatic-random",
-            "jsp-000853-set-mappings",
-            "entropic-ricci-complete-graph-potts"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 80
         }
       ]
     },
