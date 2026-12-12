@@ -1,0 +1,36 @@
+{
+  "id": "mo-334336",
+  "title": "Interesting algebraic geometry over large fields?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/334336",
+  "module": "OMAStatements.S_mo_334336",
+  "file": "statements/mo-334336.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334336.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Are there any interesting algebro-geometric phenomena that happen over large algebraically closed fields of characteristic 0 and do not happen over $\\mathbb{C}$ (\"large\" means cardinality larger than continuum)? I won't define interesting here, let's say something that can be appreciated by a person who doesn't know set theory. \n\nA precise version of Lefschetz principle was mentioned on MO e.g. here but I do not see if it excludes such thing from happening.",
+  "lean": "theorem main :\n    (∀ (K : Type u) [Field K] [IsAlgClosed K] [CharZero K], 𝔠 < #K →\n      ∃ (I : Type u) (f : I ↪ PrimeSpectrum K[X]),\n        𝔠 < #I ∧ Dense (Set.range f) ∧ ∀ i, IsClosed ({f i} : Set (PrimeSpectrum K[X]))) ∧\n    ¬ (∃ (I : Type u) (f : I ↪ PrimeSpectrum ℂ[X]),\n      𝔠 < #I ∧ Dense (Set.range f) ∧ ∀ i, IsClosed ({f i} : Set (PrimeSpectrum ℂ[X])))",
+  "solution": {
+    "problem_id": "mo-334336",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257108",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:13:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:17:00Z"
+}
