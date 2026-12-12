@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T23:54:27Z",
-  "cycle": 135,
+  "updated_utc": "2026-12-12T00:30:39Z",
+  "cycle": 136,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,84 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2561,
-        "projects": 1915
+        "results": 2563,
+        "projects": 1917
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-12-000001",
+          "title": "Linear independence of even Dirichlet beta values",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "twinheterodox/dirichlet-series",
+          "trust": "high",
+          "published_at": "2026-12-12T00:09:13Z",
+          "abstract": "Lean proof that the rational span of the even Dirichlet beta values through s has dimension at least 0.21 times the square root of s divided by log s, for every sufficiently large even cutoff s.",
+          "theorem_names": [
+            "EvenBeta.even_beta_independence"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "dirichlet"
+          ],
+          "matched_repos": [
+            "jacobi-beta-exact-log-sobolev",
+            "qft-snf-euler-optimality-dyson-beta-quaternionic-exterior",
+            "complex-euclidean-root-unity-komlos",
+            "affine-subspace-even-quadratic",
+            "affine-subspace-exact-large-q",
+            "entropic-ricci-johnson-triangle-square"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000067",
+          "title": "Parametric Beyond-Isotropy Phase-Polynomial T-Count Lower Bounds for Tripartite Division Algebras and GF(2^k) Multipliers",
+          "arxiv_cats": [
+            "quant-ph",
+            "math.CO",
+            "cs.DS"
+          ],
+          "repository": "jquesnelle/pdc-dual-parametric-gf2k-lean",
+          "trust": "high",
+          "published_at": "2026-12-11T23:48:06Z",
+          "abstract": "Formally proves seven symmetric 3-tensor Waring rank (phase-polynomial T-count under HasSameSignature) lower bounds over F_2: (1) for every k >= 1, every tripartite pure-cubic division-algebra tensor on 3k variables (including every GF(2^k) finite-field multiplier) requires at le",
+          "theorem_names": [
+            "PdcParametricGF.gf2k_universal_seven_k_lower_bound",
+            "PdcParametricGF.gf2k_universal_seven_k_plus_one_ge16",
+            "PdcParametricGF.gf2p2_beyond_iso",
+            "PdcParametricGF.gf2p3_beyond_iso",
+            "PdcParametricGF.gf2p4_beyond_iso",
+            "PdcParametricGF.gf2p5_beyond_iso"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "circuit",
+            "hadamard",
+            "polynomial",
+            "ring",
+            "tensor"
+          ],
+          "matched_repos": [
+            "permanent-determinant-tensor-rank-chasm",
+            "schur-multiplier-ricci-hadamard-bezout",
+            "affine-subspace-cubic-universal-quarter-c55",
+            "clifford-schur-weyl-so6-magic-commutators",
+            "all-cut-bosonic-ppt-balls-radical-law",
+            "dyson-commutator-polya-schur-clifford-magic"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000066",
@@ -1415,79 +1489,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000029",
-          "title": "Power-law lower bounds for cylinders tangent to a sphere",
-          "arxiv_cats": [
-            "math.MG",
-            "math.CO"
-          ],
-          "repository": "vltanh/lean4-cylinder-insertion",
-          "trust": "high",
-          "published_at": "2026-12-11T10:08:48Z",
-          "abstract": "The supremal common radius of congruent infinite cylinders tangent to the unit ball has a power-law lower bound with exponent 22/25. In particular, the radius multiplied by the number of cylinders tends to infinity. A nested construction gives every exponent above 21/(21 + 5 log(",
-          "theorem_names": [
-            "CylinderPacking.Palomar.fixed_depth",
-            "CylinderPacking.Palomar.above_endpoint",
-            "CylinderPacking.Palomar.rational_exponent",
-            "CylinderPacking.Palomar.endpoint_with_log",
-            "CylinderPacking.Palomar.scaled_radius_diverges",
-            "CylinderPacking.Palomar.eight_radius"
-          ],
-          "domains": [
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "frame"
-          ],
-          "matched_repos": [
-            "dwz-fourth-power-surplus-barriers",
-            "jacobi-beta-exact-log-sobolev",
-            "quantum-bohr-radius-purity-duality",
-            "all-cut-bosonic-ppt-balls-radical-law",
-            "bessel-wronskian-endpoint-parity-v2",
-            "exact-bosonic-ppt-ball-sld-cartesian-frobenius"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 74
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000028",
-          "title": "The first Mills number on fourteen vertices",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "troytsv/project-lemma",
-          "trust": "high",
-          "published_at": "2026-12-11T09:43:55Z",
-          "abstract": "An intersecting family of subsets of fourteen vertices with nonnegative weights of total mass one has a vertex of load at least 7/23. This bound is attained. Equivalently, the greatest fractional matching mass under unit vertex capacities is 23/7. These equalities give the q = 3 ",
-          "theorem_names": [
-            "MillsFourteen.mills_eq_seven_twentyThree",
-            "MillsFourteen.fractional_matching_maximum",
-            "MillsFourteen.witness_mem_millsValues",
-            "MillsFourteen.covering_card_lower_bound",
-            "MillsFourteen.covering70_exact_scaled",
-            "MillsFourteen.covering69_exact_scaled"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "ring"
-          ],
-          "matched_repos": [
-            "classical-lie-gauge-matching-chasm",
-            "immanant-matching-staircase-chasm",
-            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "d4-ym-reflection-positivity-static-quark-potential-and-mass-gap",
-            "davies-heisenberg-cut-witness-v2",
-            "erdos-911-size-ramsey-barriers"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 71
         }
       ]
     },
