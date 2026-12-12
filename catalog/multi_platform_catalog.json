@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-12T02:14:53Z",
-  "cycle": 139,
+  "updated_utc": "2026-12-12T02:50:05Z",
+  "cycle": 140,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,79 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2570,
-        "projects": 1920
+        "results": 2572,
+        "projects": 1922
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-12-000010",
+          "title": "Erdős Problem 367: the abc upper bound r/(r-1) for two consecutive integers",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "mnn31/erdos-367-abc-palomar",
+          "trust": "high",
+          "published_at": "2026-12-12T02:35:00Z",
+          "abstract": "Write B_r(m) for the r-full part of m. Assuming the abc conjecture (stated as an explicit hypothesis), this formalization proves that for every r >= 2 and every epsilon > 1/(r-1), B_r(n) B_r(n+1) / n^(1+epsilon) tends to 0. Every prime exponent of B_r(m) is at least r, which give",
+          "theorem_names": [
+            "Erdos367.erdos_367.variants.higher_full_parts_abc_two"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "abc",
+            "erdos",
+            "erdős",
+            "prime"
+          ],
+          "matched_repos": [
+            "erdos-222-two-squares-gap-barriers",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-12-divisibility-barriers",
+            "erdos-791-additive-2-bases",
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-12-000009",
+          "title": "Predicting a central spin from a noisy cubic shell",
+          "arxiv_cats": [
+            "math-ph",
+            "math.PR",
+            "math.IT"
+          ],
+          "repository": "VanGogh7777/c202-lean",
+          "trust": "high",
+          "published_at": "2026-12-12T02:14:01Z",
+          "abstract": "At fixed low activity, the selected Gibbs state on the cubic lattice gives a sharp inverse-radius scale for squared detector bias in center-spin prediction. The weak regime includes heat-conditioned output smoothing. In the strong regime a decoder on one open face reaches the the",
+          "theorem_names": [
+            "C202.selectedPhysicalLaw",
+            "C202.weakPrediction",
+            "C202.weakLimits",
+            "C202.conditionalPatternIndependence",
+            "C202.strongPrediction",
+            "C202.inverseRadiusThreshold"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "lattice-gauge-gibbs-thermolimit-v2",
+            "d4-ym-1loop-perturbation-tetrahedral-action-and-lambda-scale",
+            "gksl-closure-healing-thermal-ricci",
+            "lie-lindblad-milnor-spin-parity",
+            "marcus-oliveira-squared-minor-polytopes",
+            "plucker-grassmannian-exterior-square-two-qubit-magic"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 65
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-12-000008",
@@ -1430,71 +1499,6 @@
           ],
           "top_repo_score": 16,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000038",
-          "title": "Optimal move counts for the cyclic-colors Tower of Hanoi",
-          "arxiv_cats": [
-            "math.CO",
-            "cs.DM"
-          ],
-          "repository": "skyho0526/cyclic-colors-hanoi",
-          "trust": "high",
-          "published_at": "2026-12-11T13:17:53Z",
-          "abstract": "Three pegs carry n disks of distinct sizes, all of colour 0 in Z/3, initially stacked on one peg. A move takes the top disk of a peg to another peg, raises its colour by 1 modulo 3, and is legal when the target peg is empty, or its top disk is larger and has the same colour as th",
-          "theorem_names": [
-            "CyclicHanoi.cyclic_hanoi_optimal_cost"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "one-amos-three-sites-v2",
-            "all-cut-bosonic-ppt-balls-radical-law",
-            "jrs-antidistinguishability-all-n",
-            "three-gap-renyi-spectrum-v2",
-            "all-r-bollobas-nikiforov-mehler",
-            "all-r-lorentz-kkt-hamming-turan"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 65
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000037",
-          "title": "Random triangle areas in convex polytopes",
-          "arxiv_cats": [
-            "math.PR",
-            "math.MG"
-          ],
-          "repository": "vltanh/lean4-random-triangle",
-          "trust": "high",
-          "published_at": "2026-12-11T12:57:33Z",
-          "abstract": "Pick three points independently and uniformly inside a solid and join them to make a triangle. If you keep drawing triangles this way, what is their average area? Can you calculate it exactly from the solid's corners? Beck's 2025 thesis reports that in dimension three and higher,",
-          "theorem_names": [
-            "RandomTriangle.triangleArea_eq_cross_norm",
-            "RandomTriangle.triangleArea_eq_sine",
-            "RandomTriangle.areaSq_mem",
-            "RandomTriangle.integral_eval_cube",
-            "RandomTriangle.second_area_moment",
-            "RandomTriangle.fourth_area_moment"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "graph"
-          ],
-          "matched_repos": [
-            "all-cut-bosonic-ppt-balls-radical-law",
-            "geometric-markov-modulo-fixed-points-v2",
-            "entropic-ricci-johnson-triangle-square",
-            "turan-power-sum-c42",
-            "plucker-grassmannian-exterior-square-two-qubit-magic",
-            "dwz-fourth-power-surplus-barriers"
-          ],
-          "top_repo_score": 17,
-          "priority_score": 80
         }
       ]
     },
