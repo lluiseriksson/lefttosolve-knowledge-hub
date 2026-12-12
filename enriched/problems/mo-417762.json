@@ -1,0 +1,36 @@
+{
+  "id": "mo-417762",
+  "title": "Palais's and Kobayashi's theorems on automorphism groups of geometric structures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/417762",
+  "module": "OMAStatements.S_mo_417762",
+  "file": "statements/mo-417762.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417762.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question concerns two results in the neighborhood of the standard theorem of Myers-Steenrod that isometry groups of Riemannian manifolds are Lie groups. Both appear in the first chapter of Kobayashi's book \"Transformation Groups in Differential Geometry\", and the longer I think about them, the more I doubt whether Kobayashi's exposition can be completely correct. One of them is a theorem due to Kobayashi that can be stated in modern terms as follows:\n\nTheorem 3.2: Suppose $M$ is a smooth manifold with a fixed global trivialization of its tangent bundle, and $G \\subset \\operatorname{Diff}(M)$ is the group of diffeomorphisms that preserve this trivialization. Then $G$ admits the structure of a Lie group acting smoothly on $M$ such that for any $p \\in M$, the map $G \\to M : g \\mapsto g \\cdot p$ sends $G$ diffeomorphically to a smooth submanifold of $M$.\n\nI'm stuck on the final sentence of Kobayashi's proof, so in order to ask my question, I have to summarize the proof. It's based on a theorem of Palais (3.1 in Kobayashi's book), which for simplicity I will state here in the case of a closed manifold:\n\nTheorem 3.1 (closed case): On a smooth closed manifold $M$, suppose $G \\subset …",
+  "lean": "theorem main :\n    ∃ (n : ℕ) (M : Type) (top : TopologicalSpace M)\n      (charts : ChartedSpace (EuclideanSpace ℝ (Fin n)) M),\n      letI : TopologicalSpace M := top\n      letI : ChartedSpace (EuclideanSpace ℝ (Fin n)) M := charts\n      T2Space M ∧ SecondCountableTopology M ∧ CompactSpace M ∧\n        ∃ (smooth : IsManifold (𝓡 n) ∞ M) (G : Subgroup (Equiv.Perm M)),\n          letI : IsManifold (𝓡 n) ∞ M := smooth\n          (∀ g : G, ContMDiff (𝓡 n) (𝓡 n) ∞ (g.val : M → M)) ∧\n          FiniteDimensional ℝ (generatedLieAlgebra (n := n) G) ∧\n          Uncountable (G ⧸ flowSubgroup (n := n) G)",
+  "solution": {
+    "problem_id": "mo-417762",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258329",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-12T02:50:11.556604+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:00:40Z"
+}

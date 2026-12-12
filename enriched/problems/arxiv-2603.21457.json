@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2603.21457",
+  "title": "Local linear stability of dual-pairing summation-by-parts methods for nonlinear conservation laws",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2603.21457",
+  "module": "OMAStatements.S_arxiv_2603_21457",
+  "file": "statements/arxiv-2603.21457.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2603.21457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Currently, it remains an open question whether high-order numerical methods for nonlinear conservation laws can be simultaneously entropy-stable and locally energy-stable.\n\nA recent study by Gassner et al. [J. Sci. Comput. 90:79 (2022)] demonstrates that local energy stability--that is, ensuring the asymptotic numerical growth rate does not exceed the continuous growth rate--is crucial for achieving accurate numerical simulations of nonlinear conservation laws. While nonlinear entropy stability is necessary for numerical stability (i.e., ensuring the boundedness of nonlinear numerical solutions), local energy stability is essential to prevent unresolved high-frequency wave modes from dominating the simulation. Currently, it remains an open question whether high-order numerical methods for nonlinear conservation laws can be simultaneously entropy-stable and locally energy-stable. In this work, we examine the local energy-stability properties of recently developed entropy-stable, high-order accurate dual-pairing (DP) SBP methods, as introduced by Duru et al. [arXiv: 2411.06629], for nonlinear conservation laws. Our analysis indicates that the entropy-stable volume upwind filter inherent in these methods can ensure local energy stability. This approach offers a novel numerical strategy for designing reliable high-order methods for …",
+  "lean": "theorem main : ∀ (N : ℕ) (H Dp Dm : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ),\n    let a : Fin (N + 1) := 0\n    let b := Fin.last N\n    let E := endpoint b b - endpoint a a\n    let L := endpoint b a - endpoint a b\n    H.PosDef →\n    Dpᵀ * H + H * Dm = E →\n    (∀ u, u ⬝ᵥ ((H * (Dp - Dm)) *ᵥ u) ≤ 0) →\n    let H₂ := twoBlocks H\n    let C := (1 / 2 : ℝ) • (H₂⁻¹ * fromBlocks (-E) L L (-E))\n    let P := twoBlocks Dp + C\n    let Q := twoBlocks Dm + C\n    (∀ u v, (P *ᵥ u) ⬝ᵥ (H₂ *ᵥ v) + u ⬝ᵥ (H₂ *ᵥ (Q *ᵥ v)) = 0) ∧\n    ∀ u, let d := u ⬝ᵥ (H₂ *ᵥ ((twoBlocks Dp - twoBlocks Dm) *ᵥ u))\n         u ⬝ᵥ (H₂ *ᵥ ((P - Q) *ᵥ u)) = d ∧ d ≤ 0",
+  "solution": {
+    "problem_id": "arxiv-2603.21457",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258290",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-12T02:50:10.698163+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:00:38Z"
+}
