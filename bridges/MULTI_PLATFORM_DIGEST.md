@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #138
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #139
 
-- **Updated (UTC):** `2026-12-12T01:40:33Z`
+- **Updated (UTC):** `2026-12-12T02:14:53Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -8,8 +8,8 @@
 | Platform | Scale | Snapshot / Freshness | Role for MSI / `pc-main` / `lenovo-ym` |
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
-| **Prove2Me / Formalpedia** | `1,278,181` thms / `306,765` defs / `27,181,619` edges | `2026-12-11T22:45:21.557796+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,568` results across `1,919` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Prove2Me / Formalpedia** | `1,280,641` thms / `307,001` defs / `27,186,983` edges | `2026-12-12T01:45:21.755811+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
+| **Palomar Registry** | `2,570` results across `1,920` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-12` | `PALOMAR-2026-12-12-000008` | `high` | `chromatic-ceilings-detailed-balance-chiral-rectification`, `spin-product-ising-spectral-law-frustration-collapse`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Hahn polynomial eigenbasis and spectrum of the two-allele Moran chain with parent-ind |
+| `2026-12-12` | `PALOMAR-2026-12-12-000007` | `high` | `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `alon-tarsi-short-cycle-cover` | Moser's Worm Problem: Mirror-Symmetric Kite SE(2) Universal Cover (Area <= 0.25780534 |
 | `2026-12-12` | `PALOMAR-2026-12-12-000006` | `high` | `three-gap-renyi-spectrum-v2`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `iterated-sum-product-dimension-v2` | Counterexamples to the Kiselev–Last–Simon Conjecture for General Backgrounds |
 | `2026-12-12` | `PALOMAR-2026-12-12-000005` | `high` | `all-cut-bosonic-ppt-balls-radical-law`, `antidistinguishability-asymptotic-law`, `quantum-k-subcritical-convergence` | Genealogies within a random diploid pedigree: quenched convergence to Kingman's coale |
 | `2026-12-12` | `PALOMAR-2026-12-12-000004` | `high` | `hunter-conjecture-continuous-measure-odd-n`, `all-cut-bosonic-ppt-balls-radical-law`, `quantum-max-d-cut-breaking-two-thirds` | The measure-valued Fleming-Viot process with mutation and fertility selection: unique |
@@ -30,8 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000063` | `high` | `boyle-handelman-niep-spectral-barriers`, `polynomial-decomposition-reconfig-certificates-v2`, `decoupled-z2-uniform-spectral-modulus-v2` | The Boyle-Handelman (1993) generalized spectral conjecture holds over subfields for r |
 | `2026-12-11` | `PALOMAR-2026-12-11-000062` | `high` | `erdos-396-kummer-carry-divisibility`, `erdos-lovasz-tihany-4-5-alpha-3-lean4`, `erdos36-minimum-overlap-038052` | A Certified Upper Bound of 0.380855628331949470 for Erdős's Minimum Overlap Problem ( |
 | `2026-12-11` | `PALOMAR-2026-12-11-000061` | `high` | `erdos-107-happy-ending-chirotope-barriers`, `qft-snf-euler-optimality-dyson-beta-quaternionic-exterior`, `residual-derivative-windowed-lsi-v2` | Pure Singularity of the Euler Totient Ratio Distribution (Erdős Problem #50) |
-| `2026-12-11` | `PALOMAR-2026-12-04-000078` | `high` | `plucker-grassmannian-exterior-square-two-qubit-magic`, `erdos-222-two-squares-gap-barriers`, `spin-product-ising-spectral-law-frustration-collapse` | Optimal Four-Site Spectral Gap Threshold for Frustration-Free Spin Rings and Non-Regu |
-| `2026-12-11` | `PALOMAR-2026-12-11-000060` | `high` | `convex-body-affine-volume-geometry`, `jrs-antidistinguishability-all-n`, `quantum-cloning-estimation-geometry` | The maximum number of stable matchings for six men and six women is 48 |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

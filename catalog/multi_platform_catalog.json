@@ -1,13 +1,13 @@
 {
-  "updated_utc": "2026-12-12T01:40:33Z",
-  "cycle": 138,
+  "updated_utc": "2026-12-12T02:14:53Z",
+  "cycle": 139,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-11T22:45:21.557796+00:00",
-      "total_theorems": 1278181,
-      "total_definitions": 306765,
-      "total_edges": 27181619,
+      "generated_at": "2026-12-12T01:45:21.755811+00:00",
+      "total_theorems": 1280641,
+      "total_definitions": 307001,
+      "total_edges": 27186983,
       "environments": [
         {
           "dir": "c5ea003",
@@ -20,10 +20,10 @@
         {
           "dir": "0df444a",
           "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1241225,
-          "definitions": 299833,
-          "solutions": 1267723,
-          "edges": 27004288
+          "theorems": 1243685,
+          "definitions": 300069,
+          "solutions": 1270485,
+          "edges": 27009652
         },
         {
           "dir": "777aaa6",
@@ -43,10 +43,95 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2568,
-        "projects": 1919
+        "results": 2570,
+        "projects": 1920
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-12-000008",
+          "title": "Hahn polynomial eigenbasis and spectrum of the two-allele Moran chain with parent-independent mutation",
+          "arxiv_cats": [
+            "math.PR",
+            "q-bio.PE",
+            "math.CA"
+          ],
+          "repository": "cenozoic-works/rhone-theory",
+          "trust": "high",
+          "published_at": "2026-12-12T01:58:51Z",
+          "abstract": "This entry formalizes the spectral decomposition of the discrete-time two-allele Moran chain with N individuals and parent-independent mutation: at each step one individual dies and is replaced by the offspring of a uniformly chosen individual, which with probability m receives a",
+          "theorem_names": [
+            "Rhone.MarkovChain.moranMutationRow_has_hahn_basis",
+            "Rhone.MarkovChain.moranHahnVector_orthogonal",
+            "Rhone.MarkovChain.moranHahnPIMCoeff_eq_product",
+            "Rhone.MarkovChain.moranHahnPIM_natDegree",
+            "Rhone.MarkovChain.moranHahnPIM_eq_symmetric",
+            "Rhone.MarkovChain.moranPIMRow_eq_symmetric"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "eigenvalue",
+            "eigenvector",
+            "matrix",
+            "np",
+            "polynomial",
+            "ring",
+            "spectral"
+          ],
+          "matched_repos": [
+            "chromatic-ceilings-detailed-balance-chiral-rectification",
+            "spin-product-ising-spectral-law-frustration-collapse",
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "orthogonal-spectral-fanout-memory-v2",
+            "boyle-handelman-niep-spectral-barriers",
+            "polynomial-decomposition-reconfig-certificates-v2"
+          ],
+          "top_repo_score": 14,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-12-000007",
+          "title": "Moser's Worm Problem: Mirror-Symmetric Kite SE(2) Universal Cover (Area <= 0.25780534352) and Chirality Obstruction",
+          "arxiv_cats": [
+            "math.MG",
+            "math.CO"
+          ],
+          "repository": "truth-mines/moser-worm-direct-cover",
+          "trust": "high",
+          "published_at": "2026-12-12T01:40:44Z",
+          "abstract": "Standalone Lean 4.35.0 formalization over Mathlib establishing two unconditional results on Moser's worm problem (1966) for universal planar covers of unit-length curves (1-Lipschitz maps [0, 1] -> R^2), carefully distinguishing orientation-preserving direct rigid motions SE(2) (",
+          "theorem_names": [
+            "MoserWormProblem.symKite_convex",
+            "MoserWormProblem.symKite_mem_directCovers",
+            "MoserWormProblem.volume_symKite",
+            "MoserWormProblem.convexDirectCoverConstant_le_symKite",
+            "MoserWormProblem.directCoverConstant_le_convexDirectCoverConstant",
+            "MoserWormProblem.convexCongruentCoverConstant_le_convexDirectCoverConstant"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "graph",
+            "hall",
+            "lipschitz"
+          ],
+          "matched_repos": [
+            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+            "alon-tarsi-short-cycle-cover",
+            "classical-lie-gauge-matching-chasm",
+            "convex-body-affine-volume-geometry",
+            "hl-maximal-c47-upper"
+          ],
+          "top_repo_score": 14,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-12-000006",
@@ -1409,78 +1494,6 @@
             "dwz-fourth-power-surplus-barriers"
           ],
           "top_repo_score": 17,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000036",
-          "title": "Evelyn–Linfoot Ω(x^(1/4)) Lower Bound for the Squarefree Counting Error (Erdős Problem #969)",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "ChironTheCentaur/rh-lab-evelyn-linfoot",
-          "trust": "high",
-          "published_at": "2026-12-11T12:48:57Z",
-          "abstract": "Complete Lean 4 / Mathlib formalization of the Evelyn–Linfoot (1931) / Moser–MacLeod theorem that the error term E(x) = Q(x) - (6/π²) x in the squarefree counting function satisfies E(x) ≠ o(x^(1/4)) (Erdos969.erdos_969.variants.evelyn_linfoot in google-deepmind/formal-conjecture",
-          "theorem_names": [
-            "Erdos969.erdos_969.variants.evelyn_linfoot"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "hardy"
-          ],
-          "matched_repos": [
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-273-frontier",
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
-            "erdos-lovasz-tihany-4-5-alpha-3-lean4",
-            "discrete-integral-hardy-carleman-hilbert-opial-geometry"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 92
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000035",
-          "title": "Felsenstein's effective size for age-structured diploid populations as an exact large-population limit",
-          "arxiv_cats": [
-            "q-bio.PE",
-            "math.PR"
-          ],
-          "repository": "cenozoic-works/rhone-theory",
-          "trust": "high",
-          "published_at": "2026-12-11T12:37:22Z",
-          "abstract": "This entry formalizes Felsenstein's (1971) formula for the inbreeding effective number of a diploid population with overlapping generations and a constant life table, as a limit theorem for a finite Markov chain. Two gene lineages are traced back year by year through age classes ",
-          "theorem_names": [
-            "Rhone.MarkovChain.DiploidAgePhases.age_stationary_tail_normalized",
-            "Rhone.MarkovChain.DiploidAgePhases.felsenstein_coefficient",
-            "Rhone.MarkovChain.DiploidAgePhases.generation_effective_limit_of_gcd_one",
-            "Rhone.Palomar.DiploidAgeEffectiveSize.diploid_annual_identity",
-            "Rhone.MarkovChain.DiploidAgePhases.weightedIdentity_inbreedingEffective",
-            "Rhone.MarkovChain.DiploidAgePhases.felsenstein_generation_inbreeding_effective_limit"
-          ],
-          "domains": [
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "eigenvalue",
-            "trace"
-          ],
-          "matched_repos": [
-            "geometric-markov-modulo-fixed-points-v2",
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "complex-seidel-congruence-classes",
-            "komlos-weighted-epigraph-lift",
-            "lieb-convex-descent-swap-barriers",
-            "perron-coupled-slice-vacuum-v2"
-          ],
-          "top_repo_score": 15,
           "priority_score": 80
         }
       ]
