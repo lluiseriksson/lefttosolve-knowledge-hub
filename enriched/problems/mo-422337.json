@@ -1,0 +1,36 @@
+{
+  "id": "mo-422337",
+  "title": "Do you recognize these numbers related to the higher Airy equations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/422337",
+  "module": "OMAStatements.S_mo_422337",
+  "file": "statements/mo-422337.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422337.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm studying the higher Airy equations\n$$\\left[\\big({-}\\tfrac{\\partial}{\\partial y}\\big)^{n-1} - y\\right] \\psi = 0$$\nunder a coordinate transformation. The interesting coefficients $c_n^{(1)}, \\ldots, c_n^{(n-1)}$ of the transformed equation can be written as $c_n^{(k)} = C_n^{(k)}/n^k$, where the $C_n^{(k)}$ are integers. Some examples are shown below. I'd like to have a description of these numbers which is easier to work with than the one I just gave—maybe a formula, a recurrence relation, or a link to some known series. Can you find one?\n\nExamples\n\n$$\\begin{array}{r|rrrrrrrrrr}\nn & C_n^{(1)} & C_n^{(2)} & C_n^{(3)} & C_n^{(4)} & C_n^{(5)} & C_n^{(6)} & C_n^{(7)} & C_n^{(8)} & C_n^{(9)} & C_n^{(10)} \\\\\n\\hline\n3 & 3 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\\\\n4 & 6 & 5 & 10 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\\\\n5 & 10 & 15 & 75 & 231 & 0 & 0 & 0 & 0 & 0 & 0 \\\\\n6 & 15 & 35 & 315 & 2324 & 9576 & 0 & 0 & 0 & 0 & 0 \\\\\n7 & 21 & 70 & 980 & 12635 & 121275 & 623645 & 0 & 0 & 0 & 0 \\\\\n8 & 28 & 126 & 2520 & 49455 & 812700 & 9540180 & 58715280 & 0 & 0 & 0 \\\\\n9 & 36 & 210 & 5670 & 156345 & 3849930 & 76186495 & 1053966375 & 7547514975 & 0 & 0 \\\\\n10 & 45 & 330 & 11550 & 424347 & 14501025 & 424775120 & …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 3 ≤ n →\n      ∀ u : ℝ → ℝ,\n        (∀ j : ℕ, j < n - 1 →\n          DifferentiableOn ℝ (iteratedDeriv j u) (Set.Ioi (0 : ℝ))) →\n        ∀ y : ℝ, 0 < y →\n          let m := n - 1\n          let a : ℝ := (n : ℝ) / (m : ℝ)\n          let b : ℝ := 1 / (m : ℝ)\n          let x := Real.rpow y a\n          let ψ : ℝ → ℝ := fun t => Real.rpow t b * u (Real.rpow t a)\n          negIteratedDeriv m ψ y - y * ψ y =\n            y * Real.rpow y b * a ^ m *\n              (negIteratedDeriv m u x -\n                (∑ k ∈ Finset.Icc 1 m,\n                  ((airyNumerator n k : ℝ) / (n : ℝ) ^ k) *\n                    (negIteratedDeriv (m - k) u x / x ^ k)) -\n                ((m : ℝ) / (n : ℝ)) ^ m * u x)",
+  "solution": {
+    "problem_id": "mo-422337",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188471#proofs/mo-422337.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:11:50.184522+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:29:24Z"
+}

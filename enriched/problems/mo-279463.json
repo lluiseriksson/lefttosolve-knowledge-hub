@@ -1,0 +1,37 @@
+{
+  "id": "mo-279463",
+  "title": "Finding the particular and general solutions to Einstein Field Equations under generalized Vaidya Geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/279463",
+  "module": "OMAStatements.S_mo_279463",
+  "file": "statements/mo-279463.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279463.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The problem I have is on finding the particular and general solutions to Einstein Field Equations under generalized Vaidya Geometry, which comes from the following paper : https://journals.aps.org/prd/pdf/10.1103/PhysRevD.90.064034\n\nIn particular I am trying to find the:\n\n(a) Particular solution of the resulting equations, and\n\n(b) The General solution of the resulting equations. \n\nCurrently I am trying to solve for $m$ , $\\psi_{v}$ and $\\psi_{r}$. in the following 2 equations.\n\n\\begin{equation}\n \\frac{2\\dot{m}(v,r)}{r^{2}}= \\Psi^{2}_{v}+ \\left(1-\\frac{2m(v,r)}{r}\\right)\\Psi_{v}\\Psi_{r}. \n\\end{equation}\n\n\\begin{equation}\n\\frac{m^{\\prime\\prime}(v,r)}{r}= \\Psi_{v}\\Psi_{r} - \\frac{2m^{'}(v,r)}{r^{2}} \n\\end{equation}\nAny help, or suggestions would be greatly appreciated.",
+  "lean": "theorem main :\n    ∀ U : Set (ℝ × ℝ), IsOpen U → U.Nonempty → (∀ p ∈ U, 0 < p.2) →\n      IsSolution U (fun p => 1 / p.2) (fun _ => 0) ∧\n      (∀ m ψ : ℝ × ℝ → ℝ,\n        IsSolution U m ψ ↔\n          ContDiffOn ℝ 2 m U ∧ ContDiffOn ℝ 1 ψ U ∧\n          (∀ vLo vHi rLo rHi v₀ r₀ r₁ : ℝ,\n            let R := Set.prod (Set.Ioo vLo vHi) (Set.Ioo rLo rHi)\n            R ⊆ U →\n            v₀ ∈ Set.Ioo vLo vHi →\n            r₀ ∈ Set.Ioo rLo rHi →\n            r₁ ∈ Set.Ioo rLo rHi →\n            r₀ < r₁ →\n            ∃ a b : ℝ,\n              let T := timeMass ψ v₀ r₀ a b\n              ∀ p ∈ R, m p = T p ∧ T p = radialMass ψ T r₀ r₁ p))",
+  "solution": {
+    "problem_id": "mo-279463",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188786#proofs/mo-279463.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:13:10.630749+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:28:59Z"
+}

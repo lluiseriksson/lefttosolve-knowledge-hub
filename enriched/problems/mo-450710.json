@@ -1,0 +1,37 @@
+{
+  "id": "mo-450710",
+  "title": "Schwartz kernel theorem for restricted operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/450710",
+  "module": "OMAStatements.S_mo_450710",
+  "file": "statements/mo-450710.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450710.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,g)$ be a smooth Riemannian manifold. The celabrated kernel theorem of Schwartz shows that for any linear and continuous operator $A:C_{c}^{\\infty}(M)\\to C^{\\infty}(M)$, there exists a distribution $K_{A}\\in\\mathcal{D}^{\\prime}(M\\times M)$ such that\n$$\\langle A(f),g\\rangle_{M}=\\langle K_{A},g\\otimes f\\rangle_{M\\times M}$$\n\nwhere $\\langle u,f\\rangle_{M}=u(f)$ denotes the distributional pairing for $u\\in\\mathcal{D}^{\\prime}(M)$ and $f\\in C^{\\infty}_{c}(M)$ and where $A(f)\\in\\mathcal{D}^{\\prime}(M)$ is the distribution $\\langle A(f),g\\rangle_{M}:=\\int_{M}A(f)g\\,\\mathrm{vol}_{g}$.\n\nLet $\\mathcal{S}\\subset C^{\\infty}(M)$ be a submodule and $\\mathcal{S}_{c}:=\\mathcal{S}\\cap C^{\\infty}_{c}(M)$. Under which assumptions on $\\mathcal{S}$ is there an analogues theorem as Schwartz kernel theorem for linear and continuous operators $A:\\mathcal{S}_{c}\\to\\mathcal{S}$ and suitable kernels living in some subspace of $\\mathcal{D}^{\\prime}(M\\times M)$?\n\nI am actually interested in the bundle-valued case, but lets not complify things.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Type*) [TopologicalSpace M] [T2Space M]\n      [SecondCountableTopology M] [ChartedSpace (Euclidean n) M]\n      [IsManifold (𝓡 n) ∞ M] [MeasurableSpace M] [BorelSpace M]\n      (g : Bundle.ContMDiffRiemannianMetric (𝓡 n) ∞ (Euclidean n)\n        (fun x : M => TangentSpace (𝓡 n) x))\n      (μ : Measure M), IsRiemannianVolume g μ →\n      ∀ S : Ideal (Smooth (X := M) (𝓡 n)),\n        let J := 𝓡 n\n        let Sreal : Submodule ℝ (Smooth (X := M) J) := S.restrictScalars ℝ\n        let Sc := Sreal ⊓ testSubmodule (X := M) J\n        letI : TopologicalSpace ↥Sreal :=\n          TopologicalSpace.induced Subtype.val (smoothTopology (X := M) J)\n        letI : TopologicalSpace ↥Sc :=\n          TopologicalSpace.induced\n            (fun f : ↥Sc => (⟨f.val, f.property.2⟩ : Test (X := M) J))\n            (testTopology (X := M) J)\n        letI : TopologicalSpace (Test (X := M × M) (J.prod J)) :=\n          testTopology (X := M × M) (J.prod J)\n        ∃ V : Submodule ℝ (Test (X := M × M) (J.prod J) →L[ℝ] ℝ),\n          ∀ A : ↥Sc →L[ℝ] ↥Sreal,\n            ∃ K ∈ V, ∀ (f : ↥Sc) (h : Test (X := M) J),\n              (∫ x, (A f).val x * h.val x ∂μ) =\n                K (tensorTest J h ⟨f.val, f.property.2⟩)",
+  "solution": {
+    "problem_id": "mo-450710",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188471#proofs/mo-450710.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:12:08.512453+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:28:36Z"
+}

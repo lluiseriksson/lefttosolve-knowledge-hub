@@ -1,0 +1,36 @@
+{
+  "id": "mo-379974",
+  "title": "Prime objects in a tensor category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/379974",
+  "module": "OMAStatements.S_mo_379974",
+  "file": "statements/mo-379974.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379974.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a general definition of a prime object in a tensor category of some kind that captures the idea of being multiplicatively irreducible?\n\nExamples could be prime ideals in a commutative ring, group representations that are irreducible with respect to tensor product, may be even prime knots!",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] [MonoidalCategory C],\n    ∃ m : Monoid (Classes C),\n      (cls (𝟙_ C) = 1) ∧ (∀ A B : C, cls (A ⊗ B) = cls A * cls B) ∧\n      ∀ X : C, TensorIrreducible X ↔ Irreducible (cls X)",
+  "solution": {
+    "problem_id": "mo-379974",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257112",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:22:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:28:15Z"
+}

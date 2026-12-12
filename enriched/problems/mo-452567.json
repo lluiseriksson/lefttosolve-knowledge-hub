@@ -1,0 +1,37 @@
+{
+  "id": "mo-452567",
+  "title": "A (possible) generic spectral property in one dimensional dynamics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/452567",
+  "module": "OMAStatements.S_mo_452567",
+  "file": "statements/mo-452567.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452567.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Context and Definitions\n\nConsider the interval $I=[0,1]$. We say that $T:I\\to I$ satisfies the axiom A (I am following [1]) if:\n\n• $T$ has a finite number of hyperbolic periodic attractors; and\n\n• defining $B(T)$ as the union of the basins of the hyperbolic attractors of $T$, the set $\\Lambda = I \\setminus B(T)$ is a hyperbolic set, i.e. there exists $C >0$ and $\\lambda>1$ such that\n$$ |(T^n)'(x)| > C \\lambda^n\\ \\text{for every }x\\in \\Lambda.$$\n\nIt is well known that the set $\\mathcal A = \\{T: I\\to I\\in\\mathcal C^1; \\ T\\ \\text{satisfies the axiom A}\\}$ is open and dense in the $\\mathcal C^1$-topology (see [Chapter IV,1]).\n\nDefining $R = \\overline{\\{p\\in\\Lambda;\\ p\\ \\text{is a periodic orbit of }T\\}}$ we know from the dynamical decomposition [Theorem 11.2.15, 2] that there exists a (finite) partition of $R$ in non-empty compact sets $R^{1},R^2,\\ldots, R^k$ such that:\n\n• $R^{i}$ is a $T$-invariant set for every $i$;\n\n• $T:R^i\\to R^i$ is uniformly hyperbolic and topologically transitive.\n\nAlso, from the thermodynamic formalism for expanding maps we obtain that the operators\n\\begin{align*}\\mathcal L_i : \\mathcal C^0(R^i) &\\to \\mathcal C^0(R^i)\\\\\nf&\\mapsto …",
+  "lean": "theorem main :\n    let B : Set C1SelfMap := {T | satisfiesAxiomA T ∧ hasOneDimensionalKernel T}\n    (IsOpen B ∧ Dense B) ∨ B ∈ residual C1SelfMap",
+  "solution": {
+    "problem_id": "mo-452567",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188471#proofs/mo-452567.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:12:09.87807+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:28:26Z"
+}

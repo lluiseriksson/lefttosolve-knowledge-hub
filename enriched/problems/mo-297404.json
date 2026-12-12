@@ -1,0 +1,36 @@
+{
+  "id": "mo-297404",
+  "title": "Is a projective morphism of varieties with reduced and connected fibers necessarily $\\mathcal{O}$-connected?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/297404",
+  "module": "OMAStatements.S_mo_297404",
+  "file": "statements/mo-297404.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297404.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Call a morphism $\\pi:\\ X \\to Y$ of schemes $\\mathcal{O}$-connected if the natural map $\\mathcal{O}_Y \\rightarrow \\pi_\\ast \\mathcal{O}_X$ is an isomorphism.\n\nSuppose that $\\pi: X \\rightarrow Y$ is a morphism of $k$-schemes, where $k$ is an algebraically closed field. Suppose also that the following hypotheses hold.\n\n• $X$ and $Y$ are reduced.\n\n• $\\pi$ is projective.\n\n• All (geometric) fibers of $\\pi$ are reduced, nonempty, and connected.\n\nDoes it follow that $\\pi$ is $\\mathcal{O}$-connected?\n\nI am aware that it would be sufficient to assume that $\\pi$ is flat (for example, by Exercise 28.1.H in Ravi Vakil's The Rising Sea). However, I'm hoping to find a criterion that would apply to certain non-flat situations, such as blow-ups. It seems that it would also be sufficient to assume that $Y$ is normal (in which case one doesn't need the hypothesis that the fibers are reduced), as is discussed at the following question: When will the pushforward of a structure sheaf still be a structure sheaf?\n\nI'm wondering if it is possible to avoid the hypothesis that $Y$ is normal, in the situation described above (in particular, in cases where the fibers are reduced). I would like to find a good …",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] [IsAlgClosed k] (X Y : Scheme.{u})\n      (pX : X ⟶ Spec (CommRingCat.of k)) (pY : Y ⟶ Spec (CommRingCat.of k))\n      (f : X ⟶ Y),\n      f ≫ pY = pX →\n      AlgebraicGeometry.IsReduced X → AlgebraicGeometry.IsReduced Y →\n      IsProjective f →\n      GeometricallyReduced f → GeometricallyConnected f →\n      IsIso f.toLRSHom.toHom.c",
+  "solution": {
+    "problem_id": "mo-297404",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/36565#proofs/mo-297404.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:16:48.476832+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:28:53Z"
+}

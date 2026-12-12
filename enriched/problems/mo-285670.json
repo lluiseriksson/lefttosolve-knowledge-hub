@@ -1,0 +1,37 @@
+{
+  "id": "mo-285670",
+  "title": "Uncertainty principle redux",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/285670",
+  "module": "OMAStatements.S_mo_285670",
+  "file": "statements/mo-285670.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285670.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In what follows, $g:\\lbrack 0,\\infty)\\to \\mathbb{R}$ will be a continuous function obeying the following constraints: $g(x)=1$ for $x\\leq 1-\\delta$, $g(x)=0$ for $x\\geq 1+\\delta$, and $g(1-t)=1-g(1+t)$ for $0\\leq t\\leq \\delta$. (Otherwise put: $g'(t)$ is a symmetric function around $1$ of support $\\lbrack 1-\\delta,1+\\delta\\rbrack$.) Other than that, we are free to choose $g$, and for that matter $0<\\delta<1$ as well.\n\nWrite $G(s)$ for the Mellin transform of $g$.\n\nLet $T>0$, $0<\\sigma<1$ be given. Let $\\epsilon = \\max_{t\\geq T} |\\sigma+ i t| \\left|G(\\sigma+it)\\right|$. How small can $$\\frac{\\int_{1}^{1+\\delta} |g(t)|^2 dt}{(1-\\epsilon)^2}$$ be? Is the minimum reached by a nice function $g$? \n\n(I take there has to be a non-zero infimum, by the uncertainty principle. It is also easy to get a crude upper bound, by choosing any particular $g$ (such as, say, $g(1+t) = \\frac{1}{2} - \\frac{t}{\\delta}$ for $-\\delta\\leq t\\leq \\delta$).)",
+  "lean": "theorem main :\n    ∀ (T σ : ℝ), 0 < T → 0 < σ → σ < 1 →\n      IsGLB (quotientValues T σ) 0 ∧ 0 ∉ quotientValues T σ",
+  "solution": {
+    "problem_id": "mo-285670",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188786#proofs/mo-285670.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:13:14.831161+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:28:55Z"
+}

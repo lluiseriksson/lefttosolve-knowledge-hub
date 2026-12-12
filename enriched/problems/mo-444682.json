@@ -1,0 +1,37 @@
+{
+  "id": "mo-444682",
+  "title": "Is there a space of smooth functions dense in the domain of Coulomb-like potentials in dimension two?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/444682",
+  "module": "OMAStatements.S_mo_444682",
+  "file": "statements/mo-444682.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444682.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V : \\mathbb{R}^2 \\to \\mathbb{R}$ be compactly supported, bounded away from the origin, and obey\n$$ |V(x)| \\lesssim r^{-\\delta_0}, \\qquad 0 < |x| \\le 1, \\qquad r : =|x|,$$\nfor some $0 < \\delta_0 < 2$. Note that this encompasses potentials which are \"Coulomb-like\" near zero. In this situation, the quadratic form\n$$H^1(\\mathbb{R}^n) \\ni u \\mapsto q_V(u,u) : = \\int |u|^2 Vdx$$\nis \"relatively form bounded\" with respect to the natural quadratic form associated to the free Laplacian:\n$$H^1(\\mathbb{R}^2) \\ni u \\mapsto \\| \\nabla u \\|^2_{L^2}.$$\nMore precisely, what this means that is that for each $a > 0$, there exists $b > 0$ so that\n$$ \\| \\sqrt{|V|} u\\|^2_{L^2} \\le a \\| \\nabla u \\|^2_{L^2} + b \\|u\\|^2_{L^2}.$$\nA proof of this estimate may be found in Faris, Pacific J. Math. 1967. A key tool in the proof is the Hausdorff-Young equality.\n\nCombining the above bound with the KLMN Theorem implies that the Schrödinger operator\n$$H : = -\\Delta + V : L^2(\\mathbb{R}^2) \\to L^2(\\mathbb{R}^2)$$\nis self-adjoint with respect to the domain\n$$ \\mathcal{D} := \\{u \\in H^1(\\mathbb{R}^2): Hu \\in L^2(\\mathbb{R}^2) \\},$$\nwhere the membership $Hu \\in L^2(\\mathbb{R}^2)$ is interpreted in the …",
+  "lean": "theorem main :\n    ∀ V : Plane → ℝ,\n      AEMeasurable V (volume : Measure Plane) →\n      HasCompactSupport V →\n      (∀ ρ : ℝ, 0 < ρ → ∃ M : ℝ, ∀ x : Plane, ρ ≤ ‖x‖ → |V x| ≤ M) →\n      (∃ δ : ℝ, 0 < δ ∧ δ < 2 ∧\n        ∃ C : ℝ, 0 < C ∧\n          ∀ x : Plane, 0 < ‖x‖ → ‖x‖ ≤ 1 → |V x| ≤ C * Real.rpow ‖x‖ (-δ)) →\n      ∃ S : Submodule ℂ (L2 × L2),\n        (∀ p ∈ S, p ∈ schrodingerGraph V ∧\n          ∃ g : Plane → ℂ,\n            ContDiffOn ℝ ∞ g (({0} : Set Plane)ᶜ) ∧\n            (fun x : Plane => p.1 x) =ᵐ[volume] g) ∧\n        (∀ p ∈ schrodingerGraph V, ∀ ε : ℝ, 0 < ε →\n          ∃ q ∈ S, Real.sqrt (‖p.1 - q.1‖ ^ 2 + ‖p.2 - q.2‖ ^ 2) < ε)",
+  "solution": {
+    "problem_id": "mo-444682",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188471#proofs/mo-444682.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:12:00.843382+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:29:15Z"
+}

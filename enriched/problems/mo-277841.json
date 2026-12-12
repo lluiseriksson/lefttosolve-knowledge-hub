@@ -1,0 +1,37 @@
+{
+  "id": "mo-277841",
+  "title": "Second-Order Taylor Expansion of Wasserstein Metric and Related Metrics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/277841",
+  "module": "OMAStatements.S_mo_277841",
+  "file": "statements/mo-277841.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277841.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that we have a parametric distribution $P_{\\theta}$, which is indexed by the parameter $\\theta \\in \\mathbb{R}^d$. Let $W\\{\\cdot,\\cdot\\}$ be the Wasserstein Metric between two distributions. \n\nWhat is the second-order expansion of $W\\{P_{\\theta+\\Delta \\theta}, P_{\\theta}\\}$ in terms of $\\Delta \\theta$ and the density of $P_{\\theta}$? Moreover, what about the expansion of more general integral probability metrics (IPMs), for example, Dudley metric and Maximum Mean Discrepancy?",
+  "lean": "theorem main :\n    ∃ P : ℝ → Measure ℝ,\n      (∀ t, IsProbabilityMeasure (P t) ∧ (P t).AbsolutelyContinuous volume ∧\n        P t (Set.Icc (0 : ℝ) 3)ᶜ = 0) ∧ P 1 ≠ P 0 ∧\n      ∀ D : Measure ℝ → Measure ℝ → ℝ,\n        D (P 0) (P 0) = 0 → D (P 1) (P 0) ≠ 0 →\n        ¬ ContinuousAt (fun t : ℝ => D (P t) (P 0)) 0 ∧\n        ¬ ∃ a b : ℝ,\n          (fun t : ℝ => D (P t) (P 0) - D (P 0) (P 0) - (a * t + b * t ^ 2))\n            =o[𝓝 (0 : ℝ)] (fun t : ℝ => t ^ 2)",
+  "solution": {
+    "problem_id": "mo-277841",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257113",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:22:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:28:17Z"
+}

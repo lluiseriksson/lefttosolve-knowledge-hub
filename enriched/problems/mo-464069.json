@@ -1,0 +1,36 @@
+{
+  "id": "mo-464069",
+  "title": "Proof of: No rapid filter is Lebesgue measurable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/464069",
+  "module": "OMAStatements.S_mo_464069",
+  "file": "statements/mo-464069.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-464069.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm studying the following theorem in (Schindler, 2014: Set Theory\nExploring Independence and Truth), p. 178-180:\n\nTheorem 9.16 (Mokobodzki) No rapid filter F $\\subset$ ${}^\\omega 2$ is Lebesgue measurable.\n\nProof (sketch):\n\nLet $\\epsilon_n = \\frac{1}{2n+1}$ for n < $\\omega$. By Lemma 9.14 (A non-trivial filter on $\\omega$ which extends the Fréchet filter and is Lebesgue measurable is small.) one can write\n$F \\subset (I, J)$, where for every $n < \\omega$,\n$$μ(\\lbrace {}^\\omega 2: x \\restriction_{I_n} \\in J_n \\rbrace) < \\epsilon_n.$$\n\nFor $n<\\omega$, let $$J_n^{\\star} = \\lbrace s\\in J_n: \\forall t \\in {}^{I_n}2 (\\forall k\\in I_n s(k) \\leq t(k) \\rightarrow t \\in J_n)\\rbrace.$$\n\nOne can show that $F\\subset (I, J^{\\star})$.\n\nThen one defines\n$$\\blacklozenge(n) = min \\lbrace \\overline{\\overline{\\lbrace k\\in I_n: s(k) = 1 \\rbrace}} : s \\in J_n^{\\star} \\rbrace$$ and\n\n$$J_n^{\\star,min} = min \\lbrace s\\in J_n^{\\star}:\\overline{\\overline{\\lbrace k\\in I_n: s(k) = 1 \\rbrace}} = \\blacklozenge(n) \\rbrace.$$\n\nWe have $$\\blacklozenge(n) \\geq n+1.$$\n\nThen one defines $f: \\omega \\rightarrow \\omega$, $$f(n) = max\\lbrace\\lbrace max(k): s(k) = 1\\rbrace: s \\in J_n^{\\star, min}\\rbrace$$ for $n < …",
+  "lean": "theorem main :\n    (∀ (F : Filter ℕ), F.NeBot → F ≤ Filter.cofinite → IsRapid F →\n      ¬ NullMeasurableSet (filterSet F) cantorMeasure) ∧\n    (∀ (F : Filter ℕ), F.NeBot → F ≤ Filter.cofinite →\n      NullMeasurableSet (filterSet F) cantorMeasure →\n      ∀ ε : ℕ → ℝ, (∀ n, 0 < ε n) →\n        ∃ (I : ℕ → Finset ℕ) (J : (n : ℕ) → Finset (I n → Bool)),\n          Pairwise (fun m n => Disjoint (I m) (I n)) ∧\n          (∀ n, cantorMeasure (cylinder (I n) (J n : Set (I n → Bool))) < ENNReal.ofReal (ε n)) ∧\n          (∀ x ∈ filterSet F, ∀ N : ℕ, ∃ n ≥ N, (fun k : I n => x k) ∈ J n)) ∧\n    (∀ (F : Filter ℕ) (I : ℕ → Finset ℕ) (J : (n : ℕ) → Finset (I n → Bool)),\n      F.NeBot →\n      Pairwise (fun m n => Disjoint (I m) (I n)) →\n      (∀ n, cantorMeasure (cylinder (I n) (J n : Set (I n → Bool))) < (2 : ENNReal)⁻¹ ^ (n + 1)) →\n      (∀ x ∈ filterSet F, ∀ N : ℕ, ∃ n ≥ N, (fun k : I n => x k) ∈ J n) →\n      (∀ n s, s ∈ upwardCore (J n) → ∀ t, (∀ k : I n, s k = true → t k = true) →\n        t ∈ upwardCore (J n)) ∧\n      (∀ x ∈ filterSet F, ∀ N : ℕ, ∃ n ≥ N, (fun k : I n => x k) ∈ upwardCore (J n)) ∧\n      (∀ n s, s ∈ upwardCore (J n) →\n        n + 1 ≤ (Finset.univ.filter (fun k : I n => s k = true)).card))",
+  "solution": {
+    "problem_id": "mo-464069",
+    "handle": "dynamicwebpaige",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257053",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:22:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:28:46Z"
+}

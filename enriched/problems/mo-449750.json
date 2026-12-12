@@ -1,0 +1,36 @@
+{
+  "id": "mo-449750",
+  "title": "Tannakian reconstruction and the distribution algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/449750",
+  "module": "OMAStatements.S_mo_449750",
+  "file": "statements/mo-449750.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449750.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Dist{Dist}\\DeclareMathOperator\\Lie{Lie}\\DeclareMathOperator\\Rep{Rep}\\DeclareMathOperator\\End{End}$Let $G$ be an affine group scheme over a commutative ring $k$ (I am mainly interested in the case where $G$ is split reductive, say $G=\\operatorname{GL}_n$, but I want to allow $k$ to not be field, say $k=\\mathbb{Z}$).\n\nLet $\\mathcal{O}(G)$ be the coordinate ring of $G$ with augmentation ideal $\\mathfrak{m}$ and coproduct $\\Delta$. The distribution algebra $\\Dist(G)$ is the $k$-module of $k$-linear maps $\\mathcal{O}(G)\\to k$ that vanish on $\\mathfrak{m}^n$ for some $n$, with product $\\mu \\cdot \\lambda = (\\mu \\otimes \\lambda) \\circ \\Delta$ (when $k$ is a characteristic zero field, this is the same as the universal enveloping algebra of $\\Lie(G)$). Let $\\Dist^{\\le n}(G)$ be the distributions which vanish on $\\mathfrak{m}^{n+1}$, which make $\\Dist(G)$ into a filtered algebra.\n\nIn the spirit of Tannakian reconstruction, I want to know how one can recover $\\Dist(G)$ directly from the Tannakian category $\\Rep_G$ of representations of $G$ on finitely generated $k$-modules with its forgetful functor $F$ to $k$-modules. Every representation of $G$ has a naturally induced …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (φ : EndFamily k A), IsNatural φ →\n      ((∃ μ : A →ₗ[k] k,\n          (∀ a ∈ (RingHom.ker (Bialgebra.counitAlgHom k A).toRingHom) ^ (n + 1),\n            μ a = 0) ∧\n          (∀ V : Rep k A, φ V = distributionAction μ V)) ↔\n        VanishingAlternatingSum φ n)",
+  "solution": {
+    "problem_id": "mo-449750",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188471#proofs/mo-449750.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:12:07.266754+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:29:13Z"
+}

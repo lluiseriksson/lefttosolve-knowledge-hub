@@ -1,0 +1,36 @@
+{
+  "id": "mo-442093",
+  "title": "Quotients of $c_0\\mathbin{\\hat{\\otimes}_{\\pi}}\\ell^1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/442093",
+  "module": "OMAStatements.S_mo_442093",
+  "file": "statements/mo-442093.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442093.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\hat{\\otimes}_{\\pi}$ denote the projective tensor product. Let $$\\mathcal{S} = \\{V\\subseteq c_0\\mathbin{\\hat{\\otimes}_{\\pi}}\\ell^1\\textrm{ closed subspace}: {c_0\\mathbin{\\hat{\\otimes}_{\\pi}}\\ell^1}/_{V}\\textrm{ is isometric to }c_0 \\}$$\nand $V\\sim W \\Leftrightarrow V$ and $W$ are isometric.\n\nQuestion: What is the cardinality of the set of equivalence classes $\\mathcal{S}/_\\sim$?",
+  "lean": "theorem main : tensorClassCount = Cardinal.continuum",
+  "solution": {
+    "problem_id": "mo-442093",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188471#proofs/mo-442093.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:11:57.65842+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:29:19Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-430078",
+  "title": "Uniformity of splitting for n-REA degrees",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430078",
+  "module": "OMAStatements.S_mo_430078",
+  "file": "statements/mo-430078.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430078.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In \"A SPLITTING THEOREM FOR n−REA DEGREES\" Shore and Slaman extend the following result of Sacks\n\nIf $C$ is r.e., $D \\leq_T C$ and $D, C \\not\\leq_T 0$ then there are sets $C_0, C_1$ such that $C \\equiv_T C_0 \\oplus C_1$ and $D \\not\\leq_T C_i$. This result relativizes.\n\nTo the case where $C$ is $n$-REA ($n < \\omega$). However, the original result of Sacks admits a uniform solution[^1] while the result of Shore and Slaman uses a non-uniform proof. Is it known if Shore and Slaman's generalization to n-REA degrees fails to hold uniformly? (I'm mostly concerned only about the non-relativized case)\n\n[^1]: That is, there is a computable function which, given an r.e. index for $C$ and an index for the reduction computing $D$ from $C$ produces r.e. indexes for $C_0, C_1$. The question regarding the generalization would (obviously) be about indexes as n-REA sets.",
+  "lean": "theorem main :\n    ¬ (∀ n : ℕ, ∃ f : ℕ × ℕ → ℕ × ℕ,\n      Computable f ∧\n        ∀ (e j : ℕ) (D : Set ℕ),\n          let C := reaSet n e\n          oracleEval j C = characteristic D →\n          ¬ TuringReducible (characteristic D) (characteristic ∅) →\n          ¬ TuringReducible (characteristic C) (characteristic ∅) →\n          let C₀ := reaSet n (f (e, j)).1\n          let C₁ := reaSet n (f (e, j)).2\n          TuringEquivalent (characteristic C) (characteristic (setJoin C₀ C₁)) ∧\n            ¬ TuringReducible (characteristic D) (characteristic C₀) ∧\n            ¬ TuringReducible (characteristic D) (characteristic C₁))",
+  "solution": {
+    "problem_id": "mo-430078",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188471#proofs/mo-430078.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:11:54.745259+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:29:22Z"
+}

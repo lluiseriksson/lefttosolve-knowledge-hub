@@ -1,0 +1,36 @@
+{
+  "id": "mo-496150",
+  "title": "Deligne local constant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496150",
+  "module": "OMAStatements.S_mo_496150",
+  "file": "statements/mo-496150.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496150.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a non-Archimedean local field. For a multiplicative character $\\chi$ of $F^\\times$, let $a(\\chi)$ be the conductor of $\\chi$. For a nontrivial additive character $\\phi$ of $F$, we denote the level of $\\phi$ by $n(\\phi)$.\n\nThe following Theorem of Deligne states that (see Theorem 4.16 from this paper):\n\nGiven $\\chi \\in \\widehat{F^\\times}$, there exists a $c$ of valuation $-(a(\\chi)+n(\\phi))$ such that $\\chi(1+x)=\\phi(cx)$ for all $x\\in\\mathfrak{p}_{{F}}^r$ with $r \\geq \\left[\\frac{a(\\chi)+1}{2}\\right]$. If $\\beta \\in \\widehat{F^\\times}$ satisfies that $2a(\\beta) \\leq a(\\chi)$, then\n\n$$\\varepsilon(\\alpha\\beta, \\phi)= \\beta^{-1}(c)\\varepsilon(\\alpha, \\phi).$$\n\nMy question is, when we say $c$ of valuation $-(a(\\chi)+n(\\phi))$, do we mean $c=p^n$ with $n=-(a(\\chi)+n(\\phi))$ (which means we are taking the unit to be $1$) or $c=p^nu$ with $n=-(a(\\chi)+n(\\phi))$ and $u$ is a $p$-adic unit.\n\nThe same confusion appears in many situation while reading other notes/textbooks related to epsilon factor.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] (v : G → ℤ)\n      (hv_mul : ∀ x y : G, v (x * y) = v x + v y)\n      (hv_inv : ∀ x : G, v x⁻¹ = -v x)\n      (hv_pow : ∀ (x : G) (k : ℤ), v (x ^ k) = k * v x)\n      (p : G) (hp : v p = 1) (a n : ℤ) (c : G),\n      v c = -(a + n) ↔\n        ∃ u : G, v u = 0 ∧ c = p ^ (-(a + n)) * u",
+  "solution": {
+    "problem_id": "mo-496150",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257111",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:13:14.078812+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:28:57Z"
+}

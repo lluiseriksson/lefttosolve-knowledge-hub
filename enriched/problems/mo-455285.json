@@ -1,0 +1,36 @@
+{
+  "id": "mo-455285",
+  "title": "Duality and compactness for pro vector spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/455285",
+  "module": "OMAStatements.S_mo_455285",
+  "file": "statements/mo-455285.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455285.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a somewhat basic question which I haven't been able to piece together from the literature.\n\nBackground. We work over a field $\\bf{k}$. Consider the category, $\\bf{Pro}_{k}$, of pro- vector spaces over $k$. This contains two full subcategories which are dual to one another. Namely the category $\\bf{Mod}_{k}$ of $\\bf{k}$ vector spaces, and the category $\\bf{Profin}_{k}$ of profinite vector spaces.That these are dual follows from the equivalence $$\\operatorname{Ind}(\\bf{Mod}_{k}^{fin})\\cong\\bf{Mod}_{k}.$$ and the usual ind-pro duality, coupled with the duality of finite dimensional vector spaces.\n\nQuestion 1. Is the category $\\bf{Pro}_{k}$ self dual? More specifically, is the functor $$*:\\bf{Pro}\\rightarrow\\bf{Pro}^{op}$$ defined by $$V\\mapsto V^{*}:=\\operatorname{colim}^{\\bf{Pro}}V_{i}^{*}$$ an equivalence? Here $V$ is a pro object $\\{V_{i}\\}_{i\\in I}$, each $V_{i}^{*}$ is the corresponding profinite object, and $\\operatorname{colim}^{\\bf{Pro}}$ denotes the filtered colimit taken inside all pro vector spaces. As I recall it is a fact that such a filtered colimit exists. Unfortunately they seem hard to describe, which is the source of a lot of my problems.\n\nQuestion 2. If the …",
+  "lean": "theorem main :\n    ∀ (k : Type*) [Field k],\n      (¬ Nonempty (ProVec k ≌ (ProVec k)ᵒᵖ)) ∧\n      (¬ ∃ D : ProVec k ⥤ (ProVec k)ᵒᵖ, IsStagewiseDual k D ∧ D.IsEquivalence) ∧\n      (¬ Nonempty (ProVec k ≌ (ProVec k)ᵒᵖ) →\n        ¬ (∀ X : ProVec k, IsProfinite k X → IsFinitelyPresentable X))",
+  "solution": {
+    "problem_id": "mo-455285",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188471#proofs/mo-455285.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:12:11.230852+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:29:10Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-282117",
+  "title": "Counting rare events in Diophantine approximation - distributional estimates?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/282117",
+  "module": "OMAStatements.S_mo_282117",
+  "file": "statements/mo-282117.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282117.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a sort of distributional estimate in Diophantine approximation which allows to estimate the number of solutions which provide a certain quality of approximation? For example, how large is the measure of the numbers $x \\in [0,1]$ for which\n$$\n\\# \\Big\\{ 1 \\leq n \\leq N: \\|n x\\| \\leq 1/N \\Big\\} \\geq \\log N?\n$$\n(Here, of course, the $\\log N$ on the right-hand side could be any other term as well, say $(\\log N)^{1/2}$ or whatever. Or the $1/N$ inside the brackets could be $1/(N \\log N)$. Note that the usual methods from Diophantine approximation allow to estimate the desired measure in the case when the right-hand side is 1. By $\\| \\cdot \\|$ we denote the distance to the nearest integer.)\n\nIf one believes the events to be somewhat independent, then the distribution we look for should follow roughly a Poisson distribution. Is something known in that direction?",
+  "lean": "theorem main :\n    ∀ (N : ℕ), 0 < N → ∀ (ε t : ℝ), 0 ≤ ε →\n      let k := Nat.ceil t\n      tailMeasure N ε t =\n        if k = 0 then 1\n        else if 3 ≤ k ∧ ε ≤ 1 / (N : ℝ) then\n          (2 * ε / (k : ℝ)) *\n            (∑ q ∈ Finset.Icc 1 (N / k), (Nat.totient q : ℝ) / (q : ℝ))\n        else intervalTail N ε k",
+  "solution": {
+    "problem_id": "mo-282117",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188786#proofs/mo-282117.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:13:12.548207+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:28:32Z"
+}

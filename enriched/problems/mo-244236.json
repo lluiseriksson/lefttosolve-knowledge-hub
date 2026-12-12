@@ -1,0 +1,36 @@
+{
+  "id": "mo-244236",
+  "title": "Is the Nichols-Richmond theorem true for integral fusion rings?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/244236",
+  "module": "OMAStatements.S_mo_244236",
+  "file": "statements/mo-244236.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244236.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Nichols-Richmond theorem is a result on cosemisimple Hopf algebras, proved in their paper.\n\nIt was restated for integral fusion categories by Dong-Natale-Vendramin (Theorem 3.4 here):\n\n Theorem: Let $x \\in {\\small \\rm Irr}(\\mathcal{C})$ with ${\\small \\rm FPdim} \\ x = 2$. Then at least one of the following\n holds: \n\n • $G[x] \\neq 1.$ \n\n • $\\mathcal{C}$ has a fusion subcategory $\\mathcal{D}$ of type $[[1,2],[2,1],[3,2]]$, such that $x \\not\\in {\\small \\rm\n Irr}(\\mathcal{D})$ which has an invertible object $g$ of order $2$\n such that $gx \\neq x$. \n\n • $\\mathcal{C}$ has a fusion subcategory of type $[[1,3],[3,1]]$ or $[[1,1],[3,2],[4,1],[5,1]]$.\n\nQuestion: Is this statement also true for integral fusion rings?\n\nRemark: The basic definitions for a fusion ring are written in this post. \n\nObservation: Consider an integral fusion ring $\\mathcal{F}$ of type $[[1,n],[2,m], \\dots]$, with $n, m \\ge 1$, then by some arguments of the proof of Theorem 11 of Nichols-Richmond paper (arguments which work automatically in the fusion ring setup), we deduce that $n>1$ or $\\mathcal{F}$ admits a fusion subring of type $[[1,1],[3,2],[4,1],[5,1]]$ (and nothing else because $\\mathcal{F}$ is finite …",
+  "lean": "theorem main :\n    ∀ (B : Type*) [Fintype B] [DecidableEq B] (e : B) (dual : B → B)\n      (N : B → B → B → ℕ) (d : B → ℕ),\n      IsIntegralFusionRing e dual N d →\n      ∀ x : B, d x = 2 →\n        (∃ g : B, d g = 1 ∧ g ≠ e ∧ BasisProductEq N g x x) ∨\n        (∃ D : Finset B,\n          IsFusionSubring e dual N D ∧ HasType d D [(1, 2), (2, 1), (3, 2)] ∧\n          x ∉ D ∧\n          ∃ g : B, g ∈ D ∧ d g = 1 ∧ g ≠ e ∧\n            BasisProductEq N g g e ∧ ¬ BasisProductEq N g x x) ∨\n        (∃ D : Finset B, IsFusionSubring e dual N D ∧\n          (HasType d D [(1, 3), (3, 1)] ∨\n            HasType d D [(1, 1), (3, 2), (4, 1), (5, 1)]))",
+  "solution": {
+    "problem_id": "mo-244236",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188786#proofs/mo-244236.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T00:12:31.045189+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:28:34Z"
+}

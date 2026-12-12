@@ -1,0 +1,36 @@
+{
+  "id": "mo-449388",
+  "title": "Fibering a certain hyperplane arrangement complement over a fiber-type arrangement complement",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449388",
+  "module": "OMAStatements.S_mo_449388",
+  "file": "statements/mo-449388.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449388.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For motivation I recall two classical examples of locally trivial fiber bundle projections, due to Brieskorn (in `Sur les groupes de tresses').\n\n• ${\\Bbb C}^n-\\cup_{i\\neq j}\\{(z_1,z_2,\\ldots ,z_n): z_i=\\pm z_j\\}\\to ({\\Bbb C}^*)^{n-1}-\\cup_{i\\neq j}\\{(w_1,w_2,\\ldots ,w_{n-1}): w_i=w_j\\}$\n\ndefined by $w_i=z_n^2-z_i^2,$ for $i=1,2,\\cdots, n-1$.\n\n• $({\\Bbb C}^*)^4-\\cup_{i\\neq j}\\{(z_1,z_2,z_3,z_4): z_i=\\pm z_j, z_1\\pm z_2\\pm z_3\\pm z_4=0\\}\\to ({\\Bbb C}^*)^{3}-\\cup_{i\\neq j}\\{(w_1,w_2,w_3): w_i=w_j\\}$\n\ndefined by $w_i=z_1z_2z_3z_4(z_4^2-z_i^2),$ for $i=1,2,3$.\n\nI would like to define (if possible at all) a similar locally trivial fiber bundle projection map as follows.\nLet $M={\\Bbb C}-\\{\\pm 1\\}$ and $N={\\Bbb C}^*-\\{1\\}$.\n\n$M^n-\\cup_{i\\neq j}\\{(z_1,z_2,\\ldots ,z_n): z_i=\\pm z_j\\}\\to \n$$N^{n-1}-\\cup_{i\\neq j}\\{(w_1,w_2,\\ldots ,w_{n-1}): w_i=w_j\\}$.\n\nAlthough, following the above examples, I chose the above particular codomain, instead, I am allowed to choose any fiber-type hyperplane arrangement complement in ${\\Bbb C}^{n-1}$ as the target. My main interest is in fibering $M^n-\\cup_{i\\neq j}\\{(z_1,z_2,\\ldots ,z_n): z_i=\\pm z_j\\}$.\n\nHere, I must admit that I am not able to check that the …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n →\n      ∃ S : Set (Fin (n - 1) → ℂ),\n        (S = proposedBase (n - 1) ∨ IsFiberTypeComplement (n - 1) S) ∧\n        ∃ (p : SignedComplement n → ↥S) (F : Type) (tF : TopologicalSpace F),\n          @IsBundleProjection (SignedComplement n) (↥S) _ _ F tF p",
+  "solution": {
+    "problem_id": "mo-449388",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188471#proofs/mo-449388.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:12:05.899735+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:28:28Z"
+}

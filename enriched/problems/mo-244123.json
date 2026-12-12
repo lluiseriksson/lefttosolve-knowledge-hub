@@ -1,0 +1,37 @@
+{
+  "id": "mo-244123",
+  "title": "$L^2$-estimate for an elliptic equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/244123",
+  "module": "OMAStatements.S_mo_244123",
+  "file": "statements/mo-244123.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244123.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $(M, g)$ a compact Riemannian manifold of dimension $n \\geq 3$, we consider the following equation for the function $\\phi$:\n\n$$\n-\\Delta \\phi + R \\phi + \\tau^2 \\phi^{N-1} = \\frac{A^2}{\\phi^{N+1}}\n$$\n\nwhere $R,\\ \\tau$ and $A$ are smooth given functions and $N = \\frac{2n}{n-2}$. \n\nAssume that $\\tau > 0$, $R$ has constant sign and $\\|A\\|_{L^2} \\geq \\epsilon$ for some given $\\epsilon > 0$.\n\nI would like to show that $\\frac{A}{\\phi^N}$ is bounded in $L^2$ by a constant which does not depend on $A$.\n\nThe idea is to multiply the equation by $\\phi^{N+1}$ and integrate over $M$:\n\n$$\n\\int_M \\left(\\left|d\\phi^{1-\\frac{N}{2}}\\right|^2 - R \\phi^{2-N} + \\frac{A^2}{\\phi^{2N}}\\right) = \\int_M \\tau^2.\n$$\n\n(I removed the constant in front of $\\left|d\\phi^{1-\\frac{N}{2}}\\right|^2$ to simplify)\n\nIf $R$ is negative, everything go smoothly. But if $R$ is nonnegative, things become harder. The only information I have is that \n\nA possible strategy would be to try to find a region $S$ where $A$ is not small (because its $L^2$-norm is bounded from below by $\\epsilon$) and use an inequality similar to (7.45) in Gilbarg and Trudinger's book:\n\n$$\n\\|u - u_S\\|_{L^p} \\leq C |S|^{1/n - 1} \\|\\nabla …",
+  "lean": "theorem main :\n    ∀ [T2Space M] [SecondCountableTopology M] [CompactSpace M]\n      [MeasurableSpace M] [BorelSpace M],\n      3 ≤ n →\n      ∀ μ : Measure M, IsRiemannianVolume g μ →\n      ∀ R τ : M → ℝ,\n        ContMDiff (𝓡 n) (𝓘(ℝ, ℝ)) ∞ R →\n        ContMDiff (𝓡 n) (𝓘(ℝ, ℝ)) ∞ τ →\n        (∀ x, 0 < τ x) →\n        ((∀ x, 0 ≤ R x) ∨ (∀ x, R x ≤ 0)) →\n        ∀ ε : ℝ, 0 < ε →\n          let N : ℝ := 2 * (n : ℝ) / ((n : ℝ) - 2)\n          ∃ C : ℝ, 0 ≤ C ∧\n            ∀ A : M → ℝ,\n              ContMDiff (𝓡 n) (𝓘(ℝ, ℝ)) ∞ A →\n              ENNReal.ofReal ε ≤ eLpNorm A 2 μ →\n              ∀ φ : M → ℝ,\n                ContMDiff (𝓡 n) (𝓘(ℝ, ℝ)) 2 φ →\n                (∀ x, 0 < φ x) →\n                (∀ x, -laplaceBeltrami g φ x + R x * φ x +\n                  (τ x) ^ 2 * Real.rpow (φ x) (N - 1) =\n                  (A x) ^ 2 / Real.rpow (φ x) (N + 1)) →\n                eLpNorm (fun x => A x / Real.rpow (φ x) N) 2 μ ≤ ENNReal.ofReal C",
+  "solution": {
+    "problem_id": "mo-244123",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188786#proofs/mo-244123.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T00:12:28.991786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T00:28:23Z"
+}
