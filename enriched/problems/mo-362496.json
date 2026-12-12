@@ -1,0 +1,37 @@
+{
+  "id": "mo-362496",
+  "title": "A class of unipotent group actions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/362496",
+  "module": "OMAStatements.S_mo_362496",
+  "file": "statements/mo-362496.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362496.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider algebraic actions of unipotent groups $G$ on affine spaces $X=\\mathbb{C}^n$. I am looking for a condition that would guarantee that the quotient $X/G$ exists and is also an affine space. For instance:\n\nSuppose $X$ is itself isomorphic to a unipotent group and $G$ acts via compositions of left translations with group automorphisms. Suppose the action is such that every point of $X$ has trivial stabilizer. Is it true that $X/G$ is isomorphic to affine space?\n\nUPDATE: It turns out, by replacing $X/G$ with $G\\backslash X\\rtimes A/A$ where $A$ is the image of $G$ in the group of automorphisms of $X$, the question is reduced to the corresponding question for double cosets, which is again a special case of the original question. So here is an equivalent question:\n\nSuppose a unipotent group $G$ contains unipotent subgroups $G_1, G_2$ such that $G_1\\cap x G_2 x^{-1} = \\{e\\}$ for all $x\\in G$. Is the double coset space $G_1 \\backslash G / G_2$ isomorphic to affine space?",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] [CharZero k],\n      ∃ (A : UnipotentAffineAction k 2 6),\n        A.IsFree ∧\n        (∀ x y : Fin 6 → k,\n          (∀ f ∈ A.InvRing, MvPolynomial.eval x f = MvPolynomial.eval y f) ↔ A.SameOrbit x y) ∧\n        (∃ χ : A.InvRing →ₐ[k] k,\n          ∀ x : Fin 6 → k, ∃ f : A.InvRing, χ f ≠ MvPolynomial.eval x f.1) ∧\n        (∀ (m : ℕ) (p : Fin m → A.InvRing),\n          ¬ (Function.Surjective\n              (MvPolynomial.aeval p : MvPolynomial (Fin m) k →ₐ[k] A.InvRing) ∧\n            ∀ y : Fin m → k, ∃ x : Fin 6 → k, ∀ i, MvPolynomial.eval x (p i).1 = y i)) ∧\n        (∃ (Γ : Type) (_ : Group Γ) (G₁ G₂ : Subgroup Γ),\n          (∀ a b c d : Γ, grpComm (grpComm (grpComm a b) c) d = 1) ∧\n          (∀ x ∈ G₁, ∀ y ∈ G₁, x * y = y * x) ∧\n          (∀ x ∈ G₂, ∀ y ∈ G₂, x * y = y * x) ∧\n          (∀ γ x : Γ, x ∈ G₁ → γ * x * γ⁻¹ ∈ G₂ → x = 1) ∧\n          Nonempty (Quot (DoubleCosetRel G₁ G₂) ≃ Quot A.SameOrbit))",
+  "solution": {
+    "problem_id": "mo-362496",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258935",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:37.082437+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:54Z"
+}

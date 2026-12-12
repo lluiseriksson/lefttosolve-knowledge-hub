@@ -1,0 +1,36 @@
+{
+  "id": "mo-36575",
+  "title": "Generators of the Principal Unit Group in Local Fields of Characteristic 0",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/36575",
+  "module": "OMAStatements.S_mo_36575",
+  "file": "statements/mo-36575.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-36575.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime, $L$ be a finite, totally ramified-extension of $Q_p,$ and $U$ be the group of principal units in the ring of integers of $L.$ Then $U$ is a finitely generated $\\mathbb{Z}_p$-module under exponentiation. I'm looking for an explicit set of generators for $U$ under this action; is there a resource where I can find this information?\n\nThanks Robin but am I afraid I need more control on the set of generators. In particular, I'm interested if G is a set of generators of the value m = max {$v_L(g-1):g\\in G$}",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (L : Type*) [NormedField L]\n    [NormedAlgebra ℚ_[p] L] [FiniteDimensional ℚ_[p] L]\n    (π : L) (hπpos : 0 < ‖π‖) (hπlt : ‖π‖ < 1)\n    (hdiscrete : ∀ x : L, x ≠ 0 → ∃ k : ℤ, ‖x‖ = ‖π‖ ^ k)\n    (hresidue : ∀ x : L, ‖x‖ ≤ 1 → ∃ c : ℕ, c < p ∧ ‖x - (c : L)‖ < 1)\n    (hRamified : ‖(p : L)‖ = ‖π‖ ^ Module.finrank ℚ_[p] L),\n    let e := Module.finrank ℚ_[p] L\n    let m := e + e / (p - 1)\n    let g : Fin m → L := fun i ↦ 1 + π ^ (i.val + 1)\n    (∀ i, ‖g i - 1‖ < 1) ∧\n    (∀ n : ℕ, (∃ i, ‖g i - 1‖ = ‖π‖ ^ n) ↔ 1 ≤ n ∧ n ≤ m) ∧\n    ∃ power : Fin m → C(ℤ_[p], L),\n      (∀ i (n : ℕ), power i (n : ℤ_[p]) = g i ^ n) ∧\n      ∀ u : L, ‖u - 1‖ < 1 → ∃ a : Fin m → ℤ_[p], (∏ i, power i (a i)) = u",
+  "solution": {
+    "problem_id": "mo-36575",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-36575.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:50.493517+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:24Z"
+}

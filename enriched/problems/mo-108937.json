@@ -1,0 +1,37 @@
+{
+  "id": "mo-108937",
+  "title": "Writing a basis of a representation for $\\mathrm{GL}_2(\\mathbb Q_p)$ in terms of the new vector",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/108937",
+  "module": "OMAStatements.S_mo_108937",
+  "file": "statements/mo-108937.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-108937.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\GL{GL}\\DeclareMathOperator\\res{res}$For an irreducible smooth (generic) representation $\\pi$ of $G=\\GL_2(k)$ with central character $\\omega$, where $k$ is a $p$-adic field, we define the conductor of a vector $v\\in\\pi$ as follows. Let $K_0({\\mathfrak p}^N)$ be the subgroup of $K=\\GL_2({\\mathfrak o})$ with lower left-hand entry congruent to $0$ modulo ${\\mathfrak p}^N$. The conductor of $v$, $c(v)$, is the smallest $N$ such that\n$$\\pi\\bigg(\\matrix{a&b\\cr c&d}\\bigg)v=\\omega(a)v\\ \\ {\\rm for\\ all}\\ \\bigg(\\matrix{a&b\\cr c&d}\\bigg)\\in K_0({\\mathfrak p}^N)$$\nIn other words, $v$ is fixed by $K_0({\\mathfrak p}^N)$ up to the action of the center. The conductor of $\\pi$, $c(\\pi)$, is the smallest $N$ such that there is a $v$ with $c(v)=N$. The subspace of vectors with conductor $c(\\pi)$ is one-dimensional and the unique vector $v_0$ that maps to a Whittaker function with $W_0(1)=1$ is called the new vector.\n\nMy question is: how can we write down a somewhat-explicit basis of $\\pi$ in terms of the new vector $v_0$, indexed by the principal congruence subgroups $K({\\mathfrak p}^M)=1_2+{\\mathfrak p}^MM_2({\\mathfrak o})$? In other words, how can we write a basis of …",
+  "lean": "theorem main :\n    ∀ (O : Type*) [CommRing O] [IsDomain O] (hDVR : IsDiscreteValuationRing O),\n      letI := hDVR\n      ∀ [IsAdicComplete (IsLocalRing.maximalIdeal O) O] [Finite (O ⧸ IsLocalRing.maximalIdeal O)]\n      (F : Type*) [Field F] [CharZero F] [Algebra O F] [IsFractionRing O F]\n      (V : Type*) [AddCommGroup V] [Module ℂ V]\n      (ρ : Representation ℂ (GL₂ F) V) (ω : Fˣ →* ℂˣ)\n      (ψ : AddChar F ℂ) (Λ : V →ₗ[ℂ] ℂ) (n : ℕ) (v₀ : V),\n      ρ.IsIrreducible →\n      (∀ v : V, ∃ l : ℕ, v ∈ fixedAt O ρ l) →\n      (∀ (a : Fˣ) (v : V), ρ (Matrix.GeneralLinearGroup.scalar (Fin 2) a) v = (ω a : ℂ) • v) →\n      (∃ j : ℕ, ∀ x : O, x ∈ IsLocalRing.maximalIdeal O ^ j → ψ (algebraMap O F x) = 1) →\n      ψ ≠ 1 →\n      (∀ (t : F) (v : V), Λ (ρ (unipotent t) v) = ψ t * Λ v) →\n      IsLeast {j : ℕ | ∃ v : V, v ≠ 0 ∧ newLevelCondition O ρ ω j v} n →\n      newLevelCondition O ρ ω n v₀ → Λ v₀ = 1 →\n      ∀ m : ℕ,\n        let W := (quotientAction O ρ m).asModule\n        let candidates : Set W := {x | BasisCandidate O ρ v₀ m x}\n        ∃ (r : W → W → Prop) (_ : IsWellOrder W r)\n          (b : Module.Basis (greedySet r candidates) ℂ W), ∀ i, b i = i.val",
+  "solution": {
+    "problem_id": "mo-108937",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-108937.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:34.563834+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:24:04Z"
+}

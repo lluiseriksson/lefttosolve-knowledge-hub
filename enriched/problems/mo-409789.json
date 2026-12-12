@@ -1,0 +1,37 @@
+{
+  "id": "mo-409789",
+  "title": "Clarifications involving automorphisms of projective planes and lines?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/409789",
+  "module": "OMAStatements.S_mo_409789",
+  "file": "statements/mo-409789.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409789.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been learning some classical projective geometry recently and I am hoping to gain some clarity regarding various different automorphism groups. There are three different levels of generality that I am interested in and for now I will draw a distinction between them. The most general object of interest is a (synthetic) projective plane $\\mathbb{P}^2$ (which is a set, the \"points\", together with a collection of subsets, the \"lines\", that satisfies the condition that every pair of distinct points lie on a unique line and dually every pair of distinct lines intersects in a unique point, together with some nondegeneracy conditions). Within the class of projective planes, there are some nice ones which are constructed using coordinates, namely the projective planes $\\mathbb{P}^2(D)$ where $D$ is a division algebra. Within this class are the even nicer projective planes constructed from fields $\\mathbb{P}^2(F)$.\n\nBefore getting to my questions, let me just set up a little (I believe) standard terminology. Given a point $P \\in \\mathbb{P}^2$ not lying on a line $l \\subset \\mathbb{P}^2$, then there is a bijection between the pencil of lines through $P$ (i.e., the set of all lines …",
+  "lean": "theorem main :\n    (∀ (D : Type*) [DivisionRing D] (g : Equiv.Perm (ℙ D (Fin 3 → D))),\n      IsProjCollineation g ↔ IsPGL3 g) ∧\n    (∀ (D : Type*) [DivisionRing D] (g : Equiv.Perm (ℙ D (Fin 3 → D))),\n      IsCollineation g ↔ IsPΓL3 g) ∧\n    (∀ (D : Type*) [DivisionRing D],\n      (∀ g : Equiv.Perm (ℙ D (Fin 3 → D)), IsCollineation g ↔ IsPGL3 g) ↔\n        ∀ σ : D ≃+* D, ∃ c : Dˣ, ∀ a : D, σ a = (c : D) * a * (c⁻¹ : D)) ∧\n    (∀ (D : Type*) [DivisionRing D] (l : ProjLine D) (φ : Equiv.Perm (linePoints l)),\n      IsProjectivity φ ↔ IsPGL2 l φ)",
+  "solution": {
+    "problem_id": "mo-409789",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258939",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:36.139468+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:24:00Z"
+}

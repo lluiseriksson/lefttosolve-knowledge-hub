@@ -1,0 +1,37 @@
+{
+  "id": "mo-508569",
+  "title": "What is the functorial connection between metric polyhedron and homotopy class of topological space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/508569",
+  "module": "OMAStatements.S_mo_508569",
+  "file": "statements/mo-508569.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508569.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Mikhail Gromov's famous book \"Metric Structures for Riemannian and Non-Riemannian Spaces\", I see the following sentences in the introduction:\n\nOnce can functorially associate an infinite dimensional metric\npolyhedron to the homotopy class of each topological space X, such\nthat continuous maps between spaces transform to distance decreasing\nmaps between these polyhedra.\n\nI can not find the construction in the book, and I do not understand the construction in Ch.5$H_+$.\n\nCan some explain to me the functorial connection between metric polyhedron and homotopy class of topological space or give some references to this problem?\n\nThe reference $[Gro]_{VBC}$ is \"Volume and bounded cohomology\", https://www.numdam.org/item/PMIHES_1982__56__5_0.pdf",
+  "lean": "theorem main :\n    ∃ (P : TopCat.{u} → MetricPolyhedron.{v}) (model : ∀ X : TopCat.{u}, X ≃ₕ P X)\n      (map : ∀ X Y : TopCat.{u}, C(X, Y) → C(P X, P Y)),\n      (∀ X : TopCat.{u}, map X X (ContinuousMap.id X) = ContinuousMap.id (P X)) ∧\n      (∀ (X Y Z : TopCat.{u}) (f : C(X, Y)) (g : C(Y, Z)),\n        map X Z (g.comp f) = (map Y Z g).comp (map X Y f)) ∧\n      (∀ (X Y : TopCat.{u}) (f g : C(X, Y)), f.Homotopic g → map X Y f = map X Y g) ∧\n      ∀ (X Y : TopCat.{u}) (f : C(X, Y)),\n        LipschitzWith 1 (map X Y f) ∧\n          ((map X Y f).comp (model X).toFun).Homotopic ((model Y).toFun.comp f)",
+  "solution": {
+    "problem_id": "mo-508569",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-508569.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T04:08:05.389014+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:43Z"
+}

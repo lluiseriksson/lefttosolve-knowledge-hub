@@ -1,0 +1,37 @@
+{
+  "id": "mo-504485",
+  "title": "Trying to show a map between two Von Neumann algebras is normal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/504485",
+  "module": "OMAStatements.S_mo_504485",
+  "file": "statements/mo-504485.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504485.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a paper by Izumi, he shows that if $M$ is a Von-Neumann algebra, and we have a normal u.c.p map $\\varphi:M\\to M$, then the fixed points of $\\varphi$ have the structure of a Von Neumann algebra (and it is unique). He does so by considering, for every $n$, the map\n$$T_n=\\frac{1}{n}\\sum_{k=0}^{n-1}\\varphi^{(n)}$$\nHe then says that by taking a free ultrafilter $\\omega\\in\\beta\\mathbb{N}\\setminus\\mathbb{N}$, we can define $E_{\\omega}:M\\to\\operatorname{Fixed}(P)$ via\n$$\\lim_{n\\to\\omega} T^n$$\nwhere the limit is taken in the weak operator topology, and this will give us a c.p projection onto the fixed points. Using the Choi-Effros product on the range gives us the desired results. I have two questions:\n\n• Why is it true we can take any $\\omega$? I am not sure I understand the idea.\n\n• Assume we work the other way around, that is we have a $C^*$-algebra $\\mathfrak{A}$, a u.c.p $\\psi:\\mathfrak{A}\\to \\mathfrak{A}$ and we let $\\psi^*$ be it's dual. We can apply the same idea with $\\omega\\in\\beta\\mathbb{N}\\setminus\\mathbb{N}$, and get some projection $E_{\\omega}$ to the fixed points of $\\psi^*$. Now consider the normal, c.p …",
+  "lean": "theorem main :\n    (∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (M : VonNeumannAlgebra H) (φ : M.toStarSubalgebra →L[ℂ] M.toStarSubalgebra)\n      (ω : Ultrafilter ℕ), (ω : Filter ℕ) ≤ atTop →\n      IsNormal M φ → IsConcreteUCP M φ →\n      ∃ E : M.toStarSubalgebra →L[ℂ] M.toStarSubalgebra,\n        IsConcreteUCP M E ∧ IsFixedProjection φ E ∧\n        ∀ x, Tendsto (fun n => operatorWOT M (cesaro φ n x)) (ω : Filter ℕ)\n          (𝓝 (operatorWOT M (E x)))) ∧\n    (∀ (A : Type u) [CStarAlgebra A] (ψ : A →L[ℂ] A) (ω : Ultrafilter ℕ),\n      (ω : Filter ℕ) ≤ atTop → IsUCP ψ →\n      ∃ E Q,\n        IsWeakStarCesaroLimit (transpose ψ) E ω ∧\n        IsFixedProjection (transpose ψ) E ∧\n        IsWeakStarCesaroLimit (transpose (transpose ψ)) Q ω ∧\n        IsFixedProjection (transpose (transpose ψ)) Q ∧\n        IsWeakStarContinuous (transpose E) ∧\n        IsFixedProjection (transpose E) (transpose E) ∧\n        Set.range (transpose E) ⊆ {f | transpose (transpose ψ) f = f}) ∧\n    (∃ (A : Type) (_ : CStarAlgebra A) (ψ : A →L[ℂ] A) (ω : Ultrafilter ℕ)\n      (E : StrongDual ℂ A →L[ℂ] StrongDual ℂ A)\n      (Q : StrongDual ℂ (StrongDual ℂ A) →L[ℂ] StrongDual ℂ (StrongDual ℂ A)),\n      (ω : Filter ℕ) ≤ atTop ∧ IsUCP ψ ∧\n      IsWeakStarCesaroLimit (transpose ψ) E ω ∧\n      IsFixedProjection (transpose ψ) E ∧\n      IsWeakStarCesaroLimit (transpose (transpose ψ)) Q ω ∧\n      IsFixedProjection (transpose (transpose ψ)) Q ∧\n      Set.range (transpose E) ⊂ {f | transpose (transpose ψ) f = f} ∧\n      Q ≠ transpose E ∧ ¬ IsWeakStarContinuous Q)",
+  "solution": {
+    "problem_id": "mo-504485",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-504485.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T04:08:04.607801+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:03Z"
+}

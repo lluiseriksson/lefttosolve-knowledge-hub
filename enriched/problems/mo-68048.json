@@ -1,0 +1,36 @@
+{
+  "id": "mo-68048",
+  "title": "rational points of component group of the special fiber of the Neron model",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/68048",
+  "module": "OMAStatements.S_mo_68048",
+  "file": "statements/mo-68048.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-68048.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an abelian variety over a number field $K$ and let $\\mathcal{A}$ denote its Neron model over $\\mathcal{O}_K$. Let $v \\in M_K^0$ denote a finite prime of $K$, $k_v$ its residue field, $\\mathcal{A}_v = \\mathcal{A} \\times _{\\mathcal{O}_K} k_v$ the special fiber of the reduction of $A$ at $v$, and $\\mathcal{A}_v^0$ the connected component of the identity section in the special fiber $\\mathcal{A}_v$. Then it is well known that there is a finite group-scheme $\\Phi _{A,v}$, s.t. we have an exact sequence of $k_v$-group-schemes\n\n$1 \\rightarrow \\mathcal{A}_v^0 \\rightarrow \\mathcal{A}_v \\rightarrow \\Phi _{A,v} \\rightarrow 1$.\n\nIs it true that\n\n$\\Phi _{A,v}(k_v) = \\mathcal{A}_v(k_v) / \\mathcal{A}_v^0(k_v)$?\n\nRemark:\n\nThe motivation for my question is the definition of the Tamagawa number $c_{A,v}$, which in one source is defined as the cardinality of $\\Phi _{A,v}(k_v)$ and in another source as the cardinality of the quotient group $\\mathcal{A}_v(k_v) / \\mathcal{A}_v^0(k_v)$. And a priori one only knows that $\\Phi _{A,v}(k_v) = H^0(\\mathcal{A}_v(\\bar k_v) / \\mathcal{A}_v^0(\\bar k_v))$.",
+  "lean": "theorem main : ∀ (K : Type u) [Field K] [NumberField K]\n    (A : GroupScheme (Spec (CommRingCat.of K))) (_hA : IsAbelianVariety A)\n    (N : GroupScheme (Spec (CommRingCat.of (NumberField.RingOfIntegers K))))\n    (_hN : IsNeronModel (genericPoint K) A N)\n    (v : Ideal (NumberField.RingOfIntegers K)) [v.IsMaximal]\n    (H Φ : GroupScheme (Spec (CommRingCat.of (NumberField.RingOfIntegers K ⧸ v))))\n    (i : H ⟶ baseChange (residuePoint v) N)\n    (q : baseChange (residuePoint v) N ⟶ Φ)\n    (hseq : IsComponentSequence i q),\n    letI : (pointsMap i).range.Normal :=\n      (pointsRange_eq_ker hseq.isKernel).symm ▸ inferInstanceAs (pointsMap q).ker.Normal\n    ∃ e : (Points (baseChange (residuePoint v) N) ⧸ (pointsMap i).range) ≃* Points Φ,\n      ∀ x : Points (baseChange (residuePoint v) N), e (QuotientGroup.mk x) = pointsMap q x",
+  "solution": {
+    "problem_id": "mo-68048",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258963",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T04:11:28.296494+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:22Z"
+}

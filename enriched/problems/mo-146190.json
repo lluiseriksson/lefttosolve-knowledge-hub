@@ -1,0 +1,36 @@
+{
+  "id": "mo-146190",
+  "title": "Computing intersection of cycles on the product of Grassmannians/Deligne-Lusztig varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/146190",
+  "module": "OMAStatements.S_mo_146190",
+  "file": "statements/mo-146190.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146190.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My collaborators and I are preparing an interesting manuscript where the computation leads to something related to what we believe to be in the area of Schubert calculus; but none of us knows much about it. (It is a long story to explain how we ended up here.) We have a guess of what the answer is and we have tried but failed. Writing the paper with this formula as a conjecture is acceptable but certainly not ideal. It would be great if someone could help us with the problem, or point us to the right direction.\n\nThe problem is an intersection in the product of two Grassmannians (or a Deligne-Lusztig variety if it helps at all). Let $j < n/2$ be positive integers. The intersection happens in $\\mathrm{Gr}(n,j) \\times \\mathrm{Gr}(n,j+1)$. Let $H_1$ and $H_2$ denote the universal subbundles of rank $j$ and $j+1$, respectively; we view them as the subbundle of a same vector bundle $V$ of rank $n$. We look at the intersection of four cycles $Z_1\\cdot Z_2 \\cdot c_{j}(?) \\cdot c_{n-j-1}(??)$, where $c$'s are Chern classes of some bundles we specify below. This will eventually give us a number (of points / in the top cohomological degree). Let $p$ be a prime number and we view all …",
+  "lean": "theorem main :\n    (∀ n j p : ℕ, 0 < j → 2 * j < n → p.Prime →\n      |(intersectionDegree n j p : ℝ)| = conjecturedDegree n j p) ∧\n    (∀ p : ℕ, p.Prime → |intersectionDegree 3 1 p| = 4 * (p : ℤ) ^ 2 + p + 1) ∧\n    (∀ p : ℕ, p.Prime →\n      |intersectionDegree 4 1 p| = 6 * (p : ℤ) ^ 3 + 2 * (p : ℤ) ^ 2 + 2 * p + 2)",
+  "solution": {
+    "problem_id": "mo-146190",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-146190.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:38.722796+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:18Z"
+}

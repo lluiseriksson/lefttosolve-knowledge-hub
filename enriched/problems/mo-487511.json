@@ -1,0 +1,36 @@
+{
+  "id": "mo-487511",
+  "title": "How far can Chebyshev's bounds on $\\psi(x)$ go?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/487511",
+  "module": "OMAStatements.S_mo_487511",
+  "file": "statements/mo-487511.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487511.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\psi(x) = \\sum_{n\\leq x} \\Lambda(n)$, where $\\Lambda$ is the von Mangoldt function. For all $x>0$,\n$$\\frac{\\psi(x)}{x} < 1.038821,$$\nwith the minimum being reached at $x=113$; this has been known since Rosser (1941).\nRosser's proof relies on an explicit zero-free region and knowledge of some zeroes of the Riemann zeta function (to the limited extent these were known in 1940).\n\nNow, Chebyshev already knew how to prove that $\\psi(x)\\leq c x + O(\\log x)$, with $c = \\frac{6}{5} \\left(\\frac{\\log 2}{2} +\\frac{\\log 3}{3} +\\frac{\\log 5}{5}-\\frac{\\log 30}{30}\\right) = 1.10555\\dotsc$, and where the implied constant can be easily made explicit. The proof is elementary and postcard-sized (see Iwaniec-Kowalski, section 2.2).\n\nTo obtain Rosser's result, it would be enough to obtain a result like Chebyshev, with $c$ a bit smaller than $1.038821$; then a check for small $x$ would finish the proof.\n\nCan Chebyshev's methods be stretched that far? If yes, is that strengthening completely rococo, or is it something one could fit in two postcards (or an aerogram, say)?",
+  "lean": "theorem main :\n    ∃ (weights : List (ℕ × ℤ)) (scale cutoff : ℕ) (c C : ℝ),\n      0 < scale ∧ 2 ≤ cutoff ∧\n      (∀ p ∈ weights, 0 < p.1) ∧\n      (weights.map fun p => (p.2 : ℝ) / p.1).sum = 0 ∧\n      (∀ n : ℕ, (if 1 ≤ n ∧ n < cutoff then (scale : ℤ) else 0) ≤ floorSum weights n) ∧\n      slope weights / scale < c * (1 - 1 / (cutoff : ℝ)) ∧\n      0 < c ∧ c < 1.038821 ∧ 0 ≤ C ∧\n      ∀ x : ℝ, 0 < x → psi x ≤ c * x + C * Real.log (max x 1)",
+  "solution": {
+    "problem_id": "mo-487511",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-487511.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T04:08:01.033425+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:46Z"
+}

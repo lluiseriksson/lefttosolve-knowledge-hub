@@ -1,0 +1,37 @@
+{
+  "id": "mo-291593",
+  "title": "Does the orbital function divided by the volume of a ball decrease?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/291593",
+  "module": "OMAStatements.S_mo_291593",
+  "file": "statements/mo-291593.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291593.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a Cartan-Hadamard manifold, meaning a complete, connected, simply connected Riemannian manifold with non-positive sectional curvature and $\\Gamma < Isom(X)$ a discrete group of isometries of $X$. On can define the orbital function as follows\n\n$$ N_{\\Gamma}(x,\\rho) := \\sharp \\{ \\gamma \\in \\Gamma \\ , \\ d(x, \\gamma \\cdot x) \\le \\rho \\} $$ \n\nwhere $d$ is the distance on $X$ induced by the metric. We will denote by $V(x, \\rho)$ the volume of a ball centered at $x$ of radius $\\rho$. \n\nAll the examples of orbital functions I have in mind (action of $\\mathbb{Z}$ or $\\mathbb{Z}^2$ on the plane, fundamental groups of finite volume hyperbolic manifolds and their abelian covers, convex-cocompact group actions...) satisfy that the following function \n\n$$ \\frac{N_{\\Gamma}(x, \\rho)}{V(x, \\rho)} $$\n\nis equivalent when $\\rho \\to \\infty$ to a decreasing function. So that I wondered if this property may be more general. Here is then my question, does the previous property always occur ?\n\nOne can relax a bit the previous property as follow.\n\nThere exists $\\rho_0 \\in \\mathbb{R}_+$ such that there exists a constant $C>0$ such that for all $\\rho_2 \\ge \\rho_1 \\ge \\rho_0$ we have :\n\n$$ …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n      ∀ (M : Type) [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]\n        [IsManifold (𝓡 n) ∞ M]\n        [RiemannianBundle (TangentSpace (𝓡 n) : M → Type _)]\n        [IsContMDiffRiemannianBundle (𝓡 n) ∞ (EuclideanSpace ℝ (Fin n))\n          (TangentSpace (𝓡 n) : M → Type _)]\n        [IsRiemannianManifold (𝓡 n) M]\n        [MeasurableSpace M] [BorelSpace M],\n        IsCartanHadamardManifold n M →\n        ∀ (μ : Measure M), IsRiemannianVolume n M μ →\n        ∀ (Γ : Subgroup (M ≃ᵢ M)), IsDiscreteIsometrySubgroup Γ → Group.FG Γ →\n        ∀ x : M, ∃ ρ₀ : ℝ, 0 ≤ ρ₀ ∧ ∃ C : ℝ, 0 < C ∧\n          ∀ ρ₁ ρ₂ : ℝ, 0 < ρ₁ → ρ₀ ≤ ρ₁ → ρ₁ ≤ ρ₂ →\n            (orbitalCount Γ x ρ₂ : ℝ) / ballVolume μ x ρ₂ ≤\n              C * ((orbitalCount Γ x ρ₁ : ℝ) / ballVolume μ x ρ₁)",
+  "solution": {
+    "problem_id": "mo-291593",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187129#proofs/mo-291593.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T04:13:39.484775+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:26Z"
+}

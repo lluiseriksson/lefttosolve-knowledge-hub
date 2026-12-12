@@ -1,0 +1,36 @@
+{
+  "id": "mo-395550",
+  "title": "When is it true that $Z(A)^{**} = Z(A^{**})$ for a C*-algebra $A$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/395550",
+  "module": "OMAStatements.S_mo_395550",
+  "file": "statements/mo-395550.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395550.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a (unital) C$^*$-algebra $A$ with centre $Z(A)$ the bidual $A^{**}$ is a von Neumann algebra with centre $Z(A^{**})$ for which I believe that $Z(A)^{**} \\subset Z(A^{**})$ holds by extending the product on $A$ to $A^{**}$ and using that it is separately w$^*$-continuous. My question is if there is anything known about when we have an equality $Z(A)^{**} = Z(A^{**})$? This is true for commutative and finite-dimensional C$^*$-algebras, but I can't seem to find anything related to this question in the literature.\n\nFor example, is the bidual of $B(H)$ (the bounded operators on a Hilbert space) a factor? If not, this would be an example for which the equality does not hold true.\n\nPlease note that I am not an expert in the theory of C$^*$-algebras.",
+  "lean": "theorem main :\n    (∀ (A : Type u) [NonUnitalCStarAlgebra A],\n      centerBidualImage A ⊆ bidualCenter A ∧\n        (centerBidualImage A = bidualCenter A ↔\n          commutatorSpan A = (restrictCenter A).ker)) ∧\n    (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H],\n      centerBidualImage (H →L[ℂ] H) = operatorScalars H ∧\n        (bidualCenter (H →L[ℂ] H) = operatorScalars H ↔ FiniteDimensional ℂ H))",
+  "solution": {
+    "problem_id": "mo-395550",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-395550.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:54.337414+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:52Z"
+}

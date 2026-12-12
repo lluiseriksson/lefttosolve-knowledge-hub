@@ -1,0 +1,37 @@
+{
+  "id": "mo-371319",
+  "title": "Doubt when calculating the S-transform of Hida differential operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/371319",
+  "module": "OMAStatements.S_mo_371319",
+  "file": "statements/mo-371319.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371319.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume we have a Hida test function $\\varphi\\in (\\mathcal S)$, and $y\\in \\mathcal S'(\\mathbb R)$. Define the Gateaux directional derivative of $\\varphi$ (in the direction of $y$) by:\n\n$$D_y\\varphi(x):=\\sum_{n=1}^{\\infty} n \\langle :x ^{\\otimes (n-1)}:,\\langle y, f_n\\rangle\\rangle,$$\n\nwhere the sequence of (symmetric) $f_n$'s is the element in the Fock space that corresponds to $\\varphi$ (via the Ito-Segal isomorphism).\n\nAt this point I need to calculate the $S$-transform of this element, but I am having some problems (probably trivial stuff) with the calculations:\n\nI have that by definition of the $S$-transform we have\n\n$$S(D_y\\varphi(x))(\\xi)=\\sum_{n=1}^{\\infty} n\\big\\langle \\langle y,f_n\\rangle, \\xi^{\\otimes (n-1)}\\big\\rangle.$$\n\nFrom this I should be able to obtain\n\n$$\\sum_{n=1}^{\\infty} n\\big\\langle y\\hat{\\otimes} \\xi^{\\otimes (n-1)},f_n \\big\\rangle,$$\n\nbut this very last step is not clear to me and I haven't been able to find an explanation.\n\nN.Obata justifies this step by using contraction tensors but prefer to avoid that formulation.\n\nCould you please explain me this? I have the feeling that it's something straightforward but I haven't been able to get it.\n\nThanks in …",
+  "lean": "theorem main : ∀ (φ : HidaTest) (y : TemperedCoefficients) (ξ : SchwartzCoefficients),\n    (∀ n, iteratedPairing φ y ξ n = tensorPairing φ y ξ n ∧\n      tensorPairing φ y ξ n = symmetricPairing φ y ξ n) ∧\n    Summable (fun n : ℕ => ‖(↑(n + 1) : ℂ) * iteratedPairing φ y ξ n‖) ∧\n    (∑' n : ℕ, (↑(n + 1) : ℂ) * iteratedPairing φ y ξ n) =\n      ∑' n : ℕ, (↑(n + 1) : ℂ) * symmetricPairing φ y ξ n",
+  "solution": {
+    "problem_id": "mo-371319",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-371319.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:52.257746+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:07Z"
+}

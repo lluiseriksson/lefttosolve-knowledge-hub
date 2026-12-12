@@ -1,0 +1,37 @@
+{
+  "id": "mo-476413",
+  "title": "What are necessary and/or sufficient conditions for a Dirichlet series to admit analytic continuation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/476413",
+  "module": "OMAStatements.S_mo_476413",
+  "file": "statements/mo-476413.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476413.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A = \\{a(n)\\}_{n \\geq 1}$ be a sequence of complex numbers. By normalizing, we may as well assume that $|a(n)| \\leq 1$ for all $n \\geq 1$. Under this assumption, the Dirichlet series\n\n$\\displaystyle D_A(s) = \\sum_{n=1}^\\infty \\frac{a(n)}{n^s}$\n\nconverges absolutely on the half-plane $\\mathbb{H}_{>1} = \\{z \\in \\mathbb{C} : \\Re(z) > 1\\}$.\n\nWhat is the most general statement, in terms of conditions on the sequence $A$, which guarantees that $D_A(s)$ can be analytically continued to give a meromorphic function on the whole complex plane?\n\nCertain examples show that conditions might be quite subtle. For example, if\n\n$\\displaystyle a(n) = \\begin{cases} 1 & \\text{if } n \\text{ is prime} \\\\ 0 & \\text{otherwise} \\end{cases}$\n\nthen $D_A(s)$ cannot be analytically continued.",
+  "lean": "theorem main :\n    ∀ a : ℕ → ℂ, (∀ n ≥ 1, ‖a n‖ ≤ 1) →\n      ((∃ F : ℂ → ℂ, Meromorphic F ∧ ∀ s : ℂ, 1 < s.re → F s = LSeries a s) ↔\n        ∀ N : ℕ, ∃ p : Polynomial ℂ, p.coeff 0 ≠ 0 ∧\n          Summable (fun k : ℕ ↦ ‖weightedCoeff a p k‖ * ((N : ℝ) + 1) ^ k))",
+  "solution": {
+    "problem_id": "mo-476413",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-476413.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:59.138204+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:48Z"
+}

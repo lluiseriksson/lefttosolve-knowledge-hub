@@ -1,0 +1,36 @@
+{
+  "id": "mo-307873",
+  "title": "Extension of Galois representations from geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/307873",
+  "module": "OMAStatements.S_mo_307873",
+  "file": "statements/mo-307873.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307873.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a number field. Take two representations $A$, $B$ of $G_K=\\mathrm{Gal}(\\bar{K}/K)$ over some ring $\\Lambda$ (in fact, I only consider the case $\\Lambda$ is a field, usually of characteristic 0, and $A$, $B$ are of finite dimension). Let us further suppose that $A$, $B$ ''come from geometry'' (of course, there are much well-defined notion of geometric Galois representations, but, at the moment, I do not want to dive into there. But, I usually regard ''come from geometry $\\sim$ motivic''). Here is the question\n\n Let $E$ be an extension of $A$ by $B$ in the category of $G_K$-representations. Then does $E$ also come from geometry?\n\nSince I did not give the precise meaning of ''come from geometry'', so it is welcome to start with your definition. Thank you very much in advance.",
+  "lean": "theorem main : ∀ (K F : Type) [Field K] [CharZero K] [FiniteDimensional ℚ K]\n    [Field F] [TopologicalSpace F]\n    [T2Space F] [IsTopologicalDivisionRing F] (a b e : ℕ)\n    (A : ContinuousRepresentation K F a) (B : ContinuousRepresentation K F b)\n    (E : ContinuousRepresentation K F e)\n    (i : (Fin b → F) →ₗ[F] (Fin e → F))\n    (q : (Fin e → F) →ₗ[F] (Fin a → F)),\n    Function.Injective i → Function.Surjective q →\n    (∀ v, q v = 0 ↔ ∃ w, i w = v) →\n    (∀ g v, i (B.action g v) = E.action g (i v)) →\n    (∀ g v, q (E.action g v) = A.action g (q v)) →\n    IsArtin A → IsArtin B → IsArtin E",
+  "solution": {
+    "problem_id": "mo-307873",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-307873.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:47.249752+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:09Z"
+}

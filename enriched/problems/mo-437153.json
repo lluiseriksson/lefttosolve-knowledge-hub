@@ -1,0 +1,36 @@
+{
+  "id": "mo-437153",
+  "title": "Is there a 5-cell-600-cell honeycomb?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/437153",
+  "module": "OMAStatements.S_mo_437153",
+  "file": "statements/mo-437153.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437153.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a convex uniform tiling of hyperbolic 4-space with 5-cells and 600-cells as its facets and a snub 24-cell as its vertex figure?",
+  "lean": "theorem main :\n    ∃ T : Set (Finset (Fin 5 → ℝ)),\n      IsConvexUniformHoneycomb T ∧\n      (∀ P ∈ T, (∃ s, IsRegularFiveCell s P) ∨ (∃ s, IsRegularSixHundredCell s P)) ∧\n      ∀ v ∈ honeycombVertices T, HasVertexFigure {u | IsSnub24CellDir u} T v",
+  "solution": {
+    "problem_id": "mo-437153",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187129#proofs/mo-437153.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T04:13:43.645152+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:24:09Z"
+}

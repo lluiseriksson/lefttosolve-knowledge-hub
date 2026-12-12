@@ -1,0 +1,37 @@
+{
+  "id": "mo-513832",
+  "title": "How should a sticky diffusion and its forward equation be formulated in two dimensions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/513832",
+  "module": "OMAStatements.S_mo_513832",
+  "file": "statements/mo-513832.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-513832.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand how a sticky diffusion should be formulated in\ntwo dimensions.\n\nIn one dimension, suppose that a diffusion takes values in $[0,\\infty)$ and may spend a positive amount of time at the boundary point $0$.\nIts law at time $t$ can then have both an absolutely continuous part in\n$(0,\\infty)$ and an atom at $0$:\n\n$$\n\\mu_t(\\mathrm{d}x)\n=\np_1(x,t)\\mathrm{d}x\n+ p_0(t)\\delta_0(\\mathrm{d}x).\n$$\nHere,\n\n$$\np_0(t)=\\mathbb{P}(X_t=0).\n$$\n\nIf the interior probability flux is denoted by $j$, conservation of\nprobability gives\n$$\n\\partial_t p_0(t)=-j(0,t).\n$$\nA possible sticky relation is\n$$\np_0(t)=\\kappa p_1(0,t),\n$$\nwhere $\\kappa>0$ measures the strength of the stickiness.\n\nI am curious about the appropriate analogue in two dimensions.\n\nLet\n$$\n\\Omega\\subset\\mathbb{R}^2\n$$\nbe a smooth bounded domain, for example the unit disk\n$$\n\\Omega=B_1(0),\n\\qquad\n\\partial\\Omega=S^1.\n$$\nSuppose that a diffusion can spend a positive amount of time on the whole\nboundary $\\partial\\Omega$.\n\nMy first guess is that the law of the process should have the form\n$$\n\\mu_t(\\mathrm{d}x)\n=\np(x,t)\\,\\mathrm{d}x\n+\nq(y,t)\\,\\mathrm{d}S(y),\n$$\nwhere $p(\\cdot,t)$ is the interior density with respect …",
+  "lean": "theorem main :\n    ∀ Ω : Set Plane, Ω.Nonempty → IsConnected Ω → IsOpen Ω → Bornology.IsBounded Ω →\n      HasSmoothBoundary Ω →\n      (∀ μ : Measure Plane, IsProbabilityMeasure μ → μ (closure Ω)ᶜ = 0 →\n        (HasDensitySplit Ω μ ↔ μ ≪ interiorArea Ω + boundaryLength Ω) ∧\n        (HasDensitySplit Ω μ → ∀ y ∈ frontier Ω, μ {y} = 0)) ∧\n      (∃ μ : Measure Plane, IsProbabilityMeasure μ ∧ μ (closure Ω)ᶜ = 0 ∧\n        HasDensitySplit Ω μ ∧ 0 < μ Ω ∧ 0 < μ (frontier Ω) ∧\n        ∀ y ∈ frontier Ω, μ {y} = 0)",
+  "solution": {
+    "problem_id": "mo-513832",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-513832.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T04:08:06.878854+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:41Z"
+}

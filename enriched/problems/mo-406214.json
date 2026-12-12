@@ -1,0 +1,36 @@
+{
+  "id": "mo-406214",
+  "title": "Conditions for the SDE be transitive",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/406214",
+  "module": "OMAStatements.S_mo_406214",
+  "file": "statements/mo-406214.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406214.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was previously posted on MSE.\n\nLet $f:\\mathbb R^3 \\to \\mathbb R^3$ be a smooth Lipschitz function (bounded if needed), and $W_t$ a $3$-dimentional Brownian motion. Consider the SDE on $\\mathbb R^3 \\times \\mathbb S^2$ (where $\\mathbb S^2$ is the sphere).\n\n\\begin{cases}\n\\mathrm{d}X_t = f(X_t) \\mathrm{d}t + \\mathrm{d} W_t\\\\\n\\mathrm{d}s_t = (\\mathrm{d}f(X_t) s_t - \\langle s_t, \\mathrm{d}f(X_t) s_t \\rangle s_t) \\mathrm{d}t,\n\\end{cases}\nwhere $\\mathrm{d}f(x)$ is the derivative of $f$ at $x$.\n\nI would like to know is there any condition on $f,$ which makes the above SDE, transitive on $B(0,1) \\times \\mathbb{S}^2$ (where $B(0,1)$ is the ball of radius $1$ centered in $0$), in the following sense: For every $(x,\\theta)\\in B(0,1)\\times \\mathbb S^2$ and open set $U\\subset B(0,1)\\times \\mathbb S^2,$ there exists $t= t(x,\\theta,U)$ such that\n$$\\mathbb E\\left[\\mathbb 1_U (X_t,s_t) \\mid (X_0,s_0)= (x,\\theta)\\right] >0$$\n\nSo far, I was not able to figure what condition would imply this property. Can anyone help me?",
+  "lean": "theorem main :\n    ∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (f : E → E) (x θ : E) (W : Fin 3 → ℝ≥0 → Ω → ℝ) (X S : ℝ → Ω → E),\n      Smooth f → (∃ L : ℝ≥0, LipschitzWith L f) → FrozenControl f →\n      (x, θ) ∈ stateSpace → IsDiffusion μ f x θ W X S →\n      ∀ V : Set (E × E), IsOpen V → (V ∩ stateSpace).Nonempty →\n        ∃ t : ℝ, 0 < t ∧ 0 < μ {ω | (X t ω, S t ω) ∈ V ∩ stateSpace}",
+  "solution": {
+    "problem_id": "mo-406214",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-406214.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:55.367774+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:50Z"
+}

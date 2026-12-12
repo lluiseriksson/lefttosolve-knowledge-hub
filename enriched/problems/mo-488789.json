@@ -1,0 +1,37 @@
+{
+  "id": "mo-488789",
+  "title": "Extremal combinatorics results matched closely by probabilistic constructions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/488789",
+  "module": "OMAStatements.S_mo_488789",
+  "file": "statements/mo-488789.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488789.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are numerous examples of extremal* results in combinatorics that are matched asymptotically by some probabilistic construction, but with some gap, often quite substantial. Think for example of the Ramsey numbers $R(k,k)$ or $R(3,k)$.\n\nWould someone please point me to good/interesting examples of extremal results where some probabilistic construction (e.g. by the analysis of a random graph or some simply-defined discrete random process) is matched asymptotically, and very precisely (that is, to more than just the leading term)?\n\n*Note that by this I would prefer to exclude extremes taken within some probabilistic system (otherwise any standard text in random graph theory is rife with such examples).",
+  "lean": "theorem main :\n    ∀ m : ℕ, 2 ≤ m →\n      (∀ edges : Finset (Finset ℕ), NoncrossingBetween 0 m edges →\n        edges.card ≤ 2 * (m + 1) - 3) ∧\n      (randomEdges m).toOuterMeasure\n        {edges | NoncrossingBetween 0 m edges ∧ edges.card = 2 * (m + 1) - 3} = 1",
+  "solution": {
+    "problem_id": "mo-488789",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-488789.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T04:08:01.989786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:05Z"
+}

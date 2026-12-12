@@ -1,0 +1,36 @@
+{
+  "id": "mo-138938",
+  "title": "Equivalent paths in graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/138938",
+  "module": "OMAStatements.S_mo_138938",
+  "file": "statements/mo-138938.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-138938.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite, planar graph. In this question I consider a path in $G$ to be a finite sequence of vertices $v_1,\\dots,v_n$ of $G$, where $v_i$ is adjacent to $v_{i-1}$ for $i=2,\\dots,n$. A subpath of this path is a subsequence of consecutive terms from $v_1,\\dots,v_n$ (possibly only a single term).\n\nGiven a path $\\gamma$ in $G$, there are two elementary operations that we can apply to $\\gamma$ to transform it into another path with the same start and end vertices. The first of these operations is to replace a subpath of $\\gamma$ that travels part (or possibly all) of the way round a face of $G$ with a subpath that travels in the opposite direction round the face, along the remaining part of the face boundary. The second operation is to replace a subpath of $\\gamma$ of the form $v_1,v_2,v_1$ with $v_1$ (or vice versa).\n\nIt seems that using a sequence of elementary operations such as these, we can transform a given path between two vertices $a$ and $b$ to any other path between $a$ and $b$. At least, a result of this type would be true if I specified the elementary operations more precisely than I have done.\n\nCould somebody please direct me to literature on this topic? No …",
+  "lean": "theorem main :\n    ∀ {W : Type*} [Finite W] (G : SimpleGraph W) (E : Drawing G),\n      Nonempty (TreeCotree E) → ∀ {a b : W} (p q : G.Walk a b),\n      Relation.ReflTransGen (Relation.SymmGen (Move E)) p q",
+  "solution": {
+    "problem_id": "mo-138938",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-138938.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:36.802757+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:58Z"
+}

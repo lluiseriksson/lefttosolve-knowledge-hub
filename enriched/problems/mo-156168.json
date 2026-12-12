@@ -1,0 +1,37 @@
+{
+  "id": "mo-156168",
+  "title": "Equivalence of negative Sobolev norm of derivative to $L^2$-norm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/156168",
+  "module": "OMAStatements.S_mo_156168",
+  "file": "statements/mo-156168.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S:=(0,1)^2$ be the unit square in $\\mathbb{R}^2$, and let $M:=\\{u\\in L^2(S)\\mid \\int_S u=0\\}$ be the space of (real-valued) $L^2$-functions with mean value zero. On $M$ we can consider the $L^2(S)$-norm, and the norm $u\\mapsto\\|Du\\|_{W^{-1,2}(S)}$.\n\nQuestion: Are these two norms equivalent on $M$?\n\nI would like to think of $W^{-1,2}(S)$ as the dual space to $W_0^{1,2}(S)$. Therefore,\n$$\\|Dv\\|_{W^{-1,2}(S)}:=\\sup \\{\\left < Dv,\\phi\\right >\\mid \\phi\\in W_0^{1,2}(S,\\mathbb{R}^2), \\|\\phi\\|_{W^{1,2}(S,\\mathbb{R}^2)}\\le 1\\}$$\nand $$\\left < Dv,\\phi\\right > = -\\int_S v \\operatorname{div} \\phi$$\n\nand the question is whether $\\|Dv\\|_{W^{-1,2}(S)}\\ge C\\|v\\|_{L^2(S)}$ (the reverse inequality is easy).\n\nNote that in one dimension (taking $S$ to be an interval $[0,1]$), the statement can be proven by choosing $\\phi(t):=\\int_0 ^t v(s) ds$, and since $v$ has mean zero, $\\phi$ is zero at the end points. But this does not seem to generalize.",
+  "lean": "theorem main : ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n    ∀ v ∈ M, c * l2Norm v ≤ negNorm v ∧ negNorm v ≤ C * l2Norm v",
+  "solution": {
+    "problem_id": "mo-156168",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/259070",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T04:11:27.447725+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:01Z"
+}

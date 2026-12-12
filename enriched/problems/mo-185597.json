@@ -1,0 +1,37 @@
+{
+  "id": "mo-185597",
+  "title": "representations of dihedral group/quaternion group of order 8",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/185597",
+  "module": "OMAStatements.S_mo_185597",
+  "file": "statements/mo-185597.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-185597.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a classification of such representations via unitriangular matrices over characteristic two fields?",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] [CharP k 2],\n      (UnitriangularForm k (DihedralGroup 4) ∧\n        DimTwoNormalForms k (DihedralGroup 4) (DihedralGroup.r 1) (DihedralGroup.sr 0)) ∧\n      (UnitriangularForm k (QuaternionGroup 2) ∧\n        DimTwoNormalForms k (QuaternionGroup 2) (QuaternionGroup.a 1) (QuaternionGroup.xa 0))",
+  "solution": {
+    "problem_id": "mo-185597",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258992",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:37.252296+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:14Z"
+}

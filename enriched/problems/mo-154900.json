@@ -1,0 +1,36 @@
+{
+  "id": "mo-154900",
+  "title": "Convex polyhedra jammed in $k$ disjoint holes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/154900",
+  "module": "OMAStatements.S_mo_154900",
+  "file": "statements/mo-154900.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154900.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a given convex polyhedron $P \\subset \\mathbb{R}^3$,\nI was imagining finding the optimal \"fixing\" of $P$ in holes (or jamming them in \"mud\"),\nwhich led to the following question.\n\nFirst, scale $P$ to have a minimal circumscribed sphere of radius $1$.\nLet a truncation of $P$ be an intersection of $P$ with a halfspace $H$,\nwhich naturally defines a topological circle on the surface of $P$\nwhere $H$ cuts through that surface, and a maximal depth $d$\nfrom $H$ to points of $P$ cut off by the truncation.\nI am thinking of $d$ as a measure of stability when $P$ is jammed\ninto a hole of depth $d$.\n\nNow, suppose one desires that $P$ be jammed into $k$ distinct holes, none of which overlap\nin the sense that the open disks on the surface defined by the truncation circles determined\nby the planes in which the holes are sunk, are all disjoint.\nThe question is, \n\n Q. Given $P$ and $k$, what is the optimal $d=d(P,k)$ achievable, that is,\n what is the largest $d$ over the minimum of the $k$ truncations, i.e., so that every\n hole is at least $d$ deep.\n\nA natural example is that $P$ is the cube $C$ inscribed in a unit-radius sphere,\nand so with corner coordinates $\\pm \\frac{1}{\\sqrt{3}} \\approx …",
+  "lean": "theorem main :\n    (∀ k : ℕ, 2 ≤ k →\n      ∃ P : Set (EuclideanSpace ℝ (Fin 3)), IsUnitCircumradiusPolyhedron P ∧\n        ∀ Q : Set (EuclideanSpace ℝ (Fin 3)), IsUnitCircumradiusPolyhedron Q →\n          jammingDepth Q k ≤ jammingDepth P k) ∧\n    (IsUnitCircumradiusPolyhedron regularTetrahedron ∧\n      ∀ Q : Set (EuclideanSpace ℝ (Fin 3)), IsUnitCircumradiusPolyhedron Q →\n        jammingDepth Q 4 ≤ jammingDepth regularTetrahedron 4) ∧\n    (IsUnitCircumradiusPolyhedron unitCube ∧\n      IsOptimalHoleConfig unitCube cuboctahedronNormals)",
+  "solution": {
+    "problem_id": "mo-154900",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187129#proofs/mo-154900.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T04:13:31.622757+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:30Z"
+}

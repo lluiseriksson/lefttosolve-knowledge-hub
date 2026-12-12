@@ -1,0 +1,37 @@
+{
+  "id": "mo-316555",
+  "title": "On the orthogonal group of a lattice on a quadratic space over dyadic local field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/316555",
+  "module": "OMAStatements.S_mo_316555",
+  "file": "statements/mo-316555.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316555.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a local field with valuation ring $R$. $V$ is a n dimensional non-singular quadratic space over $F$ with bilinear form $B$ and quadratic map $Q$. \nAs usual, $O(V)$ denotes the orthogonal group of $V$. Given a lattice $L$ on $V$. \nThe orthogonal group of $L$ is defined to be \n$$O(L)=:\\{\\sigma\\in O(V):\\ \\sigma (L)=L\\}.$$ \n\nClearly, for a maximal anisotropic \nvector $u\\in V$, the symmetry $\\tau_u\\in O(L)$ if and only if $\\frac{2B(u,L)}{Q(u)}\\in R$. When $F$ is non-dyadic, this is equivalent to saying that the sublattice $Ru$ splits in $L$. And by induction on the dimension $n$, it is easy to show that each element of $O(L)$ is a product of at most $2n-1$ symmetries in $O(L)$. \n\nAlong this line, when $F$ is dyadic, are there any results on $O(L)$ similar to the non-dyadic case?",
+  "lean": "theorem main :\n    ∀ (F : Type) [NontriviallyNormedField F] [IsUltrametricDist F] [LocallyCompactSpace F]\n      [CharZero F],\n      ‖(2 : F)‖ < 1 →\n      ∀ (n : ℕ) (Q : QuadraticForm F (Fin n → F)),\n        (∀ x, (∀ y, QuadraticMap.polar Q x y = 0) → x = 0) →\n        ∀ g : (Fin n → F) ≃ₗ[F] (Fin n → F),\n          (∀ x, Q (g x) = Q x) →\n          (∀ x, InLattice (g x) ↔ InLattice x) →\n          ∃ directions : List (Fin n → F),\n            directions.length + min n 1 ≤ 2 * n ∧\n            (∀ u ∈ directions, Q u ≠ 0 ∧\n              ∀ x, InLattice (symmetry Q u x) ↔ InLattice x) ∧\n            ∀ x, g x = directions.foldr (symmetry Q) x",
+  "solution": {
+    "problem_id": "mo-316555",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-316555.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:49.535146+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:22:59Z"
+}

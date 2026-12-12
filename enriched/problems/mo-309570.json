@@ -1,0 +1,37 @@
+{
+  "id": "mo-309570",
+  "title": "Reconstructing plane graphs from degree- and face-sequences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/309570",
+  "module": "OMAStatements.S_mo_309570",
+  "file": "statements/mo-309570.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309570.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a plane $3$-connected graph; so it partitions the plane\ninto regions bounded by faces.\nLet $\\mathrm{deg}_v$ be the sequence of vertex degrees of $G$,\nand $\\mathrm{deg}_f$ be the sequence of the number of edges bounding\neach face, or, equivalently, the vertex degrees in the dual of $G$.\nNot always do $\\mathrm{deg}_v$ and $\\mathrm{deg}_f$ uniquely determine $G$.\nHere is a $2$-connected triangulated example, but similar $3$-connected examples\ncan be constructed.\n(Notation: $5^2 4^3 3^4 2^2 = 5,5,4,4,4,3,3,3,3,2,2)$.\n\nNonisomorphic $2$-connected graphs with the same $\\mathrm{deg}_v$ and $\\mathrm{deg}_f$ sequences.\n\n Q1. I am seeking an algorithm that will take as input \n $\\mathrm{deg}_v$ and $\\mathrm{deg}_f$ sequences,\n and output a plane graph $G$ that realizes these sequences\n (if they are compatible sequences).\n\nAlgorithms exist for realizing $\\mathrm{deg}_v$ (see, e.g., \nMathworld Graphic Sequences),\nbut here I have (a) planarity, and (b) the dual degree sequence.\n\n Q2. I have a sense that $\\mathrm{deg}_v$ and $\\mathrm{deg}_f$ \"usually\"\n determine a unique plane $G$ (if they are mutually consistent).\n Is this intuition correct? Can you suggest a precise formulation of …",
+  "lean": "theorem main :\n    (∀ v f, (∀ g ∈ realize v f, g ∈ planeGraphs v.card ∧ g.1.signature = (v, f)) ∧\n      ((realize v f).isSome ↔ ∃ g ∈ planeGraphs v.card, g.1.signature = (v, f))) ∧\n    ¬ Filter.Tendsto uniquenessProbability Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-309570",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-309570.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:48.27629+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:16Z"
+}

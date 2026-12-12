@@ -1,0 +1,37 @@
+{
+  "id": "mo-101421",
+  "title": "distributions on Lie groups and representations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/101421",
+  "module": "OMAStatements.S_mo_101421",
+  "file": "statements/mo-101421.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-101421.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a Lie group and $\\pi$ a continuous action on $V$, a Fréchet space.\n\nThis action induces a representation of the space of compactly supported functions, $C_c(G)$, with convolution as product by:\n$f\\in C_c(G) \\mapsto \\pi(f)\\in End(V)$ where $\\pi(f)v = \\int_G f(g) \\pi(g)v \\; dg$.\n\nIn a similar fashion, we can consider the compactly supported bounded Borel measures:\n$\\mu\\in M_c(G) \\mapsto \\pi(\\mu)\\in End(V)$ where $\\pi(\\mu)v = \\int_G \\pi(g)v \\; d\\mu(g)$.\n\nQuestion: Can we also define this representation for distributions on $G$? If so, is the homomorphism continuous?\n\nI ask this because in the proof of Dixmier-Malliavin theorem we get some functions $f_n,g \\in C^\\infty_c(G)$ for which $\\delta^n \\ast f_n \\to \\delta + g$ in the sense of distributions ($\\delta$ being the Dirac distribution). And then they say that $\\pi(\\delta^n \\ast f)v \\to v + \\pi(g)v$ in $V$. How can I prove this?\n\nFor what I found easily accessible in the literature, $\\pi$ on the measures is continuous with regard to the Banach space topology (norm given by the total variation measure). For $C^\\infty_c(G)$, we also have continuity for some $L^1(G)$-norm. In symbols, $\\|{\\pi(\\mu)v}\\|_k \\le \\| v …",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      (G : Type) [TopologicalSpace G] [Group G] [ChartedSpace E G] [T2Space G]\n      [SecondCountableTopology G] [LieGroup 𝓘(ℝ, E) ∞ G]\n      [MeasurableSpace G] [BorelSpace G]\n      (𝕜 : Type) [RCLike 𝕜]\n      (V : Type) [AddCommGroup V] [Module 𝕜 V] [UniformSpace V] [IsUniformAddGroup V]\n      [CompleteSpace V] [MetrizableSpace V] [ContinuousSMul 𝕜 V]\n      [Module ℝ V] [IsScalarTower ℝ 𝕜 V] [SMulCommClass 𝕜 ℝ V]\n      [ContinuousSMul ℝ V] [LocallyConvexSpace ℝ V]\n      (π : G →* (V →L[𝕜] V)),\n      Continuous (fun p : G × V => π p.1 p.2) →\n      ∃ F : Distribution E G →ₗ[ℝ] (V →L[𝕜] V),\n        (∀ S T U, IsConvolution S T U → F U = (F S).comp (F T)) ∧\n        (∀ (T : Distribution E G) (μ : Measure G), IsFiniteMeasure μ →\n          (∃ K : Set G, IsCompact K ∧ μ Kᶜ = 0) →\n          (∀ f : SmoothTest E G, T.val f = ∫ x, f x ∂μ) →\n          ∀ (v : V) (ℓ : V →L[𝕜] 𝕜), ℓ (F T v) = ∫ x, ℓ (π x v) ∂μ) ∧\n        (∀ v : V, @Continuous (Distribution E G) V strongDualTopology\n          inferInstance (fun T => F T v))",
+  "solution": {
+    "problem_id": "mo-101421",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185596#proofs/mo-101421.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:33.457762+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:22:57Z"
+}

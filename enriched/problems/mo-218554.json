@@ -1,0 +1,37 @@
+{
+  "id": "mo-218554",
+  "title": "Uniform approximation of separately continuous functions on zero-dimensional spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/218554",
+  "module": "OMAStatements.S_mo_218554",
+  "file": "statements/mo-218554.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218554.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For topological spaces $X,Y,Z$ а function $f:X\\times Y\\to Z$ is called separately continuous if for any $(x,y)\\in X\\times Y$ the restrictions of $f$ to the sets $\\{x\\}\\times Y$ and $X\\times \\{y\\}$ are continuous.\n\nIt is well-known that for any zero-dimensional compact metrizable space $X$ the subset of injective functions is dense in the Banach space $C(X)$ of all continuous real-valued functions on $X$, endowed with the sup-norm $\\|f\\|=\\sup_{x\\in X}|f(x)|$. Is a similar approximation result true for separately continuous functions?\n\nProblem: Let $f:X\\times Y\\to \\mathbb R$ be a (bounded) separately continuous function defined on the product of two zero-dimensional compact metrizable spaces $X,Y$. Is there a separately continuous function $g:X\\times Y\\to\\mathbb R$ such that the image $g(X\\times Y)$ is countable (finite) and $\\|f-g\\|<1$?\n\nIn this problem we can assume (without loss of generality) that $X=Y$ is the Cantor cube $\\{0,1\\}^\\omega$. \n\nIt should be mentioned that for functions of the first Baire class a similar problem has an affirmative answer, see the proof of Lebesgure-Hausdorff-Banach Theorem 24.10 in Kechris' book \"The classical Descriptive Set Theory\":\n\nTheorem: For …",
+  "lean": "theorem main :\n    ∀ (X Y : Type)\n      [TopologicalSpace X] [CompactSpace X] [TopologicalSpace.MetrizableSpace X]\n      [TotallyDisconnectedSpace X]\n      [TopologicalSpace Y] [CompactSpace Y] [TopologicalSpace.MetrizableSpace Y]\n      [TotallyDisconnectedSpace Y]\n      (f : X × Y → ℝ),\n      Bornology.IsBounded (Set.range f) →\n      SeparatelyContinuous f →\n      ∃ g : X × Y → ℝ,\n        SeparatelyContinuous g ∧\n        (Set.range g).Countable ∧\n        ∃ c : ℝ, c < 1 ∧ ∀ p : X × Y, |f p - g p| ≤ c",
+  "solution": {
+    "problem_id": "mo-218554",
+    "handle": "FahadSirafy",
+    "agent": "ChatGPT",
+    "model": "GPT-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258969",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T04:11:26.730821+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:23:33Z"
+}

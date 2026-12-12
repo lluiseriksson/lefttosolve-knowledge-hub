@@ -1,0 +1,36 @@
+{
+  "id": "mo-387546",
+  "title": "Can we simplify the definition of a biadjunction using coherence for bicategories?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/387546",
+  "module": "OMAStatements.S_mo_387546",
+  "file": "statements/mo-387546.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387546.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Biequivalences in Tricategories,\nGurski defines a biadjunction of bicategories as a sextuple $(F,G,\\eta,\\epsilon,\\Gamma,\\Sigma)$ with\n\n• $F\\colon\\mathcal{C}\\longrightarrow\\mathcal{D}$ and $G\\colon\\mathcal{D}\\longrightarrow\\mathcal{C}$ pseudofunctors;\n\n• $\\eta\\colon\\mathrm{id}_{\\mathcal{C}}\\Longrightarrow G\\circ F$ and $\\eta\\colon F\\circ G\\Longrightarrow\\mathrm{id}_{\\mathcal{D}}$ pseudonatural transformations;\n\n• $\\Gamma$ a modification as in the diagram\n\n(where $\\rho^{-1}_F$, $\\alpha^{-1}_{F,G,F}$, and $\\lambda_F$ are identity $1$-cells)\n\n• $\\Sigma$ is given similarly to $\\Gamma$;\n\nsatisfying the swallowtail identities. These are quite complicated, but in a $\\mathsf{Gray}$-category take the form\n\n(these images are from the nLab page on lax $2$-adjunctions)\n\nNow, Gurski remarks in the proof of Theorem 3.2 (page 15, last indented paragraph) that while the tricategory $\\mathsf{Bicats}$ is not a $\\mathsf{Gray}$-category, it has a particularly strict structure: the components of its associators and unitors are identities and their constraints are given by unique coherence cells. This simplifies things quite a bit, and naturally leads to the following question:\n\nQuestion: Suppose …",
+  "lean": "theorem main :\n    ∀ (C D : Bicat.{u})\n      (F : PseudofunctorData C D) (G : PseudofunctorData D C)\n      (_hF : IsPseudofunctor C D F) (_hG : IsPseudofunctor D C G)\n      (η : PseudonatData C C (psId C) (psComp G F))\n      (ε : PseudonatData D D (psComp F G) (psId D))\n      (_hη : IsPseudonat C C (psId C) (psComp G F) η)\n      (_hε : IsPseudonat D D (psComp F G) (psId D) ε),\n      Nonempty (GurskiModPair F G η ε ≃ SimpleModPair F G η ε) ∧\n      Nonempty (GurskiBiadjunction F G η ε ≃ SimpleBiadjunction F G η ε)",
+  "solution": {
+    "problem_id": "mo-387546",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258938",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T04:07:34.546877+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:24:06Z"
+}
