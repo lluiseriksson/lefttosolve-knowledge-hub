@@ -1,0 +1,36 @@
+{
+  "id": "mo-476068",
+  "title": "Proposition 6.2.3 from Goss \"Basic Structures of Function Field Arithmetic\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/476068",
+  "module": "OMAStatements.S_mo_476068",
+  "file": "statements/mo-476068.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476068.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm studying Proposition 6.2.3 from Goss \"Basic Structures of Function Field Arithmetic\", page 184:\n\nLet $F$ be the sheaf of Data A (a torsion-free coherent $O_{\\bar{X}}$-module on $\\bar{X}$ and a maximal flag of coherent sub-$O_{\\bar{X}}$-modules $F_n \\subset F_{n+1}$ with lenght($F_{n+1}/F_n$)=1) except that we assume $\\chi (F)=0$. Then $h^1(F)=h^2(F)=0$.\n\nIn the proof we choose $n_0$ be the smallest $n$ such that $h^0(F_n) \\neq 0$ and let $0\\neq s_0 \\in H^0(\\bar{X},F_{n_0})$ and then consider the $O_{\\bar{X}}$-module homomorphisms\n\\begin{gather*}\n\\alpha: \\tilde{\\sigma}^{*}F_n \\longrightarrow F_{n+1},\n\\end{gather*}\nsuch that $\\alpha$ takes $\\sigma^*F_n$ to $F_{n+1}$; and define inductively sections $s_n \\in H^0(\\bar{X},F_{n+n_0})$ by $s_n:= \\alpha(\\tilde{\\sigma}^*s_{n-1})$. Then he says that, since $\\chi({F_{n+1}})=\\chi({{\\sigma}^*F_n})+1$ then the length of cokernel of $\\alpha$ must be 1 and, as $\\alpha$ is assumed not to be surjective on $\\bar{X}-P$, we conclude that it must be surjertive at $P$ ($P$ a closed point). Then he concludes with the equality\n\\begin{gather*}\nF_{n+1}=F_n+\\alpha(\\sigma^*F_n).\n\\end{gather*}\n\nWhy is that (length of $\\alpha$, surjectivity and equality) …",
+  "lean": "theorem main :\n    ∀ {k : Type*} [Field k]\n      {X : Type*} [DecidableEq X] (P : X)\n      (O : X → Type*) [∀ x, CommRing (O x)] [∀ x, Algebra k (O x)]\n      (FNext : X → Type*) [∀ x, AddCommGroup (FNext x)] [∀ x, Module (O x) (FNext x)]\n      [∀ x, Module k (FNext x)] [∀ x, IsScalarTower k (O x) (FNext x)]\n      (Fn : ∀ x : X, Submodule (O x) (FNext x))\n      (PullFn : X → Type*) [∀ x, AddCommGroup (PullFn x)] [∀ x, Module (O x) (PullFn x)]\n      (α : ∀ x : X, PullFn x →ₗ[O x] FNext x)\n      (S : Finset X)\n      (_hflag_supp : ∀ x : X, x ∉ S → Fn x = ⊤)\n      (_hflag_len : totalStalkLength O (fun x => FNext x ⧸ Fn x) S = 1)\n      (_hflag_P : Fn P ≠ ⊤)\n      (_hcoker_supp : ∀ x : X, x ∉ S → Function.Surjective (α x))\n      (_hnot_surj : ∃ Q : X, Q ≠ P ∧ ¬ Function.Surjective (α Q))\n      {H0Pull H1Pull H0Next H1Next H0Coker : Type*}\n      [AddCommGroup H0Pull] [Module k H0Pull] [Module.Finite k H0Pull]\n      [AddCommGroup H1Pull] [Module k H1Pull] [Module.Finite k H1Pull]\n      [AddCommGroup H0Next] [Module k H0Next] [Module.Finite k H0Next]\n      [AddCommGroup H1Next] [Module k H1Next] [Module.Finite k H1Next]\n      [AddCommGroup H0Coker] [Module k H0Coker] [Module.Finite k H0Coker]\n      (H0α : H0Pull →ₗ[k] H0Next)\n      (H0q : H0Next →ₗ[k] H0Coker)\n      (δ : H0Coker →ₗ[k] H1Pull)\n      (H1α : H1Pull →ₗ[k] H1Next)\n      (_hH0α_inj : Function.Injective H0α)\n      (_hex1 : Function.Exact H0α H0q)\n      (_hex2 : Function.Exact H0q δ)\n      (_hex3 : Function.Exact δ H1α)\n      (_hH1α_surj : Function.Surjective H1α)\n      (_ecoker : H0Coker ≃ₗ[k] (∀ x : S, FNext x.1 ⧸ LinearMap.range (α x.1)))\n      (_hχ : eulerChar k H0Next H1Next = eulerChar k H0Pull H1Pull + 1),\n      (totalStalkLength O (fun x => FNext x ⧸ LinearMap.range (α x)) S = 1 ∧\n        Module.finrank k H0Coker = 1) ∧\n      (Function.Surjective (α P) ∧\n        ∀ Q : X, Q ≠ P → ¬ Function.Surjective (α Q) →\n          Module.length (O Q) (FNext Q ⧸ LinearMap.range (α Q)) = 1 ∧\n          ∀ x : X, x ≠ Q → Function.Surjective (α x)) ∧\n      ((∀ G : ∀ x : X, Submodule (O x) (FNext x),\n          (∀ x : X, Fn x ≤ G x) → (∀ x : X, G x = Fn x) ∨ (∀ x : X, G x = ⊤)) ∧\n        (∀ x : X, Fn x ⊔ LinearMap.range (α x) = ⊤)) ∧\n      (α P ≠ 0 ∧ ¬ (∀ x : X, α x = 0) ∧ (∀ s : H0Pull, s ≠ 0 → H0α s ≠ 0)) ∧\n      (∀ (σPull : H0Next → H0Pull) (s0 : H0Next),\n        Function.Injective σPull → σPull 0 = 0 → s0 ≠ 0 →\n        ∀ m : ℕ, gossSection H0α σPull s0 m ≠ 0)",
+  "solution": {
+    "problem_id": "mo-476068",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258897",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:59:32.141269+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:10:58Z"
+}

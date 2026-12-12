@@ -1,0 +1,37 @@
+{
+  "id": "mo-365126",
+  "title": "Algebraic groups as functors of points vs maximal points over algebraically closed field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/365126",
+  "module": "OMAStatements.S_mo_365126",
+  "file": "statements/mo-365126.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365126.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "So I only started learning about group schemes this summer, and I found two approaches. For the record I am interested in affine group schemes $G$ of finite type over a field $k$ (algebraic groups).\n\nInitially I saw their description as group objects in the category of affine schemes over $k$, which is also equivalent to a group object in the category of functors $\\mathit{Alg}_k \\to Set$ which is representable, which is also equivalent to a Hopf algebra.\n\nWhen getting deeper into the theory, namely learning about parabolic and Borel subgroups, many texts started working with what I believe is $|G|$, the closed points of $G$ over the algebraic closure $\\overline{k}$, sometimes denoted $\\mathrm{spm}(G_{\\overline{k}})$. This has the structure of a semi-topological group which seems useful in proving facts about $|G|$. My question is, are there general ways to lift results about $|G|$ to results about $G$?\n\nFor example, there is a neat result that for a group homomorphism $\\phi: G \\to H$ the corresponding map $|G| \\to |H|$ has closed image, and I vaguely remember that $\\mathrm{Im}(\\phi)$ itself is closed in $H$ (correct me if I am wrong), and I wonder if you can prove the latter from …",
+  "lean": "theorem main :\n    -- Part 1: Reduced affine schemes are separated by field-valued points (OP's Proposition)\n    (∀ (k : Type) [Field k] (A B : Type) [CommRing A] [Algebra k A] [IsReduced A]\n      [CommRing B] [Algebra k B] (φ ψ : B →ₐ[k] A),\n      φ = ψ ↔ ∀ (L : Type) [Field L] [Algebra k L] (x : A →ₐ[k] L), x.comp φ = x.comp ψ) ∧\n    -- Part 2: Reduced finite-type affine schemes over k are separated by K-points (K = alg. closed)\n    (∀ (k K : Type) [Field k] [Field K] [Algebra k K] [IsAlgClosed K]\n      (A B : Type) [CommRing A] [Algebra k A] [IsReduced A] [Algebra.FiniteType k A]\n      [CommRing B] [Algebra k B] (φ ψ : B →ₐ[k] A),\n      φ = ψ ↔ ∀ (x : A →ₐ[k] K), x.comp φ = x.comp ψ) ∧\n    -- Part 3: Vanishing ideal of image on K-points equals ker φ (scheme-theoretic image = Zariski closure)\n    (∀ (k K : Type) [Field k] [Field K] [Algebra k K] [IsAlgClosed K]\n      (A B : Type) [CommRing A] [Algebra k A] [IsReduced A] [Algebra.FiniteType k A]\n      [CommRing B] [Algebra k B] (φ : B →ₐ[k] A),\n      (∀ b : B, (∀ x : A →ₐ[k] K, x (φ b) = 0) ↔ b ∈ RingHom.ker φ.toRingHom) ∧\n      (∀ y : B →ₐ[k] K,\n        (RingHom.ker φ.toRingHom ≤ RingHom.ker y.toRingHom) ↔\n        ∀ b : B, (∀ x : A →ₐ[k] K, x (φ b) = 0) → y b = 0)) ∧\n    -- Part 4a: Non-reduced finite-type affine group scheme α_p in char p > 0\n    (∀ (k : Type) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p],\n      let hp : 1 ≤ p := Nat.Prime.one_le (Fact.out : p.Prime)\n      AlgHom.id k (TruncPoly k p) ≠ truncPolyTrivial k hp ∧\n      (∀ (L : Type) [Field L] [Algebra k L] (x : TruncPoly k p →ₐ[k] L),\n        x.comp (AlgHom.id k (TruncPoly k p)) = x.comp (truncPolyTrivial k hp))) ∧\n    -- Part 4b: Dual numbers Spec(k[T]/(T^2)) in arbitrary characteristic\n    (∀ (k : Type) [Field k],\n      let φ₀ : Polynomial k →ₐ[k] TruncPoly k 2 :=\n        (Algebra.ofId k (TruncPoly k 2)).comp (Polynomial.aeval (0 : k))\n      let φ₁ : Polynomial k →ₐ[k] TruncPoly k 2 := truncPolyMk k 2\n      φ₀ ≠ φ₁ ∧\n      (∀ (L : Type) [Field L] [Algebra k L] (x : TruncPoly k 2 →ₐ[k] L),\n        x.comp φ₀ = x.comp φ₁)) ∧\n    -- Part 4c: Reduced non-finite-type scheme Spec(Frac(k[T])) over algebraically closed k has no k-points\n    (∀ (k : Type) [Field k] [IsAlgClosed k],\n      IsEmpty (FractionRing (Polynomial k) →ₐ[k] k) ∧\n      ∃ φ ψ : Polynomial k →ₐ[k] FractionRing (Polynomial k),\n        φ ≠ ψ ∧ ∀ x : FractionRing (Polynomial k) →ₐ[k] k, x.comp φ = x.comp ψ) ∧\n    -- Part 5: Frobenius on G_a over algebraically closed k of char p > 0\n    (∀ (k : Type) [Field k] [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [CharP k p],\n      (∀ (R : Type) [CommRing R] [Algebra k R] (x y : Polynomial k →ₐ[k] R),\n        gaPointVal (x.comp (frobGaComorphism k p)) + gaPointVal (y.comp (frobGaComorphism k p)) =\n          (gaPointVal x + gaPointVal y) ^ p) ∧\n      Function.Bijective (fun x : Polynomial k →ₐ[k] k => x.comp (frobGaComorphism k p)) ∧\n      ¬ Function.Surjective (frobGaComorphism k p) ∧\n      ¬ Function.Injective\n        (fun x : Polynomial",
+  "solution": {
+    "problem_id": "mo-365126",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258893",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:59:29.034762+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:10:45Z"
+}

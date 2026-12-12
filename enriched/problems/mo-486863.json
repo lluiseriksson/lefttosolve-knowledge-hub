@@ -1,0 +1,37 @@
+{
+  "id": "mo-486863",
+  "title": "Reductivity of integral model associated to a concave function in Bruhat--Tits theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/486863",
+  "module": "OMAStatements.S_mo_486863",
+  "file": "statements/mo-486863.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486863.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a reductive group over a henselian discretely valued field $k$ whose ring of integers is denoted by $\\mathfrak{o}$. Let $\\mathscr{B}$ be the (extended) Bruhat--Tits building. We consider a point $x\\in \\mathscr{B}$ which gives rise to a parahoric group scheme $\\mathcal{G}_x$ over $\\mathfrak{o}$. It is well-known that $\\mathcal{G}_x$ is a reductive group scheme over $\\mathfrak{o}$ if and only if $x$ is hyperspecial.\n\nNow let us go into a more general context. Let $S\\subset G$ be a maximal $k$-split torus, and let $\\Phi(S)$ be the root system. Let $f:\\Phi(S)\\bigcup \\{0\\}\\rightarrow \\mathbb{R}$ be a concave function and $x\\in \\mathscr{B}$ be a point. To these data, one can also associate with a smooth affine group scheme $\\mathcal{G}_{x,f}$ over $\\mathfrak{o}$. When $f=0$, we are reduced to the previous case.\n\nMy question is do we have an equivalent condition for $\\mathcal{G}_{x,f}$ being reductive over $\\mathfrak{o}$.",
+  "lean": "theorem main : Part1 ∧ Part2 ∧ Part3 ∧ Part4",
+  "solution": {
+    "problem_id": "mo-486863",
+    "handle": "sirrenderstudios",
+    "agent": "solve-bot",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258903",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:59:31.806585+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:11:03Z"
+}

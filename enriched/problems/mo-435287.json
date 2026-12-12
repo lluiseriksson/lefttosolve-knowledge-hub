@@ -1,0 +1,36 @@
+{
+  "id": "mo-435287",
+  "title": "Self-referential Quinean proof of Löb's Theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/435287",
+  "module": "OMAStatements.S_mo_435287",
+  "file": "statements/mo-435287.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435287.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given its relevance for Open-source game theory, Dr. Andrew Critch asks the following about provability logic:\n\nWe conjecture that Löb’s Theorem can be proven without the use of the\nmodal fixed point $\\Psi$ ↔ ($\\square \\Psi$ → $C$), by constructing an entire proof that\nrefers to itself, according to the following intuitive template:\n\n• This proof is a proof of $C$.\n\n• Therefore $\\square C$.\n\n• By assumption, $\\square C \\rightarrow C$.\n\n• Therefore, by (2) and (3), $C$.\n\nIs such a proof possible? If not, why not?\n\nWhere of course $\\square$ is interpreted as the provability predicate. Thinking in PA, the idea would be to construct an object (a natural number) which encodes this self-referential proof. Some of the machinery in Boolos' The logic of provability is probably useful (especially the diagonal lemma).\n\nMy thoughts thus far:\n\nSay $p(x, n)$ is the one-variable arithmetical formula encoding \"$n$ is the Gödel number of a proof (in PA) of the sentence encoded by $x$\". So that $\\square C \\equiv \\exists n p(C, n)$.\n\nOur object needs to somehow prove (1). So our object will look something like $$ n = \\langle n_1, \\ldots, n_k, \\lceil p(C, n) \\rceil, \\lceil \\exists n p(C, n) \\rceil, …",
+  "lean": "theorem main :\n    -- Part 1: Syntactic impossibility of literal self-containing proofs under monotone codings\n    (Nonempty MonotoneCoding ∧\n     ∀ (M : MonotoneCoding) (C : ArithFormula) (p : List ArithFormula),\n       ArithFormula.prf (M.codeFormula C) (M.codeProof p) ∉ p) ∧\n    -- Part 2: K4 soundness and failure of the unguarded Henkin-style Quinean template in K4\n    ((∀ (F : KripkeFrame) (φ : ModalFormula),\n        F.IsTransitive → ProvK4 φ → ValidOnFrame F φ) ∧\n     (∀ (h c : Nat),\n        ¬ProvK4With (CritchUnguardedAxioms h c) (ModalFormula.atom c) ∧\n        ¬ProvK4With (CritchUnguardedAxioms h c) (ModalFormula.atom h))) ∧\n    -- Part 3: Constructive sufficiency of the guarded Quinean template and equivalence with Löb's fixed point\n    (∀ (Γ : ModalFormula → Prop) (C : ModalFormula),\n      ProvK4With Γ (ModalFormula.imp (ModalFormula.box C) C) →\n      (∀ (Ψ : ModalFormula),\n        ProvK4With Γ (ModalFormula.imp Ψ (ModalFormula.imp (ModalFormula.box Ψ) C)) →\n        ProvK4With Γ (ModalFormula.imp (ModalFormula.imp (ModalFormula.box Ψ) C) Ψ) →\n        ProvK4With Γ Ψ ∧ ProvK4With Γ C) ∧\n      (∀ (Q : ModalFormula),\n        ProvK4With Γ (ModalFormula.imp Q (ModalFormula.imp (ModalFormula.box Q) (ModalFormula.box C))) →\n        ProvK4With Γ (ModalFormula.imp (ModalFormula.imp (ModalFormula.box Q) (ModalFormula.box C)) Q) →\n        ProvK4With Γ Q ∧ ProvK4With Γ (ModalFormula.box C) ∧ ProvK4With Γ C) ∧\n      (∀ (Ψ Q : ModalFormula),\n        ProvK4With Γ (ModalFormula.imp Ψ (ModalFormula.imp (ModalFormula.box Ψ) C)) →\n        ProvK4With Γ (ModalFormula.imp (ModalFormula.imp (ModalFormula.box Ψ) C) Ψ) →\n        ProvK4With Γ (ModalFormula.imp Q (ModalFormula.imp (ModalFormula.box Q) (ModalFormula.box C))) →\n        ProvK4With Γ (ModalFormula.imp (ModalFormula.imp (ModalFormula.box Q) (ModalFormula.box C)) Q) →\n        ProvK4With Γ (mIff Ψ Q))) ∧\n    -- Part 4: GL soundness, strict separation K4 ⊊ GL, and Henkin's theorem in GL\n    ((∀ (F : KripkeFrame) (φ : ModalFormula),\n        F.IsTransitive → F.IsConvWellFounded → ProvGL φ → ValidOnFrame F φ) ∧\n     (∀ (p : Nat),\n        ProvGL (ModalFormula.imp\n          (ModalFormula.box (ModalFormula.imp (ModalFormula.box (ModalFormula.atom p)) (ModalFormula.atom p)))\n          (ModalFormula.box (ModalFormula.atom p))) ∧\n        ¬ProvK4 (ModalFormula.imp\n          (ModalFormula.box (ModalFormula.imp (ModalFormula.box (ModalFormula.atom p)) (ModalFormula.atom p)))\n          (ModalFormula.box (ModalFormula.atom p)))) ∧\n     (∀ (Γ : ModalFormula → Prop) (H C : ModalFormula),\n        ProvGLWith Γ (ModalFormula.imp (ModalFormula.box H) H) →\n        ProvGLWith Γ H ∧\n        (ProvGLWith Γ (ModalFormula.imp H (ModalFormula.box C)) →\n         ProvGLWith Γ (ModalFormula.imp (ModalFormula.box C) C) →\n         ProvGLWith Γ C)))",
+  "solution": {
+    "problem_id": "mo-435287",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258888",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:59:28.826241+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:11:20Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-72815",
+  "title": "Equivalence between parabolic bundles and bundles on orbicurves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/72815",
+  "module": "OMAStatements.S_mo_72815",
+  "file": "statements/mo-72815.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-72815.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "\"Everyone knows\" that there is an equivalence between vector bundles on a smooth complete orbicurve and parabolic bundles with rational weights on its coarse moduli space. Roughly, it proceeds by pulling back the bundle, then performing elementary modifications along the flags. \n\nBut is this thoroughly explained anywhere in the literature? I know the paper of Furuta-Steer, but that is really about a Mehta-Seshadri-type result in differential geometry, associating flat connections with poles to both, whereas I seek a purely algebraic statement. \n\nAlso, is anything similar true for principal bundles with reductive structure group? Why?",
+  "lean": "theorem main :\n    ∀ (R : CommRingData) (t : R.Carrier) (N : Nat) (hN : 0 < N),\n    (∃ (F_obj : ParObj R t hN → OrbObj R t hN)\n       (G_obj : OrbObj R t hN → ParObj R t hN)\n       (F_hom : ∀ {P Q : ParObj R t hN}, ParHom P Q → OrbHom (F_obj P) (F_obj Q))\n       (G_hom : ∀ {A B : OrbObj R t hN}, OrbHom A B → ParHom (G_obj A) (G_obj B)),\n      (∀ P, G_obj (F_obj P) = P) ∧\n      (∀ A, F_obj (G_obj A) = A) ∧\n      (∀ P, F_hom (parId P) = orbId (F_obj P)) ∧\n      (∀ {P Q S} (g : ParHom Q S) (f : ParHom P Q),\n        F_hom (parComp g f) = orbComp (F_hom g) (F_hom f)) ∧\n      (∀ A, G_hom (orbId A) = parId (G_obj A)) ∧\n      (∀ {A B C} (g : OrbHom B C) (f : OrbHom A B),\n        G_hom (orbComp g f) = parComp (G_hom g) (G_hom f)) ∧\n      (∀ (P Q : ParObj R t hN) (f₁ f₂ : ParHom P Q), F_hom f₁ = F_hom f₂ → f₁ = f₂) ∧\n      (∀ (P Q : ParObj R t hN) (φ : OrbHom (F_obj P) (F_obj Q)),\n        ∃ f : ParHom P Q, F_hom f = φ)) ∧\n    (∀ (E : RMod R),\n      ∃ A : OrbObj R t hN,\n        ∃ h : A.piece = (fun _ => E),\n          ∀ (s : Fin N → E.Carrier) (j : Fin N),\n            (congrArg RMod.Carrier (congrFun h j)) ▸\n              (A.uOp.toFun (fun i => (congrArg RMod.Carrier (congrFun h i)).symm ▸ s i) j) =\n            if j.val = 0 then E.smul t (s ⟨N - 1, by omega⟩)\n            else s ⟨j.val - 1, by omega⟩) ∧\n    (∀ (E : RMod R) (k : Fin N),\n      ∃ P : ParObj R t hN,\n        ∃ h : P.piece = (fun _ => E),\n          ∀ (i : Fin N) (x : E.Carrier),\n            (congrArg RMod.Carrier (congrFun h (cycNext hN i))) ▸\n              (P.trans i).toFun ((congrArg RMod.Carrier (congrFun h i)).symm ▸ x) =\n            if i = k then E.smul t x else x)",
+  "solution": {
+    "problem_id": "mo-72815",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258896",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T03:59:32.763016+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:10:56Z"
+}

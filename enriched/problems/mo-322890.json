@@ -1,0 +1,36 @@
+{
+  "id": "mo-322890",
+  "title": "Subdivision of simplicial sets, but not the barycentric one",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/322890",
+  "module": "OMAStatements.S_mo_322890",
+  "file": "statements/mo-322890.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $K$ and $L$ are simplicial sets. When should one consider that $K$ is a subdivision of $L$? I ask with a view to defining some notion of ‘finer’ generalising that of ’finer triangulation‘ of a polyhedron.\n\nIf both the simplicial sets are ‘polyhedral’, then they will essentially be given by simplicial complexes together with an ordering of the set of vertices, and in that case the more geometric definition of subdivision can be applied, although it would be nicer if that definition did not rely on first taking the geometric realisation and could be handled just with the abstract simplicial complex formulation. Can this be extended in some cunning way to handle all simplicial sets?\n\nAny simplicial set has a barycentric subdivision, but that subdivides everything in sight. That is not what I am looking for and is well known. Similarly for the ordinal subdivision that I explored years ago with Phil Ehlers. What I want is an idea of subdivision that might take, say, a single 1-simplex in $L$, replace it by a subdivided one and then generate up to higher dimensions, or add a new vertex as if it was in some specified 2-simplex and then to form a star subdivided version of that …",
+  "lean": "theorem main :\n    -- Part 1: Universal local pushout subdivision & refinement preorder\n    ((∀ (d : Nat) (L₀ : SSet) (φ : SSetHom (boundarySimplex d) L₀) (M : SubdivModel d),\n        ∃ (K L : SSet), Nonempty (LocalSubdivStep K L)) ∧\n     (∀ L : SSet, Nonempty (IsFiner L L)) ∧\n     (∀ K M L : SSet, Nonempty (IsFiner K M) → Nonempty (IsFiner M L) → Nonempty (IsFiner K L)) ∧\n     (∀ K L : SSet, IsFiner K L → Nonempty (SSetHom K L))) ∧\n    -- Part 2: Local edge subdivision & local 2-simplex star subdivision vs. barycentric\n    ((∃ M₁ : SubdivModel 1,\n        M₁.space = nerve edgeSubdivComplex ∧\n        IsSimpliciallyContractible M₁.space ∧\n        ¬ ∃ s : SSetHom (standardSimplex 1) M₁.space,\n            ∀ n x, s.app n ((boundaryInclMap 1).app n x) = M₁.boundaryIncl.app n x) ∧\n     (∃ M₂ : SubdivModel 2,\n        M₂.space = nerve star2SubdivComplex ∧\n        IsSimpliciallyContractible M₂.space ∧\n        (¬ ∃ f : Star2Vert → Bary2Vert, ∃ g : Bary2Vert → Star2Vert,\n            (∀ b, f (g b) = b)) ∧\n        (∃ e01 e02 e12 : (nerve star2SubdivComplex).obj 1,\n          IsNondegEdge star2SubdivComplex e01 ∧\n          IsNondegEdge star2SubdivComplex e02 ∧\n          IsNondegEdge star2SubdivComplex e12 ∧\n          e01.val ⟨0, Nat.zero_lt_succ 1⟩ = .v0 ∧ e01.val ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩ = .v1 ∧\n          e02.val ⟨0, Nat.zero_lt_succ 1⟩ = .v0 ∧ e02.val ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩ = .v2 ∧\n          e12.val ⟨0, Nat.zero_lt_succ 1⟩ = .v1 ∧ e12.val ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩ = .v2))) ∧\n    -- Part 3: Higher-dimensional propagation (Alexander edge-in-triangle) & obstruction\n    (IsSimpliciallyContractible (nerve edgeInTriComplex) ∧\n     (∃ (p : CombSubdivMap edgeInTriComplex (stdComplex 2))\n        (j : CombSubdivMap edgeSubdivComplex edgeInTriComplex),\n        p.onVert .v0 = ⟨0, Nat.zero_lt_succ 2⟩ ∧\n        p.onVert .v1 = ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩ ∧\n        p.onVert .vm = ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩ ∧\n        p.onVert .v2 = ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩ ∧\n        j.onVert .v0 = .v0 ∧ j.onVert .v1 = .v1 ∧ j.onVert .vm = .vm) ∧\n     (¬ ∃ f : SSetHom (standardSimplex 2) (nerve edgeInTriComplex),\n        (f.app 0 ⟨fun _ => ⟨0, Nat.zero_lt_succ 2⟩, fun _ _ _ => Nat.le_refl 0⟩).val ⟨0, Nat.zero_lt_succ 0⟩ = .v0 ∧\n        (f.app 0 ⟨fun _ => ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩, fun _ _ _ => Nat.le_refl 1⟩).val ⟨0, Nat.zero_lt_succ 0⟩ = .v1 ∧\n        (f.app 0 ⟨fun _ => ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩, fun _ _ _ => Nat.le_refl 2⟩).val ⟨0, Nat.zero_lt_succ 0⟩ = .v2)) ∧\n    -- Part 4: Purely combinatorial subdivisions without geometric realization & surjectivity decision\n    ((∃ p1 : CombSubdivMap edgeSubdivComplex (stdComplex 1),\n        p1.onVert .v0 = ⟨0, Nat.zero_lt_succ 1⟩ ∧ p1.onVert .v1 = ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩ ∧\n        ∀ σ, ((combSubdivNerve p1).app 0 σ).val ⟨0, Nat.zero_lt_succ 0⟩ = p1.onVert (σ.val",
+  "solution": {
+    "problem_id": "mo-322890",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258890",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-12T03:59:32.082011+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:11:01Z"
+}

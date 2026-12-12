@@ -1,0 +1,36 @@
+{
+  "id": "mo-420846",
+  "title": "Duals of unipotent characters of classical finite groups of Lie type in terms of Lusztig's symbols",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420846",
+  "module": "OMAStatements.S_mo_420846",
+  "file": "statements/mo-420846.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420846.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The irreducible unipotent characters of classical finite groups of Lie type have been classified by Lusztig using the combinatorical notion of \"symbols\", see \"Irreducible representations of finite classical groups\", Inv. Math., 1977. Since the construction is a little bit involved, I won't try to recall it here. Nonetheless here is a question regarding the dual operation on these unipotent characters.\n\nLet $G$ be such a classical finite group, let $S$ be a symbol as defined by Lusztig, and let $\\rho_S$ be the associated unipotent character of $G$. Is there a combinatorical way to express the symbol $S^{\\vee}$ such that the dual character $(\\rho_S)^{\\vee}$ is equivalent to $\\rho_{S^{\\vee}}$ ? In particular, can we easily determine which unipotent characters are auto-dual ?",
+  "lean": "theorem main :\n    (∀ S : LusztigSymbol, IsValidSymbol S →\n      ∀ M : Nat, symbolMax S ≤ M →\n        IsValidSymbol (dualSymbolAt M S) ∧ ShiftEquiv (dualSymbolAt M S) (dualSymbol S)) ∧\n    (∀ S T : LusztigSymbol, IsValidSymbol S → IsValidSymbol T →\n      ShiftEquiv S T → ShiftEquiv (dualSymbol S) (dualSymbol T)) ∧\n    (∀ S : LusztigSymbol, IsValidSymbol S →\n      ShiftEquiv (dualSymbol (dualSymbol S)) S) ∧\n    (∀ S : LusztigSymbol, IsValidSymbol S →\n      signedDefect (dualSymbol S) = signedDefect S ∧\n      defect (dualSymbol S) = defect S ∧\n      rank (dualSymbol S) = rank S ∧\n      (∀ d : Nat, 1 ≤ d → countHooks (dualSymbol S) d = countHooks S d) ∧\n      (∀ d : Nat, 1 ≤ d → countCohooks (dualSymbol S) d = countCohooks S d)) ∧\n    (∀ S : LusztigSymbol, IsValidSymbol S →\n      rowToPartition (dualSymbol S).top = conjPartition (rowToPartition S.bot) ∧\n      rowToPartition (dualSymbol S).bot = conjPartition (rowToPartition S.top) ∧\n      rank S = (rowToPartition S.top).sum + (rowToPartition S.bot).sum + defect S ^ 2 / 4) ∧\n    (∀ S T : LusztigSymbol, IsValidSymbol S → IsValidSymbol T →\n      (ShiftEquiv S T ↔\n        signedDefect S = signedDefect T ∧\n        rowToPartition S.top = rowToPartition T.top ∧\n        rowToPartition S.bot = rowToPartition T.bot)) ∧\n    (∀ S : LusztigSymbol, IsValidSymbol S →\n      (ShiftEquiv (dualSymbol S) S ↔\n        rowToPartition S.bot = conjPartition (rowToPartition S.top)) ∧\n      (ShiftEquiv (dualSymbol S) S ↔\n        (∀ x ∈ S.top, x < S.top.length + S.bot.length) ∧\n        (∀ y ∈ S.bot, y < S.top.length + S.bot.length) ∧\n        ∀ x : Nat, x < S.top.length + S.bot.length →\n          (x ∈ S.bot ↔ S.top.length + S.bot.length - 1 - x ∉ S.top)) ∧\n      (ShiftEquiv (dualSymbol S) S →\n        rank S - defect S ^ 2 / 4 = 2 * (rowToPartition S.top).sum)) ∧\n    (∀ S : LusztigSymbol, IsValidSymbol S →\n      (UnorderedShiftEquiv (dualSymbol S) S ↔\n        rowToPartition S.bot = conjPartition (rowToPartition S.top) ∨\n        (S.top.length = S.bot.length ∧\n          conjPartition (rowToPartition S.top) = rowToPartition S.top ∧\n          conjPartition (rowToPartition S.bot) = rowToPartition S.bot))) ∧\n    (∀ n : Nat, 1 ≤ n →\n      let triv : LusztigSymbol := ⟨[n], []⟩\n      let stein : LusztigSymbol := ⟨List.range (n + 1), (List.range n).map (· + 1)⟩\n      IsValidSymbol triv ∧ IsValidSymbol stein ∧\n      dualSymbol triv = stein ∧\n      rank triv = n ∧ defect triv = 1 ∧\n      rank stein = n ∧ defect stein = 1) ∧\n    (∀ d : Nat,\n      let cusp : LusztigSymbol := ⟨List.range d, []⟩\n      IsValidSymbol cusp ∧\n      rank cusp = d ^ 2 / 4 ∧\n      defect cusp = d ∧\n      ShiftEquiv (dualSymbol cusp) cusp)",
+  "solution": {
+    "problem_id": "mo-420846",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258883",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:59:29.485486+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:10:37Z"
+}

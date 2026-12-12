@@ -1,0 +1,36 @@
+{
+  "id": "mo-483854",
+  "title": "Orbit space of the action of $\\mathrm{GL}(V)$ on the Grassmannian of $V\\wedge V$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/483854",
+  "module": "OMAStatements.S_mo_483854",
+  "file": "statements/mo-483854.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483854.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\n\\newcommand{\\K}{\\mathbb{K}}\n\\newcommand{\\R}{\\mathbb{R}}\n\\newcommand{\\C}{\\mathbb{C}}\n\\newcommand{\\N}{\\mathbb{N}}\n\\DeclareMathOperator{\\GL}{GL}\n\\DeclareMathOperator{\\Grass}{Grass}\n$Consider $\\K\\in\\{\\R,\\C\\}$:\nI am interested in the real case, but it seems that the correct framework is with the complex field.\n\nLet $V$ be an $n$-dimensional vector space over $\\K$.\nFor $k\\in\\N$, consider the Grassmannian $\\Grass_k(V\\wedge V)$ of $k$-dimensional subspaces of $V\\wedge V$.\nThe group $\\GL(V)$ acts canonically on $V\\wedge V$.\nConsequently, $\\GL(V)$ acts on the manifold $\\Grass_k(V\\wedge V)$.\n\nQuestion 1: what is the maximal $m$ such that the orbit space\n$$\\Grass_k(V\\wedge V)/{\\GL(V)}$$\ncontains a smooth submanifold of dimension $m$?\n\nSince the action of $\\GL(V)$ on $\\Grass_k(V\\wedge V)$ is neither free nor proper, the orbit space is likely not a manifold (correct me if I'm wrong).\n\nAnother way to state this question is as follows:\n\nQuestion 2: what is the maximal number of regular functions\n$$\n\\Grass_k(V\\wedge V) \\to \\K\n$$\nthat are $\\GL(V)$-invariant and whose differentials are linearly independent at some point?\n\nWhat I am looking for is a lower bound for $m$ in terms of $n$ and $k$, as …",
+  "lean": "theorem main :\n    -- (1) Congruence action preserves Alt_n, scalar center acts trivially on Gr_k(Alt_n)\n    (∀ (n : ℕ) (K : Type 0) [CommRing K] (g h A : Matrix (Fin n) (Fin n) K),\n      (IsAlt A → IsAlt (congAct g A)) ∧\n      congAct 1 A = A ∧\n      congAct (g * h) A = congAct g (congAct h A)) ∧\n    (∀ (n : ℕ) (K : Type 0) [CommRing K] (c : K) (A : Matrix (Fin n) (Fin n) K),\n      congAct (c • (1 : Matrix (Fin n) (Fin n) K)) A = (c * c) • A ∧\n      lieCong (c • (1 : Matrix (Fin n) (Fin n) K)) A = (2 * c) • A) ∧\n    -- (2) GL_n-equivariant pairing duality and dim Alt_n = n(n-1)/2\n    (∀ (n : ℕ) (K : Type 0) [CommRing K] (g A B : Matrix (Fin n) (Fin n) K),\n      altPairing (congAct g A) B = altPairing A (congAct g.transpose B)) ∧\n    (∀ (n : ℕ),\n      2 * (Finset.univ.filter (fun p : Fin n × Fin n => p.1.val < p.2.val)).card = n * (n - 1)) ∧\n    -- (3) Universal lower bound symmetry, positivity threshold, and k=1,2 negativity\n    (∀ (n k : ℕ), k ≤ n * (n - 1) / 2 →\n      naiveModuliBound n (n * (n - 1) / 2 - k) = naiveModuliBound n k) ∧\n    (∀ (n k : ℕ), 6 ≤ n → 3 ≤ k → k + 3 ≤ n * (n - 1) / 2 →\n      1 ≤ naiveModuliBound n k) ∧\n    (naiveModuliBound 5 5 = 1 ∧\n      (∀ n : ℕ, 2 ≤ n → naiveModuliBound n 1 ≤ 0) ∧\n      (∀ n : ℕ, 3 ≤ n → naiveModuliBound n 2 < 0)) ∧\n    -- (4) Exact k = 1 open symplectic orbit stabilizer gsp_{2r} in even dimension n = 2r\n    (∀ (r : ℕ) (K : Type 0) [CommRing K] (c : K)\n      (A B C D : Matrix (Fin r) (Fin r) K),\n      lieCong (Matrix.fromBlocks A B C D) (sympJ r K) = c • sympJ r K ↔\n        (B.transpose = B ∧ C.transpose = C ∧ A + D.transpose = c • 1)) ∧\n    -- (5) Exact k = 2 pencil invariants: congruence-to-similarity, even multiplicity,\n    --     Möbius invariance of cross-ratios, and (r - 3)-dimensional surjective realization\n    (∀ (n : ℕ) (K : Type 0) [CommRing K]\n      (A Ainv B g ginv : Matrix (Fin n) (Fin n) K),\n      A * Ainv = 1 → Ainv * A = 1 → g * ginv = 1 → ginv * g = 1 →\n      let Ag := congAct g A\n      let Bg := congAct g B\n      let Aginv := ginv.transpose * Ainv * ginv\n      Ag * Aginv = 1 ∧ Aginv * Ag = 1 ∧\n      Aginv * Bg = ginv.transpose * (Ainv * B) * g.transpose) ∧\n    (∀ (r : ℕ) (K : Type 0) [CommRing K] (lam : Fin r → K),\n      sympJ r K * (-sympJ r K) = 1 ∧\n      (-sympJ r K) * pencilB lam =\n        Matrix.fromBlocks (Matrix.diagonal lam) 0 0 (Matrix.diagonal lam)) ∧\n    (∀ (K : Type 0) [Field K] (a b c d x₁ x₂ x₃ x₄ : K),\n      a * d - b * c ≠ 0 →\n      c * x₁ + d ≠ 0 → c * x₂ + d ≠ 0 → c * x₃ + d ≠ 0 → c * x₄ + d ≠ 0 →\n      x₁ ≠ x₄ → x₂ ≠ x₃ →\n      crossRatio ((a * x₁ + b) / (c * x₁ + d)) ((a * x₂ + b) / (c * x₂ + d))\n        ((a * x₃ + b) / (c * x₃ + d)) ((a * x₄ + b) / (c * x₄ + d)) =\n      crossRatio x₁ x₂ x₃ x₄) ∧\n    (∀ (K : Type 0) [Field K] (r : ℕ) (t : Fin (r - 3) → K),\n      (2 : K) ≠ 0 → (∀ j, t j + 1 ≠ 0) →\n      ∃ (lam : Fin r → K),\n        ∀ (j : Fin (r - 3)) (h0 : 0 < r) (h1 : 1 < r) (h2 : 2 < r) (hj : j.val + 3 < r),\n          crossRatio (lam ⟨0, h0⟩) (lam ⟨1, h1⟩) (la",
+  "solution": {
+    "problem_id": "mo-483854",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258909",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:59:29.68073+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:10:43Z"
+}

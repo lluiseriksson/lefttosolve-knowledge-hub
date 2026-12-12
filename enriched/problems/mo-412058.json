@@ -1,0 +1,36 @@
+{
+  "id": "mo-412058",
+  "title": "Koszul complex of a $\\mathcal{D}$-module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/412058",
+  "module": "OMAStatements.S_mo_412058",
+  "file": "statements/mo-412058.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412058.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand the construction of push forward in the derived category of $\\mathcal{D}$-modules using the Koszul complex. My question will be about the latter notion.\n\nLet $X$ be a smooth algebraic variety over $\\mathbb{C}$. Let $\\mathcal{D}_X$ be the sheaf of algebraic differential operators. Let $dR(\\mathcal{D}_X)$ be the de Rham complex of $\\mathcal{D}_X$ considered as a left $\\mathcal{D}_X$-module. For a right $\\mathcal{D}_X$-module $M$ consider its Koszul complex\n$$Kos(M):=M\\otimes_{\\mathcal{O}_X}dR(\\mathcal{D}_X)\\otimes_{\\mathcal{O}_X}K_X^{-1},$$\nwhere $\\mathcal{O}_X$ is the sheaf of regular functions, $K_X$ is the sheaf of top degree forms.\n\nQuestions. (1) What is the differential in $Kos(M)$?\n\n(2) What are the structures on $Kos(M)$ and how they are compatible with the differential? In particular is $Kos(M)$ a complex of right $\\mathcal{D}_X$-modules with the differential commuting with this structure?\n\nIs there a good place to read about it?",
+  "lean": "theorem main : Part1 ∧ Part2 ∧ Part3 ∧ Part4",
+  "solution": {
+    "problem_id": "mo-412058",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258901",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:59:29.604494+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:11:18Z"
+}

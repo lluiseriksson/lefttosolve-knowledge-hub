@@ -1,0 +1,36 @@
+{
+  "id": "mo-63324",
+  "title": "Singular locus of the punctual Hilbert scheme",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/63324",
+  "module": "OMAStatements.S_mo_63324",
+  "file": "statements/mo-63324.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-63324.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would be very grateful for any comment or a reference\non the following question.\n\nLet $Hilb_0^n({\\mathbb C}^2)$ be the Hilbert scheme\nof n points in ${\\mathbb C}^2$ concentrated, set theoretically,\nat the origin. \nLet $X$ be the locus of $Hilb_0^n({\\mathbb C}^2)$\nformed by curvilinear ideals.\n\nIs the complement of $X$ in $Hilb_0^n({\\mathbb C}^2)$\na divisor or it has codimension > 1 ?",
+  "lean": "theorem main :\n    -- (1) Universal Briançon-Iarrobino stratum dimension bounds\n    (∀ (T : List Nat) (d : Nat), ValidHS T d →\n      d ≤ hsDefect T d ∧\n      hsDefect T d ≤ hsColength T ∧\n      hsDim T d ≤ hsColength T - 1 ∧\n      (hsDim T d = hsColength T - 1 ↔ d = 1)) ∧\n    -- (2) For n ≤ 2, every punctual ideal is curvilinear (complement is empty)\n    (∀ (T : List Nat) (d : Nat), ValidHS T d → hsColength T ≤ 2 → d = 1) ∧\n    -- (3) For n = 3, the non-curvilinear locus is the unique stratum [1, 2] of codimension 2\n    (ValidHS [1, 2] 2 ∧\n     hsColength [1, 2] = 3 ∧\n     hsDim [1, 2] 2 = 0 ∧\n     hsCodim [1, 2] 2 = 2 ∧\n     ∀ (T : List Nat) (d : Nat), ValidHS T d → 2 ≤ d → hsColength T = 3 →\n       T = [1, 2] ∧ d = 2 ∧ hsDim T d = 0 ∧ hsCodim T d = 2) ∧\n    -- (4) For every n ≥ 4, the non-curvilinear locus has exact codimension 1 (a divisor)\n    (∀ n : Nat, 4 ≤ n →\n      ValidHS (brianconSeq n) 2 ∧\n      hsColength (brianconSeq n) = n ∧\n      hsDim (brianconSeq n) 2 = n - 2 ∧\n      hsCodim (brianconSeq n) 2 = 1 ∧\n      ∀ (T : List Nat) (d : Nat), ValidHS T d → 2 ≤ d → hsColength T = n →\n        hsDim T d ≤ n - 2 ∧ 1 ≤ hsCodim T d) ∧\n    -- (5) Monomial staircase of I_n = (y^2, x y, x^{n-1}) for n ≥ 4\n    (∀ n : Nat, 4 ≤ n →\n      (∀ a a' b b' : Nat, a' ≤ a → b' ≤ b → InStaircase n (a, b) → InStaircase n (a', b')) ∧\n      (∀ a b : Nat, ¬ InStaircase n (a, b) ↔ 2 ≤ b ∨ (1 ≤ a ∧ 1 ≤ b) ∨ n - 1 ≤ a) ∧\n      (∀ j : Nat, staircaseDegCount n j = hsGet (brianconSeq n) j))",
+  "solution": {
+    "problem_id": "mo-63324",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258905",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T03:59:31.736721+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:10:42Z"
+}

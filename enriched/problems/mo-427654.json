@@ -1,0 +1,36 @@
+{
+  "id": "mo-427654",
+  "title": "Diagonalizing a block tridiagonal matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/427654",
+  "module": "OMAStatements.S_mo_427654",
+  "file": "statements/mo-427654.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427654.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there an efficient way to diagonalize a block tridiagonal $N\\times N$ matrix of the following form:\n\n\\begin{matrix}\nA_0 & B & 0 & 0 & \\ldots \\\\\nB & A_1 & B & 0 & \\ldots \\\\\n0 & B & A_2 & B & \\ldots \\\\\n\\vdots & \\vdots & \\vdots & \\vdots & \\ddots&B \\\\\n&&&&B&A_{K-1}\n\\end{matrix}\n\nwhere $A_i$ and $B$ are $L \\times L$ matrices with $N = K\\cdot L$ ? I need an algorithm that scales way better than the standard $\\mathcal{O}(N^3)$ scaling, since I am usually interested in $N\\approx 10.000$ and $K \\approx L \\approx 100$ and need to diagonalize a lot of them. I need both the eigenvalues AND the eigenvectors, if possible to full precision.\n\nFurther information, if useful: The matrix I am considering is hermitian, the matrices $B$ are just the unit matrix and the matrices $A_i$ are pentagonal. Furthermore I would in principle be interested in the same matrix with an additional $B$ matrix in the upper right and lower left corner, but I'd be grateful for any help. I've also read this paper:\n\nhttps://arxiv.org/abs/1306.0217\n\nbut while it in principle provides an algorithm for my problem, I was not able to implement it efficiently in python and the authors did not publish their code. I would …",
+  "lean": "theorem main :\n    -- (1) Hermitianity and exact bandwidth ≤ L for pentadiagonal A_i with B = I_L\n    (∀ (K L : ℕ) (R : Type 0) [CommRing R] [StarRing R]\n      (A : Fin K → Matrix (Fin L) (Fin L) R) (B : Matrix (Fin L) (Fin L) R),\n      (∀ i, adjoint (A i) = A i) → adjoint B = B →\n      adjoint (blockTridiag A B) = blockTridiag A B ∧\n      adjoint (periodicBlockTridiag A B) = periodicBlockTridiag A B) ∧\n    (∀ (K L : ℕ) (R : Type 0) [CommRing R]\n      (A : Fin K → Matrix (Fin L) (Fin L) R),\n      2 ≤ L → (∀ i, IsPentadiagonal (A i)) →\n      ∀ (i j : Fin K) (p q : Fin L),\n        (i.val * L + p.val) + L < j.val * L + q.val ∨\n        (j.val * L + q.val) + L < i.val * L + p.val →\n        blockTridiag A (1 : Matrix (Fin L) (Fin L) R) (i, p) (j, q) = 0) ∧\n    -- (2) Kronecker decomposition & universal block/full diagonalization when A_i ≡ A\n    (∀ (K L : ℕ) (R : Type 0) [CommRing R]\n      (A B : Matrix (Fin L) (Fin L) R),\n      blockTridiag (fun _ : Fin K => A) B = kron 1 A + kron (pathAdj K R) B ∧\n      periodicBlockTridiag (fun _ : Fin K => A) B = kron 1 A + kron (cycleAdj K R) B) ∧\n    (∀ (K L : ℕ) (R : Type 0) [CommRing R]\n      (A B : Matrix (Fin L) (Fin L) R)\n      (C U Uinv : Matrix (Fin K) (Fin K) R) (μ : Fin K → R)\n      (V Vinv : Fin K → Matrix (Fin L) (Fin L) R) (lam : Fin K → Fin L → R),\n      Uinv * U = 1 →\n      Uinv * C * U = Matrix.diagonal μ →\n      (∀ k, Vinv k * V k = 1) →\n      (∀ k, Vinv k * (A + μ k • B) * V k = Matrix.diagonal (lam k)) →\n      let T := kron 1 A + kron C B\n      let P := kron U (1 : Matrix (Fin L) (Fin L) R) * blockDiag V\n      let Pinv := blockDiag Vinv * kron Uinv (1 : Matrix (Fin L) (Fin L) R)\n      Pinv * P = 1 ∧\n      kron Uinv (1 : Matrix (Fin L) (Fin L) R) * T * kron U (1 : Matrix (Fin L) (Fin L) R) =\n        blockDiag (fun k => A + μ k • B) ∧\n      Pinv * T * P = Matrix.diagonal (fun idx : Fin K × Fin L => lam idx.1 idx.2)) ∧\n    -- (3) Explicit DFT block-diagonalization of periodic block-tridiagonal matrices\n    (∀ (K L : ℕ) (R : Type 0) [CommRing R]\n      (ω Kinv : R) (A B : Matrix (Fin L) (Fin L) R),\n      0 < K →\n      ω ^ K = 1 →\n      Kinv * (K : R) = 1 →\n      (∀ d : ℕ, 0 < d → d < K → ∑ j : Fin K, ω ^ (d * j.val) = 0) →\n      let F := dftMatrix K ω\n      let Finv := Kinv • dftMatrix K (ω ^ (K - 1))\n      Finv * F = 1 ∧\n      Finv * cycleAdj K R * F =\n        Matrix.diagonal (fun k : Fin K => ω ^ k.val + ω ^ ((K - 1) * k.val)) ∧\n      kron Finv (1 : Matrix (Fin L) (Fin L) R) *\n          periodicBlockTridiag (fun _ : Fin K => A) B *\n          kron F (1 : Matrix (Fin L) (Fin L) R) =\n        blockDiag (fun k : Fin K => A + (ω ^ k.val + ω ^ ((K - 1) * k.val)) • B)) ∧\n    -- (4) Exact divide-and-conquer rank-≤2L splitting & periodic-to-open reduction\n    (∀ (K L : ℕ) (R : Type 0) [CommRing R] (m : ℕ)\n      (hm0 : 0 < m) (hmK : m < K)\n      (A : Fin K → Matrix (Fin L) (Fin L) R) (B : Matrix (Fin L) (Fin L) R),\n      let a : Fin K := ⟨m - 1, by omega⟩\n      let b : Fin K := ⟨m, hmK⟩\n      blockTridiag A B",
+  "solution": {
+    "problem_id": "mo-427654",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258907",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:59:31.454234+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:10:35Z"
+}

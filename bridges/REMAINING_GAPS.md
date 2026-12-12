@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-12T03:59:16Z` (Cycle #735).
+Updated `2026-12-12T04:12:18Z` (Cycle #736).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -81,6 +81,7 @@ Updated `2026-12-12T03:59:16Z` (Cycle #735).
 - **`oeis-a202750`**: `15` steps solved in last 24h (`15` total solved steps)
 - **`Arxiv.2607.06396.alon_tarsi_short_cycle_cover`**: `11` steps solved in last 24h (`18` total solved steps)
 - **`Erdos396.erdos_396`**: `11` steps solved in last 24h (`1116` total solved steps)
+- **`oeis-a347928`**: `10` steps solved in last 24h (`15` total solved steps)
 - **`Erdos101.erdos_101`**: `9` steps solved in last 24h (`1428` total solved steps)
 - **`Erdos1095.erdos_1095.variants.lower_solved`**: `8` steps solved in last 24h (`10` total solved steps)
 - **`BealConjecture.beal_conjecture`**: `8` steps solved in last 24h (`31` total solved steps)
@@ -96,4 +97,3 @@ Updated `2026-12-12T03:59:16Z` (Cycle #735).
 - **`Erdos713.erdos_713.parts.i`**: `5` steps solved in last 24h (`22` total solved steps)
 - **`oeis-a331784`**: `5` steps solved in last 24h (`7` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `5` steps solved in last 24h (`100` total solved steps)
-- **`mo-510979`**: `5` steps solved in last 24h (`5` total solved steps)

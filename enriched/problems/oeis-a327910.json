@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a327910",
+  "title": "A327910: This is the reduced A317745, with primes -> 1 and prime + prime -> 2.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A327910",
+  "module": "OMAStatements.S_oeis_a327910",
+  "file": "statements/oeis-a327910.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a327910.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is related to Goldbach's conjecture, since entries for which the leftmost entry and the top entry are both nonzero are the sums of two primes.",
+  "lean": "theorem main :\n    row 0 = [0] ∧\n    row 1 = [1, 1] ∧\n    row 2 = [1, 2, 1] ∧\n    row 3 = [1, 2, 2, 1] ∧\n    row 4 = [0, 2, 2, 2, 0] ∧\n    row 5 = [1, 1, 2, 2, 1, 1] ∧\n    row 6 = [1, 2, 1, 2, 1, 2, 1] ∧\n    row 7 = [0, 2, 2, 1, 1, 2, 2, 0] ∧\n    row 8 = [1, 1, 2, 2, 0, 2, 2, 1, 1] ∧\n    row 9 = [1, 2, 1, 2, 1, 1, 2, 1, 2, 1] ∧\n    row 10 = [0, 2, 2, 1, 1, 2, 1, 1, 2, 2, 0] ∧\n    row 11 = [1, 1, 2, 2, 0, 2, 2, 0, 2, 2, 1, 1]",
+  "solution": {
+    "problem_id": "oeis-a327910",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258838",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-12T03:59:27.876051+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:11:14Z"
+}

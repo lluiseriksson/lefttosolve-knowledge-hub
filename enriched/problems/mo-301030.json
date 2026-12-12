@@ -1,0 +1,37 @@
+{
+  "id": "mo-301030",
+  "title": "Intersection number of two projective curves using the resultant and tangent lines",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/301030",
+  "module": "OMAStatements.S_mo_301030",
+  "file": "statements/mo-301030.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301030.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For my thesis, I'm working on the intersection of projective plane curves over $\\mathbb{C}$. We define the intersection number of projective plane curves (see for example Gibson - Elementary Geometry of Plane Curves and Kirwan - Complex Algebraic Curves) by using the resultant: \n\nLet $C$ and $D$ be projective plane curves without common components, defined by polynomials $F$ and $G$ in $\\mathbb{C}[X,Y,Z]$ respectively. Using a projective transformation, choose projective coordinates so that\n\na). $[1:0:0] \\notin C\\cup D$,\n\nb). $[1:0:0]$ does not lie on any line containing two distinct points of $C\\cap D$, and\n\nc). $[1:0:0]$ does not lie on the tangent line to $C$ and $D$ at any point of $C \\cap D$.\n\nthen the intersection number $I(C,D,P)$ of $C$ and $D$ at $P=[a:b:c] \\in C \\cap D$ is defined as the largest integer $k$ such that $(bZ-cY)^k$ divides the resultant $Res_X(F,G) \\in \\mathbb{C}[Y,Z]$.\n\n(The above is from Kirwan's book).\n\nMy problem has been with Proposition 3.22 and Remark 3.23 from Kirwan's book. Kirwan proves in Prop 3.22 that if $C$ and $D$ are projective plane curves and $P\\in\\mathbb{P}^2$, then $I(C,D,P)=1$ if and only if $P$ is a nonsingular point on both $C$ and …",
+  "lean": "theorem main :\n    (∀ {K : Type*} [CommRing K] (F G : (K[X])[X]) (d e r s : ℕ),\n      r ≤ d → s ≤ e → F.natDegree ≤ d → G.natDegree ≤ e →\n      VanishesBelowOrder F r → VanishesBelowOrder G s →\n      ∃ Q : K[X],\n        resultant F G d e = X ^ (r * s) * Q ∧\n        Q.eval 0 = (-1 : K) ^ (s * (d - r)) *\n          resultant (tangentCone F r) (tangentCone G s) r s *\n          resultant (sliceTail F d r) (sliceTail G e s) (d - r) (e - s)) ∧\n    (∀ {K : Type*} [CommRing K] (F G : (K[X])[X]) (d e r s : ℕ),\n      r ≤ d → s ≤ e → F.natDegree ≤ d → G.natDegree ≤ e →\n      VanishesBelowOrder F r → VanishesBelowOrder G s →\n      X ^ (r * s) ∣ resultant F G d e) ∧\n    (∀ {K : Type*} [Field K] (F G : (K[X])[X]) (d e r s : ℕ),\n      r ≤ d → s ≤ e → F.natDegree ≤ d → G.natDegree ≤ e →\n      VanishesBelowOrder F r → VanishesBelowOrder G s →\n      (F.coeff d).coeff 0 ≠ 0 → (G.coeff e).coeff 0 ≠ 0 →\n      (F.coeff r).coeff 0 ≠ 0 → (G.coeff s).coeff 0 ≠ 0 →\n      IsCoprime (sliceTail F d r) (sliceTail G e s) →\n      (¬ (X ^ (r * s + 1) ∣ resultant F G) ↔\n        IsCoprime (tangentCone F r) (tangentCone G s))) ∧\n    (∀ {K : Type*} [Field K] [IsAlgClosed K] (F G : (K[X])[X]) (d e r s : ℕ),\n      r ≤ d → s ≤ e → F.natDegree ≤ d → G.natDegree ≤ e →\n      VanishesBelowOrder F r → VanishesBelowOrder G s →\n      (F.coeff d).coeff 0 ≠ 0 → (G.coeff e).coeff 0 ≠ 0 →\n      (F.coeff r).coeff 0 ≠ 0 → (G.coeff s).coeff 0 ≠ 0 →\n      IsCoprime (sliceTail F d r) (sliceTail G e s) →\n      (¬ (X ^ (r * s + 1) ∣ resultant F G) ↔\n        ∀ t : K, (tangentCone F r).eval t ≠ 0 ∨ (tangentCone G s).eval t ≠ 0)) ∧\n    (∀ {K : Type*} [Field K] (F G : (K[X])[X]) (d e r s : ℕ),\n      1 ≤ r → r ≤ d → 1 ≤ s → s ≤ e → F.natDegree ≤ d → G.natDegree ≤ e →\n      VanishesBelowOrder F r → VanishesBelowOrder G s →\n      (F.coeff d).coeff 0 ≠ 0 → (G.coeff e).coeff 0 ≠ 0 →\n      (F.coeff r).coeff 0 ≠ 0 → (G.coeff s).coeff 0 ≠ 0 →\n      IsCoprime (sliceTail F d r) (sliceTail G e s) →\n      ((X ∣ resultant F G ∧ ¬ (X ^ 2 ∣ resultant F G)) ↔\n        (r = 1 ∧ s = 1 ∧ IsCoprime (tangentCone F 1) (tangentCone G 1))))",
+  "solution": {
+    "problem_id": "mo-301030",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258892",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:59:29.84689+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T04:10:54Z"
+}
