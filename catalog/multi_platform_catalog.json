@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-12T02:50:05Z",
-  "cycle": 140,
+  "updated_utc": "2026-12-12T03:23:37Z",
+  "cycle": 141,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,82 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2572,
+        "results": 2574,
         "projects": 1922
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-12-000012",
+          "title": "Proof of Erdős Problem 1201 (Greatest Prime Factor of Consecutive Products)",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-12T03:07:52Z",
+          "abstract": "Unconditional Lean 4 proof of Erdos1201.erdos_1201 and Erdos1201.erdos_1201.variants.epsilon_half from google-deepmind/formal-conjectures, establishing that for every epsilon, eta > 0 there exists k such that the lower asymptotic density of n with P(n(n+1)...(n+k)) > n^(1-epsilon",
+          "theorem_names": [
+            "Erdos1201.erdos_1201",
+            "Erdos1201.erdos_1201.variants.epsilon_half"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "prime"
+          ],
+          "matched_repos": [
+            "jsp-001003-sums-of-products",
+            "erdos-1056-factorial-block-products",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
+            "alon-tarsi-short-cycle-cover",
+            "erdos-101-four-collinear-barriers"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-12-000011",
+          "title": "Erdős Problem 995 (Disproof)",
+          "arxiv_cats": [
+            "math.NT",
+            "math.CA",
+            "math.PR"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-12T02:49:48Z",
+          "abstract": "Formal Lean 4 disproof of Erdos995.erdos_995 from google-deepmind/formal-conjectures. The compared Challenge.lean theorem proves the bare negation ¬ (∀ n, IsLacunary n -> ∀ f, ...) refuting the conjectured universal almost-everywhere o(N sqrt(log log N)) bound. Internally, Erdos9",
+          "theorem_names": [
+            "Erdos995.erdos_995"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "hadamard",
+            "hall"
+          ],
+          "matched_repos": [
+            "partial-hadamard-quadratic-c23c",
+            "quantum-grassmannian-universal-k-convergence-and-crossover",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "jsp-000853-set-mappings",
+            "ym2d-dyadic-rg-lsi",
+            "jsp-000661-local-independence"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-12-000010",
@@ -1426,79 +1498,6 @@
           ],
           "top_repo_score": 8,
           "priority_score": 74
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000040",
-          "title": "Littlewood's 1914 Oscillation Theorem for π(x) - li(x) (Skewes's Number)",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "ChironTheCentaur/rh-lab-skewes",
-          "trust": "high",
-          "published_at": "2026-12-11T14:07:11Z",
-          "abstract": "Unconditional Lean 4 / Mathlib formalization of Littlewood's (1914) theorem that π(x) - li(x) changes sign infinitely often: both {m ≥ 2 | li(m) < π(m)} and {n ≥ 2 | π(n) < li(n)} are infinite (SkewesNumber.littlewood_pi_minus_li_infinite_sign_changes in google-deepmind/formal-co",
-          "theorem_names": [
-            "SkewesNumber.littlewood_pi_minus_li_infinite_sign_changes"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "dirichlet",
-            "littlewood",
-            "prime",
-            "zeta"
-          ],
-          "matched_repos": [
-            "littlewood-l1-sharp-constant",
-            "potts-ising-simplex-ir-critical-bounds",
-            "rp-bakry-emery-lsi-landau",
-            "steinhaus-littlewood-biunimodular",
-            "extremal-polynomial-approximation-geometry",
-            "jacobi-beta-exact-log-sobolev"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 74
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000039",
-          "title": "Positive Variation, Exponential Repulsion, and Sharp Aho–Sloane Phase Transitions for Erdős Problem #243",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "dionyziuz/erdos243-palomar",
-          "trust": "high",
-          "published_at": "2026-12-11T13:35:23Z",
-          "abstract": "A self-contained, elementary, CRT-free Lean 4 and Mathlib formalization of partial results toward Erdős Problem #243 (Erdős–Graham 1980; Erdős–Straus 1964). For a strictly increasing sequence of positive integers with a_n / a_{n-1}^2 -> 1 and rational reciprocal sum, this project",
-          "theorem_names": [
-            "Erdos243.eventually_sylvester_of_sublinear_pos_var",
-            "Erdos243.eventually_sylvester_or_eventually_pairwise_coprime_of_linear_pos_var",
-            "Erdos243.eventually_sylvester_of_multi_harmonic_rate_and_superpoly_lcm_overlap",
-            "Erdos243.zero_density_collisions_of_rational_sum",
-            "Erdos243.irrational_of_pos_upper_density_dvd",
-            "Erdos243.eventually_sylvester_or_exp_repulsion"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "prime"
-          ],
-          "matched_repos": [
-            "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
-            "iterated-sum-product-dimension-v2",
-            "alternating-product-free-kernels",
-            "char2-self-reciprocal-kloosterman-v2",
-            "erdos-lovasz-tihany-4-5-alpha-3-lean4",
-            "kr-free-spectral-spread"
-          ],
-          "top_repo_score": 16,
-          "priority_score": 95
         }
       ]
     },

@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #140
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #141
 
-- **Updated (UTC):** `2026-12-12T02:50:05Z`
+- **Updated (UTC):** `2026-12-12T03:23:37Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,280,641` thms / `307,001` defs / `27,186,983` edges | `2026-12-12T01:45:21.755811+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,572` results across `1,922` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,574` results across `1,922` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-12` | `PALOMAR-2026-12-12-000012` | `high` | `jsp-001003-sums-of-products`, `erdos-1056-factorial-block-products`, `erdos-107-happy-ending-chirotope-barriers` | Proof of Erdős Problem 1201 (Greatest Prime Factor of Consecutive Products) |
+| `2026-12-12` | `PALOMAR-2026-12-12-000011` | `high` | `partial-hadamard-quadratic-c23c`, `quantum-grassmannian-universal-k-convergence-and-crossover`, `erdos-107-happy-ending-chirotope-barriers` | Erdős Problem 995 (Disproof) |
 | `2026-12-12` | `PALOMAR-2026-12-12-000010` | `high` | `erdos-222-two-squares-gap-barriers`, `erdos-107-happy-ending-chirotope-barriers`, `erdos-1056-factorial-congruences` | Erdős Problem 367: the abc upper bound r/(r-1) for two consecutive integers |
 | `2026-12-12` | `PALOMAR-2026-12-12-000009` | `high` | `lattice-gauge-gibbs-thermolimit-v2`, `d4-ym-1loop-perturbation-tetrahedral-action-and-lambda-scale`, `gksl-closure-healing-thermal-ricci` | Predicting a central spin from a noisy cubic shell |
 | `2026-12-12` | `PALOMAR-2026-12-12-000008` | `high` | `chromatic-ceilings-detailed-balance-chiral-rectification`, `spin-product-ising-spectral-law-frustration-collapse`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Hahn polynomial eigenbasis and spectrum of the two-allele Moran chain with parent-ind |
@@ -30,8 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000067` | `high` | `permanent-determinant-tensor-rank-chasm`, `schur-multiplier-ricci-hadamard-bezout`, `affine-subspace-cubic-universal-quarter-c55` | Parametric Beyond-Isotropy Phase-Polynomial T-Count Lower Bounds for Tripartite Divis |
 | `2026-12-11` | `PALOMAR-2026-12-11-000066` | `high` | `all-cut-bosonic-ppt-balls-radical-law`, `all-r-lorentz-kkt-hamming-turan`, `hunter-conjecture-continuous-measure-odd-n` | Kingman's representation theorem for exchangeable random partitions |
 | `2026-12-11` | `PALOMAR-2026-12-11-000065` | `high` | `convex-body-affine-volume-geometry`, `erdos-222-two-squares-gap-barriers`, `affine-subspace-coprime-barrier` | A sharp shape-dependent Jones bound for opaque barriers |
-| `2026-12-11` | `PALOMAR-2026-12-11-000064` | `high` | `erdos-222-two-squares-gap-barriers`, `recht-re-upper-threshold-m6-bargmann-galois-fourier`, `geometric-markov-modulo-fixed-points-v2` | Sums of two powerful numbers: r(n) << n^(7/18 + epsilon) (towards Erdős Problem 943) |
-| `2026-12-11` | `PALOMAR-2026-12-11-000063` | `high` | `boyle-handelman-niep-spectral-barriers`, `polynomial-decomposition-reconfig-certificates-v2`, `decoupled-z2-uniform-spectral-modulus-v2` | The Boyle-Handelman (1993) generalized spectral conjecture holds over subfields for r |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
