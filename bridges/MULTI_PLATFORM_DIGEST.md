@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #137
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #138
 
-- **Updated (UTC):** `2026-12-12T01:05:59Z`
+- **Updated (UTC):** `2026-12-12T01:40:33Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,278,181` thms / `306,765` defs / `27,181,619` edges | `2026-12-11T22:45:21.557796+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,565` results across `1,918` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,568` results across `1,919` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,9 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-12` | `PALOMAR-2026-12-12-000006` | `high` | `three-gap-renyi-spectrum-v2`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `iterated-sum-product-dimension-v2` | Counterexamples to the Kiselev–Last–Simon Conjecture for General Backgrounds |
+| `2026-12-12` | `PALOMAR-2026-12-12-000005` | `high` | `all-cut-bosonic-ppt-balls-radical-law`, `antidistinguishability-asymptotic-law`, `quantum-k-subcritical-convergence` | Genealogies within a random diploid pedigree: quenched convergence to Kingman's coale |
+| `2026-12-12` | `PALOMAR-2026-12-12-000004` | `high` | `hunter-conjecture-continuous-measure-odd-n`, `all-cut-bosonic-ppt-balls-radical-law`, `quantum-max-d-cut-breaking-two-thirds` | The measure-valued Fleming-Viot process with mutation and fertility selection: unique |
 | `2026-12-12` | `PALOMAR-2026-12-12-000003` | `high` | `erdos-lovasz-tihany-4-4-alpha-3-lean4`, `entropic-ricci-complete-graph-potts`, `erdos-lovasz-tihany-4-5-alpha-3-lean4` | Written on the Wall II - Conjecture 392f (Minimum Degree at Least 2) |
 | `2026-12-12` | `PALOMAR-2026-12-12-000002` | `high` | `iterated-sum-product-dimension-v2`, `lattice-gauge-block-coercivity-v2`, `char2-self-reciprocal-kloosterman-v2` | Schweinsberg's criterion for a Λ-coalescent to come down from infinity |
 | `2026-12-12` | `PALOMAR-2026-12-12-000001` | `high` | `jacobi-beta-exact-log-sobolev`, `qft-snf-euler-optimality-dyson-beta-quaternionic-exterior`, `complex-euclidean-root-unity-komlos` | Linear independence of even Dirichlet beta values |
@@ -29,9 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000061` | `high` | `erdos-107-happy-ending-chirotope-barriers`, `qft-snf-euler-optimality-dyson-beta-quaternionic-exterior`, `residual-derivative-windowed-lsi-v2` | Pure Singularity of the Euler Totient Ratio Distribution (Erdős Problem #50) |
 | `2026-12-11` | `PALOMAR-2026-12-04-000078` | `high` | `plucker-grassmannian-exterior-square-two-qubit-magic`, `erdos-222-two-squares-gap-barriers`, `spin-product-ising-spectral-law-frustration-collapse` | Optimal Four-Site Spectral Gap Threshold for Frustration-Free Spin Rings and Non-Regu |
 | `2026-12-11` | `PALOMAR-2026-12-11-000060` | `high` | `convex-body-affine-volume-geometry`, `jrs-antidistinguishability-all-n`, `quantum-cloning-estimation-geometry` | The maximum number of stable matchings for six men and six women is 48 |
-| `2026-12-11` | `PALOMAR-2026-12-11-000059` | `high` | `one-amos-three-sites-v2`, `decoupled-z2-uniform-spectral-modulus-v2`, `grid-nogo-combinatorial-certificates-v2` | The Borel countable-to-one case of Martin's Conjecture Part I |
-| `2026-12-11` | `PALOMAR-2026-12-11-000058` | `high` | `beyond-gaussian-clustering-recovery-v2`, `entropic-ricci-johnson-triangle-square`, `eulerian-bipartite-c4-packing` | Keyed cells force the stackings: ice and the close-packed metals |
-| `2026-12-11` | `PALOMAR-2026-12-11-000057` | `high` | `ym2d-dyadic-rg-lsi`, `all-r-bollobas-nikiforov-mehler`, `algebraic-entropy-gauge-cmi-v2` | Off-half Gaussian capacity of a conserved thermal register |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

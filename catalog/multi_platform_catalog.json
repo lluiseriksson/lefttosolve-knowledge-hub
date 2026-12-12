@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-12T01:05:59Z",
-  "cycle": 137,
+  "updated_utc": "2026-12-12T01:40:33Z",
+  "cycle": 138,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,118 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2565,
-        "projects": 1918
+        "results": 2568,
+        "projects": 1919
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-12-000006",
+          "title": "Counterexamples to the Kiselev–Last–Simon Conjecture for General Backgrounds",
+          "arxiv_cats": [
+            "math.SP"
+          ],
+          "repository": "MColbrook/kiselev-last-simon-conjecture-lean",
+          "trust": "high",
+          "published_at": "2026-12-12T01:31:56Z",
+          "abstract": "Lean proofs of discrete and continuum counterexamples to the Kiselev–Last–Simon conjecture for general backgrounds. Bounded nonnegative decaying background potentials have full free absolutely continuous support. Nonnegative nonincreasing perturbations, belonging to every finite ",
+          "theorem_names": [
+            "ACInstability.Verified.period_succ",
+            "ACInstability.Verified.stepCount_mul_stepDrop",
+            "ACInstability.Verified.stepDrop_eq_next_period",
+            "ACInstability.Verified.next_height_le_stepDrop",
+            "ACInstability.Verified.step_value_bounds",
+            "ACInstability.Verified.stepLength_mul_stepDrop"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "dirichlet",
+            "eigenvalue",
+            "hall",
+            "operator",
+            "spectral",
+            "trace"
+          ],
+          "matched_repos": [
+            "three-gap-renyi-spectrum-v2",
+            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+            "iterated-sum-product-dimension-v2",
+            "kr-free-spectral-spread",
+            "turan-power-sum-c42",
+            "ym-sharp-free-circular-lsi-compact-groups"
+          ],
+          "top_repo_score": 17,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-12-000005",
+          "title": "Genealogies within a random diploid pedigree: quenched convergence to Kingman's coalescent in probability",
+          "arxiv_cats": [
+            "math.PR",
+            "q-bio.PE"
+          ],
+          "repository": "cenozoic-works/rhone-theory",
+          "trust": "high",
+          "published_at": "2026-12-12T01:22:03Z",
+          "abstract": "This entry formalizes the limit of sample genealogies conditioned on the pedigree in a diploid Wright–Fisher population of N individuals, in which every gene copy picks its parent uniformly and independently and Mendelian segregation is a fair coin. For a sample of k gene copies,",
+          "theorem_names": [
+            "Rhone.Coalescent.PedigreeConditioning.mendelAnnealedSampleChain_lumps_wf",
+            "Rhone.Coalescent.PedigreeConditioning.tendsto_mendelQuenchedKingman_fdd_in_probability"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "all-cut-bosonic-ppt-balls-radical-law",
+            "antidistinguishability-asymptotic-law",
+            "quantum-k-subcritical-convergence",
+            "jsp-000419-random-poly-max",
+            "one-amos-three-sites-v2",
+            "quantum-grassmannian-universal-k-convergence-and-crossover"
+          ],
+          "top_repo_score": 6,
+          "priority_score": 53
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-12-000004",
+          "title": "The measure-valued Fleming-Viot process with mutation and fertility selection: uniqueness, existence, and stationary laws",
+          "arxiv_cats": [
+            "math.PR",
+            "q-bio.PE"
+          ],
+          "repository": "cenozoic-works/rhone-theory",
+          "trust": "high",
+          "published_at": "2026-12-12T01:04:22Z",
+          "abstract": "This entry formalizes the Fleming-Viot process on a compact metric type space E, with parent-independent mutation at rate θ/2 towards a probability measure ν₀ and diploid fertility selection given by a continuous function σ on E × E, as a martingale problem for continuous paths i",
+          "theorem_names": [
+            "Rhone.Coalescent.IsFVPathLaw.unique",
+            "Rhone.Coalescent.fvPathLaw_exists_uniform",
+            "Rhone.Coalescent.neutralFV_dirichletProcess_stationaryPathLaw",
+            "Rhone.Coalescent.selectedFV_fertilityTilted_stationaryPathLaw"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "artin",
+            "dirichlet"
+          ],
+          "matched_repos": [
+            "hunter-conjecture-continuous-measure-odd-n",
+            "all-cut-bosonic-ppt-balls-radical-law",
+            "quantum-max-d-cut-breaking-two-thirds",
+            "lie-lindblad-milnor-spin-parity",
+            "monotone-ground-state-hardy-lieb-thirring",
+            "all-r-lorentz-kkt-hamming-turan"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 80
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-12-000003",
@@ -1374,120 +1482,6 @@
           ],
           "top_repo_score": 15,
           "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000034",
-          "title": "Genus-2 Fibonacci PSL_4(F_p) Quotients, Low-Genus Classification, and Boundary-Homology Obstructions for the Handlebody Group",
-          "arxiv_cats": [
-            "math.GT",
-            "math.GR"
-          ],
-          "repository": "david44hello/paper_handlebody-group-smallest-finite-quotient",
-          "trust": "high",
-          "published_at": "2026-12-11T12:13:48Z",
-          "abstract": "A Lean 4.35.0 formalization of \"The smallest non-abelian finite quotient of the handlebody group is PSL_g(2)\" (Dave Goel, v1.00), with zero custom Lean axioms, zero native_decide, and zero proof holes in lean/Handlebody081/ or lean/RegistrySolution.lean. The standalone Mathlib-on",
-          "theorem_names": [
-            "Handlebody081Registry.thm_1_5_genus2_fibonacci_psl4",
-            "Handlebody081Registry.thm_1_2_low_genus_minimal_quotients",
-            "Handlebody081Registry.thm_1_4_siegel_and_outf2"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "group",
-            "hall",
-            "prime",
-            "siegel",
-            "zeta"
-          ],
-          "matched_repos": [
-            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
-            "gns-reflection-quotient-v2",
-            "universal-commutator-closure-ricci",
-            "wigner-renyi-duality-hermite-mana-householder-magic",
-            "all-r-lorentz-kkt-hamming-turan",
-            "birkhoff-coupling-obstruction-v2"
-          ],
-          "top_repo_score": 18,
-          "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000033",
-          "title": "What the expected site frequency spectrum reveals about selection: identifiability of atomic fitness-effect distributions, a two-point resolution floor, an exac",
-          "arxiv_cats": [
-            "q-bio.PE",
-            "math.ST",
-            "math.PR"
-          ],
-          "repository": "cenozoic-works/rhone-theory",
-          "trust": "high",
-          "published_at": "2026-12-11T11:52:26Z",
-          "abstract": "This entry formalizes results on what the expected site frequency spectrum (SFS) of a sample of size n reveals about natural selection in the Poisson random field model of Sawyer and Hartl. A site with scaled genic selection coefficient a contributes to frequency class i (1 ≤ i ≤",
-          "theorem_names": [
-            "Rhone.Statistics.EValues.dfe_moment_match_chisq_le",
-            "Rhone.Statistics.EValues.unconditional_dfe_resolution_floor",
-            "Rhone.Statistics.DistributionOfFitnessEffects.dfe_nonidentifiable_known_theta",
-            "Rhone.Statistics.DistributionOfFitnessEffects.dfe_nonidentifiable_unknown_theta",
-            "Rhone.Statistics.DistributionOfFitnessEffects.truncExp_moments_unique_of_atoms",
-            "Rhone.Statistics.DistributionOfFitnessEffects.atomic_dfe_sfs_identified_at_2k"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "graph",
-            "rack"
-          ],
-          "matched_repos": [
-            "jsp-000656-list-chromatic-random",
-            "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc",
-            "erdos36-minimum-overlap-038052",
-            "jsp-000493-determined-lines",
-            "plucker-grassmannian-exterior-square-two-qubit-magic",
-            "recht-re-upper-threshold-m6-bargmann-galois-fourier"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000032",
-          "title": "Unconditional Mills' Theorem and Existence of Mills' Constant",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "ChironTheCentaur/rh-lab-mills",
-          "trust": "high",
-          "published_at": "2026-12-11T11:36:08Z",
-          "abstract": "Unconditional Lean 4 / Mathlib formalization of Mills' (1947) theorem that there exists a real number A > 1 such that ⌊A^(3^n)⌋ is prime for every positive integer n (Mills.exists'), together with the existence of a least such real number, Mills' constant (Mills.exists_least), ma",
-          "theorem_names": [
-            "Mills.exists'",
-            "Mills.exists_least"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "prime",
-            "sidon"
-          ],
-          "matched_repos": [
-            "alon-tarsi-short-cycle-cover",
-            "cube-octahedron-exact-transference",
-            "dense-sidon-projective-barriers",
-            "exact-2d-su2-yang-mills-lean-v2",
-            "littlewood-l1-sharp-constant",
-            "affine-subspace-exact-q8"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 86
         }
       ]
     },
