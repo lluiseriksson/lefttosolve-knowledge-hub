@@ -1,0 +1,36 @@
+{
+  "id": "mo-62997",
+  "title": "Parallelizability of exotic structure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/62997",
+  "module": "OMAStatements.S_mo_62997",
+  "file": "statements/mo-62997.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-62997.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'd like to discuss a little bit about the problem I asked Diarmuid Crowley that whether all smooth structures on $S^7$ are parallelizable. He first came to using semi-characteristic but then came up with trivial answer which was : Because by chance we know $\\pi_7(BO(7))=0$ so all smooth structures are parallelizable. But still I am curious to knpw why smooth structure does not play role here. Can we have trivial bundle in category of topological bundles but not in smooth category?",
+  "lean": "theorem main :\n    ¬ (∀ (m r : ℕ) (B : Type u) [TopologicalSpace B] [T2Space B]\n      [SecondCountableTopology B] [ChartedSpace (Coordinates m) B]\n      [IsManifold (𝓘(ℝ, Coordinates m)) ∞ B]\n      (E : B → Type v) [∀ x, TopologicalSpace (E x)] [∀ x, AddCommMonoid (E x)]\n      [∀ x, Module ℝ (E x)] [TopologicalSpace (TotalSpace (Coordinates r) E)]\n      [FiberBundle (Coordinates r) E] [VectorBundle ℝ (Coordinates r) E]\n      [ContMDiffVectorBundle ∞ (Coordinates r) E (𝓘(ℝ, Coordinates m))],\n      (∃ e : Trivialization (Coordinates r) (TotalSpace.proj (F := Coordinates r) (E := E)),\n        e.baseSet = Set.univ ∧ e.IsLinear ℝ) →\n      ∃ e : Trivialization (Coordinates r) (TotalSpace.proj (F := Coordinates r) (E := E)),\n        e.baseSet = Set.univ ∧ e.IsLinear ℝ ∧\n        ContMDiff ((𝓘(ℝ, Coordinates m)).prod (𝓘(ℝ, Coordinates r)))\n          ((𝓘(ℝ, Coordinates m)).prod (𝓘(ℝ, Coordinates r))) ∞ e ∧\n        ContMDiff ((𝓘(ℝ, Coordinates m)).prod (𝓘(ℝ, Coordinates r)))\n          ((𝓘(ℝ, Coordinates m)).prod (𝓘(ℝ, Coordinates r))) ∞\n          e.toOpenPartialHomeomorph.symm)",
+  "solution": {
+    "problem_id": "mo-62997",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258080",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T02:22:29.785598+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T02:37:11Z"
+}
