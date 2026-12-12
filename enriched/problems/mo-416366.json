@@ -1,0 +1,37 @@
+{
+  "id": "mo-416366",
+  "title": "What is the colimit closure of the finite endomorphism spectra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/416366",
+  "module": "OMAStatements.S_mo_416366",
+  "file": "statements/mo-416366.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416366.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\colim}{\\operatorname{colim}}\\newcommand{\\finend}{\\operatorname{finend}}$Let $F$ be a finite spectrum. Then $\\operatorname{End}(F) = D(F) \\wedge F$ is also finite.\n\nQuestion: Which spectra $X$ are in the closure $\\colim(\\finend)$ of the finite endomorphism spectra under colimits?\n\nHere I am not allowing desuspensions. For instance, since the sphere spectrum is a finite endomorphism spectrum, it follows that every connective spectrum is in $\\colim(\\finend)$. Moreover, $\\colim(\\finend)$ is closed under smash products and colimits. I don't know whether $S^{-1}$ (and hence also every bounded-below spectrum) is in $\\colim(\\finend)$. Certainly $\\colim(\\finend)$ contains some spectra which are not connective (such as $D(F) \\wedge F$ itself for almost any finite spectrum $F$).\n\nThere's a vague analogy here, where I'm trying to think of objects $D(F) \\wedge F$ as being like objects of the form $x^\\ast x$ in a $C^\\ast$-algebra, so that $\\colim(\\finend)$ is like the cone of positive elements in a $C^\\ast$-algebra.",
+  "lean": "theorem main : ∀ {C : Type u} [Category.{v} C] (S : SpectralData.{u,v,w,z} C) (P : C → Prop),\n    (∀ {A B}, (A ≅ B) → P A → P B) →\n    (∀ A, S.finite A → P ((S.smash.obj (S.dual.obj (Opposite.op A))).obj A)) →\n    (∀ j, (∀ i, P (S.obj j i)) → P (S.hcol j)) → ∀ X, P X",
+  "solution": {
+    "problem_id": "mo-416366",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258554",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:23:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:34:23Z"
+}

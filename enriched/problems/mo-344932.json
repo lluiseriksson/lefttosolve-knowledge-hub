@@ -1,0 +1,36 @@
+{
+  "id": "mo-344932",
+  "title": "Integral points on affine varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/344932",
+  "module": "OMAStatements.S_mo_344932",
+  "file": "statements/mo-344932.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344932.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider Siegel's theorem. It says that for a smooth affine algebraic curve $C$ over $\\mathbb{Q}$ such that $g(C)>0$ any model $\\mathcal{C}$ of $C$ over $\\mathbb{Z}$ has finitely many $\\mathbb{Z}$-points.\n\nTake $C$ to be an elliptic curve with infinitely many rational points. Let $C'$ be the smooth compactification of $C$. Then for any proper model $\\mathcal{C}'$ of $C'$ over $\\mathbb{Z}$ the valuative criterion implies that $\\mathcal{C}'(\\mathbb{Z})=C'(\\mathbb{Q})$.\n\nTo my embarassment I was confused by this situation because it seem that one can embed $C'$ into the 3-dimensional space and then cover it by its intersections with the standard affine opens. Each of them has finitely many integral points so how can the compactification have infinitely many? The point seems to be that not every $\\mathbb{Z}$-point of $\\mathcal{C}'$ is contained in a standard affine open (consider $(2, 3)$ in $\\mathbb{P}^1_{\\mathbb{Z}}$). In general there seems to be no finite affine open cover of $\\mathcal{C}'$ such that each $\\mathbb{Z}$-points is contained in one of the opens. What does seem to be true is that each $\\mathbb{Z}$-point is contained in some affine open but these affine opens are …",
+  "lean": "theorem main :\n    (∀ (X : Scheme) (f : X ⟶ ZBase), IsProper f →\n      ∀ s : ZBase ⟶ X, s ≫ f = 𝟙 ZBase →\n        ∃ U : X.Opens, IsAffineOpen U ∧ containsSection U s) ∧\n    (∃ (X : Scheme) (f : X ⟶ ZBase), IsProper f ∧\n      0 < topologicalKrullDim (pullback f genericPoint : Scheme) ∧\n      Infinite {q : Spec (CommRingCat.of ℚ) ⟶ X // q ≫ f = genericPoint} ∧\n      ∃ (n : ℕ) (U : Fin n → X.Opens),\n        (∀ i, IsAffineOpen (U i)) ∧ (∀ x : X, ∃ i, x ∈ U i) ∧\n        ∀ s : ZBase ⟶ X, s ≫ f = 𝟙 ZBase → ∃ i, containsSection (U i) s)",
+  "solution": {
+    "problem_id": "mo-344932",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224549",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:23:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:34:27Z"
+}

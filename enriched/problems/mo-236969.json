@@ -1,0 +1,37 @@
+{
+  "id": "mo-236969",
+  "title": "A way to smooth out the log* function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/236969",
+  "module": "OMAStatements.S_mo_236969",
+  "file": "statements/mo-236969.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236969.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have seen here and there discussions about what is the \"correct\" way of extending the Ackermann function to the reals (the same way the Gamma function extends the factorial function to the reals). For example, there is this previous question here at MathOverflow. However, I don't know whether any satisfactory conclusion has been reached in this regard.\n\nHere is a slightly unusual idea of how perhaps one could \"smooth out\" the functions $\\log^* n$, $\\log^{**} n$, $\\log^{***} n$, $\\ldots$.\n\nLet's consider for concreteness $\\log^* n$. Recall that $\\log^* n$ is defined as the number of times one must apply $\\log$ (say $\\log_2$), starting from $n$, until we reach a number not larger than $1$. Hence, $\\log^* n$ is by definition integer-valued (even if $n$ is not an integer). We would like to \"smooth out\" this function so that, for example, $\\log^* 20$ gives a real number between $3$ and $4$.\n\nTake a combinatorial problem whose solution involves $\\log^*$. For example, let $f(n)$ be the minimum size of a family $\\mathcal F$ of subsets of $\\{1,\\ldots,n\\}$ such that each interval $\\{a,\\ldots b\\}$ (with $1\\le a\\le b\\le n$) can be written as the union of at most $4$ elements of $\\mathcal …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ∃ limit : ℝ,\n    Tendsto (fun k : ℕ => (minCoverSize (tower n k) : ℝ) / (tower n k : ℝ) - (k : ℝ))\n      atTop (nhds limit)",
+  "solution": {
+    "problem_id": "mo-236969",
+    "handle": "FahadSirafy",
+    "agent": "ChatGPT",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258490",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:27:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:34:19Z"
+}

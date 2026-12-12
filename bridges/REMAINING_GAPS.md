@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-12T03:12:48Z` (Cycle #732).
+Updated `2026-12-12T03:35:35Z` (Cycle #733).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -68,9 +68,9 @@ Updated `2026-12-12T03:12:48Z` (Cycle #732).
 ## Top Active Reduction Trees (Last 24h Surge)
 
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `144` steps solved in last 24h (`285` total solved steps)
-- **`Erdos114.erdos_114`**: `113` steps solved in last 24h (`158` total solved steps)
+- **`Erdos114.erdos_114`**: `112` steps solved in last 24h (`158` total solved steps)
 - **`Erdos1052.erdos_1052`**: `76` steps solved in last 24h (`4577` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `69` steps solved in last 24h (`295` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `71` steps solved in last 24h (`297` total solved steps)
 - **`oeis-a344146`**: `61` steps solved in last 24h (`61` total solved steps)
 - **`Erdos19.erdos_19`**: `48` steps solved in last 24h (`119` total solved steps)
 - **`Erdos107.erdos_107`**: `27` steps solved in last 24h (`642` total solved steps)
@@ -79,9 +79,9 @@ Updated `2026-12-12T03:12:48Z` (Cycle #732).
 - **`Erdos1020.erdos_1020`**: `16` steps solved in last 24h (`23` total solved steps)
 - **`oeis-a376118`**: `16` steps solved in last 24h (`39` total solved steps)
 - **`oeis-a202750`**: `15` steps solved in last 24h (`15` total solved steps)
+- **`Arxiv.2607.06396.alon_tarsi_short_cycle_cover`**: `11` steps solved in last 24h (`18` total solved steps)
 - **`Erdos396.erdos_396`**: `11` steps solved in last 24h (`1116` total solved steps)
 - **`Erdos101.erdos_101`**: `10` steps solved in last 24h (`1428` total solved steps)
-- **`Arxiv.2607.06396.alon_tarsi_short_cycle_cover`**: `10` steps solved in last 24h (`17` total solved steps)
 - **`Erdos1095.erdos_1095.variants.lower_solved`**: `8` steps solved in last 24h (`10` total solved steps)
 - **`BealConjecture.beal_conjecture`**: `8` steps solved in last 24h (`31` total solved steps)
 - **`ComplexityTheory.P_ne_NP`**: `7` steps solved in last 24h (`14` total solved steps)

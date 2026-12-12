@@ -1,0 +1,37 @@
+{
+  "id": "mo-505965",
+  "title": "Are the groups of Lie type $\\mathfrak{C}_n$ simple for $n=2$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/505965",
+  "module": "OMAStatements.S_mo_505965",
+  "file": "statements/mo-505965.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-505965.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\PSp{PSp}$I'm currently trying to understand the finite simple groups of Lie type, specifically, under what conditions are the groups of Lie type simple.\n\nIn particular, I see that $\\mathfrak{C}_n(q)$ is simple for $n>2$ according to Wikipedia. It is well known that $\\mathfrak{C}_n(q)\\cong \\PSp(2n,q)$. According to Wilson's book, The finite simple groups, $\\PSp(2n,q)$ is simple for $n\\geq2$, with the exception of $\\PSp(2,2)$, $\\PSp(2,3)$, and $\\PSp(4,2)$. With this, there seems to be an inconsistency specifically with $\\mathfrak{C}_2(q)$. Are these groups simple or not?",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [Fintype F],\n    IsSimpleGroup (PSp4 F) ↔ Fintype.card F ≠ 2",
+  "solution": {
+    "problem_id": "mo-505965",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181110",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:23:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:34:17Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-470716",
+  "title": "Fixed point formula of Atiyah and Singer applied to a Dirac operator on a spin manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470716",
+  "module": "OMAStatements.S_mo_470716",
+  "file": "statements/mo-470716.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470716.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a compact Lie group acting by orientation-preserving isometries on a compact even-dimensional spin manifold $X$, and assume that the $G$-action preserves the spin structure of $X$, so that it commutes with the Dirac operator $D:\\Gamma(V^+)\\to \\Gamma(V^-)$ on the complex spinor bundle.\n\nFor $g\\in G$ let $X^g\\subset X$ denote the fixed-point-set of $g:X\\to X$. Then according to the Lefschetz fixed point formula of Atiyah-Singer, we have $$\\text{Spin}(g,X)(:=\\text{ind}_g(D))=(-1)^k \\dfrac{\\textrm{ch}_g(V^+(T)-V^-(T)) \\text{td}(T^g\\otimes \\Bbb C)}{e(T^g)\\text{ch}_g(\\Lambda_{-1} N^g\\otimes \\Bbb C)} [X^g] $$\n(cf. p.169 of Shanahan's book The Atiyah-Singer Index Theorem.) Here $T=TX$, $T^g=TX^g$, $N^g=NX^g$ (the normal bundle of $X^g$ in $X$), and $k=(\\dim X^g) /2$.\n\nFor a twisted Dirac operator $D^E:\\Gamma(V^+\\otimes E)\\to \\Gamma(V^-\\otimes E)$, we have a similar formula\n$$\\text{ind}_g(D^E))=(-1)^k \\dfrac{\\textrm{ch}_g(V^+(T)-V^-(T)) \\text{td}(T^g\\otimes \\Bbb C)}{e(T^g)\\text{ch}_g(\\Lambda_{-1} N^g\\otimes \\Bbb C)}\\cdot \\text{ch}_g(E) [X^g] $$\n\nOn the other hand, according to the last paragraph of p.349 of …",
+  "lean": "theorem main :\n    ∀\n    (m b : ℕ) (G : Type uG) (X : Type uX) (A : Type uA)\n    [Group G] [TopologicalSpace G] [T2Space G] [SecondCountableTopology G]\n    [CompactSpace G] [ChartedSpace (Model b) G]\n    [LieGroup (𝓘(ℝ, Model b)) ∞ G]\n    [TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [CompactSpace X]\n    [ChartedSpace (Model (2 * m)) X] [IsManifold (𝓘(ℝ, Model (2 * m))) ∞ X]\n    [MulAction G X]\n    (P : EquivariantSpinFrames (d := 2 * m) (b := b) (G := G) (X := X) A)\n    (E : EquivariantTwist (G := G) (b := b) (d := 2 * m) P.domain)\n    (S : ComplexSpinorModule m) (g : G) (y : X) (i : A)\n    (_hy : {x : X | g • x = x} = {y}) (_hi : y ∈ P.domain i),\n    let tangent := (frameDerivative g y (P.frame i y) (P.frame i (g • y))).baseChange ℂ\n    let spinor := spinorCharacter S (P.lift i i g y)\n    let twist := LinearMap.trace ℂ _ (E.action i i g y)\n    shanahanAtPoint tangent spinor twist = fintushelSternAtPoint tangent spinor twist",
+  "solution": {
+    "problem_id": "mo-470716",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258551",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-12T03:23:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:34:15Z"
+}

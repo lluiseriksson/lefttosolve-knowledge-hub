@@ -1,0 +1,36 @@
+{
+  "id": "mo-440761",
+  "title": "Holonomy of foliation with trivial normal bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/440761",
+  "module": "OMAStatements.S_mo_440761",
+  "file": "statements/mo-440761.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440761.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering about the following situation. Suppose $X$ is a compact Kahler manifold and $F \\subset T_X$ is a holomorphic foliation. Suppose that the ``normal bundle'' $T_X / F$ of the foliation is trivial. Suppose that I have a compact leaf $L \\subset X$. Is it true that the holonomy of $L$ is trivial?\n\nMy guess is that the holomorphicity of $F$ and $X$ being Kahler is irrelevant but this is the situation I am considering.\n\nSince $L$ has a trivial normal bundle, I want to say that there is a tubular neighborhood of $L$ such that $F$ is taken to the trivial horizontal foliation in $N_L = L \\times \\mathrm{C}^k$. I do not see how to do this directly.\n\nChoose a basis $\\omega_1, \\dots, \\omega_k$ giving a frame of $(T_X / F)^*$ and choose a ``constant metric'' on $T_X/F$ meaning,\n\n$$ g(X,Y) = \\sum_{i = 1}^k \\omega_i(X) \\omega_i(Y) $$\n\nI claim that this is a bundle-like metric for $F$. Indeed,\n\n$$ (\\mathcal{L}_Z g)(X,Y) = Z(g(X,Y)) + g([Z,X], Y) + g(X, [Z,Y]) $$\n\nbut the forms $\\omega_i$ are harmonic so closed meaning,\n\n$$ Z(\\omega_i(X)) - X(\\omega_i(Z)) = \\omega_i([Z,X]) $$\n\nand if $Z$ is a section of $F$ then $X(\\omega_i(Z)) = 0$ so we see that $\\mathcal{L}_Z g = 0$ along …",
+  "lean": "theorem main :\n    ∀ {p k : ℕ} {X : Type*} [TopologicalSpace X] [T2Space X]\n      [SecondCountableTopology X] [CompactSpace X] [ChartedSpace (Model p k) X]\n      [IsManifold 𝓘(ℂ, Model p k) ω X],\n      HasKahlerMetric (Model p k) X →\n      ∀ (F : HolomorphicFoliation p k X), F.HasTrivialNormalBundle →\n        ∀ x : X, @IsCompact X F.leafTopology (F.leaf x) → F.HasTrivialHolonomyAt x",
+  "solution": {
+    "problem_id": "mo-440761",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258425",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:27:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:34:34Z"
+}
