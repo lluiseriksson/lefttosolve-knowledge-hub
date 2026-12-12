@@ -1,8 +1,625 @@
 {
-  "updated_utc": "2026-12-12T02:02:33Z",
-  "cycle": 726,
-  "count": 18961,
+  "updated_utc": "2026-12-12T02:14:09Z",
+  "cycle": 727,
+  "count": 18976,
   "items": [
+    {
+      "problem_id": "Erdos1020.erdos_1020.R1.H2.R1.H2.R3.H2.R1.H4.R1.H1.R1.H1",
+      "title": "Step H1 of Erdos1020.erdos_1020.R1.H2.R1.H2.R3.H2.R1.H4.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T02:08:41.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257901",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1020_erdos_1020_R1_H2_R1_H2_R3_H2_R1_H4_R1_H1_R1",
+      "proofFile": "proofs/Erdos1020.erdos_1020.R1.H2.R1.H2.R3.H2.R1.H4.R1.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-911-size-ramsey-barriers",
+        "jsp-000419-random-poly-max",
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-107-happy-ending-chirotope-barriers"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 49
+    },
+    {
+      "problem_id": "AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1.R1.H1.R1.H1",
+      "title": "Step H1 of AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T02:08:41.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257883",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_AlmostPerfectNumbers_exists_almost_perfect_not_power_of_two_R1_H1_R1_H1_R1",
+      "proofFile": "proofs/AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1.R1.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "odd-approximate-hadamard-lfunc",
+        "erdos-222-two-squares-gap-barriers",
+        "affine-subspace-odd-half-barrier",
+        "clifford-odd-spectral-localiser",
+        "dwz-fourth-power-surplus-barriers",
+        "hunter-conjecture-continuous-measure-odd-n"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a005809.R1.H2.R1.H2",
+      "title": "Step H2 of oeis-a005809.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T02:08:41.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257894",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a005809_R1_H2_R1",
+      "proofFile": "proofs/oeis-a005809.R1.H2.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "OeisA100474.conjecture.R1.H2",
+      "title": "Step H2 of Conjectures associated with A100474",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T02:08:40.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257851",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_OeisA100474_conjecture_R1",
+      "proofFile": "proofs/OeisA100474.conjecture.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "arxiv-2609.39917.R1.H1",
+      "title": "Step H1 of Log-concavity and Approximate Counting for Totally Unimodular Polytopes",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T02:08:39.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257866",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_arxiv_2609_39917_R1",
+      "proofFile": "proofs/arxiv-2609.39917.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "jacobi-beta-exact-log-sobolev",
+        "lean-transfer-matrix",
+        "odd-approximate-hadamard-lfunc",
+        "d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix",
+        "matmul-3x2xm-rank-barriers",
+        "matrix-isoperimetry-block-zeno-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "erdos-796.R1.H1",
+      "title": "Step H1 of Erdős Problem 796",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T02:08:38.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225991",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_erdos_796_R1",
+      "proofFile": "proofs/erdos-796.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-107-happy-ending-chirotope-barriers",
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 64
+    },
+    {
+      "problem_id": "mo-408047",
+      "title": "Non-vanishing criterion of the Hom space of induced representation of p-adic groups?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-12T02:08:37.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257889",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_408047",
+      "proofFile": "proofs/mo-408047.lean",
+      "lean_preview": "theorem main :\n    ∀ {F : Type*} [NontriviallyNormedField F] [IsUltrametricDist F]\n      [LocallyCompactSpace F] [CharZero F] (n : ℕ) (χ χ' : Fin n → Character F),\n      (∃ T : (principalSeries χ).IntertwiningMap (principalSeries χ'), T ≠ 0) ↔\n        characterSet χ = characterSet χ'",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator",
+        "p-adic",
+        "ring"
+      ],
+      "matched_repos": [
+        "plucker-grassmannian-exterior-square-two-qubit-magic",
+        "erdos-222-two-squares-gap-barriers",
+        "grassmannian-spherical-4designs-exterior-non-hadamard",
+        "heat-kernel-fermions-induced-gravity-v2",
+        "heat-kernel-induced-gravity-v2",
+        "jsp-000455-induced-ramsey"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
+      "problem_id": "oeis-a088628.R1.H1",
+      "title": "Step H1 of A088628: Smallest prime using all the digits of first n numbers. If necessary, extra digits can be used.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T02:08:37.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257849",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a088628_R1",
+      "proofFile": "proofs/oeis-a088628.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "all-cut-bosonic-ppt-balls-radical-law",
+        "all-r-bollobas-nikiforov-mehler",
+        "all-r-lorentz-kkt-hamming-turan",
+        "jrs-antidistinguishability-all-n",
+        "jsp-000656-list-chromatic-random"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 43
+    },
+    {
+      "problem_id": "oeis-a344146.R1.H1.R2.H2.R2.H1.R1.H1",
+      "title": "Step H1 of oeis-a344146.R1.H1.R2.H2.R2.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T01:59:42.40893+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257832",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a344146_R1_H1_R2_H2_R2_H1_R1",
+      "proofFile": "proofs/oeis-a344146.R1.H1.R2.H2.R2.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "quantum-k-polynomial-confinement",
+        "polynomial-decomposition-reconfig-certificates-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a164735",
+      "title": "A164735: Number of n-digit cycles of length 3 under the Kaprekar map A151949.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-12T01:59:40.813122+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/67330",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a164735",
+      "proofFile": "proofs/oeis-a164735.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, 25 < n → (a n : ℤ) =\n        4 * a (n - 2) - 6 * a (n - 4) + 5 * a (n - 6) - 5 * a (n - 8) + a (n - 9) + 6\n        * a (n - 10) - 4 * a (n - 11) - 4 * a (n - 12) + 6 * a (n - 13) + a (n - 14) -\n        5 * a (n - 15) + 5 * a (n - 17) - 6 * a (n - 19) + 4 * a (n - 21) - a",
+      "open_steps_remaining": [
+        "oeis-a164735.R1.H2.R1.H1"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ym-entropic-ricci-cycles-exact-order"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 79
+    },
+    {
+      "problem_id": "oeis-a164735.R1.H2",
+      "title": "Step H2 of A164735: Number of n-digit cycles of length 3 under the Kaprekar map A151949.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T01:59:40.813122+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257788",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a164735_R1",
+      "proofFile": "proofs/oeis-a164735.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ym-entropic-ricci-cycles-exact-order",
+        "exact-reverse-cauchy-schwarz-kantorovich-kms-stolarsky-geometry",
+        "jsp-000656-list-chromatic-random",
+        "jsp-000853-set-mappings",
+        "reverse-brunn-minkowski-c70",
+        "rip-u-omega-zero-davies-v2"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 28
+    },
+    {
+      "problem_id": "oeis-a285521.R1.H1",
+      "title": "Step H1 of A285521: Table read by rows: the n-th row gives the lexicographically earliest sequence of length n such that the convex hull of (1, a(1)),",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T01:59:39.777647+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257789",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a285521_R1",
+      "proofFile": "proofs/oeis-a285521.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "turan-even-mod3",
+        "komlos-weighted-epigraph-lift",
+        "lieb-convex-descent-swap-barriers",
+        "affine-subspace-even-quadratic",
+        "convex-body-affine-volume-geometry",
+        "real-pot-n8-prism-lift"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-223124",
+      "title": "Cofiltered diagram of path connected spaces with empty homotopy limit?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-12T01:59:38.642179+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195714",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_223124",
+      "proofFile": "proofs/mo-223124.lean",
+      "lean_preview": "theorem main :\n    ∃ (J : Cat.{u, u}), IsFiltered J ∧\n      ∃ (F : Jᵒᵖ ⥤ TopCat.{u}),\n        (∀ i : Jᵒᵖ, PathConnectedSpace (F.obj i)) ∧ IsEmpty (homotopyLimitPoints F)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "all-cut-bosonic-ppt-balls-radical-law",
+        "all-r-bollobas-nikiforov-mehler",
+        "all-r-lorentz-kkt-hamming-turan",
+        "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc",
+        "geometric-markov-modulo-fixed-points-v2",
+        "jrs-antidistinguishability-all-n"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-407135",
+      "title": "How to determine sublattices S of a root lattice R",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-12T01:59:38.482121+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257783",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_407135",
+      "proofFile": "proofs/mo-407135.lean",
+      "lean_preview": "theorem main : ∀ (n k m : ℕ) [NeZero m] (A : Fin k → Matrix (Fin n) (Fin n) ℤ)\n    (S : AddSubgroup (Fin n → ℤ)),\n    (Nat.card ((Fin n → ℤ) ⧸ S) = m ∧\n      ∀ j x, x ∈ S → (A j).mulVec x ∈ S) ↔\n    ∃! T : Finset (Fin n → ZMod m), T ∈ candidates n k m A ∧\n      ∀ x, x ∈ S ↔ red n m x ∈ T",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix"
+      ],
+      "matched_repos": [
+        "clifford-schur-weyl-so6-magic-commutators",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "schur-weyl-qudit-maxcut-plateaus",
+        "all-cut-bosonic-ppt-balls-radical-law",
+        "all-r-bollobas-nikiforov-mehler",
+        "all-r-lorentz-kkt-hamming-turan"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-94727",
+      "title": "Is there a characterization of generalized constant mean curvature surfaces?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-12T01:59:37.321724+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257801",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_94727",
+      "proofFile": "proofs/mo-94727.lean",
+      "lean_preview": "theorem main : ∀ S : Square,\n    ¬ ∃ H : Plane → Plane, Integrable H S.lengthMeasure ∧\n      ∀ g : Plane → Plane, ContDiff ℝ 1 g → HasCompactSupport g →\n        S.firstVariation g = -(∫ x, inner ℝ (g x) (H x) ∂S.lengthMeasure)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "hunter-conjecture-continuous-measure-odd-n",
+        "schur-weyl-mixed-symmetry-riemann-ppt-balls",
+        "all-cut-bosonic-ppt-balls-radical-law",
+        "boson-fermion-racah-partial-transpose-duality",
+        "condexp-curvature-jump-popa",
+        "entropic-ricci-johnson-triangle-square"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "wpc-generalized-ramanujan.R2.H1",
+      "title": "Step H1 of Generalized Ramanujan conjecture for GL(n)",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T01:54:22.896512+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253960",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_wpc_generalized_ramanujan_R2",
+      "proofFile": "proofs/wpc-generalized-ramanujan.R2.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "polynomial",
+        "ramanujan"
+      ],
+      "matched_repos": [
+        "lean-transfer-matrix",
+        "d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix",
+        "matrix-isoperimetry-block-zeno-v2",
+        "ramanujan-fp-nullity-isogeny"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "aist-complex-grothendieck-constant.R2.H1",
+      "title": "Step H1 of Value of the complex Grothendieck constant",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T01:54:17.597941+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253955",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_aist_complex_grothendieck_constant_R2",
+      "proofFile": "proofs/aist-complex-grothendieck-constant.R2.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "quantum-k-sudakov-fernique-exact-constant",
+        "grothendieck-quaternionic-all-m"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "wp-falconer-s-conjecture.R3.H1",
+      "title": "Step H1 of Falconer's conjecture",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T01:54:00.680961+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253942",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_wp_falconer_s_conjecture_R3",
+      "proofFile": "proofs/wp-falconer-s-conjecture.R3.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "jsp-000853-set-mappings"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "opg-goldbergs-conjecture.R3.H1",
+      "title": "Step H1 of Goldberg's conjecture",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T01:53:57.175046+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253939",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_opg_goldbergs_conjecture_R3",
+      "proofFile": "proofs/opg-goldbergs-conjecture.R3.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "arxiv-2403.10727.R1.H1",
+      "title": "Step H1 of Some Remarks on Gorenstein Projective Precovers",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T01:53:55.189112+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253936",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_arxiv_2403_10727_R1",
+      "proofFile": "proofs/arxiv-2403.10727.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "np",
+        "ring"
+      ],
+      "matched_repos": [
+        "projective-cayley-bacharach-ricci",
+        "dense-sidon-projective-barriers",
+        "exact-projective-incidence-triangle-centers-conic-geometry",
+        "projective-spectral-rp-ir-bounds",
+        "schoenberg-bures-projective-snowflaking-collapse"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "opg-3-edge-coloring-conjecture.R2.H1",
+      "title": "Step H1 of 3-Edge-Coloring Conjecture",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T01:53:49.40373+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253903",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_opg_3_edge_coloring_conjecture_R2",
+      "proofFile": "proofs/opg-3-edge-coloring-conjecture.R2.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "coloring",
+        "ring"
+      ],
+      "matched_repos": [
+        "affine-subspace-even-quadratic",
+        "hypercube-edge-khitting-q3-hierarchy",
+        "hypercube-edge-punctured-q3",
+        "hypercube-w4-single-edge-q5",
+        "turan-even-mod3",
+        "hypercube-edge-q3"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "mo-314887.R1.H1",
+      "title": "Step H1 of Is it still an open problem whether $\\mathbb{R}^\\omega$ is normal in the box topology?",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-12T01:53:46.289442+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253900",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_mo_314887_R1",
+      "proofFile": "proofs/mo-314887.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "erdos36-fiber-box-sdp-038058",
+        "rip-u-omega-zero-davies-v2"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
     {
       "problem_id": "oeis-a256224.R1.H1",
       "title": "Step H1 of A256224: a(n) = n if n <= 3, otherwise a(n) is the smallest number not occurring earlier such that gcd(a(n-2), a(n)) is a prime or a power ",
@@ -34477,37 +35094,6 @@
       "priority_score": 93
     },
     {
-      "problem_id": "arxiv-2403.10727.R1.H1",
-      "title": "Step H1 of Some Remarks on Gorenstein Projective Precovers",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-11T16:45:48.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253936",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_arxiv_2403_10727_R1",
-      "proofFile": "proofs/arxiv-2403.10727.R1.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "group",
-        "np",
-        "ring"
-      ],
-      "matched_repos": [
-        "projective-cayley-bacharach-ricci",
-        "dense-sidon-projective-barriers",
-        "exact-projective-incidence-triangle-centers-conic-geometry",
-        "projective-spectral-rp-ir-bounds",
-        "schoenberg-bures-projective-snowflaking-collapse"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 46
-    },
-    {
       "problem_id": "mo-298336.R1.H1",
       "title": "Step H1 of Homology of $\\mathrm{PGL}_2(F)$",
       "outcome": "step",
@@ -34524,27 +35110,6 @@
       "matched_keywords": [],
       "matched_repos": [
         "lattice-gauge-large-field-suppression-v2"
-      ],
-      "top_repo_score": 5,
-      "priority_score": 25
-    },
-    {
-      "problem_id": "wp-falconer-s-conjecture.R3.H1",
-      "title": "Step H1 of Falconer's conjecture",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-11T16:45:47.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253942",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_wp_falconer_s_conjecture_R3",
-      "proofFile": "proofs/wp-falconer-s-conjecture.R3.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "jsp-000853-set-mappings"
       ],
       "top_repo_score": 5,
       "priority_score": 25
@@ -34611,63 +35176,6 @@
       "priority_score": 108
     },
     {
-      "problem_id": "wpc-generalized-ramanujan.R2.H1",
-      "title": "Step H1 of Generalized Ramanujan conjecture for GL(n)",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-11T16:45:43.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253960",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_wpc_generalized_ramanujan_R2",
-      "proofFile": "proofs/wpc-generalized-ramanujan.R2.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "spectral_matrix_operator_pde",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "matrix",
-        "polynomial",
-        "ramanujan"
-      ],
-      "matched_repos": [
-        "lean-transfer-matrix",
-        "d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix",
-        "matrix-isoperimetry-block-zeno-v2",
-        "ramanujan-fp-nullity-isogeny"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 61
-    },
-    {
-      "problem_id": "aist-complex-grothendieck-constant.R2.H1",
-      "title": "Step H1 of Value of the complex Grothendieck constant",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-11T16:45:43.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253955",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_aist_complex_grothendieck_constant_R2",
-      "proofFile": "proofs/aist-complex-grothendieck-constant.R2.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "ring"
-      ],
-      "matched_repos": [
-        "quantum-k-sudakov-fernique-exact-constant",
-        "grothendieck-quaternionic-all-m"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 46
-    },
-    {
       "problem_id": "mo-425311.R2.H1",
       "title": "Step H1 of Does any set of dominoes tile some common figure?",
       "outcome": "step",
@@ -34691,25 +35199,6 @@
       ],
       "top_repo_score": 5,
       "priority_score": 25
-    },
-    {
-      "problem_id": "opg-goldbergs-conjecture.R3.H1",
-      "title": "Step H1 of Goldberg's conjecture",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-11T16:45:43.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253939",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_opg_goldbergs_conjecture_R3",
-      "proofFile": "proofs/opg-goldbergs-conjecture.R3.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [],
-      "top_repo_score": 0,
-      "priority_score": 10
     },
     {
       "problem_id": "aist-apn-x3-trace-ccz-permutation.R1.H3",
@@ -35028,60 +35517,6 @@
       ],
       "top_repo_score": 8,
       "priority_score": 49
-    },
-    {
-      "problem_id": "mo-314887.R1.H1",
-      "title": "Step H1 of Is it still an open problem whether $\\mathbb{R}^\\omega$ is normal in the box topology?",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-11T16:42:31.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253900",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_mo_314887_R1",
-      "proofFile": "proofs/mo-314887.R1.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "erdos36-fiber-box-sdp-038058",
-        "rip-u-omega-zero-davies-v2"
-      ],
-      "top_repo_score": 5,
-      "priority_score": 25
-    },
-    {
-      "problem_id": "opg-3-edge-coloring-conjecture.R2.H1",
-      "title": "Step H1 of 3-Edge-Coloring Conjecture",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-11T16:42:30.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253903",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_opg_3_edge_coloring_conjecture_R2",
-      "proofFile": "proofs/opg-3-edge-coloring-conjecture.R2.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "erdos_combinatorics_graphs",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "coloring",
-        "ring"
-      ],
-      "matched_repos": [
-        "affine-subspace-even-quadratic",
-        "hypercube-edge-khitting-q3-hierarchy",
-        "hypercube-edge-punctured-q3",
-        "hypercube-w4-single-edge-q5",
-        "turan-even-mod3",
-        "hypercube-edge-q3"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 61
     },
     {
       "problem_id": "mo-159358",

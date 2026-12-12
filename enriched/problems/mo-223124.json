@@ -1,0 +1,36 @@
+{
+  "id": "mo-223124",
+  "title": "Cofiltered diagram of path connected spaces with empty homotopy limit?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/223124",
+  "module": "OMAStatements.S_mo_223124",
+  "file": "statements/mo-223124.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-223124.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it possible to have a filtered category $J$, a functor $F: J^\\mathrm{op} \\to \\mathrm{Spaces}$ such that $F(i)$ is path connected for all $i$ and such that $\\mathrm{holim} F = \\emptyset$?\n\nIf $J$ is countable the answer is no, since the diagram may then be replaced by one indexed by $J = (\\mathbb{N},\\leq)$ and a point in the homotopy limit may be constructed by picking points $x_n \\in F(n)$ and paths in $F(n)$ from $x_n$ to $F(n+1 > n)(x_{n+1})$.",
+  "lean": "theorem main :\n    ∃ (J : Cat.{u, u}), IsFiltered J ∧\n      ∃ (F : Jᵒᵖ ⥤ TopCat.{u}),\n        (∀ i : Jᵒᵖ, PathConnectedSpace (F.obj i)) ∧ IsEmpty (homotopyLimitPoints F)",
+  "solution": {
+    "problem_id": "mo-223124",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195714",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T01:59:38.642179+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T02:13:17Z"
+}

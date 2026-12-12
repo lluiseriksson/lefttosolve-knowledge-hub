@@ -1,0 +1,36 @@
+{
+  "id": "mo-94727",
+  "title": "Is there a characterization of generalized constant mean curvature surfaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/94727",
+  "module": "OMAStatements.S_mo_94727",
+  "file": "statements/mo-94727.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-94727.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is a well known result of Alexandrov that the only compact, connected, constant mean curvature surface is the ball. \nThere is a generalized notion of curvature known as generalized mean curvature which makes sense on rectifiable varifolds. In particular if $V$ is a recifiable varifold than the generalized mean curvature is defined as follows:\n\nLet $\\|\\delta V\\|$ denote the first variation of $V$. Then if this measure is absolutely continuous with respect to $\\|V\\|$ then by the Riesz representation theorem:\n\n$ \\delta V(g) = - \\int g \\cdot H d\\|V\\|$,\nfor $H$ defined $\\|V\\|$ a.e. \n\n• H as defined here is the generalized mean curvature. \n\nQuestion: Working in the plane, $\\mathbb{R}^2$, assume that $\\Omega$ is a set of bounded variation so $|\\partial \\Omega| < C < +\\infty$ and define $H$ as above.\n\n• If $H=$ constant, what does this imply about $\\Omega$? Must $\\Omega$ be a ball? Are there examples of singular $BV$ sets which satisfy this condition but are not balls?\n\n• What is the generalized mean curvature of a square?",
+  "lean": "theorem main : ∀ S : Square,\n    ¬ ∃ H : Plane → Plane, Integrable H S.lengthMeasure ∧\n      ∀ g : Plane → Plane, ContDiff ℝ 1 g → HasCompactSupport g →\n        S.firstVariation g = -(∫ x, inner ℝ (g x) (H x) ∂S.lengthMeasure)",
+  "solution": {
+    "problem_id": "mo-94727",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257801",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T01:59:37.321724+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T02:13:23Z"
+}

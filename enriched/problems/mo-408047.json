@@ -1,0 +1,36 @@
+{
+  "id": "mo-408047",
+  "title": "Non-vanishing criterion of the Hom space of induced representation of p-adic groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/408047",
+  "module": "OMAStatements.S_mo_408047",
+  "file": "statements/mo-408047.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408047.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\SL{SL}\\DeclareMathOperator\\Sp{Sp}\\DeclareMathOperator\\GL{GL}\n$Let $F$ be local field of characteristic zero and $(W,\\langle,\\rangle)$ be a $2n$-dimensional symplectic space over $F$.\n\nLet $B$ be a Borel subgroup of $\\Sp(W)$ and $\\{\\chi_1,\\ldots,\\chi_n\\}$, $\\{\\chi_1',\\ldots,\\chi_n'\\}$ be two set of characters of $F^{\\times}$.\n\nThen I am wondering that $\\operatorname{Hom}_{\\Sp(W)}(\\operatorname{Ind}_{B}^{\\Sp(W)} (\\chi_1\\otimes\\cdots \\otimes \\chi_n),\\operatorname{Ind}_{B}^{\\Sp(W)} (\\chi_1'\\otimes\\cdots \\otimes \\chi_n')) \\ne 0$ is equivalent to $\\{\\chi_1,\\ldots,\\chi_n,\\chi_1^{-1},\\ldots,\\chi_n^{-1}\\}=\\{\\chi_1',\\ldots,\\chi_n',\\chi_1'^{-1},\\ldots,\\chi_n'^{-1}\\}$ as a set?\n\nAny comments are welcome!",
+  "lean": "theorem main :\n    ∀ {F : Type*} [NontriviallyNormedField F] [IsUltrametricDist F]\n      [LocallyCompactSpace F] [CharZero F] (n : ℕ) (χ χ' : Fin n → Character F),\n      (∃ T : (principalSeries χ).IntertwiningMap (principalSeries χ'), T ≠ 0) ↔\n        characterSet χ = characterSet χ'",
+  "solution": {
+    "problem_id": "mo-408047",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/257889",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T02:08:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T02:13:13Z"
+}
