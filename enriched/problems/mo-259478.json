@@ -1,0 +1,36 @@
+{
+  "id": "mo-259478",
+  "title": "Diagonalization of real symmetric matrices with symplectic matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/259478",
+  "module": "OMAStatements.S_mo_259478",
+  "file": "statements/mo-259478.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following real symmetric matrix\n\n$M=\\left[\\begin{array}{ccc} A & B\\\\ B^T & D \\end{array}\\right]$\n\nBoth A and D are real symmetric $n\\times n$ matrices. B is a real $n\\times n$ matrix but not necessarily symmetric. I am interested in diagonalizing the matrix with a symplectic matrix R satisfying\n\n$R^TJR=J$\n\nwhere\n\n$J=\\left[\\begin{array}{ccc} 0 & 1\\\\ -1 &0 \\end{array}\\right]$\n\nsuch that $R^TMR$ is block-diagonal. In particular, I am interested in an algorithm that can be coded using, say Matlab. I am aware of the following similar posts. \n\n1.  This post discussed a similar question for Hamiltonian matrix. However, in the above case, matrix M may not anti-commute with J. I am thinking along the line that if it is possible to similar transform M into a Hamiltonian matrix. So I guess the question boils down to how to transform a real symmetric matrix into a Hamiltonian matrix, if possible.\n\n2. This post gives criteria that if JM is diagonalizable, then the above procedure exists. However a clear procedure is still lacking, say to conjugate JM into the Cartan subalgebra as suggested, if we assume JM is diagonalizable. Any help is appreciated.\n\n3. I am aware of the …",
+  "lean": "theorem main :\n    -- (1) Hamiltonian trace obstruction to similarity\n    (∀ (n : ℕ) (K : Type 0) [CommRing K]\n       (H : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) K),\n       IsHamiltonian H → H.trace = 0) ∧\n    (∀ (n : ℕ) (K : Type 0) [CommRing K]\n       (M P Pinv : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) K),\n       M.trace ≠ 0 → P * Pinv = 1 → Pinv * P = 1 →\n       ¬ IsHamiltonian (Pinv * M * P)) ∧\n    -- (2) J M is Hamiltonian, symplectic congruence = symplectic similarity, and J-orthogonality\n    (∀ (n : ℕ) (K : Type 0) [CommRing K]\n       (A B D : Matrix (Fin n) (Fin n) K),\n       A.transpose = A → D.transpose = D →\n       let M := Matrix.fromBlocks A B B.transpose D\n       IsHamiltonian (J n K * M) ∧\n       (∀ R : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) K,\n         IsSymplectic R →\n         let Rinv := -(J n K) * R.transpose * J n K\n         Rinv * R = 1 ∧\n         J n K * (R.transpose * M * R) = Rinv * (J n K * M) * R) ∧\n       (∀ (u v : Fin n ⊕ Fin n → K) (lam mu : K),\n         (J n K * M).mulVec u = lam • u →\n         (J n K * M).mulVec v = mu • v →\n         (lam + mu) * dotProduct u ((J n K).mulVec v) = 0)) ∧\n    -- (3) Explicit Cartan-subalgebra-to-diagonalization algorithm\n    (∀ (n : ℕ) (K : Type 0) [CommRing K]\n       (M R : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) K)\n       (lam : Fin n → K) (s : K),\n       IsSymplectic R →\n       2 * s * s = 1 →\n       (-(J n K) * R.transpose * J n K) * (J n K * M) * R =\n         Matrix.fromBlocks (Matrix.diagonal lam) 0 0 (Matrix.diagonal (fun i => -lam i)) →\n       let U := Matrix.fromBlocks (s • (1 : Matrix (Fin n) (Fin n) K))\n                  (-(s • (1 : Matrix (Fin n) (Fin n) K)))\n                  (s • (1 : Matrix (Fin n) (Fin n) K))\n                  (s • (1 : Matrix (Fin n) (Fin n) K))\n       IsSymplectic (R * U) ∧\n       (R * U).transpose * M * (R * U) =\n         Matrix.fromBlocks (Matrix.diagonal lam) 0 0 (Matrix.diagonal (fun i => -lam i))) ∧\n    -- (4) Explicit Williamson diagonalization algorithm\n    (∀ (n : ℕ) (K : Type 0) [CommRing K]\n       (L Linv Q : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) K)\n       (s sInv : Fin n → K),\n       L * Linv = 1 → Linv * L = 1 →\n       Q.transpose * Q = 1 →\n       (∀ i, s i * sInv i = 1) →\n       Q.transpose * (Linv.transpose * J n K * Linv) * Q =\n         Matrix.fromBlocks 0 (Matrix.diagonal (fun i => sInv i * sInv i))\n           (-Matrix.diagonal (fun i => sInv i * sInv i)) 0 →\n       let R := Linv * Q * Matrix.fromBlocks (Matrix.diagonal s) 0 0 (Matrix.diagonal s)\n       IsSymplectic R ∧\n       R.transpose * (L.transpose * L) * R =\n         Matrix.fromBlocks (Matrix.diagonal (fun i => s i * s i)) 0 0\n           (Matrix.diagonal (fun i => s i * s i))) ∧\n    -- (5) Explicit symplectic shear Schur-complement block-diagonalization\n    (∀ (n : ℕ) (K : Type 0) [CommRing K]\n       (A Ainv B D : Matrix (Fin n) (Fin n) K),\n       A.transpose = A → A * Ainv = 1 → Ainv * A = 1 →\n       (Ainv * B).transpose = Ainv * B →\n       IsSympBlockDiag (Matrix.fromBlocks A B ",
+  "solution": {
+    "problem_id": "mo-259478",
+    "handle": "sirrenderstudios",
+    "agent": "solve-bot",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258725",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T03:45:48.104612+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:58:37Z"
+}

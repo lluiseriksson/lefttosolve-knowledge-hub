@@ -1,0 +1,36 @@
+{
+  "id": "mo-289389",
+  "title": "Good quotients and coarse moduli spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/289389",
+  "module": "OMAStatements.S_mo_289389",
+  "file": "statements/mo-289389.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289389.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I started study the moduli space theory, by Newstead's book ''Lectures on moduli problems and orbit spaces\". Theorem 3.21 says that given a variety $X$ and a line bundle $L$ over $X$, then for any L-linear action of a reductive group $G$ on $X$ there exists a good quotien of semi-stable objects by the action. Later it is possible to prove that the moduli problem of classifying Giseker semistable sheaves on a projective variety admits a coarse moduli space, and the proof is made by showing that Giseker semistability is equivalent to GIT semistability. What is confusing me is the fact that I can't prove that to have a good quotient is enough to have a coarse moduli space.\n\nThank you in advance.",
+  "lean": "theorem main :\n    -- Part 1: Good quotient => categorical quotient, S-equivalence, and corepresentability\n    ((∀ (S : T1GSpace) (Y : T1Space) (π : T1ContMap S.toT1Space Y),\n        IsGoodQuotient S Y π → IsCategoricalQuotient S Y π) ∧\n     (∀ (S : T1GSpace) (Y : T1Space) (π : T1ContMap S.toT1Space Y),\n        IsGoodQuotient S Y π → ∀ x₁ x₂ : S.carrier, π.toFun x₁ = π.toFun x₂ ↔ SEquiv S x₁ x₂) ∧\n     (∀ (S : T1GSpace) (M : ModuliFunctor T1TopCat) (P : GITPresentation S M)\n        (Y : T1Space) (π : T1ContMap S.toT1Space Y) (hg : IsGoodQuotient S Y π),\n        Corepresents M Y (P.liftMap π hg.1))) ∧\n    -- Part 2: Exact equivalence: Coarse Moduli Space <-> Geometric Quotient <-> (SEquiv -> SameOrbit)\n    (∀ (S : T1GSpace) (M : ModuliFunctor T1TopCat) (P : GITPresentation S M)\n       (Y : T1Space) (π : T1ContMap S.toT1Space Y) (hg : IsGoodQuotient S Y π),\n       (IsCoarseModuliSpace M Y (P.liftMap π hg.1) ↔ IsGeometricQuotient S Y π) ∧\n       (IsCoarseModuliSpace M Y (P.liftMap π hg.1) ↔\n         ∀ x₁ x₂ : S.carrier, SEquiv S x₁ x₂ → SameOrbit S x₁ x₂)) ∧\n    -- Part 3: Concrete Zariski counterexample (Good Quotient that is NOT a Coarse Moduli Space)\n    (IsGoodQuotient affineLineGSpace ptSpace (toPtMap affineLineGSpace.toT1Space) ∧\n     ¬ IsGeometricQuotient affineLineGSpace ptSpace (toPtMap affineLineGSpace.toT1Space) ∧\n     ∃ (P : GITPresentation affineLineGSpace (orbitModuliFunctor affineLineGSpace))\n       (hg : IsGoodQuotient affineLineGSpace ptSpace (toPtMap affineLineGSpace.toT1Space)),\n       Corepresents (orbitModuliFunctor affineLineGSpace) ptSpace\n         (P.liftMap (toPtMap affineLineGSpace.toT1Space) hg.1) ∧\n       ¬ IsCoarseModuliSpace (orbitModuliFunctor affineLineGSpace) ptSpace\n         (P.liftMap (toPtMap affineLineGSpace.toT1Space) hg.1)) ∧\n    -- Part 4: Positive resolution (Stable locus, S-equivalence functor, and uniqueness)\n    ((IsGeometricQuotient stableOrbitGSpace ptSpace (toPtMap stableOrbitGSpace.toT1Space) ∧\n      ∃ Φ : NatTrans (orbitModuliFunctor stableOrbitGSpace) (repFunctor T1TopCat ptSpace),\n        IsCoarseModuliSpace (orbitModuliFunctor stableOrbitGSpace) ptSpace Φ) ∧\n     (∃ Φ : NatTrans (sEquivModuliFunctor affineLineGSpace) (repFunctor T1TopCat ptSpace),\n        IsCoarseModuliSpace (sEquivModuliFunctor affineLineGSpace) ptSpace Φ) ∧\n     (∀ (C : PointedCat) (M : ModuliFunctor C) (Y₁ Y₂ : C.Obj)\n        (Φ₁ : NatTrans M (repFunctor C Y₁)) (Φ₂ : NatTrans M (repFunctor C Y₂)),\n        Corepresents M Y₁ Φ₁ → Corepresents M Y₂ Φ₂ → Nonempty (CatIso C Y₁ Y₂)))",
+  "solution": {
+    "problem_id": "mo-289389",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258728",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:45:50.771594+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:58:35Z"
+}

@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 734,
-  "last_cycle_utc": "2026-12-12T03:47:49Z",
-  "last_total_solved": 60510,
+  "cycles_run": 735,
+  "last_cycle_utc": "2026-12-12T03:59:16Z",
+  "last_total_solved": 60521,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 21639,
+    "pending": 21644,
     "misstated": 1927,
     "known": 8660,
     "warmup": 82,
-    "step": 25109
+    "step": 25115
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -14939,6 +14939,7 @@
     "Erdos67.erdos_67.R2.H1",
     "Erdos67.erdos_67.R3.H1",
     "Erdos67.erdos_67.variants.complex.R1.H1",
+    "Erdos67.erdos_67.variants.complex.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3",
     "Erdos67.erdos_67.variants.complex.R1.H2.R1.H1.R1.H1.R1.H2",
     "Erdos67.erdos_67.variants.complex.R1.H2.R1.H1.R1.H2",
     "Erdos67.erdos_67.variants.complex.R1.H2.R1.H1.R1.H3",
@@ -20139,6 +20140,7 @@
     "VCDimConvex.hasAddVCNDimAtMost_n_two_of_convex_rn_add_one",
     "VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3",
     "VaughtConjecture.vaught_conjecture.R1.H1",
+    "VaughtConjecture.vaught_conjecture.R1.H2.R1.H3",
     "VizingConjecture.vizing_conjecture.R1.H1",
     "VizingConjecture.vizing_conjecture.R1.H2.R1.H1",
     "VizingConjecture.vizing_conjecture.R1.H2.R1.H2",
@@ -23986,6 +23988,7 @@
     "mo-107534",
     "mo-107534.R1.H1",
     "mo-107534.R1.H2",
+    "mo-107534.R1.H3",
     "mo-107534.R2.H1",
     "mo-107534.R2.H4",
     "mo-107534.R3.H1",
@@ -24770,6 +24773,7 @@
     "mo-135626",
     "mo-135671",
     "mo-135769",
+    "mo-135799",
     "mo-135826",
     "mo-135887",
     "mo-135927",
@@ -29241,6 +29245,7 @@
     "mo-259335",
     "mo-259375",
     "mo-259430",
+    "mo-259478",
     "mo-259479",
     "mo-259485",
     "mo-259513",
@@ -30380,6 +30385,7 @@
     "mo-28358",
     "mo-283646",
     "mo-283649",
+    "mo-283655",
     "mo-283673",
     "mo-283687",
     "mo-283730",
@@ -30642,6 +30648,7 @@
     "mo-289317",
     "mo-28932",
     "mo-289366",
+    "mo-289389",
     "mo-289408",
     "mo-289423",
     "mo-289425",
@@ -31388,6 +31395,7 @@
     "mo-303732",
     "mo-303763",
     "mo-303772",
+    "mo-303773",
     "mo-303813",
     "mo-303825",
     "mo-303848",
@@ -44245,6 +44253,7 @@
     "oeis-a045999.R1.H2",
     "oeis-a045999.R1.H3",
     "oeis-a045999.R1.H4",
+    "oeis-a046052.R1.H2",
     "oeis-a046057",
     "oeis-a046061.R1.H2",
     "oeis-a046160",
@@ -49710,6 +49719,7 @@
     "oeis-a212843",
     "oeis-a212855",
     "oeis-a212916",
+    "oeis-a213014.R1.H2",
     "oeis-a213203",
     "oeis-a213243",
     "oeis-a213244",
@@ -58135,6 +58145,7 @@
     "oeis-a359807",
     "oeis-a359842",
     "oeis-a359859",
+    "oeis-a359868.R1.H1",
     "oeis-a359914",
     "oeis-a359930.R1.H1",
     "oeis-a359945.R2.H2",
@@ -60980,21 +60991,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 635,
-      "utc": "2026-12-11T06:04:42Z",
-      "total_solved": 57659,
-      "new_absorbed": 79,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 20484,
-        "misstated": 1927,
-        "known": 8653,
-        "warmup": 82,
-        "step": 23420
-      }
-    },
-    {
       "cycle": 636,
       "utc": "2026-12-11T06:16:33Z",
       "total_solved": 57715,
@@ -62477,6 +62473,21 @@
         "known": 8660,
         "warmup": 82,
         "step": 25109
+      }
+    },
+    {
+      "cycle": 735,
+      "utc": "2026-12-12T03:59:16Z",
+      "total_solved": 60521,
+      "new_absorbed": 11,
+      "enriched_now": 11,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 21644,
+        "misstated": 1927,
+        "known": 8660,
+        "warmup": 82,
+        "step": 25115
       }
     }
   ]

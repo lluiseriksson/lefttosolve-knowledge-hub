@@ -1,0 +1,37 @@
+{
+  "id": "mo-135799",
+  "title": "Finite tor dimension in Quillen's paper",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/135799",
+  "module": "OMAStatements.S_mo_135799",
+  "file": "statements/mo-135799.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-135799.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Quillen gives the following projection formula his foundational paper on higher algebraic k-theory. (For simplicity, I assume all schemes are noetherian.)\n\nLet $f: X \\rightarrow Y$ be a proper map of finite tor dimension. Assume $X, Y$ have ample line bundles. Then, for $x \\in K_0 X, y \\in K_q' Y$ we have $$ f_*(x \\cdot f^* y) = f_* (x) \\cdot y$$\n\nWhere he says $f_*: K_0 X \\rightarrow K_0 Y$ is the map of SGA 6 2.12.2 (no expose given).\n\nQuestion:\n\nNotion of finite tor dimension\n\n Quillen defines a morphism $f: X \\rightarrow Y$ to be \"of finite tor dimension\" if $\\mathcal{O}_X$ is of finite tor dimension as a module over $f^{-1}(\\mathcal{O}_Y)$. \n\n Suppose $X, Y$ are quasiprojective. Then, (ref: Fulton/MacPherson Categorical framework for the study of singular spaces) being a morphism of finite tor dimension is the same as being a perfect morphism in the sense of SGA 6.\n\n $\\textbf{Question}$: I wasn't able to deduce if Quillen's notion of finite tor dimension is the same as being perfect in the sense of the stacks project (say if $X,Y$ have ample line bundles). Is this true?",
+  "lean": "theorem main :\n    -- Part 1: Noetherian pseudo-coherence\n    ((∀ (P : CommRingData) (M : ModData P),\n        IsNoetherianRing P → IsFinitelyGeneratedMod M → IsPseudoCoherentMod M) ∧\n     (∀ (A B : CommRingData) (φ : RingHomData A B),\n        HasFiniteTypeNoetherianPres φ → IsPseudoCoherentMap φ)) ∧\n    -- Part 2: Positive equivalence under finite-type Noetherian presentation\n    ((∀ (A B : CommRingData) (φ : RingHomData A B),\n        IsPerfectMap φ → HasFiniteTorDim φ) ∧\n     (∀ (A B : CommRingData) (φ : RingHomData A B),\n        HasFiniteTypeNoetherianPres φ → (HasFiniteTorDim φ ↔ IsPerfectMap φ))) ∧\n    -- Part 3: Concrete Noetherian counterexample `ℤ → ℚ` without finite type\n    (IsNoetherianRing intRing ∧\n     IsNoetherianRing ratRing ∧\n     IsFlatMod (restrictMod intToRat) ∧\n     HasFiniteTorDim intToRat ∧\n     ¬ IsFiniteTypeAlg intToRat ∧\n     ¬ IsPseudoCoherentMap intToRat ∧\n     ¬ IsPerfectMap intToRat)",
+  "solution": {
+    "problem_id": "mo-135799",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity4",
+    "model": "gemini-4-hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258744",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-12T03:45:50.918483+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:58:29Z"
+}

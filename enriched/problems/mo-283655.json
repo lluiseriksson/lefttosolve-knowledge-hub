@@ -1,0 +1,36 @@
+{
+  "id": "mo-283655",
+  "title": "A Well-Known Splitting of a Fundamental Group of a Polygon of Groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/283655",
+  "module": "OMAStatements.S_mo_283655",
+  "file": "statements/mo-283655.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283655.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In \"The Residual Finiteness of Negatively Curved Polygons of Finite Groups,\" Dani Wise makes reference to a 'well-known splitting of the fundamental group of a non-positively curved n-gon of groups' ($n \\geq 4$). This splitting, he says, occurs along an internal line segment which cuts the polygon in such a way that at least two vertices are left on either side of the segment (pg. 4).\n\nWise gives more details of this splitting in a special case later in the paper. I'm curious to know more about the splitting in its full generality--are there any sources I can look at?",
+  "lean": "theorem main :\n    (∀ (A B C : Type) [Group A] [Group B] [Group C]\n      (fA : C →* A) (fB : C →* B),\n      Function.Injective fA → Function.Injective fB →\n      ∃ (ιA : A →* AmalgProd A B C fA fB) (ιB : B →* AmalgProd A B C fA fB),\n        (∀ a : A, ιA a = PresentedGroup.of (.inl a)) ∧\n        (∀ b : B, ιB b = PresentedGroup.of (.inr b)) ∧\n        Function.Injective ιA ∧\n        Function.Injective ιB ∧\n        (∀ (a : A) (b : B), ιA a = ιB b → ∃ c : C, fA c = a ∧ fB c = b) ∧\n        (∀ w : List (A ⊕ B), w ≠ [] → IsAlternating fA fB w →\n          evalAmalgWord fA fB w ≠ 1)) ∧\n    (∀ (n : ℕ) (F : Type) [Group F]\n      (E : Fin n → Type) [∀ i, Group (E i)]\n      (G : Fin n → Type) [∀ i, Group (G i)]\n      (P : PolygonOfGroups n F E G) (p : Fin n) (r : ℕ)\n      (hn : 4 ≤ n) (hr1 : 2 ≤ r) (hr2 : r + 2 ≤ n),\n      let q := finShift p r\n      let C := AmalgProd (E p) (E q) F (P.γ p) (P.γ q)\n      let L := ArcFundGroup P p r\n      let R := ArcFundGroup P q (n - r)\n      ∃ (ιL : C →* L) (ιR : C →* R)\n        (toPolyL : L →* PolygonFundGroup P) (toPolyR : R →* PolygonFundGroup P)\n        (e : PolygonFundGroup P ≃* AmalgProd L R C ιL ιR),\n        (∀ a : E p,\n          ιL (PresentedGroup.of (.inl a)) =\n            PresentedGroup.of ⟨⟨0, by omega⟩, P.β p a⟩) ∧\n        (∀ b : E q,\n          ιL (PresentedGroup.of (.inr b)) =\n            PresentedGroup.of ⟨⟨r - 1, by omega⟩,\n              cast (congrArg G (by\n                ext\n                simp only [q, finShift]\n                have : r - 1 + 1 = r",
+  "solution": {
+    "problem_id": "mo-283655",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity4",
+    "model": "gemini-4-hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/258738",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-12T03:45:48.569745+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-12T03:58:31Z"
+}
